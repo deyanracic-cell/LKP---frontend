@@ -1,15 +1,15 @@
 /* eslint-disable */
 
-import { IOutsourcingApplicationRowAddComponentProps } from "types"
-import "./styles.css"
-import { OutsourcingApplicationRowAddTableComponent } from "./rowTable"
-import { OutsourcingApplicationRowAddFormComponent } from "./rowForm"
-import { Button, Modal, Space } from "antd"
-import { OutsourcingApplicationLegendComponent } from "../../legend/legend"
-import { ReactComponent as ModalCloseIcon } from "icons/cancel.svg"
-import { TitleModal } from "components/ui/titleModal/titleModal"
-import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
-import { BaseButton } from "components/ui/BaseButton/BaseButton"
+import { IOutsourcingApplicationRowAddComponentProps } from 'types';
+import './styles.css';
+import { OutsourcingApplicationRowAddTableComponent } from './rowTable';
+import { OutsourcingApplicationRowAddFormComponent } from './rowForm';
+import { Button, Modal, Space } from 'antd';
+import { OutsourcingApplicationLegendComponent } from '../../legend/legend';
+import { ReactComponent as ModalCloseIcon } from 'icons/cancel.svg';
+import { TitleModal } from 'components/ui/titleModal/titleModal';
+import { ButtonDashed } from 'components/ui/buttonDashed/buttonDashed';
+import { BaseButton } from 'components/ui/BaseButton/BaseButton';
 
 export const OutsourcingApplicationRowAddComponent: React.FC<
     IOutsourcingApplicationRowAddComponentProps
@@ -31,8 +31,8 @@ export const OutsourcingApplicationRowAddComponent: React.FC<
             open={props.visible}
             closeIcon={<ModalCloseIcon />}
             onCancel={() => {
-                props.resetTableData()
-                props.close()
+                props.resetTableData();
+                props.close();
             }}
             footer={
                 <div className="OutsourcingApplicationRowAddComponent__btns">
@@ -41,20 +41,18 @@ export const OutsourcingApplicationRowAddComponent: React.FC<
                         text="Отмена"
                         key="close"
                         onClick={() => {
-                            props.resetTableData()
-                            props.close()
+                            props.resetTableData();
+                            props.close();
                         }}
                     />
                     <BaseButton
                         width={200}
                         type="button"
-                        disabled={
-                            props.loading || props.isDisabledBtnSendEmployees
-                        }
+                        disabled={props.loading || props.isDisabledBtnSendEmployees}
                         key="save"
                         onClick={() => {
-                            props.applyParameters()
-                            props.resetTableData()
+                            props.applyParameters();
+                            props.resetTableData();
                         }}
                         text="Сохранить"
                     />
@@ -67,14 +65,11 @@ export const OutsourcingApplicationRowAddComponent: React.FC<
                 datePickerOnChangeHandler={props.datePickerOnChangeHandler}
                 changeTableEmployee={props.changeTableEmployee}
             />
-            <OutsourcingApplicationLegendComponent
-                redText="не назначен"
-                greenText="назначен"
-            />
+            <OutsourcingApplicationLegendComponent redText="не назначен" greenText="назначен" />
             <OutsourcingApplicationRowAddTableComponent
                 columns={props.columns}
                 newTableRows={props.newTableRows}
             />
         </Modal>
-    )
-}
+    );
+};

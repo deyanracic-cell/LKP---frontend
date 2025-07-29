@@ -1,4 +1,4 @@
-@import "/src/const/styles.css";
+@import '/src/const/styles.css';
 .application-price-change .min-width {
     min-width: 120px;
 }
@@ -83,8 +83,7 @@
     font-weight: 400;
     line-height: 100%;
 }
-.ApplicationComponent__filterRadio
-    .ant-radio-button-wrapper.ant-radio-button-wrapper-checked {
+.ApplicationComponent__filterRadio .ant-radio-button-wrapper.ant-radio-button-wrapper-checked {
     color: var(--COLOR_SELECTED_ITEMS_FIRST);
     border-color: var(--COLOR_SELECTED_ITEMS_FIRST);
 }

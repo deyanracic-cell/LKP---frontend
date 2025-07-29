@@ -1,228 +1,212 @@
 /* eslint-disable */
 
-import React, { useCallback, useEffect, useState } from "react"
-import { GroupComponent } from "components/services/priceChange/application/group"
+import React, { useCallback, useEffect, useState } from 'react';
+import { GroupComponent } from 'components/services/priceChange/application/group';
 import {
     IChangeData,
     IChangePriceData,
     IGroupContainersProps,
     IGroupData,
     IWaresLists,
-} from "types"
-import { Form } from "antd"
-import { CommentComponent } from "components/services/priceChange/application/comment"
-import { openNotification } from "modules/common"
-import { GroupCopyComponent } from "components/services/priceChange/application/groupCopy"
+} from 'types';
+import { Form } from 'antd';
+import { CommentComponent } from 'components/services/priceChange/application/comment';
+import { openNotification } from 'modules/common';
+import { GroupCopyComponent } from 'components/services/priceChange/application/groupCopy';
 
-export const GroupContainer: React.FC<IGroupContainersProps> = (
-    props: IGroupContainersProps
-) => {
-    const [selectedRowKeys, setSelectedRowKeys] = useState([] as string[])
-    const [selectedCopyRowKeys, setSelectedCopyRowKeys] = useState(
-        [] as string[]
-    )
+export const GroupContainer: React.FC<IGroupContainersProps> = (props: IGroupContainersProps) => {
+    const [selectedRowKeys, setSelectedRowKeys] = useState([] as string[]);
+    const [selectedCopyRowKeys, setSelectedCopyRowKeys] = useState([] as string[]);
 
-    const [form] = Form.useForm()
-    const [formComment] = Form.useForm()
-    const [loading, setLoading] = useState(false)
-    const [visibleComment, setVisibleComment] = useState(false)
-    const [visibleGroupCopy, setVisibleGroupCopy] = useState(false)
-    const [commentParams, setCommentParams] = useState(
-        {} as { rowIndex: number }
-    )
-    const [data, setData] = useState([] as IGroupData[])
-    const [copyParams, setCopyParams] = useState(
-        {} as { field: string; value: string }
-    )
-    const [fieldValue, setFieldValue] = useState(["price", "comment"])
+    const [form] = Form.useForm();
+    const [formComment] = Form.useForm();
+    const [loading, setLoading] = useState(false);
+    const [visibleComment, setVisibleComment] = useState(false);
+    const [visibleGroupCopy, setVisibleGroupCopy] = useState(false);
+    const [commentParams, setCommentParams] = useState({} as { rowIndex: number });
+    const [data, setData] = useState([] as IGroupData[]);
+    const [copyParams, setCopyParams] = useState({} as { field: string; value: string });
+    const [fieldValue, setFieldValue] = useState(['price', 'comment']);
 
     useEffect(() => {
-        setLoading(true)
+        setLoading(true);
         setData(
             props.data.map((i: IWaresLists) => ({
                 id: i.id,
                 name: i.name,
-                price: "",
-                comment: "",
-            }))
-        )
-        setLoading(false)
-    }, [props.data])
+                price: '',
+                comment: '',
+            })),
+        );
+        setLoading(false);
+    }, [props.data]);
 
     const onInputChange = useCallback(
         (key: string, records: { index: number; value: string | number }[]) => {
-            const newData = [...data]
-            let newSelectedRows = [...selectedRowKeys]
+            const newData = [...data];
+            let newSelectedRows = [...selectedRowKeys];
             records.forEach((record) => {
                 //@ts-ignore
-                newData[record.index][key] = record.value
-                const recordId = newData[record.index].id
+                newData[record.index][key] = record.value;
+                const recordId = newData[record.index].id;
                 if (record.value && !newSelectedRows.includes(recordId)) {
-                    newSelectedRows = newSelectedRows.concat(recordId)
-                } else if (
-                    !record.value &&
-                    newSelectedRows.includes(recordId)
-                ) {
-                    newSelectedRows = newSelectedRows.filter(
-                        (id) => id !== recordId
-                    )
+                    newSelectedRows = newSelectedRows.concat(recordId);
+                } else if (!record.value && newSelectedRows.includes(recordId)) {
+                    newSelectedRows = newSelectedRows.filter((id) => id !== recordId);
                 }
-            })
-            setData(newData)
-            setSelectedRowKeys(newSelectedRows)
+            });
+            setData(newData);
+            setSelectedRowKeys(newSelectedRows);
         },
-        [data, selectedRowKeys]
-    )
+        [data, selectedRowKeys],
+    );
 
     function nameNewPrice(id: string) {
-        return "newPrice" + id
+        return 'newPrice' + id;
     }
 
     const closeModalGroup = useCallback(() => {
-        props.setVisibleGroup(false)
-        setSelectedRowKeys([])
-        form.resetFields()
-        setFieldValue(form.getFieldValue("field"))
-    }, [form, props])
+        props.setVisibleGroup(false);
+        setSelectedRowKeys([]);
+        form.resetFields();
+        setFieldValue(form.getFieldValue('field'));
+    }, [form, props]);
 
     const applyParametersGroup = useCallback(() => {
         form.validateFields()
             .then((values) => {
-                setLoading(true)
+                setLoading(true);
                 if (!selectedRowKeys.length) {
                     openNotification(
-                        "error",
-                        "Ошибка при сохранении заявки",
-                        "Нет данных для изменения"
-                    )
-                    setLoading(false)
-                    return false
+                        'error',
+                        'Ошибка при сохранении заявки',
+                        'Нет данных для изменения',
+                    );
+                    setLoading(false);
+                    return false;
                 }
-                const newPrice = {}
-                const changePrice: IChangePriceData[] = []
-                const changeComment: IChangeData[] = []
+                const newPrice = {};
+                const changePrice: IChangePriceData[] = [];
+                const changeComment: IChangeData[] = [];
                 data.forEach((record: IGroupData, rowIndex: number) => {
                     if (selectedRowKeys.includes(record.id)) {
-                        if (values.field?.includes("price")) {
+                        if (values.field?.includes('price')) {
                             values.region.forEach((regId: string) => {
                                 Object.assign(newPrice, {
-                                    [props.nameNewPriceCommon(
-                                        record.id,
-                                        regId
-                                    )]: record.price,
-                                })
+                                    [props.nameNewPriceCommon(record.id, regId)]: record.price,
+                                });
                                 changePrice.push({
                                     index: rowIndex,
                                     value: record.price,
                                     regionId: regId,
                                     recordId: record.id,
-                                })
-                            })
+                                });
+                            });
                         }
-                        if (values.field?.includes("comment")) {
+                        if (values.field?.includes('comment')) {
                             values.region.forEach((regId: string) => {
                                 changeComment.push({
                                     // index: rowIndex,
                                     value: record.comment,
                                     regionId: regId,
                                     recordId: record.id,
-                                })
-                            })
+                                });
+                            });
                         }
                     }
-                })
-                props.changeGroupApplication(changePrice, changeComment)
+                });
+                props.changeGroupApplication(changePrice, changeComment);
                 props.formApplication.setFieldsValue({
                     ...newPrice,
-                })
-                closeModalGroup()
-                setLoading(false)
+                });
+                closeModalGroup();
+                setLoading(false);
             })
 
-            .catch((errorInfo) => {})
-    }, [closeModalGroup, data, form, props, selectedRowKeys])
+            .catch((errorInfo) => {});
+    }, [closeModalGroup, data, form, props, selectedRowKeys]);
 
     const copyPriceClick = useCallback(
         (recordId: string) => {
-            const value = form.getFieldValue(nameNewPrice(recordId))
-            setCopyParams({ field: "price", value: value ? value : "" })
-            setSelectedCopyRowKeys([recordId])
-            setVisibleGroupCopy(true)
+            const value = form.getFieldValue(nameNewPrice(recordId));
+            setCopyParams({ field: 'price', value: value ? value : '' });
+            setSelectedCopyRowKeys([recordId]);
+            setVisibleGroupCopy(true);
         },
-        [form]
-    )
+        [form],
+    );
 
     const copyCommentClick = useCallback((recordId: string, value: string) => {
-        setCopyParams({ field: "comment", value: value ? value : "" })
-        setSelectedCopyRowKeys([recordId])
-        setVisibleGroupCopy(true)
-    }, [])
+        setCopyParams({ field: 'comment', value: value ? value : '' });
+        setSelectedCopyRowKeys([recordId]);
+        setVisibleGroupCopy(true);
+    }, []);
 
     const onSelectFieldChange = useCallback((value: string[]) => {
-        setFieldValue(value)
-    }, [])
+        setFieldValue(value);
+    }, []);
 
     /* COMMENT */
     const closeModalComment = useCallback(() => {
-        setVisibleComment(false)
-        setCommentParams({} as { rowIndex: number })
-        formComment.resetFields()
-    }, [formComment])
+        setVisibleComment(false);
+        setCommentParams({} as { rowIndex: number });
+        formComment.resetFields();
+    }, [formComment]);
 
     const applyParametersComment = useCallback(() => {
         formComment
             .validateFields()
             .then((values) => {
-                onInputChange("comment", [
+                onInputChange('comment', [
                     { index: commentParams.rowIndex, value: values.comment },
-                ])
-                closeModalComment()
+                ]);
+                closeModalComment();
             })
-            .catch((error) => {})
-    }, [closeModalComment, commentParams.rowIndex, formComment, onInputChange])
+            .catch((error) => {});
+    }, [closeModalComment, commentParams.rowIndex, formComment, onInputChange]);
 
     const openCommentModal = useCallback(
         (rowIndex: number, text: string) => {
-            formComment.setFieldsValue({ comment: text })
-            setCommentParams({ rowIndex: rowIndex })
-            setVisibleComment(true)
+            formComment.setFieldsValue({ comment: text });
+            setCommentParams({ rowIndex: rowIndex });
+            setVisibleComment(true);
         },
-        [formComment]
-    )
+        [formComment],
+    );
 
     /*GROUP COPY */
 
     const closeModalGroupCopy = useCallback(() => {
-        setSelectedCopyRowKeys([])
-        setVisibleGroupCopy(false)
-    }, [])
+        setSelectedCopyRowKeys([]);
+        setVisibleGroupCopy(false);
+    }, []);
 
     const applyGroupCopy = useCallback(() => {
         const dataChg: {
-            index: number
-            value: string | number
-            recordId: string
-        }[] = []
+            index: number;
+            value: string | number;
+            recordId: string;
+        }[] = [];
         data.forEach((record, index) => {
             if (selectedCopyRowKeys.includes(record.id)) {
                 dataChg.push({
                     index: index,
                     value: copyParams.value,
                     recordId: record.id,
-                })
+                });
             }
-        })
-        if (copyParams.field === "price") {
+        });
+        if (copyParams.field === 'price') {
             const newPrice = dataChg.reduce(
                 (a, v) => ({ ...a, [nameNewPrice(v.recordId)]: v.value }),
-                {}
-            )
+                {},
+            );
             form.setFieldsValue({
                 ...newPrice,
-            })
+            });
         }
-        onInputChange(copyParams.field, dataChg)
-        closeModalGroupCopy()
+        onInputChange(copyParams.field, dataChg);
+        closeModalGroupCopy();
     }, [
         closeModalGroupCopy,
         copyParams.field,
@@ -231,7 +215,7 @@ export const GroupContainer: React.FC<IGroupContainersProps> = (
         form,
         onInputChange,
         selectedCopyRowKeys,
-    ])
+    ]);
 
     return (
         <>
@@ -269,5 +253,5 @@ export const GroupContainer: React.FC<IGroupContainersProps> = (
                 copyParams={copyParams}
             />
         </>
-    )
-}
+    );
+};

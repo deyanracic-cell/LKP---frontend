@@ -1,138 +1,129 @@
 /* eslint-disable */
 
-import "../styles.css"
-import { Button, Modal, Space, Table } from "antd"
-import { IModalInfoApplicationProps } from "types"
-import React from "react"
-import { scheduleDeliveryApi } from "api/scheduleDelivery/api"
-import { ReactComponent as ModalCloseIcon } from "icons/cancel.svg"
-import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
-import { BaseButton } from "components/ui/BaseButton/BaseButton"
+import '../styles.css';
+import { Button, Modal, Space, Table } from 'antd';
+import { IModalInfoApplicationProps } from 'types';
+import React from 'react';
+import { scheduleDeliveryApi } from 'api/scheduleDelivery/api';
+import { ReactComponent as ModalCloseIcon } from 'icons/cancel.svg';
+import { ButtonDashed } from 'components/ui/buttonDashed/buttonDashed';
+import { BaseButton } from 'components/ui/BaseButton/BaseButton';
 
-export const ModalInfoApplicationComponent: React.FC<
-    IModalInfoApplicationProps
-> = ({ setVisible, visible, modalInfoParams, applicationApproval }) => {
+export const ModalInfoApplicationComponent: React.FC<IModalInfoApplicationProps> = ({
+    setVisible,
+    visible,
+    modalInfoParams,
+    applicationApproval,
+}) => {
     const closeModal = () => {
-        setVisible(false)
-    }
+        setVisible(false);
+    };
 
     function getColumns() {
         const commonColumns = [
             {
-                title: "",
-                dataIndex: "name",
-                align: "left",
-                fixed: "left",
+                title: '',
+                dataIndex: 'name',
+                align: 'left',
+                fixed: 'left',
                 width: 80,
                 render: (value: string) => {
                     return (
-                        <div className="ModalInfoApplicationComponent__textContainer">
-                            {value}
-                        </div>
-                    )
+                        <div className="ModalInfoApplicationComponent__textContainer">{value}</div>
+                    );
                 },
             },
             {
-                title: "Формат магазина",
-                dataIndex: "formats",
-                align: "left",
-                fixed: "left",
+                title: 'Формат магазина',
+                dataIndex: 'formats',
+                align: 'left',
+                fixed: 'left',
                 width: 100,
                 render: (value: string) => {
                     return (
-                        <div className="ModalInfoApplicationComponent__textContainer">
-                            {value}
-                        </div>
-                    )
+                        <div className="ModalInfoApplicationComponent__textContainer">{value}</div>
+                    );
                 },
             },
             {
-                title: "Город",
-                dataIndex: "cities",
-                align: "left",
-                fixed: "left",
+                title: 'Город',
+                dataIndex: 'cities',
+                align: 'left',
+                fixed: 'left',
                 width: 80,
                 render: (value: string) => {
                     return (
-                        <div className="ModalInfoApplicationComponent__textContainer">
-                            {value}
-                        </div>
-                    )
+                        <div className="ModalInfoApplicationComponent__textContainer">{value}</div>
+                    );
                 },
             },
             {
-                title: "Магазин",
-                dataIndex: "stores",
-                align: "left",
-                fixed: "left",
+                title: 'Магазин',
+                dataIndex: 'stores',
+                align: 'left',
+                fixed: 'left',
                 width: 280,
                 render: (value: string) => {
                     return (
-                        <div className="ModalInfoApplicationComponent__textContainer">
-                            {value}
-                        </div>
-                    )
+                        <div className="ModalInfoApplicationComponent__textContainer">{value}</div>
+                    );
                 },
             },
             {
-                title: "Товарные группы",
-                dataIndex: "waresGroups",
-                align: "left",
+                title: 'Товарные группы',
+                dataIndex: 'waresGroups',
+                align: 'left',
                 width: 200,
                 render: (value: string) => {
                     return (
-                        <div className="ModalInfoApplicationComponent__textContainer">
-                            {value}
-                        </div>
-                    )
+                        <div className="ModalInfoApplicationComponent__textContainer">{value}</div>
+                    );
                 },
             },
             {
                 title: <span>&deg;Т режим</span>,
-                dataIndex: "tempMode",
-                align: "left",
+                dataIndex: 'tempMode',
+                align: 'left',
                 width: 80,
             },
             {
-                title: "Производитель",
-                dataIndex: "producers",
-                align: "left",
+                title: 'Производитель',
+                dataIndex: 'producers',
+                align: 'left',
                 width: 160,
                 render: (value: string) => {
                     return (
-                        <div className="ModalInfoApplicationComponent__textContainer">
-                            {value}
-                        </div>
-                    )
+                        <div className="ModalInfoApplicationComponent__textContainer">{value}</div>
+                    );
                 },
             },
             {
-                title: "Способ отправки",
-                dataIndex: "sending",
-                key: "sending",
-                align: "left",
+                title: 'Способ отправки',
+                dataIndex: 'sending',
+                key: 'sending',
+                align: 'left',
                 width: 100,
             },
             {
-                title: "Периодичность поставки",
-                dataIndex: "periodicity",
-                align: "left",
+                title: 'Периодичность поставки',
+                dataIndex: 'periodicity',
+                align: 'left',
                 width: 140,
             },
             {
                 title: (
                     <span>
-                        Дни поставки --{">"} <br /> Дней до заказа{" "}
+                        Дни поставки --{'>'} <br /> Дней до заказа{' '}
                     </span>
                 ),
-                dataIndex: "deliveryDays",
-                align: "left",
+                dataIndex: 'deliveryDays',
+                align: 'left',
                 width: 130,
             },
             {
-                title: "Время заказа, до",
-                dataIndex: "timeOrder",
-                align: "left",
+                title: 'Время заказа, до',
+                dataIndex: 'timeOrder',
+                align: 'left',
                 width: 100,
             },
             {
@@ -141,21 +132,20 @@ export const ModalInfoApplicationComponent: React.FC<
                         Выходные дни <br /> для заказа
                     </span>
                 ),
-                dataIndex: "weekendsOrder",
-                align: "left",
+                dataIndex: 'weekendsOrder',
+                align: 'left',
                 width: 120,
             },
-        ]
+        ];
 
-        return commonColumns
+        return commonColumns;
     }
 
-    const columns = getColumns()
-    const { data, isFetching: loading } =
-        scheduleDeliveryApi.endpoints.getApplicationInfo.useQuery(
-            modalInfoParams.sdApplicationId,
-            { skip: !visible }
-        )
+    const columns = getColumns();
+    const { data, isFetching: loading } = scheduleDeliveryApi.endpoints.getApplicationInfo.useQuery(
+        modalInfoParams.sdApplicationId,
+        { skip: !visible },
+    );
 
     return (
         <Modal
@@ -169,8 +159,7 @@ export const ModalInfoApplicationComponent: React.FC<
             getContainer={false}
             title={
                 <Space size={1} direction="horizontal">
-                    Заявка № {modalInfoParams.applicationNumber}{" "}
-                    {modalInfoParams.statusTag}
+                    Заявка № {modalInfoParams.applicationNumber} {modalInfoParams.statusTag}
                 </Space>
             }
             open={visible}
@@ -182,7 +171,7 @@ export const ModalInfoApplicationComponent: React.FC<
                         <ButtonDashed
                             text="Отклонить"
                             onClick={() => {
-                                applicationApproval(false)
+                                applicationApproval(false);
                             }}
                             width={250}
                         />
@@ -190,12 +179,12 @@ export const ModalInfoApplicationComponent: React.FC<
                             type="button"
                             text="Согласовать"
                             onClick={() => {
-                                applicationApproval(true)
+                                applicationApproval(true);
                             }}
                         />
                     </Space>
                 ) : (
-                    ""
+                    ''
                 )
             }
         >
@@ -208,14 +197,12 @@ export const ModalInfoApplicationComponent: React.FC<
                 bordered
                 size="small"
                 pagination={false}
-                scroll={{ x: "max-content" }}
+                scroll={{ x: 'max-content' }}
                 rowClassName={(record, index) =>
-                    `info-application-tr ${
-                        index % 2 === 0 ? "table-row-light" : "table-row-dark"
-                    }`
+                    `info-application-tr ${index % 2 === 0 ? 'table-row-light' : 'table-row-dark'}`
                 }
                 sticky
             />
         </Modal>
-    )
-}
+    );
+};

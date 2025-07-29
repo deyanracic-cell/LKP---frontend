@@ -1,22 +1,17 @@
-import { ReactComponent as ArrowRightIcon } from "icons/arrow-right.svg"
-import { ReactComponent as CheckAllIcon } from "icons/check-all.svg"
-import { ITransferProps } from "types"
-import "./styles.css"
-import { ButtonActionIcon } from "components/ui/buttonActionIcon/buttonActionIcon"
+import { ButtonActionIcon } from 'components/ui/buttonActionIcon/buttonActionIcon';
+import { ReactComponent as ArrowRightIcon } from 'icons/arrow-right.svg';
+import { ReactComponent as CheckAllIcon } from 'icons/check-all.svg';
+import { ITransferProps } from 'types';
 
-export const TransferComponent: React.FC<ITransferProps> = (
-    props: ITransferProps
-) => {
+import './styles.css';
+
+export const TransferComponent: React.FC<ITransferProps> = (props: ITransferProps) => {
     return (
         <div className="TransferComponent">
             <ButtonActionIcon
                 className="action-accept"
                 title="Выбрать все на странице"
-                icon={
-                    <CheckAllIcon
-                        style={{ verticalAlign: "inherit", fill: "white" }}
-                    />
-                }
+                icon={<CheckAllIcon style={{ verticalAlign: 'inherit', fill: 'white' }} />}
                 onClick={props.checkAllRow}
             />
             <ButtonActionIcon
@@ -25,14 +20,14 @@ export const TransferComponent: React.FC<ITransferProps> = (
                 icon={
                     <ArrowRightIcon
                         style={{
-                            verticalAlign: "inherit",
-                            fill: "white",
-                            color: "white",
+                            verticalAlign: 'inherit',
+                            fill: 'white',
+                            color: 'white',
                         }}
                     />
                 }
                 onClick={props.addInvoicesRowsRegister}
             />
         </div>
-    )
-}
+    );
+};

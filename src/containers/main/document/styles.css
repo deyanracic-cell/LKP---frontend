@@ -1,4 +1,4 @@
-@import "/src/const/styles.css";
+@import '/src/const/styles.css';
 .DocumentContainer {
     height: 100%;
     /* height: var(--LAYOUT_HEIGHT); */

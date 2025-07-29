@@ -1,4 +1,4 @@
-@import "const/styles.css";
+@import 'const/styles.css';
 
 .MenuContainer {
     background-color: var(--LEFT_MENU_LAYOUT_COLOR) !important;

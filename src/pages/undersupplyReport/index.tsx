@@ -1,7 +1,7 @@
-import { UndersupplyReportContainer } from "containers/services/undersupplyReport/reportInfo"
+import { UndersupplyReportContainer } from 'containers/services/undersupplyReport/reportInfo';
 
 const UndersupplyReport = () => {
-    return <UndersupplyReportContainer />
-}
+    return <UndersupplyReportContainer />;
+};
 
-export default UndersupplyReport
+export default UndersupplyReport;

@@ -1,20 +1,20 @@
 /* eslint-disable */
 
-import { combineReducers } from "redux"
-import { IRootState } from "redux/reducers/state"
-import { mainReducer } from "redux/reducers/main"
-import { apiReducer } from "redux/reducers/api"
-import { authReducer } from "redux/reducers/auth"
-import { userReducer } from "redux/reducers/user"
-import { undersupplyReducer } from "redux/reducers/undersupply"
-import { commonReducer } from "redux/reducers/common"
-import { servicesReducer } from "redux/reducers/services"
-import { appReducer } from "./appl"
-import { scheduleReducer } from "redux/reducers/scheduledelivery"
-import { invoicesReducer } from "./invoices"
-import { priceChangeReducer } from "./priceChange"
-import { apiSlice } from "api/apiSlice"
-import { outsourcingReducer } from "./outsourcing"
+import { combineReducers } from 'redux';
+import { IRootState } from 'redux/reducers/state';
+import { mainReducer } from 'redux/reducers/main';
+import { apiReducer } from 'redux/reducers/api';
+import { authReducer } from 'redux/reducers/auth';
+import { userReducer } from 'redux/reducers/user';
+import { undersupplyReducer } from 'redux/reducers/undersupply';
+import { commonReducer } from 'redux/reducers/common';
+import { servicesReducer } from 'redux/reducers/services';
+import { appReducer } from './appl';
+import { scheduleReducer } from 'redux/reducers/scheduledelivery';
+import { invoicesReducer } from './invoices';
+import { priceChangeReducer } from './priceChange';
+import { apiSlice } from 'api/apiSlice';
+import { outsourcingReducer } from './outsourcing';
 
 const rootReducer = () =>
     combineReducers<IRootState>({
@@ -31,6 +31,6 @@ const rootReducer = () =>
         priceChange: priceChangeReducer,
         outsourcing: outsourcingReducer,
         apiSlice: apiSlice.reducer,
-    })
+    });
 
-export default rootReducer
+export default rootReducer;

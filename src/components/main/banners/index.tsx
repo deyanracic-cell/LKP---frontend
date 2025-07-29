@@ -1,40 +1,36 @@
 /* eslint-disable */
 
-import { Modal } from "antd/lib"
-import { ReactComponent as BtnArrowIcon } from "icons/btn-arrow.svg"
-import { ReactComponent as ModalCloseIcon } from "icons/modal-close.svg"
-import "./styles.css"
-import { IBanner } from "api/common/types"
-import { useState } from "react"
+import { Modal } from 'antd/lib';
+import { ReactComponent as BtnArrowIcon } from 'icons/btn-arrow.svg';
+import { ReactComponent as ModalCloseIcon } from 'icons/modal-close.svg';
+import './styles.css';
+import { IBanner } from 'api/common/types';
+import { useState } from 'react';
 
 interface IBannerProps {
-    data: IBanner[]
-    userCurrentSupplier?: string
+    data: IBanner[];
+    userCurrentSupplier?: string;
 }
 
 export const Banner: React.FC<IBannerProps> = (props) => {
-    const [isModalVisible, setIsModalVisible] = useState(false)
+    const [isModalVisible, setIsModalVisible] = useState(false);
     const [selectedNews, setSelectedNews] = useState<{
-        title: string
-        content: string
-    } | null>(null)
+        title: string;
+        content: string;
+    } | null>(null);
 
     const showModal = (title: string, innerHTML: string) => {
-        setSelectedNews({ title, content: innerHTML })
-        setIsModalVisible(true)
-    }
+        setSelectedNews({ title, content: innerHTML });
+        setIsModalVisible(true);
+    };
 
     const handleCancel = () => {
-        setIsModalVisible(false)
-    }
+        setIsModalVisible(false);
+    };
 
     return (
         <>
-            <section
-                className={`banner-new ${
-                    props.userCurrentSupplier ? "" : "banner-new_vh"
-                }`}
-            >
+            <section className={`banner-new ${props.userCurrentSupplier ? '' : 'banner-new_vh'}`}>
                 <div className="banner-new__container">
                     <h3 className="banner-new__main-title">Новости</h3>
                     {props.data.map(({ title, innerHTML }, index) => (
@@ -56,9 +52,7 @@ export const Banner: React.FC<IBannerProps> = (props) => {
                                     className="banner-new__btn"
                                     onClick={() => showModal(title, innerHTML)}
                                 >
-                                    <p className="banner-new__btn-text">
-                                        Читать подробнее
-                                    </p>
+                                    <p className="banner-new__btn-text">Читать подробнее</p>
                                     <BtnArrowIcon className="banner-new__btn-icon" />
                                 </button>
                             </div>
@@ -72,9 +66,8 @@ export const Banner: React.FC<IBannerProps> = (props) => {
                 // centered={true}
                 title={
                     selectedNews?.title
-                        ? selectedNews.title[0] +
-                          selectedNews.title.slice(1).toLocaleLowerCase()
-                        : ""
+                        ? selectedNews.title[0] + selectedNews.title.slice(1).toLocaleLowerCase()
+                        : ''
                 }
                 visible={isModalVisible}
                 onCancel={handleCancel}
@@ -84,10 +77,10 @@ export const Banner: React.FC<IBannerProps> = (props) => {
             >
                 <div
                     dangerouslySetInnerHTML={{
-                        __html: selectedNews?.content || "",
+                        __html: selectedNews?.content || '',
                     }}
                 ></div>
             </Modal>
         </>
-    )
-}
+    );
+};

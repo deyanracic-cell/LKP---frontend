@@ -1,8 +1,8 @@
 /* eslint-disable */
 
-import { Space, Tag } from "antd"
-import dayjs from "dayjs"
-import { IAvailableStores, IScheduleDeliveryDays, IValue } from "types"
+import { Space, Tag } from 'antd';
+import dayjs from 'dayjs';
+import { IAvailableStores, IScheduleDeliveryDays, IValue } from 'types';
 import {
     IApplicationInfoResponse,
     IApplicationsResponse,
@@ -11,52 +11,48 @@ import {
     IScheduleTableConditionsContent,
     IScheduleTableConditionsContentApi,
     ITableScheduleConditionsFilters,
-} from "./types"
+} from './types';
 
 const getUniqueFormatCities = (storeList: IAvailableStores[]) => {
-    const arrStores: string[] = []
-    const arrCities: string[] = []
-    const arrObjCities: IValue[] = []
-    const arrFormats: string[] = []
-    const arrObjFormats: IValue[] = []
+    const arrStores: string[] = [];
+    const arrCities: string[] = [];
+    const arrObjCities: IValue[] = [];
+    const arrFormats: string[] = [];
+    const arrObjFormats: IValue[] = [];
     storeList.forEach((d: IAvailableStores) => {
-        arrStores.push(d.value)
+        arrStores.push(d.value);
         if (!arrCities.includes(d.city.value)) {
-            arrCities.push(d.city.value)
-            arrObjCities.push(d.city)
+            arrCities.push(d.city.value);
+            arrObjCities.push(d.city);
         }
         if (!arrFormats.includes(d.format.value)) {
-            arrFormats.push(d.format.value)
-            arrObjFormats.push(d.format)
+            arrFormats.push(d.format.value);
+            arrObjFormats.push(d.format);
         }
-    })
+    });
     return {
         arrFormats: arrFormats,
         arrObjFormats: arrObjFormats,
         arrCities: arrCities,
         arrObjCities: arrObjCities,
         arrStores: arrStores,
-    }
-}
+    };
+};
 
-const differentData = (
-    newData: any,
-    oldData: any,
-    isApplicationAddDelete: boolean
-) => {
-    let tag
+const differentData = (newData: any, oldData: any, isApplicationAddDelete: boolean) => {
+    let tag;
     if (isApplicationAddDelete) {
         tag = (
             <Space direction="vertical">
                 {Array.isArray(newData) ? (
                     newData.map((params: string) => {
-                        return <Tag color="red">{params}</Tag>
+                        return <Tag color="red">{params}</Tag>;
                     })
                 ) : (
                     <Tag color="red">{newData}</Tag>
                 )}
             </Space>
-        )
+        );
     } else if (Array.isArray(newData)) {
         tag = (
             <Space direction="vertical">
@@ -68,38 +64,36 @@ const differentData = (
                             <Tag color="green">{params}</Tag>
                         )
                     ) : (
-                        ""
-                    )
+                        ''
+                    );
                 })}
                 {oldData.map((params: string) => {
                     return params && !newData.includes(params) ? (
                         <Tag color="red">{params}</Tag>
                     ) : (
-                        ""
-                    )
+                        ''
+                    );
                 })}
             </Space>
-        )
+        );
     } else {
         tag = (
             <>
                 {newData !== oldData ? (
-                    <Tag color={newData ? "green" : "red"}>
-                        {newData ? newData : oldData}
-                    </Tag>
+                    <Tag color={newData ? 'green' : 'red'}>{newData ? newData : oldData}</Tag>
                 ) : (
                     newData
                 )}
             </>
-        )
+        );
     }
-    return tag
-}
+    return tag;
+};
 
 const differentDeliveryDaysData = (
     newData: IScheduleDeliveryDays[],
     oldData: IScheduleDeliveryDays[],
-    isApplicationAddDelete: boolean
+    isApplicationAddDelete: boolean,
 ) => {
     let t = isApplicationAddDelete ? (
         <Space direction="vertical">
@@ -110,16 +104,16 @@ const differentDeliveryDaysData = (
                             {params.day} - {params.orderDays}
                         </Tag>
                     </Space>
-                )
+                );
             })}
         </Space>
     ) : (
         <Space direction="vertical">
             {newData.map((params: IScheduleDeliveryDays) => {
-                const old = oldData.find((i) => i.day === params.day)
+                const old = oldData.find((i) => i.day === params.day);
                 return old ? (
                     <Space size={1}>
-                        {params.day} -{" "}
+                        {params.day} -{' '}
                         {old.orderDays !== params.orderDays ? (
                             <Tag color="green">{params.orderDays}</Tag>
                         ) : (
@@ -131,10 +125,10 @@ const differentDeliveryDaysData = (
                         <Tag color="green">{params.day}</Tag>-
                         <Tag color="green">{params.orderDays}</Tag>
                     </Space>
-                )
+                );
             })}
             {oldData.map((params: IScheduleDeliveryDays) => {
-                const v = newData.find((i) => i.day === params.day)
+                const v = newData.find((i) => i.day === params.day);
                 return !v ? (
                     <Space size={1}>
                         <Tag color="red">
@@ -142,33 +136,33 @@ const differentDeliveryDaysData = (
                         </Tag>
                     </Space>
                 ) : (
-                    ""
-                )
+                    ''
+                );
             })}
         </Space>
-    )
-    return t
-}
+    );
+    return t;
+};
 
 export const getContentInfoModal = (data: IScheduleApplicationInfoApi) => {
-    const tableContent: IApplicationInfoResponse[] = []
-    const newFormatCities = getUniqueFormatCities(data.newData.storeList)
-    let oldFormatCities
-    let oldDataNotEmpty = false
+    const tableContent: IApplicationInfoResponse[] = [];
+    const newFormatCities = getUniqueFormatCities(data.newData.storeList);
+    let oldFormatCities;
+    let oldDataNotEmpty = false;
     const newTimeOrder =
-        data.newData.timeOrder !== ""
-            ? dayjs(data.newData.timeOrder, "HH:mm:ss").format("HH:mm")
-            : ""
+        data.newData.timeOrder !== ''
+            ? dayjs(data.newData.timeOrder, 'HH:mm:ss').format('HH:mm')
+            : '';
     const oldTimeOrder =
-        data.oldData.timeOrder !== ""
-            ? dayjs(data.oldData.timeOrder, "HH:mm:ss").format("HH:mm")
-            : ""
+        data.oldData.timeOrder !== ''
+            ? dayjs(data.oldData.timeOrder, 'HH:mm:ss').format('HH:mm')
+            : '';
     if (Object.keys(data.oldData).length) {
-        oldDataNotEmpty = true
-        oldFormatCities = getUniqueFormatCities(data.oldData.storeList)
+        oldDataNotEmpty = true;
+        oldFormatCities = getUniqueFormatCities(data.oldData.storeList);
         tableContent.push({
             key: 0,
-            name: "текущие данные",
+            name: 'текущие данные',
             stores: (
                 <Space direction="vertical">
                     {oldFormatCities.arrStores.map((params) => params)}
@@ -197,7 +191,7 @@ export const getContentInfoModal = (data: IScheduleApplicationInfoApi) => {
             periodicity: <>{data.oldData.periodicity.name}</>,
             weekendsOrder: (
                 <Space direction="vertical">
-                    {data.oldData.weekendsOrder.split(", ").map((i) => i)}
+                    {data.oldData.weekendsOrder.split(', ').map((i) => i)}
                 </Space>
             ),
             timeOrder: <>{oldTimeOrder}</>,
@@ -209,119 +203,101 @@ export const getContentInfoModal = (data: IScheduleApplicationInfoApi) => {
             ),
             deliveryDays: (
                 <Space direction="vertical">
-                    {data.oldData.deliveryDays.map(
-                        (i: IScheduleDeliveryDays) => (
-                            <span key={i.day}>
-                                {i.day} - {i.orderDays}
-                            </span>
-                        )
-                    )}
+                    {data.oldData.deliveryDays.map((i: IScheduleDeliveryDays) => (
+                        <span key={i.day}>
+                            {i.day} - {i.orderDays}
+                        </span>
+                    ))}
                 </Space>
             ),
-        })
+        });
     }
     tableContent.push({
         key: 1,
-        name: "новые данные",
+        name: 'новые данные',
         stores: differentData(
             newFormatCities.arrStores,
-            oldFormatCities && oldFormatCities.arrStores
-                ? oldFormatCities.arrStores
-                : [],
-            data.isApplicationAddDelete
+            oldFormatCities && oldFormatCities.arrStores ? oldFormatCities.arrStores : [],
+            data.isApplicationAddDelete,
         ),
         formats: differentData(
             newFormatCities.arrFormats,
-            oldFormatCities && oldFormatCities.arrFormats
-                ? oldFormatCities.arrFormats
-                : [],
-            data.isApplicationAddDelete
+            oldFormatCities && oldFormatCities.arrFormats ? oldFormatCities.arrFormats : [],
+            data.isApplicationAddDelete,
         ),
         cities: differentData(
             newFormatCities.arrCities,
-            oldFormatCities && oldFormatCities.arrCities
-                ? oldFormatCities.arrCities
-                : [],
-            data.isApplicationAddDelete
+            oldFormatCities && oldFormatCities.arrCities ? oldFormatCities.arrCities : [],
+            data.isApplicationAddDelete,
         ),
         waresGroups: differentData(
             data.newData.waresGroups.map((params) => params.value),
-            oldDataNotEmpty
-                ? data.oldData.waresGroups.map((params) => params.value)
-                : [],
-            data.isApplicationAddDelete
+            oldDataNotEmpty ? data.oldData.waresGroups.map((params) => params.value) : [],
+            data.isApplicationAddDelete,
         ),
         producers: differentData(
             data.newData.producers.map((params) => params.value),
-            oldDataNotEmpty
-                ? data.oldData.producers.map((params) => params.value)
-                : [],
-            data.isApplicationAddDelete
+            oldDataNotEmpty ? data.oldData.producers.map((params) => params.value) : [],
+            data.isApplicationAddDelete,
         ),
         periodicity: differentData(
             data.newData.periodicity.name,
-            oldDataNotEmpty ? data.oldData.periodicity.name : "",
-            data.isApplicationAddDelete
+            oldDataNotEmpty ? data.oldData.periodicity.name : '',
+            data.isApplicationAddDelete,
         ),
         weekendsOrder: differentData(
-            data.newData.weekendsOrder
-                ? data.newData.weekendsOrder.split(", ")
-                : [],
-            oldDataNotEmpty ? data.oldData.weekendsOrder.split(", ") : [],
-            data.isApplicationAddDelete
+            data.newData.weekendsOrder ? data.newData.weekendsOrder.split(', ') : [],
+            oldDataNotEmpty ? data.oldData.weekendsOrder.split(', ') : [],
+            data.isApplicationAddDelete,
         ),
         timeOrder: differentData(
             newTimeOrder,
-            oldDataNotEmpty ? oldTimeOrder : "",
-            data.isApplicationAddDelete
+            oldDataNotEmpty ? oldTimeOrder : '',
+            data.isApplicationAddDelete,
         ),
         sending: differentData(
             data.newData.sending.value,
-            oldDataNotEmpty ? data.oldData.sending.value : "",
-            data.isApplicationAddDelete
+            oldDataNotEmpty ? data.oldData.sending.value : '',
+            data.isApplicationAddDelete,
         ),
         tempMode: differentData(
             data.newData.tempMode.map((params) => params.value),
-            oldDataNotEmpty
-                ? data.oldData.tempMode.map((params) => params.value)
-                : [],
-            data.isApplicationAddDelete
+            oldDataNotEmpty ? data.oldData.tempMode.map((params) => params.value) : [],
+            data.isApplicationAddDelete,
         ),
         deliveryDays: differentDeliveryDaysData(
             data.newData.deliveryDays,
             oldDataNotEmpty && data.oldData.deliveryDays.length > 0
                 ? data.oldData.deliveryDays
                 : [],
-            data.isApplicationAddDelete
+            data.isApplicationAddDelete,
         ),
-    })
+    });
 
-    return tableContent
-}
+    return tableContent;
+};
 
 const statusClass = (code: string) => {
     switch (code) {
-        case "creation":
-            return "creation"
-        case "isUnderAccept":
-            return "isUnderAccept"
-        case "accepted":
-            return "accepted"
-        case "rejected":
-            return "rejected"
+        case 'creation':
+            return 'creation';
+        case 'isUnderAccept':
+            return 'isUnderAccept';
+        case 'accepted':
+            return 'accepted';
+        case 'rejected':
+            return 'rejected';
         default:
-            return ""
+            return '';
     }
-}
-export const getTableApplicationsContent = (
-    data: IScheduleTableApplicationContentApi[]
-) => {
-    const tableContent: IApplicationsResponse[] = []
+};
+export const getTableApplicationsContent = (data: IScheduleTableApplicationContentApi[]) => {
+    const tableContent: IApplicationsResponse[] = [];
     data.forEach((element: IScheduleTableApplicationContentApi) => {
         const obj: IApplicationsResponse = {
             key: element.id,
             number: element.number,
-            date: dayjs(element.date, "YYYY-MM-DDTHH:mm:ss").format("DD.MM.YY"),
+            date: dayjs(element.date, 'YYYY-MM-DDTHH:mm:ss').format('DD.MM.YY'),
             status: {
                 value: element.status.value,
                 class: statusClass(element.status.id),
@@ -336,75 +312,73 @@ export const getTableApplicationsContent = (
             authorIsSupplier: element.authorIsSupplier,
             isTemporarySchedule: element.isTemporarySchedule,
             // orderDays: element.orderDays,
-        }
-        tableContent.push(obj)
-    })
-    return tableContent
-}
-export const getConditionsTable = (
-    data: IScheduleTableConditionsContentApi[]
-) => {
-    const tableContent: IScheduleTableConditionsContent[] = []
-    const filterFormat: string[] = []
-    const filterRegion: string[] = []
-    const filterCity: string[] = []
-    const filterStore: string[] = []
-    const filterWaresGroup: string[] = []
-    const filterProducer: string[] = []
-    const filterSending: string[] = []
+        };
+        tableContent.push(obj);
+    });
+    return tableContent;
+};
+export const getConditionsTable = (data: IScheduleTableConditionsContentApi[]) => {
+    const tableContent: IScheduleTableConditionsContent[] = [];
+    const filterFormat: string[] = [];
+    const filterRegion: string[] = [];
+    const filterCity: string[] = [];
+    const filterStore: string[] = [];
+    const filterWaresGroup: string[] = [];
+    const filterProducer: string[] = [];
+    const filterSending: string[] = [];
 
     data.forEach((element: IScheduleTableConditionsContentApi, index) => {
-        const arrStores: string[] = []
-        const arrCities: string[] = []
-        const arrObjCities: IValue[] = []
-        const arrRegions: string[] = []
-        const arrObjRegions: IValue[] = []
-        const arrFormats: string[] = []
-        const arrObjFormats: IValue[] = []
-        const arrProducers: string[] = []
-        const arrWaresgroups: string[] = []
+        const arrStores: string[] = [];
+        const arrCities: string[] = [];
+        const arrObjCities: IValue[] = [];
+        const arrRegions: string[] = [];
+        const arrObjRegions: IValue[] = [];
+        const arrFormats: string[] = [];
+        const arrObjFormats: IValue[] = [];
+        const arrProducers: string[] = [];
+        const arrWaresgroups: string[] = [];
         element.storeList.forEach((d: IAvailableStores) => {
-            arrStores.push(d.value)
+            arrStores.push(d.value);
             if (!arrCities.includes(d.city.value)) {
-                arrCities.push(d.city.value)
-                arrObjCities.push(d.city)
+                arrCities.push(d.city.value);
+                arrObjCities.push(d.city);
             }
             if (!arrFormats.includes(d.format.value)) {
-                arrFormats.push(d.format.value)
-                arrObjFormats.push(d.format)
+                arrFormats.push(d.format.value);
+                arrObjFormats.push(d.format);
             }
             if (d.region && !arrRegions.includes(d.region.value)) {
-                arrRegions.push(d.region.value)
-                arrObjRegions.push(d.region)
+                arrRegions.push(d.region.value);
+                arrObjRegions.push(d.region);
             }
             //ЗАПОЛНЯЕМ ФИЛЬТРЫ
             if (!filterFormat.includes(d.format.value)) {
-                filterFormat.push(d.format.value)
+                filterFormat.push(d.format.value);
             }
             if (d.region && !filterRegion.includes(d.region.value)) {
-                filterRegion.push(d.region.value)
+                filterRegion.push(d.region.value);
             }
             if (!filterCity.includes(d.city.value)) {
-                filterCity.push(d.city.value)
+                filterCity.push(d.city.value);
             }
             if (!filterStore.includes(d.value)) {
-                filterStore.push(d.value)
+                filterStore.push(d.value);
             }
-        })
+        });
         element.producers.forEach((e: IValue) => {
             if (!filterProducer.includes(e.value)) {
-                filterProducer.push(e.value)
+                filterProducer.push(e.value);
             }
-            arrProducers.push(e.value)
-        })
+            arrProducers.push(e.value);
+        });
         element.waresGroups.forEach((e: IValue) => {
             if (!filterWaresGroup.includes(e.value)) {
-                filterWaresGroup.push(e.value)
+                filterWaresGroup.push(e.value);
             }
-            arrWaresgroups.push(e.value)
-        })
+            arrWaresgroups.push(e.value);
+        });
         if (!filterSending.includes(element.sending.value)) {
-            filterSending.push(element.sending.value)
+            filterSending.push(element.sending.value);
         }
 
         tableContent.push({
@@ -421,9 +395,9 @@ export const getConditionsTable = (
             periodicityString: element.periodicity.name,
             weekendsOrder: element.weekendsOrder,
             timeOrder:
-                element.timeOrder !== ""
-                    ? dayjs(element.timeOrder, "HH:mm:ss").format("HH:mm")
-                    : "",
+                element.timeOrder !== ''
+                    ? dayjs(element.timeOrder, 'HH:mm:ss').format('HH:mm')
+                    : '',
             sending: element.sending,
             sendingValue: element.sending.value,
             tempMode: element.tempMode,
@@ -433,18 +407,18 @@ export const getConditionsTable = (
             deliveryDays: element.deliveryDays ? element.deliveryDays : [],
             dateFromTo:
                 element.dateFrom && element.dateTo
-                    ? "с " + element.dateFrom + " по " + element.dateTo
+                    ? 'с ' + element.dateFrom + ' по ' + element.dateTo
                     : element.dateFrom
-                      ? "с " + element.dateFrom
+                      ? 'с ' + element.dateFrom
                       : element.dateTo
-                        ? "по " + element.dateTo
-                        : "",
-            rowClass: element.dateFrom !== "" ? "newCondition" : "",
+                        ? 'по ' + element.dateTo
+                        : '',
+            rowClass: element.dateFrom !== '' ? 'newCondition' : '',
             isTemporarySchedule: element.isTemporarySchedule,
             dateFrom: element.dateFrom,
             dateTo: element.dateTo,
-        })
-    })
+        });
+    });
     return {
         data: tableContent,
         filter: {
@@ -456,5 +430,5 @@ export const getConditionsTable = (
             producer: filterProducer.sort(),
             sending: filterSending.sort(),
         } as ITableScheduleConditionsFilters,
-    }
-}
+    };
+};

@@ -1,4 +1,4 @@
-@import "/src/const/styles.css";
+@import '/src/const/styles.css';
 
 .PageHeaderScheduleDeliveryForm {
     padding: 0 0 var(--CONTENT_MAIN_PAGGING_TOP) 0;

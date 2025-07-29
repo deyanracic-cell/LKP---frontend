@@ -1,4 +1,4 @@
-@import "/src/const/styles.css";
+@import '/src/const/styles.css';
 
 .CommodityCirculationComponent {
     padding: 15px 20px 15px 15px;
@@ -41,9 +41,7 @@
     background: #f2f2f2;
     min-width: 90px;
 }
-.CommodityCirculationComponent__header
-    .CommodityCirculationComponent__select
-    .ant-select-selector {
+.CommodityCirculationComponent__header .CommodityCirculationComponent__select .ant-select-selector {
     background: #f2f2f2;
 }
 .CommodityCirculationComponent .ant-select-selector {
@@ -167,13 +165,10 @@
 .CommodityCirculationComponent__select .ant-select-selector {
     cursor: pointer !important;
 }
-.CommodityCirculationComponent__select
-    .ant-select-selector
-    .ant-select-selection-item {
+.CommodityCirculationComponent__select .ant-select-selector .ant-select-selection-item {
     cursor: inherit !important;
 }
-.CommodityCirculationComponent__btn:hover
-    .CommodityCirculationComponent__btn-text {
+.CommodityCirculationComponent__btn:hover .CommodityCirculationComponent__btn-text {
     color: var(--COLOR_HOVER_FIRST);
 }
 .CommodityCirculationComponent__barChart-container {

@@ -1,10 +1,10 @@
 /* eslint-disable */
 
-import { Table } from "antd"
+import { Table } from 'antd';
 
 interface OutsourcingApplicationRowAddTableProps {
-    columns: any[]
-    newTableRows: any[]
+    columns: any[];
+    newTableRows: any[];
 }
 
 export const OutsourcingApplicationRowAddTableComponent: React.FC<
@@ -22,7 +22,7 @@ export const OutsourcingApplicationRowAddTableComponent: React.FC<
             bordered
             pagination={false}
             size="small"
-            scroll={{ x: "max-content" }}
+            scroll={{ x: 'max-content' }}
             // rowClassName={(record, index) =>
             //     'outsourcing-tr ' +
             //     (index % 2 === 0
@@ -31,5 +31,5 @@ export const OutsourcingApplicationRowAddTableComponent: React.FC<
             // }
             sticky
         />
-    )
-}
+    );
+};

@@ -6,3 +6,4 @@ package-lock.json
 build
 src/.DS_Store
 .idea
+.vscode/

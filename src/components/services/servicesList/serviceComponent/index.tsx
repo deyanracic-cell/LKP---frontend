@@ -1,20 +1,20 @@
 /* eslint-disable */
 
-import { NavLink } from "react-router-dom"
-import React from "react"
-import "./styles.css"
-import { ReactComponent as BtnLinkArrowIcon } from "icons/btn-link-arrow.svg"
-import { ReactComponent as BtnLinkArrowOrangeIcon } from "icons/arrow-link-orange.svg"
+import { NavLink } from 'react-router-dom';
+import React from 'react';
+import './styles.css';
+import { ReactComponent as BtnLinkArrowIcon } from 'icons/btn-link-arrow.svg';
+import { ReactComponent as BtnLinkArrowOrangeIcon } from 'icons/arrow-link-orange.svg';
 
 interface ServiceComponentProps {
-    title: string
-    path: string
-    headerText: string
-    headerTextRes: string | number
-    mainTextOne: string
-    mainTextOneRes: string | number
-    mainTextTwo: string
-    mainTextTwoRes: string | number
+    title: string;
+    path: string;
+    headerText: string;
+    headerTextRes: string | number;
+    mainTextOne: string;
+    mainTextOneRes: string | number;
+    mainTextTwo: string;
+    mainTextTwoRes: string | number;
 }
 
 export const ServiceComponent: React.FC<ServiceComponentProps> = (props) => {
@@ -25,39 +25,24 @@ export const ServiceComponent: React.FC<ServiceComponentProps> = (props) => {
                 <BtnLinkArrowIcon className="ServiceComponent__icon-link" />
             </NavLink>
             <div className="ServiceComponent__header">
-                <p className="ServiceComponent__header-text-res">
-                    {props.headerTextRes}
-                </p>
-                <p className="ServiceComponent__header-text">
-                    {props.headerText}
-                </p>
+                <p className="ServiceComponent__header-text-res">{props.headerTextRes}</p>
+                <p className="ServiceComponent__header-text">{props.headerText}</p>
             </div>
             <div className="ServiceComponent__divider" />
             <div className="ServiceComponent__main-top">
-                <p className="ServiceComponent__text-one">
-                    {props.mainTextOne}
-                </p>
-                <p className="ServiceComponent__text-one-res">
-                    {props.mainTextOneRes}
-                </p>
+                <p className="ServiceComponent__text-one">{props.mainTextOne}</p>
+                <p className="ServiceComponent__text-one-res">{props.mainTextOneRes}</p>
             </div>
             <div className="ServiceComponent__main-bottom">
-                <p className="ServiceComponent__text-two">
-                    {props.mainTextTwo}
-                </p>
-                <p className="ServiceComponent__text-two-res">
-                    {props.mainTextTwoRes}
-                </p>
+                <p className="ServiceComponent__text-two">{props.mainTextTwo}</p>
+                <p className="ServiceComponent__text-two-res">{props.mainTextTwoRes}</p>
             </div>
             <div className="ServiceComponent__footer">
-                <NavLink
-                    className="ServiceComponent__footer-btn"
-                    to={props.path}
-                >
+                <NavLink className="ServiceComponent__footer-btn" to={props.path}>
                     Смотреть подробнее
                 </NavLink>
                 <BtnLinkArrowOrangeIcon />
             </div>
         </article>
-    )
-}
+    );
+};

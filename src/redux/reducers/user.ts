@@ -1,7 +1,7 @@
 /* eslint-disable */
 
-import { IUser } from "types"
-import { UserActionsType, USER_ACTIONS } from "redux/actions"
+import { IUser } from 'types';
+import { UserActionsType, USER_ACTIONS } from 'redux/actions';
 
 const initialState: IUser = {
     login: null as string | null,
@@ -14,14 +14,14 @@ const initialState: IUser = {
     phone: null as string | null,
     suppliers: [],
     currentSupplier: {
-        id: "",
-        value: "",
+        id: '',
+        value: '',
     },
     smsWasSend: null as boolean | null,
     unauth: {
-        login: "",
+        login: '',
         notUsePhone: null,
-        phone: "",
+        phone: '',
         smsWasSend: null as boolean | null,
         showPassword: null as boolean | null,
         showPhone: null as boolean | null,
@@ -31,35 +31,32 @@ const initialState: IUser = {
     questionnaireRequired: false as boolean,
     questionnaireCanEdit: false as boolean,
     lkp_1cUrl: null as string | null,
-    inn: "",
-    type: "",
-}
+    inn: '',
+    type: '',
+};
 
 export interface IMainRouterProps {
-    accessToken: string | null
-    appInitialized: boolean
-    roles: string[]
+    accessToken: string | null;
+    appInitialized: boolean;
+    roles: string[];
 }
 
-export type InitialStateType = typeof initialState
+export type InitialStateType = typeof initialState;
 
-export const userReducer = (
-    state = initialState,
-    action: UserActionsType
-): InitialStateType => {
+export const userReducer = (state = initialState, action: UserActionsType): InitialStateType => {
     switch (action.type) {
         case USER_ACTIONS.SET_USER:
             return {
                 ...state,
                 ...action.payload,
-            }
+            };
         case USER_ACTIONS.SET_CURRENT_SUPPLIER:
             return {
                 ...state,
                 currentSupplier: action.payload,
-            }
+            };
         case USER_ACTIONS.CLEAR_USER:
-            return initialState
+            return initialState;
         case USER_ACTIONS.SMS_WAS_SEND:
             return {
                 ...state,
@@ -67,7 +64,7 @@ export const userReducer = (
                     ...state.unauth,
                     smsWasSend: action.payload,
                 },
-            }
+            };
         case USER_ACTIONS.SET_UNAUTH_USER_PHONE:
             return {
                 ...state,
@@ -75,12 +72,12 @@ export const userReducer = (
                     ...state.unauth,
                     phone: action.payload,
                 },
-            }
+            };
         case USER_ACTIONS.SET_UNAUTH_USER:
             return {
                 ...state,
                 unauth: action.payload,
-            }
+            };
         case USER_ACTIONS.SHOW_PASSWORD:
             return {
                 ...state,
@@ -88,7 +85,7 @@ export const userReducer = (
                     ...state.unauth,
                     showPassword: action.payload,
                 },
-            }
+            };
         case USER_ACTIONS.SHOW_PHONE:
             return {
                 ...state,
@@ -96,7 +93,7 @@ export const userReducer = (
                     ...state.unauth,
                     showPhone: action.payload,
                 },
-            }
+            };
         case USER_ACTIONS.NOT_USE_PHONE:
             return {
                 ...state,
@@ -104,8 +101,8 @@ export const userReducer = (
                     ...state.unauth,
                     notUsePhone: action.payload,
                 },
-            }
+            };
         default:
-            return state
+            return state;
     }
-}
+};

@@ -1,29 +1,26 @@
-import { Dispatch, FC, SetStateAction } from "react"
-import { Button, DatePicker, Flex, Form, Select, Space } from "antd"
-import locale from "antd/es/date-picker/locale/ru_RU"
-import { FormInstance } from "antd/lib"
-import { ReactComponent as ButtonOkWhiteIcon } from "icons/button-ok-white.svg"
-import { ICommon } from "types"
-import "./styles.css"
+import { Dispatch, FC, SetStateAction } from 'react';
+
+import { Button, DatePicker, Flex, Form, Select, Space } from 'antd';
+import locale from 'antd/es/date-picker/locale/ru_RU';
+import { FormInstance } from 'antd/lib';
+import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button-ok-white.svg';
+import { ICommon } from 'types';
+
+import './styles.css';
 
 interface ICompletingApplicationComponentProps {
-    stateCommon: ICommon
-    form: FormInstance
-    setCheckStoresValue: Dispatch<SetStateAction<string[]>>
-    datePickerOnChangeHandler: (
-        date: object | null,
-        dateString: string[]
-    ) => void
-    applyParameters: () => void
-    sendCompletedWorkLoading: boolean
-    updateApplicationTable: () => void
+    stateCommon: ICommon;
+    form: FormInstance;
+    setCheckStoresValue: Dispatch<SetStateAction<string[]>>;
+    datePickerOnChangeHandler: (date: object | null, dateString: string[]) => void;
+    applyParameters: () => void;
+    sendCompletedWorkLoading: boolean;
+    updateApplicationTable: () => void;
 }
 
-const { Option } = Select
+const { Option } = Select;
 
-export const CompletingApplicationComponent: FC<
-    ICompletingApplicationComponentProps
-> = (props) => {
+export const CompletingApplicationComponent: FC<ICompletingApplicationComponentProps> = (props) => {
     return (
         <Form
             form={props.form}
@@ -41,9 +38,7 @@ export const CompletingApplicationComponent: FC<
             >
                 <Form.Item
                     name="period"
-                    label={
-                        <p className="completingApplication__label">Период</p>
-                    }
+                    label={<p className="completingApplication__label">Период</p>}
                     className="completingApplication__item"
                 >
                     <DatePicker.RangePicker
@@ -57,9 +52,7 @@ export const CompletingApplicationComponent: FC<
                 </Form.Item>
                 <Form.Item
                     name="stores"
-                    label={
-                        <p className="completingApplication__label">Магазины</p>
-                    }
+                    label={<p className="completingApplication__label">Магазины</p>}
                     className="completingApplication__item"
                 >
                     <Select
@@ -69,14 +62,12 @@ export const CompletingApplicationComponent: FC<
                         optionFilterProp="children"
                         allowClear
                         onChange={(value: string[]) => {
-                            if (value.includes("all")) {
-                                const fr = props.stateCommon.filterStores.map(
-                                    (param) => param.id
-                                )
-                                props.setCheckStoresValue(fr)
-                                props.form.setFieldsValue({ stores: fr })
+                            if (value.includes('all')) {
+                                const fr = props.stateCommon.filterStores.map((param) => param.id);
+                                props.setCheckStoresValue(fr);
+                                props.form.setFieldsValue({ stores: fr });
                             } else {
-                                props.setCheckStoresValue(value)
+                                props.setCheckStoresValue(value);
                             }
                         }}
                     >
@@ -111,5 +102,5 @@ export const CompletingApplicationComponent: FC<
                 </Button>
             </Flex>
         </Form>
-    )
-}
+    );
+};

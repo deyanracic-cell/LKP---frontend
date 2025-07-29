@@ -1,27 +1,25 @@
 /* eslint-disable */
 
-import { Dropdown } from "antd"
-import { PageHeader } from "@ant-design/pro-layout"
-import React, { useMemo } from "react"
-import type { MenuProps } from "antd"
-import { IPageHeaderScheduleDeliveryForm } from "types"
-import { ReactComponent as FilterIcon } from "icons/btn-filter.svg"
-import { ReactComponent as ExcelIcon } from "icons/btn-excel.svg"
-import { ReactComponent as RefreshIcon } from "icons/btn-refresh.svg"
-import { ReactComponent as ManualIcon } from "icons/btn-instruction.svg"
-import { ReactComponent as SettingIcon } from "icons/btn-setting.svg"
-import { ReactComponent as PlusIcon } from "icons/plus.svg"
-import { ReactComponent as MinusIcon } from "icons/minus.svg"
-import { TitlePage } from "components/ui/titlePage/titlePage"
-import { ButtonIcon } from "components/ui/buttonIcon/buttonIcon"
-import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
-import { BaseButton } from "components/ui/BaseButton/BaseButton"
-import { TAB_KEYS } from "const/constants"
-import "./style.css"
+import { Dropdown } from 'antd';
+import { PageHeader } from '@ant-design/pro-layout';
+import React, { useMemo } from 'react';
+import type { MenuProps } from 'antd';
+import { IPageHeaderScheduleDeliveryForm } from 'types';
+import { ReactComponent as FilterIcon } from 'icons/btn-filter.svg';
+import { ReactComponent as ExcelIcon } from 'icons/btn-excel.svg';
+import { ReactComponent as RefreshIcon } from 'icons/btn-refresh.svg';
+import { ReactComponent as ManualIcon } from 'icons/btn-instruction.svg';
+import { ReactComponent as SettingIcon } from 'icons/btn-setting.svg';
+import { ReactComponent as PlusIcon } from 'icons/plus.svg';
+import { ReactComponent as MinusIcon } from 'icons/minus.svg';
+import { TitlePage } from 'components/ui/titlePage/titlePage';
+import { ButtonIcon } from 'components/ui/buttonIcon/buttonIcon';
+import { ButtonDashed } from 'components/ui/buttonDashed/buttonDashed';
+import { BaseButton } from 'components/ui/BaseButton/BaseButton';
+import { TAB_KEYS } from 'const/constants';
+import './style.css';
 
-export const PageHeaderScheduleDeliveryForm: React.FC<
-    IPageHeaderScheduleDeliveryForm
-> = ({
+export const PageHeaderScheduleDeliveryForm: React.FC<IPageHeaderScheduleDeliveryForm> = ({
     handleClickAddConditions,
     activeTab,
     setActiveTab,
@@ -31,32 +29,28 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
     setSettingsVisible,
     instruction,
 }) => {
-    const onClick: MenuProps["onClick"] = ({ key }: { key: string }) => {
-        handleClickAddConditions(key)
-    }
+    const onClick: MenuProps['onClick'] = ({ key }: { key: string }) => {
+        handleClickAddConditions(key);
+    };
 
-    const items: MenuProps["items"] = [
+    const items: MenuProps['items'] = [
         {
-            label: "Заявка на новый график поставки",
-            key: "add",
-            icon: (
-                <PlusIcon className="PageHeaderScheduleDeliveryForm__plusIcon" />
-            ),
+            label: 'Заявка на новый график поставки',
+            key: 'add',
+            icon: <PlusIcon className="PageHeaderScheduleDeliveryForm__plusIcon" />,
         },
         {
-            label: "Заявка на отключение графиков поставки",
-            key: "del",
+            label: 'Заявка на отключение графиков поставки',
+            key: 'del',
             icon: <MinusIcon />,
         },
-    ]
+    ];
 
     const tabs = useMemo(
         () => (
             <div className="PageHeaderScheduleDeliveryForm__tabs">
                 <BaseButton
-                    className={`border-r20 ${
-                        activeTab === TAB_KEYS.SCHEDULE ? "" : "not-active"
-                    }`}
+                    className={`border-r20 ${activeTab === TAB_KEYS.SCHEDULE ? '' : 'not-active'}`}
                     width={64}
                     text="График"
                     type="button"
@@ -64,9 +58,7 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
                     onClick={() => setActiveTab(TAB_KEYS.SCHEDULE)}
                 />
                 <BaseButton
-                    className={`border-r20 ${
-                        activeTab === TAB_KEYS.CONDITIONS ? "" : "not-active"
-                    }`}
+                    className={`border-r20 ${activeTab === TAB_KEYS.CONDITIONS ? '' : 'not-active'}`}
                     width={72}
                     text="Условия"
                     type="button"
@@ -74,9 +66,7 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
                     onClick={() => setActiveTab(TAB_KEYS.CONDITIONS)}
                 />
                 <BaseButton
-                    className={`border-r20 ${
-                        activeTab === TAB_KEYS.APPLICATIONS ? "" : "not-active"
-                    }`}
+                    className={`border-r20 ${activeTab === TAB_KEYS.APPLICATIONS ? '' : 'not-active'}`}
                     width={64}
                     text="Заявки"
                     type="button"
@@ -85,8 +75,8 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
                 />
             </div>
         ),
-        [activeTab, setActiveTab]
-    )
+        [activeTab, setActiveTab],
+    );
     return (
         <PageHeader
             className="schedule-page-header PageHeaderScheduleDeliveryForm"
@@ -102,14 +92,8 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
                     className="PageHeaderScheduleDeliveryForm__headerContainer"
                     key="schedule-header-subtitle"
                 >
-                    {[TAB_KEYS.CONDITIONS, TAB_KEYS.APPLICATIONS].includes(
-                        activeTab
-                    ) ? (
-                        <Dropdown
-                            key="dropdown"
-                            menu={{ items, onClick }}
-                            trigger={["click"]}
-                        >
+                    {[TAB_KEYS.CONDITIONS, TAB_KEYS.APPLICATIONS].includes(activeTab) ? (
+                        <Dropdown key="dropdown" menu={{ items, onClick }} trigger={['click']}>
                             <ButtonDashed text="Создать" icon={<PlusIcon />} />
                         </Dropdown>
                     ) : null}
@@ -119,7 +103,7 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
                             title="Фильтры"
                             icon={<FilterIcon />}
                             onClick={() => {
-                                setParametersVisible(true)
+                                setParametersVisible(true);
                             }}
                         />
                         <ButtonIcon
@@ -128,18 +112,16 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
                             className="button-refresh"
                             icon={<RefreshIcon />}
                             onClick={() => {
-                                refreshTbls()
+                                refreshTbls();
                             }}
                         />
-                        {[TAB_KEYS.SCHEDULE, TAB_KEYS.CONDITIONS].includes(
-                            activeTab
-                        ) ? (
+                        {[TAB_KEYS.SCHEDULE, TAB_KEYS.CONDITIONS].includes(activeTab) ? (
                             <ButtonIcon
                                 key="excel"
                                 title="Выгрузить"
                                 icon={<ExcelIcon />}
                                 onClick={() => {
-                                    handleClickExcel()
+                                    handleClickExcel();
                                 }}
                             />
                         ) : null}
@@ -149,7 +131,7 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
                                 title="Настройки"
                                 icon={<SettingIcon />}
                                 onClick={() => {
-                                    setSettingsVisible(true)
+                                    setSettingsVisible(true);
                                 }}
                             />
                         ) : null}
@@ -161,16 +143,12 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
                                 rel="noreferrer"
                                 href={instruction}
                             >
-                                <ButtonIcon
-                                    key="manual"
-                                    title="Инструкция"
-                                    icon={<ManualIcon />}
-                                />
+                                <ButtonIcon key="manual" title="Инструкция" icon={<ManualIcon />} />
                             </a>
                         ) : null}
                     </div>
                 </div>
             }
         />
-    )
-}
+    );
+};

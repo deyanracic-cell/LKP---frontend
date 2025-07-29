@@ -1,32 +1,28 @@
-import { PageHeader } from "@ant-design/pro-layout"
-import "./style.css"
-import { ReactComponent as FilterIcon } from "icons/btn-filter.svg"
-import { ReactComponent as ExcelIcon } from "icons/btn-excel.svg"
-import { ReactComponent as RefreshIcon } from "icons/btn-refresh.svg"
-import { ReactComponent as ManualIcon } from "icons/btn-instruction.svg"
-import { IHeaderComponent } from "types"
-import { TitlePage } from "components/ui/titlePage/titlePage"
-import { ButtonIcon } from "components/ui/buttonIcon/buttonIcon"
+import { PageHeader } from '@ant-design/pro-layout';
+import { ButtonIcon } from 'components/ui/buttonIcon/buttonIcon';
+import { TitlePage } from 'components/ui/titlePage/titlePage';
+import { ReactComponent as ExcelIcon } from 'icons/btn-excel.svg';
+import { ReactComponent as FilterIcon } from 'icons/btn-filter.svg';
+import { ReactComponent as ManualIcon } from 'icons/btn-instruction.svg';
+import { ReactComponent as RefreshIcon } from 'icons/btn-refresh.svg';
+import { IHeaderComponent } from 'types';
 
-export const InvoiceHeaderComponent: React.FC<IHeaderComponent> = (
-    props: IHeaderComponent
-) => {
+import './style.css';
+
+export const InvoiceHeaderComponent: React.FC<IHeaderComponent> = (props: IHeaderComponent) => {
     return (
         <PageHeader
             className="invoice-page-header InvoiceHeaderComponent"
             backIcon={false}
             title={<TitlePage title="Диспетчер документов" />}
             subTitle={
-                <div
-                    key="invoice-header-subtitle"
-                    className="InvoiceHeaderComponent__container"
-                >
+                <div key="invoice-header-subtitle" className="InvoiceHeaderComponent__container">
                     <ButtonIcon
                         title="Фильтры"
                         className="button-filter"
                         icon={<FilterIcon />}
                         onClick={() => {
-                            props.setParametersVisible(true)
+                            props.setParametersVisible(true);
                         }}
                     />
                     <ButtonIcon
@@ -34,7 +30,7 @@ export const InvoiceHeaderComponent: React.FC<IHeaderComponent> = (
                         className="refresh button-refresh"
                         icon={<RefreshIcon />}
                         onClick={() => {
-                            props.refreshTbls()
+                            props.refreshTbls();
                         }}
                     />
                     <ButtonIcon
@@ -42,7 +38,7 @@ export const InvoiceHeaderComponent: React.FC<IHeaderComponent> = (
                         className="excel"
                         icon={<ExcelIcon />}
                         onClick={() => {
-                            props.handleClickExcel()
+                            props.handleClickExcel();
                         }}
                     />
                     {props.instruction ? (
@@ -53,15 +49,11 @@ export const InvoiceHeaderComponent: React.FC<IHeaderComponent> = (
                             rel="noreferrer"
                             href={props.instruction}
                         >
-                            <ButtonIcon
-                                key="manual"
-                                title="Инструкция"
-                                icon={<ManualIcon />}
-                            />
+                            <ButtonIcon key="manual" title="Инструкция" icon={<ManualIcon />} />
                         </a>
                     ) : null}
                 </div>
             }
         />
-    )
-}
+    );
+};

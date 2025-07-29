@@ -1,49 +1,91 @@
 {
+    "root": true,
+    "parser": "@typescript-eslint/parser",
+    "plugins": [
+        "@typescript-eslint",
+        "react",
+        "react-hooks",
+        "import",
+        "jsx-a11y",
+        "prettier",
+        "simple-import-sort"
+    ],
     "extends": [
         "airbnb",
+        //        "airbnb/hooks",
         "eslint:recommended",
         "plugin:@typescript-eslint/recommended",
-        "prettier"
+        "plugin:prettier/recommended"
     ],
-    "parser": "@typescript-eslint/parser",
-    "plugins": ["prettier", "@typescript-eslint"],
-    "rules": {
-        "react/prop-types": "off", // так как используем ts
-        "eslint no-nested-ternary": "off",
-        "react/jsx-props-no-spreading": "off", // разрешаем распрорстранение для любого атрибута
-        "arrow-body-style": "off", // стрелочные функции без тела
-        "react/destructuring-assignment": "off", // отключаем ошибку деструктуризации аргументов
-        "no-else-return": ["error", { "allowElseIf": true }], // разраешаем else if
-        "react/react-in-jsx-scope": "off", // отключили правило обязательного импорта React для JSX
-        "prettier/prettier": "error", // отображаем ошибки prettier
-        "import/extensions": "off", //  временно отключили правила импортов (после исправления остальных ошибок / включим)
-        "react/jsx-no-useless-fragment": "off",
-        "react/function-component-definition": [
-            "error",
-            {
-                "namedComponents": "arrow-function",
-                "unnamedComponents": "arrow-function"
-            } // функц компоненты на стрелочные
-        ],
-        "import/prefer-default-export": "off", // запрещаем default export
-        "react/jsx-filename-extension": [
-            "error",
-            { "extensions": [".js", "jsx", ".ts", ".tsx"] } // разрешаем использовать jsx в файлах с расш tsx
-        ],
-        "@typescript-eslint/ban-ts-comment": "off", // разрешаем временно указывать ts-ignore
-        "no-plusplus": "off", // разрешаем ++
-        "react/require-default-props": "off",
-        "no-param-reassign": ["error", { "props": false }]
+    "env": {
+        "browser": true,
+        "es2021": true,
+        "node": true
+    },
+    "parserOptions": {
+        "ecmaFeatures": {
+            "jsx": true
+        },
+        "ecmaVersion": "latest",
+        "sourceType": "module",
+        "project": "./tsconfig.json"
     },
     "settings": {
-        // настройки импорта
         "import/resolver": {
             "typescript": {
                 "project": "./tsconfig.json"
             }
         },
-        "node": {
-            "path": ["src"]
+        "react": {
+            "version": "detect"
         }
-    }
+    },
+    "rules": {
+        "prettier/prettier": "error",
+        "react/react-in-jsx-scope": "off",
+        "react/jsx-filename-extension": ["error", { "extensions": [".tsx", ".ts", ".jsx", ".js"] }],
+        "import/extensions": [
+            "error",
+            "ignorePackages",
+            {
+                "js": "never",
+                "jsx": "never",
+                "ts": "never",
+                "tsx": "never"
+            }
+        ],
+        "import/prefer-default-export": "off",
+        "react/require-default-props": "off",
+        "react/prop-types": "off",
+        "@typescript-eslint/ban-ts-comment": "off", // разрешаем временно указывать ts-ignore
+        "no-plusplus": "off",
+        "no-else-return": ["error", { "allowElseIf": true }],
+        "arrow-body-style": "off",
+        "react/jsx-props-no-spreading": "off",
+        "eslint no-nested-ternary": "off",
+        "react/function-component-definition": [
+            "error",
+            {
+                "namedComponents": "arrow-function",
+                "unnamedComponents": "arrow-function"
+            }
+        ],
+        "react/destructuring-assignment": "off", // позволяет не использовать деструктуризацию props или state
+        "react/jsx-no-useless-fragment": "error",
+        "no-param-reassign": ["error", { "props": false }], // "props": true сделать
+        "simple-import-sort/imports": [
+            "error",
+            {
+                "groups": [
+                    ["^react", "^react-dom"],
+                    ["^@?\\w"],
+                    ["^src/", "^containers/", "^@/"],
+                    ["^\\."],
+                    ["^.+\\.s?css$"]
+                ]
+            }
+        ],
+        "simple-import-sort/exports": "error"
+    },
+    "ignorePatterns": [".eslintrc.js", "node_modules/", "build/", "dist/"]
 }

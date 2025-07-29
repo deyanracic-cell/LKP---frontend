@@ -1,26 +1,24 @@
-import React from "react"
-import { Table, Tooltip } from "antd"
-import { getColumnSearchProps } from "modules/utils"
-import { IWaresGroupsProps } from "types"
-import { IWaresGroupsResponse } from "api/priceChange/types"
-import "./style.css"
+import React from 'react';
 
-export const WaresGroupsComponent: React.FC<IWaresGroupsProps> = (
-    props: IWaresGroupsProps
-) => {
+import { Table, Tooltip } from 'antd';
+import { IWaresGroupsResponse } from 'api/priceChange/types';
+import { getColumnSearchProps } from 'modules/utils';
+import { IWaresGroupsProps } from 'types';
+
+import './style.css';
+
+export const WaresGroupsComponent: React.FC<IWaresGroupsProps> = (props: IWaresGroupsProps) => {
     function getColumns() {
         const commonColumns = [
             {
                 title: (
-                    <p className="WaresGroupsComponent__headerTitle">
-                        Наименование прайс-листа
-                    </p>
+                    <p className="WaresGroupsComponent__headerTitle">Наименование прайс-листа</p>
                 ),
-                dataIndex: "name",
-                key: "name",
-                align: "left",
+                dataIndex: 'name',
+                key: 'name',
+                align: 'left',
                 sorter: (a: IWaresGroupsResponse, b: IWaresGroupsResponse) => {
-                    return a.name.localeCompare(b.name)
+                    return a.name.localeCompare(b.name);
                 },
                 render: (name: string, record: IWaresGroupsResponse) => {
                     return !record.active ? (
@@ -31,29 +29,25 @@ export const WaresGroupsComponent: React.FC<IWaresGroupsProps> = (
                         </Tooltip>
                     ) : (
                         <p className="WaresGroupsComponent__cellText">{name}</p>
-                    )
+                    );
                 },
-                ...getColumnSearchProps("name", "прайс-листа"),
+                ...getColumnSearchProps('name', 'прайс-листа'),
             },
             {
-                title: (
-                    <p className="WaresGroupsComponent__headerTitle">Дата</p>
-                ),
-                dataIndex: "date",
-                key: "date",
-                align: "left",
+                title: <p className="WaresGroupsComponent__headerTitle">Дата</p>,
+                dataIndex: 'date',
+                key: 'date',
+                align: 'left',
                 render: (date: string) => {
-                    return (
-                        <p className="WaresGroupsComponent__cellText">{date}</p>
-                    )
+                    return <p className="WaresGroupsComponent__cellText">{date}</p>;
                 },
             },
-        ]
+        ];
 
-        return commonColumns
+        return commonColumns;
     }
 
-    const columns = getColumns()
+    const columns = getColumns();
 
     return (
         <Table
@@ -69,15 +63,15 @@ export const WaresGroupsComponent: React.FC<IWaresGroupsProps> = (
             onRow={(record) => {
                 return {
                     onClick: () => {
-                        props.rowOnClick(record)
+                        props.rowOnClick(record);
                     },
-                }
+                };
             }}
             rowClassName={(record) => {
                 return props.waresGroupState?.id === record.key
-                    ? "ant-table-row-selected WaresGroupsComponent__rowSelected"
-                    : ""
+                    ? 'ant-table-row-selected WaresGroupsComponent__rowSelected'
+                    : '';
             }}
         />
-    )
-}
+    );
+};

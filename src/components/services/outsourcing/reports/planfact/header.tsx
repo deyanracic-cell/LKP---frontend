@@ -1,21 +1,21 @@
 /* eslint-disable */
 
-import { BaseButton } from "components/ui/BaseButton/BaseButton"
-import { TitlePage } from "components/ui/titlePage/titlePage"
-import { PageHeader } from "@ant-design/pro-layout"
-import locale from "antd/es/date-picker/locale/ru_RU"
-import { inputContainOption } from "modules/antd/utils"
-import { IOutsourcingPlanFactReportProps } from "types"
-import { Col, DatePicker, Form, Row, Select } from "antd"
-import "./styles.css"
-import { useNavigate } from "react-router-dom"
+import { BaseButton } from 'components/ui/BaseButton/BaseButton';
+import { TitlePage } from 'components/ui/titlePage/titlePage';
+import { PageHeader } from '@ant-design/pro-layout';
+import locale from 'antd/es/date-picker/locale/ru_RU';
+import { inputContainOption } from 'modules/antd/utils';
+import { IOutsourcingPlanFactReportProps } from 'types';
+import { Col, DatePicker, Form, Row, Select } from 'antd';
+import './styles.css';
+import { useNavigate } from 'react-router-dom';
 
-const { Option } = Select
+const { Option } = Select;
 
-export const OutsourcingPlanFactReportHeader: React.FC<
-    IOutsourcingPlanFactReportProps
-> = (props: IOutsourcingPlanFactReportProps) => {
-    const navigate = useNavigate()
+export const OutsourcingPlanFactReportHeader: React.FC<IOutsourcingPlanFactReportProps> = (
+    props: IOutsourcingPlanFactReportProps,
+) => {
+    const navigate = useNavigate();
     return (
         <div className="OutsourcingPlanFactReportHeader">
             <PageHeader
@@ -30,7 +30,7 @@ export const OutsourcingPlanFactReportHeader: React.FC<
                         disabled={props.loading}
                         key="generateReport"
                         onClick={() => {
-                            props.generateReport()
+                            props.generateReport();
                         }}
                     />,
                     <BaseButton
@@ -39,7 +39,7 @@ export const OutsourcingPlanFactReportHeader: React.FC<
                         disabled={props.loading}
                         key="linkReport"
                         onClick={() => {
-                            return navigate(-1)
+                            return navigate(-1);
                         }}
                     />,
                 ]}
@@ -48,11 +48,7 @@ export const OutsourcingPlanFactReportHeader: React.FC<
                 <Col span={11}>
                     <Form.Item
                         name="period"
-                        label={
-                            <p className="OutsourcingPlanFactReportHeader__itemTitle">
-                                Период
-                            </p>
-                        }
+                        label={<p className="OutsourcingPlanFactReportHeader__itemTitle">Период</p>}
                     >
                         <DatePicker.RangePicker
                             className="range-picker OutsourcingPlanFactReportHeader__rangePicker"
@@ -60,7 +56,7 @@ export const OutsourcingPlanFactReportHeader: React.FC<
                             locale={locale}
                             // @ts-ignore
                             getPopupContainer={(trigger) => {
-                                return trigger.parentElement
+                                return trigger.parentElement;
                             }}
                         />
                     </Form.Item>
@@ -69,9 +65,7 @@ export const OutsourcingPlanFactReportHeader: React.FC<
                     <Form.Item
                         name="workTypes"
                         label={
-                            <p className="OutsourcingPlanFactReportHeader__itemTitle">
-                                Виды работ
-                            </p>
+                            <p className="OutsourcingPlanFactReportHeader__itemTitle">Виды работ</p>
                         }
                         // rules={[{e required: true, message: '' }]}
                     >
@@ -87,9 +81,7 @@ export const OutsourcingPlanFactReportHeader: React.FC<
                         >
                             {props.workTypes?.map((param) => (
                                 <Option key={param.guid} value={param.guid}>
-                                    {param.guid
-                                        ? param.name
-                                        : "Типы работ отстутствуют"}
+                                    {param.guid ? param.name : 'Типы работ отстутствуют'}
                                 </Option>
                             ))}
                         </Select>
@@ -133,5 +125,5 @@ export const OutsourcingPlanFactReportHeader: React.FC<
                     </Form.Item>
                 </Col> */}
         </div>
-    )
-}
+    );
+};

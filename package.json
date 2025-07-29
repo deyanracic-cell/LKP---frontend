@@ -1,7 +1,45 @@
 {
     "name": "lkp",
-    "version": "0.1.0",
+    "version": "2.2.6",
     "private": true,
+    "scripts": {
+        "start": "react-scripts start",
+        "build": "react-scripts build --max-old-space-size=2048",
+        "test": "react-scripts test",
+        "eject": "react-scripts eject",
+        "supportedBrowsers": "echo \"export default $(browserslist-useragent-regexp --allowHigherVersions);\" > src/supportedBrowsers.js",
+        "supportedBrowsersWindows": "(echo export default && browserslist-useragent-regexp --allowHigherVersions) > src/supportedBrowsers.js",
+        "lint": "eslint --debug \"src/**/*.{js,jsx,ts,tsx}\"",
+        "lint:write": "eslint \"src/**/*.{js,jsx,ts,tsx}\" --fix",
+        "prettier": "prettier --write \"src/**/*.{js,jsx,ts,tsx,json,css,scss,md}\"",
+        "prepare": "husky install"
+    },
+    "husky": {
+        "hooks": {
+            "pre-commit": "lint-staged"
+        }
+    },
+    "lint-staged": {
+        "*.{js,jsx,ts,tsx}": [
+            "eslint --fix",
+            "prettier --write"
+        ],
+        "*.{html,css,json,scss,md}": [
+            "prettier --write"
+        ]
+    },
+    "browserslist": {
+        "production": [
+            ">0.2%",
+            "not dead",
+            "not op_mini all"
+        ],
+        "development": [
+            "last 1 chrome version",
+            "last 1 firefox version",
+            "last 1 safari version"
+        ]
+    },
     "dependencies": {
         "@ant-design/compatible": "5.1.0",
         "@ant-design/icons": "^6.0.0",
@@ -47,50 +85,6 @@
     "overrides": {
         "@ant-design/icons": "5.0.1"
     },
-    "scripts": {
-        "start": "react-scripts start",
-        "build": "react-scripts build --max-old-space-size=2048",
-        "test": "react-scripts test",
-        "eject": "react-scripts eject",
-        "supportedBrowsers": "echo \"export default $(browserslist-useragent-regexp --allowHigherVersions);\" > src/supportedBrowsers.js",
-        "supportedBrowsersWindows": "(echo export default && browserslist-useragent-regexp --allowHigherVersions) > src/supportedBrowsers.js",
-        "lint": "eslint --debug \"src/**/*.{js,jsx,ts,tsx}\"",
-        "lint:write": "eslint \"src/**/*.{js,jsx,ts,tsx}\" --fix",
-        "prettier": "prettier --write \"src/**/*.{js,jsx,ts,tsx,json,css,scss,md}\"",
-        "prepare": "husky install"
-    },
-    "husky": {
-        "hooks": {
-            "pre-commit": "lint-staged"
-        }
-    },
-    "lint-staged": {
-        "*.{js,jsx,ts,tsx}": [
-            "eslint --fix",
-            "prettier --write"
-        ],
-        "*.{html,css,json,scss,md}": [
-            "prettier --write"
-        ]
-    },
-    "eslintConfig": {
-        "extends": [
-            "react-app",
-            "react-app/jest"
-        ]
-    },
-    "browserslist": {
-        "production": [
-            ">0.2%",
-            "not dead",
-            "not op_mini all"
-        ],
-        "development": [
-            "last 1 chrome version",
-            "last 1 firefox version",
-            "last 1 safari version"
-        ]
-    },
     "devDependencies": {
         "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
         "@testing-library/jest-dom": "^5.16.5",
@@ -115,7 +109,12 @@
         "eslint-config-prettier": "^10.0.1",
         "eslint-config-react-app": "^7.0.1",
         "eslint-import-resolver-typescript": "^3.7.0",
+        "eslint-plugin-import": "^2.32.0",
+        "eslint-plugin-jsx-a11y": "^6.10.2",
         "eslint-plugin-prettier": "^5.2.2",
+        "eslint-plugin-react": "^7.37.5",
+        "eslint-plugin-react-hooks": "^5.2.0",
+        "eslint-plugin-simple-import-sort": "^12.1.1",
         "husky": "^8.0.0",
         "jest": "^29.7.0",
         "lint-staged": "12.5.0",
