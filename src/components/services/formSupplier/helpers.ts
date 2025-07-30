@@ -1,5 +1,77 @@
 import { IWaresGroupsComm } from "api/common/types"
-import { ICommercialRulesData, IWaresGroupForm } from "api/formSupplier/types"
+import {
+    ICommercialRulesData,
+    IFileData,
+    IWaresGroupForm,
+} from "api/formSupplier/types"
+
+const requiredFileCodesByCompanyType: Record<string, string[]> = {
+    "Юридическое лицо": [
+        "0",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+    ],
+    "Индивидуальный предприниматель": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+    ],
+    "Крестьянско-фермерское хозяйство": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+    ],
+    "Частное лицо": ["0", "2", "3", "4", "5", "7", "10", "15"],
+}
+
+const sortByRequiredAndTitle = (files: IFileData[]): IFileData[] => {
+    return [...files].sort((a, b) => {
+        if (a.required !== b.required) {
+            return a.required ? -1 : 1
+        }
+
+        return a.title.localeCompare(b.title, "ru", { sensitivity: "base" })
+    })
+}
+
+export const filterRequiredFiles = (
+    fileList: IFileData[],
+    companyType: string
+): IFileData[] => {
+    if (!companyType) return sortByRequiredAndTitle(fileList)
+
+    const requiredFileCodes = requiredFileCodesByCompanyType[companyType] || []
+    const filteredFiles = fileList.filter((file) =>
+        requiredFileCodes.includes(file.code)
+    )
+
+    return sortByRequiredAndTitle(filteredFiles)
+}
 
 const getHintRules = (
     max: number | undefined | null,
