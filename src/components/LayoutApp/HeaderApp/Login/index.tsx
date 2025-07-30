@@ -19,6 +19,10 @@ import { NotificationContainer } from "containers/notification"
 import { Flex, Row } from "antd/lib"
 
 export const HeaderLogin: React.FC<ILoginProps> = (props) => {
+    const isNotOutsourcing =
+        props.user?.type !== "outsourcing" &&
+        !props.user?.roles.includes("supplier-outsourcing")
+
     const onClick: MenuProps["onClick"] = ({ key }: { key: string }) => {
         props.editSupplier(selectSupplierWithIdState(props.user, key))
     }
@@ -126,7 +130,7 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                     </div>
                     {props.user?.login ? (
                         <>
-                            {props.user?.type !== "outsourcing" && (
+                            {isNotOutsourcing && (
                                 <Link
                                     className={`HeaderLogin__questionnaire ${props.menuFold ? "HeaderLogin__questionnaire_opacity" : ""}`}
                                     to="/questionnaire"
