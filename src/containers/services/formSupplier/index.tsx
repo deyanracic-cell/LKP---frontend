@@ -49,6 +49,7 @@ export const FormSupplierContainer: React.FC = () => {
     const [formId, setFormId] = useState("")
     const [fileUploadList, setFileUploadList] = useState([] as IFilePostData[])
     const [statusName, setStatusName] = useState<string>("")
+    const [companyType, setCompanyType] = useState("")
     const [
         diadocCounteragentsFetch,
         {
@@ -281,6 +282,8 @@ export const FormSupplierContainer: React.FC = () => {
                     setFormValues(normizeFormValues(formData))
                 }
             }
+
+            setCompanyType(formData?.firstStep?.type || "")
         }
     }, [
         formActiveResponse,
@@ -671,6 +674,8 @@ export const FormSupplierContainer: React.FC = () => {
                 requiredPriority={requiredPriority}
                 handlePriorityChangeRequired={handlePriorityChangeRequired}
                 // handleStepValidationError={handleStepValidationError}
+                companyType={companyType}
+                setCompanyType={setCompanyType}
             />
             {contextHolder}
         </div>
