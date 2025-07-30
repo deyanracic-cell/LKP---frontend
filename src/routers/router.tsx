@@ -16,7 +16,7 @@ import { selectUserState } from "../selectors"
 export const Router: React.FC<IRouterProps> = (props: IRouterProps) => {
     const userState = useSelector(selectUserState, shallowEqual)
     const authServices = authorizedServicesIroute(props.roles)
-    const authRoutes = authorizedZone(userState.type)
+    const authRoutes = authorizedZone(userState.type, userState.roles)
     const unauthServices = unauthorizedServicesIroute()
     const unauthRoutes = unauthorizedZoneIroute()
 
