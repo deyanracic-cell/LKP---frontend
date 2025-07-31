@@ -392,10 +392,11 @@ export interface IOutsourcingPretensionInfoDataResponse
 
 export interface IOutsourcingAddDayEmployeeTableRow {
     key: number
-    // employee?: string;
     employeeGuid?: string
     timeStart: string
     timeEnd: string
+    timeWork: number
+    timeBreak: number
     guidStringTask: string
     comment?: string
     note?: string
@@ -407,6 +408,8 @@ export interface IOutsourcingApplicationDayEmployeesApi
         employee: IValue
         timeStart: string
         timeEnd: string
+        timeWork: number
+        timeBreak: number
         guidStringTask: string
         comment?: string
     }[]
