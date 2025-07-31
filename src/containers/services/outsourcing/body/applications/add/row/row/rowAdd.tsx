@@ -21,11 +21,15 @@ import { openNotification } from "modules/common"
 import { checkTimeCrossing } from "modules/utils"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
 import { OutsourcingApplicationRowEmploymentCell } from "./rowEmploymentCell"
+import { checkShowDeleteButton } from "../../../utils"
 import "./styles.css"
 
 interface IOutsourcingApplicationRowAddProps {
     form: FormInstance
     addEmployeeRequest: (
+        empList: IOutsourcingApplicationAddRowEmployeesRequest[]
+    ) => void
+    deleteEmployeeInEntireRow: (
         empList: IOutsourcingApplicationAddRowEmployeesRequest[]
     ) => void
     deleteEmployeeRequest: (
@@ -316,6 +320,7 @@ export const OutsourcingApplicationRowAdd: FC<
                                                             data.guidTask
                                                 )
                                         )
+
                                         // Удаление сотрудника
                                         if (
                                             task.countFact !== 0 &&
@@ -328,7 +333,7 @@ export const OutsourcingApplicationRowAdd: FC<
                                                 record.employeeGuid &&
                                             task.employee === record.employee
                                         ) {
-                                            props.deleteEmployeeRequest({
+                                            newUpdArray.push({
                                                 employee: record.employeeGuid,
                                                 dateFrom: task.date,
                                                 dateTo: task.date,
@@ -336,9 +341,11 @@ export const OutsourcingApplicationRowAdd: FC<
                                                     task.guidStringTask,
                                                 deleted: true,
                                             })
+
                                             task.countFact -= 1
                                             task.employee = ""
                                             task.guidEmployee = ""
+                                            task.employeeGuid = ""
                                         }
 
                                         if (
@@ -373,7 +380,9 @@ export const OutsourcingApplicationRowAdd: FC<
             }
 
             if (newUpdArray.length > 0) {
-                props.addEmployeeRequest(newUpdArray)
+                isDelete
+                    ? props.deleteEmployeeInEntireRow(newUpdArray)
+                    : props.addEmployeeRequest(newUpdArray)
             }
 
             setNewTableRows(newRows)
@@ -750,6 +759,7 @@ export const OutsourcingApplicationRowAdd: FC<
                     record: IOutsourcingApplicationsTableAddTableRow
                 ) => {
                     if (record && record.employee !== SUMMARY_ROW_TITLE) {
+                        const isShowDeleteButton = checkShowDeleteButton(record)
                         return (
                             <>
                                 <BaseButton
@@ -763,17 +773,19 @@ export const OutsourcingApplicationRowAdd: FC<
                                         )
                                     }}
                                 />
-                                <BaseButton
-                                    className="height-32 OutsourcingApplicationRowAdd__deleteBtn"
-                                    text="Удаление"
-                                    type="button"
-                                    onClick={() => {
-                                        updatedAllTableRows(record, true)
-                                        updatedAllApplicationEmployeesByDate(
-                                            record
-                                        )
-                                    }}
-                                />
+                                {isShowDeleteButton && (
+                                    <BaseButton
+                                        className="height-32 OutsourcingApplicationRowAdd__deleteBtn"
+                                        text="Удалить"
+                                        type="button"
+                                        onClick={() => {
+                                            updatedAllTableRows(record, true)
+                                            updatedAllApplicationEmployeesByDate(
+                                                record
+                                            )
+                                        }}
+                                    />
+                                )}
                             </>
                         )
                     }

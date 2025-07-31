@@ -142,6 +142,42 @@ export const OutsourcingApplicationRowAddContainer: FC<
         setEmployeesDataRowRequest(updatedEmployeesTaskList)
     }
 
+    const deleteEmployeeInEntireRow = (
+        empList: IOutsourcingApplicationAddRowEmployeesRequest[]
+    ) => {
+        if (!empList || empList.length === 0) {
+            return
+        }
+
+        let updatedEmployeesTaskList: IOutsourcingApplicationAddRowEmployeesRequest[] =
+            structuredClone(employeesDataRowRequest || [])
+
+        empList.forEach((emp) => {
+            const existingEmployeeIndex = updatedEmployeesTaskList.findIndex(
+                (t) =>
+                    t.employee === emp.employee &&
+                    t.dateFrom === emp.dateFrom &&
+                    t.dateTo === emp.dateTo
+            )
+
+            if (existingEmployeeIndex !== -1) {
+                updatedEmployeesTaskList = updatedEmployeesTaskList.map(
+                    (e, index) =>
+                        index === existingEmployeeIndex
+                            ? { ...e, deleted: true }
+                            : e
+                )
+            } else {
+                updatedEmployeesTaskList = [
+                    ...updatedEmployeesTaskList,
+                    { ...emp, deleted: true },
+                ]
+            }
+        })
+
+        setEmployeesDataRowRequest(updatedEmployeesTaskList)
+    }
+
     const deleteEmployeeRequest = (
         emp: IOutsourcingApplicationAddRowEmployeesRequest
     ) => {
@@ -150,7 +186,6 @@ export const OutsourcingApplicationRowAddContainer: FC<
                 t.employee === emp.employee &&
                 t.dateFrom === emp.dateFrom &&
                 t.dateTo === emp.dateTo
-            // t.guidStringTask === emp.guidStringTask
         )
 
         let updatedEmployeesTaskList
@@ -245,6 +280,7 @@ export const OutsourcingApplicationRowAddContainer: FC<
             isDisabledBtnSendEmployees={isDisabledBtnSendEmployees}
             addEmployeeRequest={addEmployeeRequest}
             deleteEmployeeRequest={deleteEmployeeRequest}
+            deleteEmployeeInEntireRow={deleteEmployeeInEntireRow}
         />
     )
 }

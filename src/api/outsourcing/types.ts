@@ -126,6 +126,7 @@ export interface IOutsourcingApplications {
     employee: string
     gender: string
     changePlan: boolean
+    employeeGuid: string
 }
 export interface IOutsourcingApplicationsByDate
     extends IOutsourcingApplications {
