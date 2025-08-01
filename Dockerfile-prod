@@ -15,7 +15,7 @@ RUN yarn install --frozen-lockfile --production=false
 COPY . .
 
 # Собираем приложение
-RUN yarn build
+RUN NODE_OPTIONS="--max-old-space-size=4096" yarn build
 
 # Stage 2: Production
 FROM node:18-alpine
