@@ -1,5 +1,8 @@
 import dayjs from "dayjs"
-import { IOutsourcingAddDayEmployeeTableRow } from "api/outsourcing/types"
+import {
+    IOutsourcingAddDayEmployeeTableRow,
+    IOutsourcingApplicationsTableAddTableRow,
+} from "api/outsourcing/types"
 
 const formatHoursAndMinutes = (totalMinutes: number): string => {
     let hours = Math.floor(totalMinutes / 60)
@@ -70,4 +73,20 @@ export const getFormattedTime = (date: string, time: string) => {
     const currentDate = dayjs(date).format("YYYY-MM-DD")
     const currentTimeStart = time || "00:00:00"
     return `${currentDate}T${currentTimeStart}`
+}
+
+export const checkShowDeleteButton = (
+    record: IOutsourcingApplicationsTableAddTableRow
+) => {
+    if (
+        !record ||
+        !record.outsourcingApplication ||
+        record.outsourcingApplication.length === 0
+    ) {
+        return false
+    }
+
+    return record.outsourcingApplication.some(
+        (item) => item.guidEmployee === record.employeeGuid
+    )
 }

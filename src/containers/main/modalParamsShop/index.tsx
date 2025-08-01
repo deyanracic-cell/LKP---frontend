@@ -16,7 +16,7 @@ import { ModalParamsShopsComponent } from "components/main/modalParamsShop"
 import { outsourcingApi } from "api/outsourcing/api"
 import { openNotification } from "modules/common"
 import { checkSelectedStores } from "utils/checkSelectedStores"
-import { DateFormat, IPeriodString } from "types"
+import { DateFormat, DatePickerType, IPeriodString } from "types"
 
 interface IModalParamsShopsContainerProps {
     parametersVisible: boolean
@@ -139,7 +139,7 @@ export const ModalParamsShopsContainer: FC<IModalParamsShopsContainerProps> = (
     }, [props.period])
 
     const datePickerOnChangeHandler = (
-        date: object | null,
+        date: DatePickerType,
         dateString: string[]
     ) => {
         if (date === null) {
