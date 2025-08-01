@@ -8,7 +8,7 @@ RUN npm install -g serve
 
 RUN yarn install
 
-RUN yarn build
+RUN NODE_OPTIONS="--max-old-space-size=4096" yarn build
 
 CMD ["npx", "serve", "build/"]
 
