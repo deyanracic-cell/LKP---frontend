@@ -1,13 +1,22 @@
 /* eslint-disable */
 
-import './styles.css';
+import { FC, useEffect, useMemo, useState } from 'react';
 import { Button, Table } from 'antd';
-import { IOutsourcingApplicationsComponentProps } from 'types';
 import { filterList, filterSearch } from 'modules/utils';
 import { IOutsourcingApplicationsTableRow } from 'api/outsourcing/types';
-import { useEffect, useMemo, useState } from 'react';
+import './styles.css';
 
-export const OutsourcingApplicationsComponent: React.FC<IOutsourcingApplicationsComponentProps> = (
+interface IOutsourcingApplicationsComponentProps {
+    tableContent: IOutsourcingApplicationsTableRow[];
+    columnsAdd: any;
+    filterListTypeWork: string[];
+    filterListDirection: string[];
+    filterListShop: string[];
+    clickApplicationAddRow: (record: IOutsourcingApplicationsTableRow) => void;
+    getAddressShop: (shop: string) => string;
+}
+
+export const OutsourcingApplicationsComponent: FC<IOutsourcingApplicationsComponentProps> = (
     props,
 ) => {
     const [columns, setColumns] = useState<any[]>();
@@ -117,6 +126,7 @@ export const OutsourcingApplicationsComponent: React.FC<IOutsourcingApplications
             props.columnsAdd,
         ],
     ]);
+
     useEffect(() => {
         setColumns(getColumns);
         setKey((prev) => prev + 1);
@@ -132,10 +142,6 @@ export const OutsourcingApplicationsComponent: React.FC<IOutsourcingApplications
             pagination={false}
             size="small"
             scroll={{ x: 'max-content' }}
-            // rowClassName={(record, index) =>
-            //     "outsourcing-tr " +
-            //     (index % 2 === 0 ? "table-row-light" : "table-row-dark")
-            // }
             rowClassName="OutsourcingApplicationsComponent__tableRow"
             sticky={true}
         />

@@ -122,6 +122,7 @@ export interface IOutsourcingApplications {
     employee: string;
     gender: string;
     changePlan: boolean;
+    employeeGuid: string;
 }
 export interface IOutsourcingApplicationsByDate extends IOutsourcingApplications {
     directionId: string;
@@ -175,7 +176,6 @@ export interface IOutsourcingEmployeesTableRow {
     city: string;
     cityGuid: string;
     date: string;
-    //status: IValue
     status: string;
     statusName: string;
     reasonForRevision: string;
@@ -559,4 +559,9 @@ export interface IOutsourcingPlanFactData {
 
 export interface IOutsourcingPlanFactResponse extends ICommonResponse {
     data: IOutsourcingPlanFactData;
+}
+
+export interface ISelectedEmployees {
+    employee: string;
+    employeeGuid: string;
 }

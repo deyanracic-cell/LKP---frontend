@@ -1,11 +1,7 @@
 /* eslint-disable */
 import { ICommon, IPeriodString, IValue } from './common';
 import {
-    IOutsourcingAddDayEmployeeTableRow,
-    IOutsourcingAddDayInfo,
-    IOutsourcingApplicationAddRowEmployeesRequest,
     IOutsourcingApplicationsByDate,
-    IOutsourcingApplicationsTableRow,
     IOutsourcingEmployeesTableRow,
     IOutsourcingPlanFactData,
     IOutsourcingPretensionEmployeeTableRow,
@@ -45,16 +41,6 @@ export interface IOutsourcingState {
     currentEmployeeUpdateGuid: string;
     checkFilterApplicationEmployees: string[];
     applicationEmployeesByDate: IApplicationEmployeesByDate;
-}
-
-export interface IOutsourcingApplicationsComponentProps {
-    tableContent: IOutsourcingApplicationsTableRow[];
-    columnsAdd: any;
-    filterListTypeWork: string[];
-    filterListDirection: string[];
-    filterListShop: string[];
-    clickApplicationAddRow: (record: IOutsourcingApplicationsTableRow) => void;
-    getAddressShop: (shop: string) => string;
 }
 
 export interface IFormItemRevision {
@@ -116,54 +102,6 @@ export interface IOutsourcingPretensionAddComponentProps {
     editPretensionId: string;
     title: string;
     pretensionData: IOutsourcingPretensionInfoDataResponse | undefined;
-}
-
-export interface IOutsourcingApplicationRowAddContainerProps {
-    visible: boolean;
-    setVisible: (visible: boolean) => void;
-    addRowRecord: IOutsourcingApplicationsTableRow;
-    refreshTableApplications: () => void;
-}
-
-export interface OutsourcingApplicationRowAddProps {
-    // setEmployeesDataRowRequiest: React.Dispatch<
-    //     React.SetStateAction<IOutsourcingApplicationAddRowEmployeesRequest[]>
-    // >
-    addEmployeeRequest: (empList: IOutsourcingApplicationAddRowEmployeesRequest[]) => void;
-    deleteEmployeeRequest: (emp: IOutsourcingApplicationAddRowEmployeesRequest) => void;
-    employeesDataRowRequiest: IOutsourcingApplicationAddRowEmployeesRequest[];
-    startDate: string;
-    endDate: string;
-    visible: boolean;
-    loading: boolean;
-    close: () => void;
-    applyParameters: () => void;
-    form: FormInstance<any>;
-    listEmployees: IOutsourcingEmployeesTableRow[];
-    addRowRecord: IOutsourcingApplicationsTableRow;
-    isDisabledBtnSendEmployees: boolean;
-}
-export interface IOutsourcingApplicationRowAddComponentProps {
-    form: FormInstance<any>;
-    listEmployees: IOutsourcingEmployeesTableRow[];
-    addRowRecord: IOutsourcingApplicationsTableRow;
-    datePickerOnChangeHandler: (date: any, dateString: string[]) => void;
-    changeTableEmployee: (employees: { employee: string; employeeGuid: string }[]) => void;
-    columns: any[];
-    newTableRows: any[];
-    visible: boolean;
-    loading: boolean;
-    close: () => void;
-    applyParameters: () => void;
-    isDisabledBtnSendEmployees: boolean;
-    resetTableData: () => void;
-}
-
-export interface OutsourcingApplicationRowAddFormComponentProps {
-    form: FormInstance<any>;
-    listEmployees: IOutsourcingEmployeesTableRow[];
-    datePickerOnChangeHandler: (date: any, dateString: string[]) => void;
-    changeTableEmployee: (employees: { employee: string; employeeGuid: string }[]) => void;
 }
 
 export interface IOutsourcingTypeWorks {

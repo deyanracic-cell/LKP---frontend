@@ -1,7 +1,9 @@
 /* eslint-disable */
 
-import './styles.css';
+import { FC } from 'react';
 import { NavLink } from 'react-router-dom';
+
+import './styles.css';
 
 interface BaseButtonProps {
     className?: string;
@@ -13,7 +15,7 @@ interface BaseButtonProps {
     disabled?: boolean;
 }
 
-export const BaseButton: React.FC<BaseButtonProps> = ({
+export const BaseButton: FC<BaseButtonProps> = ({
     className,
     to,
     text,
@@ -27,8 +29,8 @@ export const BaseButton: React.FC<BaseButtonProps> = ({
             return (
                 <button
                     disabled={disabled}
-                    className={`BaseButton ${className ? className : ''}`}
-                    style={{ maxWidth: width ? width + 'px' : '100%' }}
+                    className={`BaseButton ${className || ''}`}
+                    style={{ maxWidth: width ? `${width}px` : '100%' }}
                     type={type}
                     onClick={onClick}
                 >
@@ -39,8 +41,8 @@ export const BaseButton: React.FC<BaseButtonProps> = ({
             return (
                 <button
                     disabled={disabled}
-                    className={`BaseButton ${className ? className : ''}`}
-                    style={{ maxWidth: width ? width + 'px' : '100%' }}
+                    className={`BaseButton ${className || ''}`}
+                    style={{ maxWidth: width ? `${width}px` : '100%' }}
                     type={type}
                     onClick={onClick}
                 >
@@ -50,9 +52,9 @@ export const BaseButton: React.FC<BaseButtonProps> = ({
         case 'link':
             return (
                 <NavLink
-                    className={`BaseButton ${className ? className : ''}`}
-                    style={{ maxWidth: width ? width + 'px' : '100%' }}
-                    to={to ? to : '/'}
+                    className={`BaseButton ${className || ''}`}
+                    style={{ maxWidth: width ? `${width}px` : '100%' }}
+                    to={to || '/'}
                 >
                     <p className="BaseButton__text">{text}</p>
                 </NavLink>

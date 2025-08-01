@@ -9,7 +9,7 @@ import { TitleModal } from 'components/ui/titleModal/titleModal';
 import { IOutsourcingEmployeesTableRow } from 'api/outsourcing/types';
 import { inputContainOption } from 'modules/antd/utils';
 import { ReactComponent as ModalCloseIcon } from 'icons/cancel.svg';
-import { ICommon, IPeriodString } from 'types';
+import { DatePickerOnChangeHandlerType, ICommon, IPeriodString } from 'types';
 import './style.css';
 
 const { Option } = Select;
@@ -25,7 +25,7 @@ interface IModalParamsShopsComponentProps {
     applyParameters: () => void;
     setDefaultParameters: () => void;
     period: IPeriodString;
-    datePickerOnChangeHandler: (date: object | null, dateString: string[]) => void;
+    datePickerOnChangeHandler: DatePickerOnChangeHandlerType;
     stateCommon: ICommon;
     formatsParamsValue: string[];
     setFormatsParamsValue: Dispatch<SetStateAction<string[]>>;

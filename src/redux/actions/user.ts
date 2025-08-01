@@ -13,6 +13,7 @@ export enum USER_ACTIONS {
     SHOW_PASSWORD = 'SHOW_PASSWORD',
     SHOW_PHONE = 'SHOW_PHONE',
     NOT_USE_PHONE = 'NOT_USE_PHONE',
+    IS_AVAILABLE_1C = 'IS_AVAILABLE_1C',
 }
 
 export const userActions = {
@@ -58,6 +59,11 @@ export const userActions = {
     setNotUsePhone: (payload: boolean) =>
         ({
             type: USER_ACTIONS.NOT_USE_PHONE,
+            payload,
+        }) as const,
+    setAvailable1C: (payload: boolean) =>
+        ({
+            type: USER_ACTIONS.IS_AVAILABLE_1C,
             payload,
         }) as const,
 };

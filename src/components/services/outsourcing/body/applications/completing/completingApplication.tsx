@@ -4,7 +4,7 @@ import { Button, DatePicker, Flex, Form, Select, Space } from 'antd';
 import locale from 'antd/es/date-picker/locale/ru_RU';
 import { FormInstance } from 'antd/lib';
 import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button-ok-white.svg';
-import { ICommon } from 'types';
+import { DatePickerOnChangeHandlerType, ICommon } from 'types';
 
 import './styles.css';
 
@@ -12,7 +12,7 @@ interface ICompletingApplicationComponentProps {
     stateCommon: ICommon;
     form: FormInstance;
     setCheckStoresValue: Dispatch<SetStateAction<string[]>>;
-    datePickerOnChangeHandler: (date: object | null, dateString: string[]) => void;
+    datePickerOnChangeHandler: DatePickerOnChangeHandlerType;
     applyParameters: () => void;
     sendCompletedWorkLoading: boolean;
     updateApplicationTable: () => void;

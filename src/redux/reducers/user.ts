@@ -33,6 +33,7 @@ const initialState: IUser = {
     lkp_1cUrl: null as string | null,
     inn: '',
     type: '',
+    isAvailable1C: true,
 };
 
 export interface IMainRouterProps {
@@ -101,6 +102,11 @@ export const userReducer = (state = initialState, action: UserActionsType): Init
                     ...state.unauth,
                     notUsePhone: action.payload,
                 },
+            };
+        case USER_ACTIONS.IS_AVAILABLE_1C:
+            return {
+                ...state,
+                isAvailable1C: action.payload,
             };
         default:
             return state;

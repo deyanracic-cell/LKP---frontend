@@ -103,3 +103,6 @@ export type UploadCustomRequestType = {
     action: string;
     headers: object;
 };
+
+export type DatePickerType = object | null;
+export type DatePickerOnChangeHandlerType = (date: DatePickerType, dateString: string[]) => void;

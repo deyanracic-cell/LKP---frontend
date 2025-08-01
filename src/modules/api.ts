@@ -37,9 +37,9 @@ const refreshToken = async () => {
             )
         ).data;
     } catch (e) {
-        // history.push('/login')
         window.location.href = '/';
     }
+
     if (data) {
         lsSaveToken({ data: data });
     }
@@ -48,6 +48,8 @@ const refreshToken = async () => {
 async function jwtToken() {
     return lsAccessToken();
 }
+
+const rawErrorEndpoints = ['/api/v1.0/auth/login'];
 
 class Api {
     baseUrl: string;
@@ -134,13 +136,20 @@ class Api {
             }
             if (response.headers.get('Content-type')?.includes('json')) {
                 const result = await response.json();
-                if (!response.ok)
-                    throw (
-                        result.message ||
-                        result.detail ||
-                        result.messages[0] ||
-                        'неизвестная ошибка'
-                    );
+                const isRawErrorEndpoint = rawErrorEndpoints.includes(endpoint);
+
+                if (!response.ok) {
+                    if (isRawErrorEndpoint) {
+                        throw result;
+                    } else {
+                        throw (
+                            result.message ||
+                            result.detail ||
+                            result.messages[0] ||
+                            'неизвестная ошибка'
+                        );
+                    }
+                }
 
                 return result;
             } else {

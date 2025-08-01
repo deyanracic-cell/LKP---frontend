@@ -9,7 +9,7 @@ import { openNotification } from 'modules/common';
 import { commonActions } from 'redux/actions';
 import { IRootState } from 'redux/reducers/state';
 import { useAppDispatch } from 'redux/store';
-import { DateFormat, IPeriodString } from 'types';
+import { DateFormat, DatePickerType, IPeriodString } from 'types';
 import { checkSelectedStores } from 'utils/checkSelectedStores';
 
 interface IOutsourcingApplicationsCompletingContainerProps {
@@ -62,7 +62,7 @@ const OutsourcingApplicationsCompletingContainer: FC<
         setNewEndDate(stateOutsourcing.period.endDate);
     }, [stateOutsourcing.period.startDate, stateOutsourcing.period.startDate]);
 
-    const datePickerOnChangeHandler = (date: object | null, dateString: string[]) => {
+    const datePickerOnChangeHandler = (date: DatePickerType, dateString: string[]) => {
         if (date === null) {
             setNewStartDate(stateOutsourcing.period.startDate);
             setNewEndDate(stateOutsourcing.period.endDate);

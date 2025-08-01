@@ -1,18 +1,32 @@
-/* eslint-disable */
+import { FC } from 'react';
 
-import { Select, Form, DatePicker, Flex } from 'antd';
-import { OutsourcingApplicationRowAddFormComponentProps } from 'types';
+import { DatePicker, Flex, Form, FormInstance, Select } from 'antd';
 import locale from 'antd/es/date-picker/locale/ru_RU';
+import { IOutsourcingEmployeesTableRow, ISelectedEmployees } from 'api/outsourcing/types';
+import { DatePickerOnChangeHandlerType } from 'types';
+
 import './styles.css';
-import { IOutsourcingEmployeesTableRow } from 'api/outsourcing/types';
 
 const { Option } = Select;
 
-export const OutsourcingApplicationRowAddFormComponent: React.FC<
-    OutsourcingApplicationRowAddFormComponentProps
-> = (props) => {
+interface IOutsourcingApplicationRowAddFormComponentProps {
+    form: FormInstance;
+    listEmployees: IOutsourcingEmployeesTableRow[];
+    datePickerOnChangeHandler: DatePickerOnChangeHandlerType;
+    changeTableEmployee: (employees: ISelectedEmployees[]) => void;
+}
+
+interface IEmployeesSelectOption {
+    children: string;
+    label: string;
+    value: string;
+}
+
+export const OutsourcingApplicationRowAddFormComponent: FC<
+    IOutsourcingApplicationRowAddFormComponentProps
+> = ({ form, listEmployees, datePickerOnChangeHandler, changeTableEmployee }) => {
     return (
-        <Form form={props.form} layout="horizontal" size="small" className="addRow__form">
+        <Form form={form} layout="horizontal" size="small" className="addRow__form">
             <Flex gap={10} style={{ width: '100%' }} wrap="wrap" justify="center" align="center">
                 <Form.Item
                     name="period"
@@ -29,7 +43,7 @@ export const OutsourcingApplicationRowAddFormComponent: React.FC<
                         locale={locale}
                         // @ts-ignore
                         getPopupContainer={(trigger) => trigger.parentElement}
-                        onChange={props.datePickerOnChangeHandler}
+                        onChange={datePickerOnChangeHandler}
                     />
                 </Form.Item>
                 <Form.Item
@@ -40,47 +54,48 @@ export const OutsourcingApplicationRowAddFormComponent: React.FC<
                         </p>
                     }
                     className="OutsourcingApplicationRowAddFormComponent__formItem"
-                    // rules={[{ required: true, message: '' }]}
                 >
                     <Select
                         mode="multiple"
-                        maxTagCount={'responsive'}
+                        maxTagCount="responsive"
                         placeholder="Укажите сотрудников"
                         optionFilterProp="children"
                         getPopupContainer={(triggerNode) => triggerNode.parentNode}
-                        allowClear={true}
+                        allowClear
                         filterOption={(input, option) =>
-                            (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
+                            String(option?.label ?? '')
+                                .toLowerCase()
+                                .includes(input.toLowerCase())
                         }
-                        onChange={(value: string[], options: any) => {
-                            let selectedEmployees: {
-                                employee: string;
-                                employeeGuid: string;
-                            }[];
+                        onChange={(value: string[], options) => {
+                            let selectedEmployees: ISelectedEmployees[];
+
                             if (value.includes('all')) {
-                                selectedEmployees = props.listEmployees.map(
+                                selectedEmployees = listEmployees.map(
                                     (emp: IOutsourcingEmployeesTableRow) => ({
                                         employeeGuid: emp.employeeGuid,
                                         employee: emp.employee,
                                     }),
                                 );
-                                props.form.setFieldsValue({
+                                form.setFieldsValue({
                                     employees: selectedEmployees.map((e) => e.employeeGuid),
                                 });
                             } else {
-                                selectedEmployees = options.map((option: any) => ({
-                                    employeeGuid: option.value,
-                                    employee: option.label,
-                                }));
+                                selectedEmployees = (options || [])?.map(
+                                    (option: IEmployeesSelectOption) => ({
+                                        employeeGuid: option.value,
+                                        employee: option.label,
+                                    }),
+                                );
                             }
 
-                            props.changeTableEmployee(selectedEmployees);
+                            changeTableEmployee(selectedEmployees);
                         }}
                     >
                         <Option label="all" value="all">
                             Выбрать всех
                         </Option>
-                        {props.listEmployees.map((e) => (
+                        {listEmployees.map((e) => (
                             <Option value={e.employeeGuid} label={e.employee}>
                                 {e.employee}
                             </Option>

@@ -32,7 +32,7 @@ export const unauthorizedZone = (): IRoute[] => {
     ];
 };
 
-export const authorizedZone = (userType?: string): IRoute[] => {
+export const authorizedZone = (userType?: string, userRoles?: string[]): IRoute[] => {
     const routers: IRoute[] = [
         {
             key: 0,
@@ -60,7 +60,7 @@ export const authorizedZone = (userType?: string): IRoute[] => {
         },
     ];
 
-    if (!userType || userType !== 'outsourcing') {
+    if ((!userType || userType !== 'outsourcing') && !userRoles?.includes('supplier-outsourcing')) {
         routers.push({
             key: 6,
             exact: true,
