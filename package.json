@@ -4,7 +4,7 @@
     "private": true,
     "scripts": {
         "start": "react-scripts start",
-        "build": "react-scripts build --max-old-space-size=2048",
+        "build": "react-scripts build --max-old-space-size=4096",
         "test": "react-scripts test",
         "eject": "react-scripts eject",
         "supportedBrowsers": "echo \"export default $(browserslist-useragent-regexp --allowHigherVersions);\" > src/supportedBrowsers.js",
