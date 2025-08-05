@@ -310,6 +310,7 @@ export const priceChangeApi = apiSlice.injectEndpoints({
                     url: `/price_change/application/send_to_approve`,
                     method: "POST",
                     body: {
+                        priceChangeAppId: params.priceChangeAppId,
                         userUuid: params.userUuid,
                         data: params.data,
                     },
