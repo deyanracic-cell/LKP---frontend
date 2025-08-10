@@ -11,10 +11,9 @@ import {
     ICheckEmailResponse,
     ICheckPhoneRequest,
     ICheckPhoneResponse,
-    ICommonResponse,
     IRegisterPartnerResponse,
 } from "api/types"
-import { getServiceData, getTreeData } from "./util"
+import { getServiceData } from "./util"
 import { IWaresGroupsComm } from "api/common/types"
 import { getWaresGroupData } from "api/common/util"
 
@@ -33,12 +32,6 @@ export const registrationApi = apiSlice.injectEndpoints({
         }),
         getWaresGroups: builder.query<IWaresGroupsRegistrationResponse, void>({
             query: () => `/registration/wares_groups`,
-            // transformResponse: (response: { data: IWaresGroupsComm[] }) => {
-            //     return {
-            //         options: getTreeData(response.data),
-            //         result: response.data,
-            //     }
-            // },
             transformResponse: (response: { data: IWaresGroupsComm[] }) => {
                 return getWaresGroupData(response.data)
             },

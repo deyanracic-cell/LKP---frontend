@@ -29,9 +29,6 @@ export interface IRegisterPartnerRequest {
 }
 
 export interface IWaresGroupsRegistrationResponse {
-    // result: IWaresGroupsComm[]
     data: IWaresGroupsComm[]
-
-    // options: DataNode[]
     waresType: IValueLabel[]
 }

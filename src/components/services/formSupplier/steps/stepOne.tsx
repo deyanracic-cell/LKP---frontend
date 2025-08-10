@@ -1875,7 +1875,7 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo(
                                         rules={[
                                             {
                                                 required:
-                                                    props.requiredPriority,
+                                                    props.mustFillInRequiredPriority,
                                                 message:
                                                     "Необходимо выбрать одну группу товаров как приоритетную",
                                             },

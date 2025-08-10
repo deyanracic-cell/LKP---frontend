@@ -20,12 +20,14 @@ import {
     IFreeDeliveryResponse,
     IOrganizationTypesResponse,
     IProviderEdoResponse,
-    ISaveFormPostRequest,
+    IFormDataSupplier,
     IStandardFormsSystemsResponse,
     ISupplierDataByNameResponse,
     ITaxSystemsResponse,
     ITempModesResponse,
     IValueLabelTypicalResponse,
+    IFormSupplierEditRequest,
+    IFormSupplierEditResponse,
 } from "./types"
 import { ICommonResponse, IValueResponse } from "api/types"
 
@@ -142,7 +144,7 @@ export const formSupplierApi = apiSlice.injectEndpoints({
         }),
         saveFormSteps: builder.mutation<
             IFormSupplierResponse,
-            ISaveFormPostRequest
+            IFormDataSupplier
         >({
             query: (body) => {
                 return {
@@ -152,17 +154,15 @@ export const formSupplierApi = apiSlice.injectEndpoints({
                 }
             },
         }),
-        saveForm: builder.mutation<IFormSupplierResponse, ISaveFormPostRequest>(
-            {
-                query: (body) => {
-                    return {
-                        url: `/form_supplier/`,
-                        method: "POST",
-                        body: body,
-                    }
-                },
-            }
-        ),
+        saveForm: builder.mutation<IFormSupplierResponse, IFormDataSupplier>({
+            query: (body) => {
+                return {
+                    url: `/form_supplier/`,
+                    method: "POST",
+                    body: body,
+                }
+            },
+        }),
         getCitiesTransportScheme: builder.query<
             ICitiesTransportSchemeResponse,
             void
@@ -175,6 +175,16 @@ export const formSupplierApi = apiSlice.injectEndpoints({
             query: (bik) => {
                 return `/registration/info/bank?bic=${bik}`
             },
+        }),
+        changeQuestionnaireCanEdit: builder.mutation<
+            IFormSupplierEditResponse,
+            IFormSupplierEditRequest
+        >({
+            query: (body) => ({
+                url: "form_supplier/edit",
+                method: "POST",
+                body,
+            }),
         }),
     }),
 })

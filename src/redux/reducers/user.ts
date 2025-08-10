@@ -1,7 +1,7 @@
 /* eslint-disable */
 
 import { IUser } from "types"
-import { UserActionsType, USER_ACTIONS } from "redux/actions"
+import { USER_ACTIONS, UserActionsType } from "redux/actions"
 
 const initialState: IUser = {
     login: null as string | null,
@@ -110,6 +110,11 @@ export const userReducer = (
             return {
                 ...state,
                 isAvailable1C: action.payload,
+            }
+        case USER_ACTIONS.CHANGE_QUESTIONNAIRE_CAN_EDIT:
+            return {
+                ...state,
+                questionnaireCanEdit: action.payload,
             }
         default:
             return state

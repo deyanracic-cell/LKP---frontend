@@ -13,7 +13,7 @@ import {
     StepsForm,
 } from "@ant-design/pro-components"
 import React, { memo } from "react"
-import { ISaveFormPostSecondStep } from "api/formSupplier/types"
+import { ISecondStepFormData } from "api/formSupplier/types"
 import { REQUIRED_FIELDS_USER, YesNoValuesTypical } from "const/constants"
 import {
     validateDays,
@@ -50,7 +50,7 @@ export const FormSupplierStepTwo: React.FC<IFormSupplierStepTwoProps> = memo(
                 }}
                 onValuesChange={(
                     _,
-                    allValues: Partial<ISaveFormPostSecondStep>
+                    allValues: Partial<ISecondStepFormData>
                 ) => {
                     props.handleChangeCitiesTransportSchemes(allValues)
                 }}
