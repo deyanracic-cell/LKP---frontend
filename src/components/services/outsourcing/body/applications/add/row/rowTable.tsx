@@ -1,34 +1,27 @@
-/* eslint-disable */
-
+import { FC } from "react"
 import { Table } from "antd"
+import { ColumnsType } from "antd/es/table"
+import type { TableProps as RcTableProps } from "rc-table/lib/Table"
 
-interface OutsourcingApplicationRowAddTableProps {
-    columns: any[]
-    newTableRows: any[]
+interface IOutsourcingApplicationRowAddTableProps {
+    columns: ColumnsType
+    tableRows: RcTableProps["data"]
 }
 
-export const OutsourcingApplicationRowAddTableComponent: React.FC<
-    OutsourcingApplicationRowAddTableProps
-> = (props) => {
+export const OutsourcingApplicationRowAddTableComponent: FC<
+    IOutsourcingApplicationRowAddTableProps
+> = ({ columns, tableRows }) => {
     return (
         <Table
-            // rowKey={(record) => `${record.id}-${record.date}`}
+            id="addRow-table"
             rowKey={1}
             className="outsourcing-table OutsourcingApplicationRowAddTableComponent"
-            id="addRow-table"
-            // loading={props.loading}
-            columns={props.columns}
-            dataSource={props.newTableRows}
+            columns={columns}
+            dataSource={tableRows}
             bordered
             pagination={false}
             size="small"
             scroll={{ x: "max-content" }}
-            // rowClassName={(record, index) =>
-            //     'outsourcing-tr ' +
-            //     (index % 2 === 0
-            //         ? 'table-row-light'
-            //         : 'table-row-dark')
-            // }
             sticky
         />
     )

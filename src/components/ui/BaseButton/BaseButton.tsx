@@ -1,7 +1,8 @@
 /* eslint-disable */
 
-import "./styles.css"
+import { FC } from "react"
 import { NavLink } from "react-router-dom"
+import "./styles.css"
 
 interface BaseButtonProps {
     className?: string
@@ -13,7 +14,7 @@ interface BaseButtonProps {
     disabled?: boolean
 }
 
-export const BaseButton: React.FC<BaseButtonProps> = ({
+export const BaseButton: FC<BaseButtonProps> = ({
     className,
     to,
     text,
