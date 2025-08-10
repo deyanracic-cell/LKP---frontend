@@ -208,8 +208,8 @@ export const OutsourcingEmployeeEditContainer = () => {
             openNotification('success', 'Готово', 'Информация о сотруднике обновлена');
             refreshCurrentEmployee(); // после обновления данных - получаем новые данные по обновленному пользователю
             close();
-        } catch (error) {
-            console.error(error);
+        } catch {
+            /* empty */
         }
     }, [
         refreshCurrentEmployee,

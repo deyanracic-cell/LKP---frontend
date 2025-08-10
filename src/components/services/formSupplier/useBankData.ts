@@ -36,7 +36,7 @@ export const useBankData = (
             try {
                 await infoBankDataFetch(bik).unwrap();
             } catch {
-                console.error('error fetching bank data');
+                /* empty */
             }
         },
         [infoBankDataFetch, formMapRef, updateFormFieldsFromBankData],

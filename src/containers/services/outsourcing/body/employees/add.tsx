@@ -78,8 +78,8 @@ export const OutsourcingEmployeeAddContainer = () => {
                     'Сотрудник добавлен и отправлен на проверку в СБ',
                 );
                 close();
-            } catch (error) {
-                console.error(error);
+            } catch {
+                /* empty */
             }
         });
     }, [

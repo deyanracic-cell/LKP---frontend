@@ -1,7 +1,6 @@
 node_modules
 prettier.config
 .eslintcache
-yarn.lock
 package-lock.json
 build
 src/.DS_Store

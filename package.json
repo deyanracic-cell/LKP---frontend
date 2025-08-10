@@ -9,9 +9,11 @@
         "eject": "react-scripts eject",
         "supportedBrowsers": "echo \"export default $(browserslist-useragent-regexp --allowHigherVersions);\" > src/supportedBrowsers.js",
         "supportedBrowsersWindows": "(echo export default && browserslist-useragent-regexp --allowHigherVersions) > src/supportedBrowsers.js",
-        "lint": "eslint --debug \"src/**/*.{js,jsx,ts,tsx}\"",
-        "lint:write": "eslint \"src/**/*.{js,jsx,ts,tsx}\" --fix",
+        "lint": "eslint --cache \"src/**/*.{js,jsx,ts,tsx}\"",
+        "lint:strict": "eslint --cache --max-warnings=0 \"src/**/*.{js,jsx,ts,tsx}\"",
+        "lint:write": "eslint --cache --fix \"src/**/*.{js,jsx,ts,tsx}\"",
         "prettier": "prettier --write \"src/**/*.{js,jsx,ts,tsx,json,css,scss,md}\"",
+        "format": "yarn lint:write && yarn prettier",
         "prepare": "husky install"
     },
     "husky": {
@@ -21,10 +23,13 @@
     },
     "lint-staged": {
         "*.{js,jsx,ts,tsx}": [
-            "eslint --fix",
+            "eslint --cache --fix",
             "prettier --write"
         ],
         "*.{html,css,json,scss,md}": [
+            "prettier --write"
+        ],
+        "package.json": [
             "prettier --write"
         ]
     },

@@ -5,16 +5,16 @@
         "@typescript-eslint",
         "react",
         "react-hooks",
-        "import",
         "jsx-a11y",
         "prettier",
         "simple-import-sort"
     ],
     "extends": [
         "airbnb",
-        //        "airbnb/hooks",
         "eslint:recommended",
         "plugin:@typescript-eslint/recommended",
+        //        "plugin:react-hooks/recommended",
+        "plugin:jsx-a11y/recommended",
         "plugin:prettier/recommended"
     ],
     "env": {
@@ -23,9 +23,7 @@
         "node": true
     },
     "parserOptions": {
-        "ecmaFeatures": {
-            "jsx": true
-        },
+        "ecmaFeatures": { "jsx": true },
         "ecmaVersion": "latest",
         "sourceType": "module",
         "project": "./tsconfig.json"
@@ -41,7 +39,6 @@
         }
     },
     "rules": {
-        "prettier/prettier": "error",
         "react/react-in-jsx-scope": "off",
         "react/jsx-filename-extension": ["error", { "extensions": [".tsx", ".ts", ".jsx", ".js"] }],
         "import/extensions": [
@@ -62,7 +59,7 @@
         "no-else-return": ["error", { "allowElseIf": true }],
         "arrow-body-style": "off",
         "react/jsx-props-no-spreading": "off",
-        "eslint no-nested-ternary": "off",
+        "no-nested-ternary": "off",
         "react/function-component-definition": [
             "error",
             {
@@ -73,6 +70,7 @@
         "react/destructuring-assignment": "off", // позволяет не использовать деструктуризацию props или state
         "react/jsx-no-useless-fragment": "error",
         "no-param-reassign": ["error", { "props": false }], // "props": true сделать
+        "import/order": "off",
         "simple-import-sort/imports": [
             "error",
             {
