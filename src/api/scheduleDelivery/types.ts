@@ -81,6 +81,7 @@ export interface IScheduleTableConditionsContentApi {
     dateTo: string
     isTemporarySchedule: boolean
     deliveryDays: IScheduleDeliveryDays[]
+    orderDays: IScheduleDeliveryDays[]
 }
 
 export interface IScheduleTableConditionsContent {
@@ -104,6 +105,7 @@ export interface IScheduleTableConditionsContent {
     arrObjFormats: IValue[]
     storeList: IAvailableStores[]
     deliveryDays: IScheduleDeliveryDays[]
+    orderDays: IScheduleDeliveryDays[]
     dateFromTo: string
     dateFrom: string
     dateTo: string
@@ -145,6 +147,7 @@ export interface IScheduleApplicationDataAddApi {
     dateFrom: string
     dateTo: string
     deliveryDays: IScheduleDeliveryDays[]
+    orderDays: IScheduleDeliveryDays[]
     deliveryDaysLine: string
     nearestDelivery: string | null
 }

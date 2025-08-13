@@ -13,9 +13,9 @@ export const openNotification = (
         message,
         description: (
             <div>
-                {description.split("\n").map((line, index) => (
-                    <div key={index}>{line}</div>
-                ))}
+                {description
+                    ?.split("\n")
+                    ?.map((line, index) => <div key={index}>{line}</div>)}
             </div>
         ),
     })

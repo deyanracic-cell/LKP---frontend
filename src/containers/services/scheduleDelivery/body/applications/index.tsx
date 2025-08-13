@@ -208,11 +208,13 @@ export const ScheduleApplicationContainer: React.FC<
                 arrFormats.push(d.format.id)
             }
         })
-        let orderDays = {}
+        let deliveryDays: Record<string, number> = {}
+        let orderDays: Record<string, number> = {}
         row.deliveryDays.map(
-            (
-                p: IScheduleDeliveryDays //@ts-ignore
-            ) => (orderDays[p.day] = p.orderDays)
+            (p: IScheduleDeliveryDays) => (deliveryDays[p.day] = p.orderDays)
+        )
+        row.orderDays.map(
+            (p: IScheduleDeliveryDays) => (orderDays[p.day] = p.orderDays)
         )
         return {
             formats: arrFormats,
@@ -233,6 +235,7 @@ export const ScheduleApplicationContainer: React.FC<
             ),
             comment: comment,
             deliveryDays: row.deliveryDays,
+            orderDays: row.orderDays,
             dateFrom: row.dateFrom,
             dateTo: row.dateTo,
             temporarySchedule: row.isTemporarySchedule,

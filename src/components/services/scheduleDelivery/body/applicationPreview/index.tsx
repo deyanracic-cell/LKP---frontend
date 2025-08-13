@@ -39,7 +39,6 @@ export const TableScheduleConditionsPreview: React.FC<
         <Modal
             className="modal preview-application TableScheduleConditionsPreview"
             width="calc(90dvw)"
-            // bodyStyle={{ overflowY: "auto" }}
             styles={{ body: { overflowY: "auto" } }}
             centered
             keyboard

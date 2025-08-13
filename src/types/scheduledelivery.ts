@@ -17,6 +17,8 @@ import {
     TablePaginationConfig,
 } from "antd/lib/table/interface"
 import dayjs, { Dayjs } from "dayjs"
+import { IDeliveryTimeList } from "../containers/services/scheduleDelivery/body/upsertApplication"
+import { Dispatch, SetStateAction } from "react"
 
 export interface IPeriodSchedule {
     startDate: DateType
@@ -40,6 +42,7 @@ export interface IScheduleInitialModalContent {
     dayDelivery: string[]
     itemsOrderDays: {}
     deliveryDays: IScheduleDeliveryDays[]
+    orderDays: IScheduleDeliveryDays[]
     dateFrom: string
     dateTo: string
     temporarySchedule: boolean
@@ -267,6 +270,12 @@ export interface IModalChangeApplicationContainerProps {
     previewClick: (requestData: IApplicationAddRequest) => void
 }
 
+export interface IInfoAboutDelivery {
+    delivery: string
+    order: string
+    time: number
+}
+
 export interface IModalChangeApplicationFormProps {
     visible: boolean
     upsertLoad: boolean
@@ -283,12 +292,12 @@ export interface IModalChangeApplicationFormProps {
     setFormChange: (visible: boolean) => void
     title: string
     inputList: {
-        data: { name: string; number: number; orderDays: number }[] | []
+        data: IDeliveryTimeList[]
         needValidate: boolean
     }
-    handleAddFullClick: () => void
-    handleAddClick: (name: string, number: number) => void
-    handleRemoveClick: (name: string) => void
+    handleAddFullClick: (lockedBy: string, weeksDay: string[]) => void
+    handleAddClick: (name: string, number: number, lockedBy: string) => void
+    handleRemoveClick: (name: string, lockedBy: string) => void
     handleInputChange: (e: any, index: number) => void
     modalEdit: boolean
     changeWaresGroupsForm: (value: string[]) => void
@@ -298,6 +307,7 @@ export interface IModalChangeApplicationFormProps {
     user: IUser
     deliveryDaysLine: string
     nearestDelivery: string | null
+    setInfoAboutDelivery: Dispatch<SetStateAction<IInfoAboutDelivery[]>>
 }
 
 export enum NotCompareWithInitial {
