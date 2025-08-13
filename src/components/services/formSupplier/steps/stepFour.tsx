@@ -12,6 +12,28 @@ import React, { memo } from "react"
 import { Button } from "antd/lib"
 import "../styles.css"
 import { IFormSupplierStepFourProps } from "types"
+import { openNotification } from "modules/common"
+
+const handleBeforeUploadFile = (file: File) => {
+    if (!file) {
+        return false
+    }
+
+    const extension = file.name?.split(".")?.pop()?.toLowerCase()
+    const forbiddenExt = ["pptx", "exe"]
+
+    if (extension && forbiddenExt.includes(extension)) {
+        openNotification(
+            "error",
+            "Ошибка",
+            "Загрузка файлов с расширением PPTX, EXE не допускается. Измените формат прикладываемых файлов"
+        )
+
+        return false
+    }
+
+    return true
+}
 
 export const FormSupplierStepFour: React.FC<IFormSupplierStepFourProps> = memo(
     (props) => {
@@ -78,6 +100,8 @@ export const FormSupplierStepFour: React.FC<IFormSupplierStepFourProps> = memo(
                                 max={1}
                                 fileList={props.returnFileList(f.code)}
                                 fieldProps={{
+                                    beforeUpload: (file) =>
+                                        handleBeforeUploadFile(file),
                                     customRequest: (
                                         options: UploadRequestOption<any>
                                     ) => {
