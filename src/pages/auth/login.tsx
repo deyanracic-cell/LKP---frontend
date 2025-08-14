@@ -1,11 +1,8 @@
-import { Layout, Result } from "antd"
 import { shallowEqual, useSelector } from "react-redux"
 import { selectUserState } from "selectors/layout"
 import LoginContainer from "containers/auth/login"
 import PhoneContainer from "containers/auth/phone"
-import "./styles.css"
-
-const { Content } = Layout
+import ServiceAvailability from "../../components/serviceAvailability/serviceAvailability"
 
 const LoginPage = () => {
     const userState = useSelector(selectUserState, shallowEqual)
@@ -19,15 +16,7 @@ const LoginPage = () => {
             )}
         </>
     ) : (
-        <Layout>
-            <Content className="Login__error_wrapper">
-                <Result
-                    status="500"
-                    title="Извините, сервис 1С недоступен"
-                    subTitle="Попробуйте позднее. Либо обратитесь в тех. поддержку"
-                />
-            </Content>
-        </Layout>
+        <ServiceAvailability title="Извините, сервис 1С недоступен" />
     )
 }
 

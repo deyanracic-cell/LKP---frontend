@@ -9,6 +9,12 @@ export const authApi = apiSlice.injectEndpoints({
                     return `/auth/sms_result/${params.login}/${params.phone}`
                 },
             }),
+            // TODO доработать запрос, когда будет готов метод на бэке
+            checkBitrixPortal: builder.query<true, void>({
+                query: () => {
+                    return "/check/portal"
+                },
+            }),
         }
     },
 })
