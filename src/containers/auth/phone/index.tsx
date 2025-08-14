@@ -10,6 +10,7 @@ import { useNavigate } from "react-router-dom"
 import { authApi } from "api/auth/api"
 import { useAppDispatch } from "redux/store"
 import { openNotification } from "modules/common"
+import { ICustomApiError } from "types"
 
 export default function PhoneContainer() {
     const userState = useSelector(selectUserState, shallowEqual)
@@ -22,15 +23,38 @@ export default function PhoneContainer() {
     const [code, setCode] = useState("")
     const [timeCount, setTimeCount] = useState("")
 
-    const { data, isFetching: loading } =
-        authApi.endpoints.getSmsResult.useQuery(
-            {
-                login: userState.unauth.login,
-                phone: userState.unauth.phone,
-                smsWasSend: userState.unauth.smsWasSend,
-            },
-            { skip: !(userState.unauth.login && userState.unauth.phone) }
-        )
+    const {
+        data,
+        isFetching: loading,
+        error,
+    } = authApi.endpoints.getSmsResult.useQuery(
+        {
+            login: userState.unauth.login,
+            phone: userState.unauth.phone,
+            smsWasSend: userState.unauth.smsWasSend,
+        },
+        { skip: !(userState.unauth.login && userState.unauth.phone) }
+    )
+
+    useEffect(() => {
+        if (error) {
+            const err = error as ICustomApiError
+            const currentError = err?.data
+            const data = currentError?.data
+
+            const hasErrorStatus =
+                data &&
+                typeof data === "object" &&
+                ["services_status", "cities_status", "overall_status"].some(
+                    (key) => data[key] === "error"
+                )
+
+            if (hasErrorStatus) {
+                console.warn("Ошибка в одном из статусов:", data)
+                dispatch(userActions.setAvailable1C(false))
+            }
+        }
+    }, [error])
 
     useEffect(() => {
         if (data?.data && !data.data.sended) {

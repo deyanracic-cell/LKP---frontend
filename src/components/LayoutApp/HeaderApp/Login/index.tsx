@@ -13,18 +13,31 @@ import {
     ImportOutlined,
     CaretDownOutlined,
 } from "@ant-design/icons"
-import "./styles.css"
 import { selectSupplierWithIdState } from "selectors"
 import { NotificationContainer } from "containers/notification"
-import { Flex, Row } from "antd/lib"
+import { userActions } from "redux/actions"
+import { useAppDispatch } from "redux/store"
+import { useSelector } from "react-redux"
+import { IRootState } from "redux/reducers/state"
+import "./styles.css"
 
 export const HeaderLogin: React.FC<ILoginProps> = (props) => {
+    const dispatch = useAppDispatch()
+    const isAvailable1C = useSelector(
+        (state: IRootState) => state.user.isAvailable1C
+    )
     const isNotOutsourcing =
         props.user?.type !== "outsourcing" &&
         !props.user?.roles.includes("supplier-outsourcing")
 
     const onClick: MenuProps["onClick"] = ({ key }: { key: string }) => {
         props.editSupplier(selectSupplierWithIdState(props.user, key))
+    }
+
+    const closeAvailable1CMessage = () => {
+        if (!isAvailable1C) {
+            dispatch(userActions.setAvailable1C(true))
+        }
     }
 
     const items: MenuProps["items"] = props.user.suppliers.map(
@@ -36,27 +49,12 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
         }
     )
 
-    // (
-    //     <Menu
-    //         onClick={supplierOnClick}
-    //         items={props.user.suppliers.map(({ id, value }) => ({
-    //             label: value,
-    //             key: id,
-    //         }))}
-    //     />
-    // )
-
     return (
         <div className="HeaderLogin">
             <div className="HeaderLogin__loginContainer">
                 <div className="HeaderLogin__row">
                     <div className="HeaderLogin__user">
-                        <image
-                            className="HeaderLogin__avatar"
-                            // onClick={() =>
-                            //     navigate("/questionnaire", { replace: true })
-                            // }
-                        >
+                        <image className="HeaderLogin__avatar">
                             <UserOutlined rev={undefined} />
                         </image>
                         <div
@@ -121,6 +119,7 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                                         className="HeaderLogin__link-logout"
                                         to="/login"
                                         title="Авторизация в ЛКП"
+                                        onClick={closeAvailable1CMessage}
                                     >
                                         {React.createElement(ImportOutlined)}
                                     </NavLink>
