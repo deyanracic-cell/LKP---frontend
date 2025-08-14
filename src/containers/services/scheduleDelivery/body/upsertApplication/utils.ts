@@ -6,14 +6,14 @@ import { IWeekDay } from "types"
 export const calculateDeliveryDays = (
     dateFrom: Dayjs | null,
     dayOrder: string[],
-    itemsOrderDays: { [key: string]: number },
     weeksDays: IWeekDay[]
 ) => {
-    if (!dateFrom || !dayOrder || !itemsOrderDays) {
+    if (!dateFrom || !dayOrder) {
         return []
     }
-    const orderDays: string[] = []
-    if (Object.keys(itemsOrderDays).length === dayOrder.length) {
+
+    const result: string[] = []
+    if (dayOrder.length > 0) {
         dayOrder.forEach((day) => {
             const weekDayNumber = weeksDays.find((d) => {
                 return day === d.name
@@ -30,11 +30,11 @@ export const calculateDeliveryDays = (
             if (dayjs(deliveryDate).isBefore(dayjs(dateFrom))) {
                 deliveryDate = deliveryDate.add(7, "day")
             }
-            orderDays.push(dayjs(deliveryDate).format("YYYY-MM-DD"))
+            result.push(dayjs(deliveryDate).format("YYYY-MM-DD"))
         })
     }
 
-    return orderDays
+    return result
         .sort((a, b) => {
             return new Date(a).getTime() - new Date(b).getTime()
         })

@@ -344,21 +344,37 @@ export const TableScheduleConditions: React.FC<
                     </p>
                 ),
             },
-            // {
-            //     title: (
-            //         <p className="scheduleDelivery__headerTitle">
-            //             Ближайшая дата заказа
-            //         </p>
-            //     ),
-            //     dataIndex: "numberOfOrder",
-            //     className: "min-width",
-            //     align: "left",
-            //     width: 128,
-            // },
             {
                 title: (
                     <p className="scheduleDelivery__headerTitle">
-                        Дни поставки - дней до заказа
+                        Дни заказа - дней до поставки
+                    </p>
+                ),
+                dataIndex: "productOrderDays",
+                className: "min-width",
+                align: "left",
+                width: 128,
+                render: (productOrderDays: IScheduleDeliveryDays[]) => {
+                    return (
+                        <Space direction="vertical" size={1}>
+                            {productOrderDays?.map(
+                                (i: IScheduleDeliveryDays) => (
+                                    <p
+                                        className="scheduleDelivery__cellText"
+                                        key={i.day + i.orderDays}
+                                    >
+                                        {i.day} - {i.orderDays}
+                                    </p>
+                                )
+                            )}
+                        </Space>
+                    )
+                },
+            },
+            {
+                title: (
+                    <p className="scheduleDelivery__headerTitle">
+                        Дни поставки - дней до поставки
                     </p>
                 ),
                 dataIndex: "deliveryDays",
@@ -380,17 +396,6 @@ export const TableScheduleConditions: React.FC<
                     )
                 },
             },
-            // {
-            //     title: (
-            //         <p className="scheduleDelivery__headerTitle">
-            //             Даты поставки
-            //         </p>
-            //     ),
-            //     dataIndex: "deliveryDay",
-            //     className: "min-width",
-            //     align: "left",
-            //     width: 128,
-            // },
             {
                 title: (
                     <p className="scheduleDelivery__headerTitle">

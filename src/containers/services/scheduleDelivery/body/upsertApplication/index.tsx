@@ -1,6 +1,6 @@
 /* eslint-disable */
 
-import { ChangeEvent, useCallback, useEffect, useState } from "react"
+import { ChangeEvent, FC, useCallback, useEffect, useState } from "react"
 import { Form } from "antd"
 import {
     IAvailableStores,
@@ -47,7 +47,7 @@ export interface IItemsOrderDays {
     [key: string]: string
 }
 
-export const ModalChangeApplicationContainer: React.FC<
+export const ModalChangeApplicationContainer: FC<
     IModalChangeApplicationContainerProps
 > = (props) => {
     const dispatch = useAppDispatch()
@@ -55,7 +55,6 @@ export const ModalChangeApplicationContainer: React.FC<
     // подписываемся на поля формы
     const dateFrom = Form.useWatch("dateFrom", form)
     const dayOrder = Form.useWatch("dayOrder", form)
-    const itemsOrderDays = Form.useWatch("itemsOrderDays", form)
 
     const [deliveryDaysLine, setDeliveryDaysLine] = useState<string>("")
     const [nearestDelivery, setNearestDelivery] = useState<string | null>(null)
@@ -96,16 +95,11 @@ export const ModalChangeApplicationContainer: React.FC<
         scheduleDeliveryApi.endpoints.addApplication.useMutation()
 
     useEffect(() => {
-        const dateValues = calculateDeliveryDays(
-            dateFrom,
-            dayOrder,
-            itemsOrderDays,
-            weeksday
-        )
+        const dateValues = calculateDeliveryDays(dateFrom, dayOrder, weeksday)
 
         setDeliveryDaysLine(dateValues.join(", "))
         setNearestDelivery(dateValues[0]) // пишем ближайшую дату
-    }, [dateFrom, itemsOrderDays, form, dayOrder])
+    }, [dateFrom, dayOrder, form])
 
     useEffect(() => {
         setFormatsParamsValue(
