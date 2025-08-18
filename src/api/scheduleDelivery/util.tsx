@@ -431,7 +431,9 @@ export const getConditionsTable = (
             arrObjFormats: arrObjFormats,
             storeList: element.storeList,
             deliveryDays: element.deliveryDays ? element.deliveryDays : [],
-            orderDays: element.orderDays ? element.orderDays : [],
+            productOrderDays: element.productOrderDays
+                ? element.productOrderDays
+                : [],
             dateFromTo:
                 element.dateFrom && element.dateTo
                     ? "с " + element.dateFrom + " по " + element.dateTo

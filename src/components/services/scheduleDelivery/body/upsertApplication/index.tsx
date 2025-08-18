@@ -1134,8 +1134,8 @@ export const ModalChangeApplicationForm: FC<
                             <Form.Item
                                 name="dateFrom"
                                 label={
-                                    <p className="ModalChangeApplicationForm__subtitle">
-                                        Применить график с
+                                    <p className="ModalChangeApplicationForm__subtitle ModalChangeApplicationForm__whiteSpace">
+                                        Применить график с даты поставки
                                     </p>
                                 }
                                 help={

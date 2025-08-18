@@ -42,7 +42,7 @@ export interface IScheduleInitialModalContent {
     dayDelivery: string[]
     itemsOrderDays: {}
     deliveryDays: IScheduleDeliveryDays[]
-    orderDays: IScheduleDeliveryDays[]
+    productOrderDays: IScheduleDeliveryDays[]
     dateFrom: string
     dateTo: string
     temporarySchedule: boolean

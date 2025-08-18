@@ -122,7 +122,7 @@ export const ModalInfoApplicationComponent: React.FC<
             {
                 title: (
                     <span>
-                        Дни поставки --{">"} <br /> Дней до заказа{" "}
+                        Дни поставки --{">"} <br /> Дней до поставки{" "}
                     </span>
                 ),
                 dataIndex: "deliveryDays",

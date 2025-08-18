@@ -213,7 +213,7 @@ export const ScheduleApplicationContainer: React.FC<
         row.deliveryDays.map(
             (p: IScheduleDeliveryDays) => (deliveryDays[p.day] = p.orderDays)
         )
-        row.orderDays.map(
+        row.productOrderDays.map(
             (p: IScheduleDeliveryDays) => (orderDays[p.day] = p.orderDays)
         )
         return {
@@ -235,7 +235,7 @@ export const ScheduleApplicationContainer: React.FC<
             ),
             comment: comment,
             deliveryDays: row.deliveryDays,
-            orderDays: row.orderDays,
+            productOrderDays: row.productOrderDays,
             dateFrom: row.dateFrom,
             dateTo: row.dateTo,
             temporarySchedule: row.isTemporarySchedule,

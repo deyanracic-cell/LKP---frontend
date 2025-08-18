@@ -100,3 +100,7 @@
 .ModalChangeApplicationForm__item_errParent .ant-form-item-explain-error {
     font-size: 10px;
 }
+
+.ModalChangeApplicationForm__whiteSpace {
+    white-space: initial;
+}

@@ -300,7 +300,7 @@ export const ModalChangeApplicationContainer: FC<
                 dateFrom: "",
                 dateTo: "",
                 deliveryDays: [],
-                orderDays: [],
+                productOrderDays: [],
                 deliveryDaysLine: deliveryDaysLine,
                 nearestDelivery: nearestDelivery,
             }
@@ -334,14 +334,13 @@ export const ModalChangeApplicationContainer: FC<
                     orderDays: item.time,
                 })
             )
-            const orderDays: IScheduleDeliveryDays[] = infoAboutDelivery.map(
-                (item) => ({
+            const productOrderDays: IScheduleDeliveryDays[] =
+                infoAboutDelivery.map((item) => ({
                     day: item.order,
                     orderDays: item.time,
-                })
-            )
+                }))
             newDataObj.deliveryDays = deliveryDays
-            newDataObj.orderDays = orderDays
+            newDataObj.productOrderDays = productOrderDays
 
             if (scheduleState.initialModalValue) {
                 oldDataObj.storeList =
@@ -372,8 +371,9 @@ export const ModalChangeApplicationContainer: FC<
                     .deliveryDays
                     ? scheduleState.initialModalValue.deliveryDays
                     : []
-                oldDataObj.orderDays = scheduleState.initialModalValue.orderDays
-                    ? scheduleState.initialModalValue.orderDays
+                oldDataObj.productOrderDays = scheduleState.initialModalValue
+                    .productOrderDays
+                    ? scheduleState.initialModalValue.productOrderDays
                     : []
                 oldDataObj.dateFrom = scheduleState.initialModalValue.dateFrom
                     ? dayjs(scheduleState.initialModalValue.dateFrom).format(
@@ -552,7 +552,6 @@ export const ModalChangeApplicationContainer: FC<
                 (l: { name: string; number: number; orderDays: number }) =>
                     l.name !== name
             )
-            // TODO убрать или оставить? нужно ли это в поле
             form.setFieldValue(["itemsOrderDays", name], undefined)
             const itemsOrderDays =
                 convertDeliveryTimeToFieldsValue(filteredDays)
