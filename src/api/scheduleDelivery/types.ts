@@ -209,6 +209,7 @@ export interface IApplicationInfoResponse {
     timeOrder: JSX.Element
     sending: JSX.Element
     tempMode: JSX.Element
+    productOrderDays: JSX.Element
     deliveryDays: JSX.Element
 }
 
