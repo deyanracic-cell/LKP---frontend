@@ -1187,8 +1187,6 @@ export const ApplicationContainer: FC<IApplicationContainerProps> = ({
             }
 
             closeModal()
-        } catch (error) {
-            // openNotification("error", "Ошибка", `${error}`)
         } finally {
             dispatch(priceChangeActions.loadingApplicationModal(false))
         }
