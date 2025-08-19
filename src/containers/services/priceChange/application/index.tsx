@@ -710,11 +710,15 @@ export const ApplicationContainer: FC<IApplicationContainerProps> = ({
                                                 record,
                                                 r.id
                                             )
-                                            const approval =
-                                                price?.approval?.find(
-                                                    (a: IApprovalApi) =>
-                                                        a.position === curr
-                                                )
+                                            const currApproval = Array.isArray(
+                                                price?.approval
+                                            )
+                                                ? price?.approval
+                                                : []
+                                            const approval = currApproval?.find(
+                                                (a: IApprovalApi) =>
+                                                    a?.position === curr
+                                            )
                                             return approval?.approval ? (
                                                 <CheckOutlined
                                                     style={{ color: "green" }}
@@ -739,11 +743,15 @@ export const ApplicationContainer: FC<IApplicationContainerProps> = ({
                                                 record,
                                                 r.id
                                             )
-                                            const approval =
-                                                price?.approval?.find(
-                                                    (a: IApprovalApi) =>
-                                                        a.position === curr
-                                                )
+                                            const currApproval = Array.isArray(
+                                                price?.approval
+                                            )
+                                                ? price?.approval
+                                                : []
+                                            const approval = currApproval?.find(
+                                                (a: IApprovalApi) =>
+                                                    a?.position === curr
+                                            )
                                             return approval?.comment
                                         },
                                     },
@@ -1177,6 +1185,8 @@ export const ApplicationContainer: FC<IApplicationContainerProps> = ({
                     ])
                 )
             }
+
+            closeModal()
         } catch (error) {
             // openNotification("error", "Ошибка", `${error}`)
         } finally {
@@ -1245,19 +1255,7 @@ export const ApplicationContainer: FC<IApplicationContainerProps> = ({
                         oldStatus: statusApplication.id,
                     }).unwrap()
 
-                    if (priceChangeState.editApplicationId.length > 1) {
-                        const remainingApplications =
-                            priceChangeState.editApplicationId.filter(
-                                (id) => id !== applicationId
-                            )
-                        dispatch(
-                            priceChangeActions.setEditApplicationID(
-                                remainingApplications
-                            )
-                        )
-                    } else {
-                        handleCloseModal()
-                    }
+                    closeModal()
 
                     if (
                         !priceChangeState.expandedRowKeys.includes(

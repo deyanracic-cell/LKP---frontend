@@ -2,8 +2,6 @@
 
 import { FormInstance } from "antd"
 import {
-    IApplications,
-    IWaresGroupsResponse,
     IRegionPriceWaresApi,
     IWaresPriceHistoryRequest,
 } from "api/priceChange/types"
@@ -53,7 +51,7 @@ export const actionStatus = new Map([
         StatusApplication.agreed,
         {
             value: "Согласована",
-            access: ["download", "reApprove"],
+            access: ["download"],
             orderNum: 4,
         },
     ],

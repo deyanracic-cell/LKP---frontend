@@ -10,14 +10,6 @@ const PriceChangeApplicationPage = () => {
         (state: IRootState) => state.priceChange
     )
     const applicationIds = priceChangeState.editApplicationId
-    // console.log(
-    //     "priceChangeState.editApplicationId",
-    //     priceChangeState.editApplicationId
-    // )
-    // const applicationIds = [
-    //     "18893caa-a095-11eb-80e0-005056bfd25b",
-    //     "6fc99344-95dc-11eb-80df-005056bfd25b",
-    // ]
 
     return (
         <div id="ApplicationPage" className="ApplicationPage">
