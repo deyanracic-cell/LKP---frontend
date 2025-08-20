@@ -3,11 +3,11 @@ import { Button, Modal, Space, Typography } from "antd"
 import dayjs from "dayjs"
 import { useSelector } from "react-redux"
 import { ExclamationCircleOutlined } from "@ant-design/icons"
-import { formSupplierApi } from "../../../../api/formSupplier/api"
-import { IFormSupplierEditRequest } from "../../../../api/formSupplier/types"
-import { IRootState } from "../../../../redux/reducers/state"
-import { useAppDispatch } from "../../../../redux/store"
-import { userActions } from "../../../../redux/actions"
+import { formSupplierApi } from "api/formSupplier/api"
+import { IFormSupplierEditRequest } from "api/formSupplier/types"
+import { IRootState } from "redux/reducers/state"
+import { useAppDispatch } from "redux/store"
+import { userActions } from "redux/actions"
 import "./styles.css"
 
 const { Text } = Typography
@@ -68,11 +68,10 @@ const FormSupplierModal: FC<IFormSupplierModalProps> = ({
             }
             const response =
                 await changeQuestionnaireCanEdit(requestBody).unwrap()
-            cancelModal(false)
 
             dispatch(
                 userActions.changeQuestionnaireCanEdit(
-                    response.data.questionnaire_can_edit
+                    response.data.questionnaireCanEdit
                 )
             )
 
@@ -81,7 +80,17 @@ const FormSupplierModal: FC<IFormSupplierModalProps> = ({
                     title: "Редактирование анкеты доступно",
                     centered: true,
                     icon: <ExclamationCircleOutlined rev={undefined} />,
-                    cancelText: "Ок",
+                    okText: "ОК",
+                    cancelButtonProps: { style: { display: "none" } },
+                    closable: false,
+                    maskClosable: false,
+                    keyboard: false,
+                    onOk() {
+                        cancelModal(false)
+                    },
+                    okButtonProps: {
+                        style: { gridColumn: "1 / -1", justifySelf: "center" },
+                    },
                 })
             }
         } catch {

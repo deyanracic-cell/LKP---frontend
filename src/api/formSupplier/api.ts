@@ -28,6 +28,7 @@ import {
     IValueLabelTypicalResponse,
     IFormSupplierEditRequest,
     IFormSupplierEditResponse,
+    IFormSupplierRequest,
 } from "./types"
 import { ICommonResponse, IValueResponse } from "api/types"
 
@@ -138,13 +139,12 @@ export const formSupplierApi = apiSlice.injectEndpoints({
                 return {
                     url: `/form_supplier/files/${params.formId}/${params.id}`,
                     method: "DELETE",
-                    // body: params.formData,
                 }
             },
         }),
         saveFormSteps: builder.mutation<
             IFormSupplierResponse,
-            IFormDataSupplier
+            IFormSupplierRequest
         >({
             query: (body) => {
                 return {
@@ -154,15 +154,17 @@ export const formSupplierApi = apiSlice.injectEndpoints({
                 }
             },
         }),
-        saveForm: builder.mutation<IFormSupplierResponse, IFormDataSupplier>({
-            query: (body) => {
-                return {
-                    url: `/form_supplier/`,
-                    method: "POST",
-                    body: body,
-                }
-            },
-        }),
+        saveForm: builder.mutation<IFormSupplierResponse, IFormSupplierRequest>(
+            {
+                query: (body) => {
+                    return {
+                        url: `/form_supplier/`,
+                        method: "POST",
+                        body: body,
+                    }
+                },
+            }
+        ),
         getCitiesTransportScheme: builder.query<
             ICitiesTransportSchemeResponse,
             void

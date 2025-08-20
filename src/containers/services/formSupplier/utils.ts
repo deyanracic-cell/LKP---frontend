@@ -100,3 +100,10 @@ export const checkStatusForShowStatusModal = (
 
     return isEditableStatus || isNonEditableStatus
 }
+
+export const checkStatusForDisabledInfoAboutSupplier = (
+    statusCode: string,
+    canEdit: boolean
+) => {
+    return !!(statusCode && statusCode !== "1" && canEdit)
+}

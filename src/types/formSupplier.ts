@@ -68,6 +68,7 @@ export interface IFormSupplierStepOneProps {
     handleAdditionalBikDataFetch: (bik: string) => void
     loadingAdditionalInfoBankData: boolean
     setCompanyType: Dispatch<SetStateAction<string>>
+    disabledInfoAboutSupplier: boolean
 }
 export interface IFormSupplierStepTwoProps {
     disabledForm: boolean

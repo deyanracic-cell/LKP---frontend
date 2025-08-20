@@ -90,7 +90,10 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo(
                     rules={[validationRules.required]}
                 >
                     <AutoComplete
-                        disabled={props.blockingFiled}
+                        disabled={
+                            props.blockingFiled ||
+                            props.disabledInfoAboutSupplier
+                        }
                         placeholder="Организационно-правовая форма, Название"
                         options={props.infoByName?.options}
                         onSelect={(value) => {
@@ -121,7 +124,9 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo(
                     />
                 </ProFormItem>
                 <ProFormText
-                    disabled={props.blockingFiled}
+                    disabled={
+                        props.blockingFiled || props.disabledInfoAboutSupplier
+                    }
                     label={
                         <p className="FormSupplierComponent__subtitle">
                             Сокращенное наименование
@@ -167,7 +172,9 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo(
                     name="previousName"
                 />
                 <ProFormText
-                    disabled={props.blockingFiled}
+                    disabled={
+                        props.blockingFiled || props.disabledInfoAboutSupplier
+                    }
                     label={
                         <p className="FormSupplierComponent__subtitle">ИНН</p>
                     }

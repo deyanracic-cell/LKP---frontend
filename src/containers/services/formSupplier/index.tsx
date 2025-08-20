@@ -22,11 +22,11 @@ import {
     IEmployee,
     IFileList,
     IFourthStepFormData,
-    IFormDataSupplier,
     ISecondStepFormData,
     IThirdStepFormData,
     FormDataSupplier,
     INormalizedFormData,
+    IFormSupplierRequest,
 } from "api/formSupplier/types"
 import dayjs from "dayjs"
 import { Modal, Space } from "antd"
@@ -38,11 +38,12 @@ import { validationStepMessage } from "utils/validationRules"
 import { computeFileHash } from "utils/computeFileHash"
 import { sizeExceedLimit } from "utils/sizeExceedLimit"
 import {
+    checkStatusForDisabledInfoAboutSupplier,
     checkStatusForShowStatusModal,
     normalizeFormValues,
     returnFileObj,
 } from "./utils"
-import FormSupplierModal from "../../../components/services/formSupplier/modal/FormSupplierModal"
+import FormSupplierModal from "components/services/formSupplier/modal/FormSupplierModal"
 
 interface IStatusModalObject {
     statusCode: string
@@ -66,7 +67,7 @@ export const FormSupplierContainer = () => {
     const [statusModalObject, setStatusModalObject] =
         useState<IStatusModalObject>({ statusCode: "", sentAt: "" })
     const [showStatusModal, setShowStatusModal] = useState(false)
-    const [disabledInfoAboutSupplier, useDisabledInfoAboutSupplier] =
+    const [disabledInfoAboutSupplier, setDisabledInfoAboutSupplier] =
         useState<boolean>(false)
 
     // Запрос для получения данных анкеты поставщика
@@ -75,7 +76,7 @@ export const FormSupplierContainer = () => {
             { userLogin: userState.login },
             { skip: !userState.login }
         )
-    console.log("formSupplier", formSupplier)
+
     const [
         diadocCounteragentsFetch,
         {
@@ -172,27 +173,24 @@ export const FormSupplierContainer = () => {
                 formData,
                 waresGroupsList?.data || []
             )
-            console.log("formData?.status", formData?.status)
 
             setStatusModalObject({
-                statusCode: "3",
-                // sentAt: formData?.sentAt || "",
-                sentAt: "2025-05-08T07:25:59.825000",
+                statusCode: formData?.status || "",
+                sentAt: formData?.sentAt || "",
             })
-            setShowStatusModal(true)
-            // setShowStatusModal(
-            //     checkStatusForShowStatusModal(
-            //         formData?.status,
-            //         userState.questionnaireCanEdit
-            //     )
-            // )
-
-            // setStatusQuestionnaire(formData?.status ?? "")
-
-            setStatusName(
-                "В рассмотрении коммерческого предложения отказано. Информация о причине отклонения направлена на Ваш электронный адрес"
+            setShowStatusModal(
+                checkStatusForShowStatusModal(
+                    formData?.status,
+                    userState.questionnaireCanEdit
+                )
             )
-            // setStatusName(statusName ?? "")
+            setDisabledInfoAboutSupplier(
+                checkStatusForDisabledInfoAboutSupplier(
+                    formData?.status,
+                    userState.questionnaireCanEdit
+                )
+            )
+            setStatusName(statusName ?? "")
             setCompanyType(formData?.firstStep?.type || "")
 
             if (corportalData) {
@@ -239,13 +237,7 @@ export const FormSupplierContainer = () => {
                 setFormValues(normalizedForm)
             }
         }
-    }, [
-        formSupplier,
-        // waresGroupsList,
-        // diadocCounteragentsFetch,
-        userState.questionnaireCanEdit,
-        // setStatusName,
-    ])
+    }, [formSupplier, userState.questionnaireCanEdit])
 
     useEffect(() => {
         if (contactsList?.data) {
@@ -344,10 +336,9 @@ export const FormSupplierContainer = () => {
 
             setFileUploadList((prevList) => prevList.filter((f) => f.id !== id))
             openNotification("success", "Готово", "Файл удален")
-            return true
+            return Promise.resolve(true)
         } catch (error) {
-            console.error("Ошибка при удалении файла", error)
-            return false
+            return Promise.reject(false)
         } finally {
             setLoading(false)
         }
@@ -437,7 +428,7 @@ export const FormSupplierContainer = () => {
 
     const getValuesForm = useCallback(
         (status: string, steps: number) => {
-            const data: IFormDataSupplier = Object.assign(
+            const data: IFormSupplierRequest = Object.assign(
                 {},
                 new FormDataSupplier(),
                 {
@@ -461,7 +452,7 @@ export const FormSupplierContainer = () => {
 
     const submitStepRegistration = useCallback(
         async (steps: number, needSuccessMess: boolean = true) => {
-            const data: IFormDataSupplier = getValuesForm("1", steps)
+            const data: IFormSupplierRequest = getValuesForm("1", steps)
             setLoading(true)
             try {
                 const response = await formSaveStepPerformFetch(data).unwrap()
@@ -530,7 +521,7 @@ export const FormSupplierContainer = () => {
                     ...data,
                     firstStep: {
                         ...data.firstStep,
-                        kpp: data?.firstStep?.kpp ? data.firstStep.kpp : null, // если строка пустая - то передаем null
+                        kpp: data?.firstStep?.kpp ?? null,
                     },
                     secondStep: {
                         ...data.secondStep,
@@ -555,7 +546,7 @@ export const FormSupplierContainer = () => {
                     },
                 }
                 const response = await formSavePerformFetch(
-                    normilizeData as IFormDataSupplier
+                    normilizeData as IFormSupplierRequest
                 ).unwrap()
                 if (response.data.formId) {
                     setFormId("")
@@ -617,9 +608,9 @@ export const FormSupplierContainer = () => {
                 updateMustFillInRequiredPriority={
                     updateMustFillInRequiredPriority
                 }
-                // handleStepValidationError={handleStepValidationError}
                 companyType={companyType}
                 setCompanyType={setCompanyType}
+                disabledInfoAboutSupplier={disabledInfoAboutSupplier}
             />
             {contextHolder}
         </div>

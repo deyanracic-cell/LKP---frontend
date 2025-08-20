@@ -77,6 +77,7 @@ export interface IFormSupplierComponentProps {
     ) => void
     companyType: string
     setCompanyType: Dispatch<SetStateAction<string>>
+    disabledInfoAboutSupplier: boolean
 }
 
 export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo(
@@ -803,6 +804,9 @@ export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo(
                                 loadingAdditionalInfoBankData
                             }
                             setCompanyType={props.setCompanyType}
+                            disabledInfoAboutSupplier={
+                                props.disabledInfoAboutSupplier
+                            }
                         />
                         <FormSupplierStepTwo
                             disabledForm={props.disabledForm}

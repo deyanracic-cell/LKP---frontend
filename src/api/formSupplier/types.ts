@@ -190,7 +190,7 @@ export interface IFormDataSupplier {
     status: string
     createdAt: string
     updatedAt: string
-    sentAt: string
+    sentAt: string | null
     firstStep?: IFirstStepFormData
     secondStep?: ISecondStepFormData
     thirdStep?: IThirdStepFormData
@@ -207,14 +207,13 @@ export interface IFormSupplierActiveResponse extends ICommonResponse {
     data: IFormSupplierActiveData
 }
 
-export class FormDataSupplier implements IFormDataSupplier {
+export class FormDataSupplier
+    implements Omit<IFormDataSupplier, "createdAt" | "updatedAt" | "sentAt">
+{
     formId = ""
     userLogin = ""
     currentSupplier = ""
     status = ""
-    createdAt = ""
-    updatedAt = ""
-    sentAt = ""
     firstStep = {
         ogrn: "",
         kpp: "",
@@ -321,6 +320,9 @@ export interface IContactsResponse extends ICommonResponse {
 export interface IFormSupplierResponse extends ICommonResponse {
     data: IFormDataSupplier
 }
+
+export interface IFormSupplierRequest
+    extends Omit<IFormDataSupplier, "createdAt" | "updatedAt" | "sentAt"> {}
 
 export interface ICitiesTransportSchemeData {
     id: string
@@ -474,12 +476,12 @@ interface IFormSupplierEdit {
     inn: string
     login: string
     name: string
-    form_date: string
-    questionnaire_required: boolean
-    questionnaire_can_edit: boolean
+    formDate: string
+    questionnaireRequired: boolean
+    questionnaireCanEdit: boolean
     status: string
-    status_name: string
-    form_data: IFormDataSupplier
+    statusName: string
+    formData: IFormDataSupplier
 }
 
 export interface IFormSupplierEditResponse extends ICommonResponse {
