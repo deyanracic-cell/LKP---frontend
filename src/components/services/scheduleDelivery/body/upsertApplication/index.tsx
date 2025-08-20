@@ -15,12 +15,7 @@ import {
 import { DateFormat, IModalChangeApplicationFormProps, IOptions } from "types"
 import { ReactComponent as ModalCloseIcon } from "icons/cancel.svg"
 import locale from "antd/es/date-picker/locale/ru_RU"
-import {
-    arrWeeksDay,
-    getDisabledWeekendsDays,
-    getWeekDay,
-    getWeekNumber,
-} from "modules/weeksday"
+import { arrWeeksDay, getWeekDay, getWeekNumber } from "modules/weeksday"
 import dayjs, { Dayjs } from "dayjs"
 import { scheduleDeliveryApi } from "api/scheduleDelivery/api"
 import _ from "lodash"
@@ -566,7 +561,6 @@ export const ModalChangeApplicationForm: FC<
                         }
                     >
                         {({ getFieldValue }) => (
-                            // {const t = getDisabledWeekendsDays(getFieldValue("itemsOrderDays"))}
                             <Form.Item
                                 name="weekendsOrder"
                                 label={
@@ -574,17 +568,12 @@ export const ModalChangeApplicationForm: FC<
                                         Выходные дни для заказа
                                     </p>
                                 }
-                                // hasFeedback
                                 rules={[
                                     ({ getFieldValue }) => ({
                                         validator(_, value) {
                                             const arrDisabled =
-                                                getDisabledWeekendsDays(
-                                                    getFieldValue(
-                                                        "itemsOrderDays"
-                                                    ),
-                                                    getFieldValue("dayDelivery")
-                                                )
+                                                getFieldValue("dayOrder") || []
+
                                             if (
                                                 !value ||
                                                 !value.some((v: string) =>
@@ -611,7 +600,7 @@ export const ModalChangeApplicationForm: FC<
                                     onChange={(value: string | string[]) => {
                                         //@ts-ignore
                                         if (value.includes("all")) {
-                                            let fr = weeksday.map(
+                                            const fr = weeksday.map(
                                                 (param) => param.name
                                             )
                                             props.form.setFieldsValue({
@@ -625,10 +614,9 @@ export const ModalChangeApplicationForm: FC<
                                         <Option
                                             key={param.key}
                                             value={param.name}
-                                            disabled={getDisabledWeekendsDays(
-                                                getFieldValue("itemsOrderDays"),
-                                                getFieldValue("dayDelivery")
-                                            ).includes(param.name)}
+                                            disabled={(
+                                                getFieldValue("dayOrder") || []
+                                            )?.includes(param.name)}
                                         >
                                             {param.name}
                                         </Option>
