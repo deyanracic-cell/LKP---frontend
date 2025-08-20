@@ -841,6 +841,7 @@ export const ApplicationContainer: FC<IApplicationContainerProps> = ({
                     statusId = dataApi[0].status.id
                     list = dataApi
                 }
+
                 if (funcAfter) {
                     if (
                         applicationIdLocal?.length === 1 &&
@@ -981,8 +982,11 @@ export const ApplicationContainer: FC<IApplicationContainerProps> = ({
                             Modal.confirm({
                                 title: "Противоречия условиям изменения цены",
                                 content: (
-                                    <Space>{warningText.map((w) => w)}</Space>
+                                    <Space direction="vertical">
+                                        {warningText.map((w) => w)}
+                                    </Space>
                                 ),
+                                width: 500,
                                 centered: true,
                                 icon: (
                                     <ExclamationCircleOutlined

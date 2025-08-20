@@ -1,6 +1,6 @@
 /* eslint-disable */
 
-import { FC, useMemo } from "react"
+import { FC, useEffect, useMemo } from "react"
 import {
     Button,
     Form,
@@ -96,6 +96,12 @@ interface IApplicationComponentProps {
 export const ApplicationComponent: FC<IApplicationComponentProps> = (props) => {
     const { data: directions } =
         priceChangeApi.endpoints.getDirections.useQuery()
+
+    useEffect(() => {
+        if (directions?.length) {
+            props.form.setFieldsValue({ direction: directions[0].value })
+        }
+    }, [directions, props.form])
 
     const columns = [
         {
@@ -307,7 +313,6 @@ export const ApplicationComponent: FC<IApplicationComponentProps> = (props) => {
                                         Заявка в
                                     </p>
                                 }
-                                // labelCol={{ span: 7 }}
                                 rules={[{ required: true, message: "" }]}
                             >
                                 <Radio.Group
@@ -567,6 +572,13 @@ export const ApplicationComponent: FC<IApplicationComponentProps> = (props) => {
                                         (
                                             applicationList: IApplicationsApi[]
                                         ) => {
+                                            if (
+                                                !applicationList ||
+                                                applicationList.length === 0
+                                            ) {
+                                                return
+                                            }
+
                                             Modal.confirm({
                                                 title: (
                                                     <div>
