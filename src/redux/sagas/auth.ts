@@ -130,7 +130,7 @@ function* signInWorker(action: AuthActionsType) {
         const store: IUnAuthUser = yield select(getUnauth)
 
         if (store.notUsePhone) {
-            yield lsSaveToken({ data: data })
+            yield lsSaveToken({ data })
             yield put(authActions.setAuthInfo(_.pick(data, authInfo) as IAuth))
             yield call(authMe as any)
 
@@ -216,7 +216,6 @@ function* sendSmsWorker(action: AuthActionsType) {
     try {
         if (!("login" in action.payload) || action.payload["login"] === "") {
             yield put(userActions.clearUser())
-            // yield put(push('/login'))
             action.payload.navigate("/", { replace: true })
             return
         }
@@ -323,7 +322,6 @@ function* sendLegitimacyWorker(action: AuthActionsType) {
         yield put(userActions.setUser(_.omit(data, authInfo) as IUser))
     } catch (error) {
     } finally {
-        // yield put(push('/'))
         action.payload.navigate("/", { replace: true })
     }
 }
