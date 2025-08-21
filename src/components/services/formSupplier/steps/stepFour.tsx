@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { FileExcelOutlined } from "@ant-design/icons"
+import { Upload } from "antd"
 import type { UploadRequestOption } from "rc-upload/lib/interface"
 import {
     ProCard,
@@ -10,13 +11,13 @@ import {
 } from "@ant-design/pro-components"
 import React, { memo } from "react"
 import { Button } from "antd/lib"
-import "../styles.css"
 import { IFormSupplierStepFourProps } from "types"
 import { openNotification } from "modules/common"
+import "../styles.css"
 
-const handleBeforeUploadFile = (file: File) => {
+const handleBeforeUploadFile = (file: File, onInvalid?: () => void) => {
     if (!file) {
-        return false
+        return Upload.LIST_IGNORE
     }
 
     const extension = file.name?.split(".")?.pop()?.toLowerCase()
@@ -29,7 +30,8 @@ const handleBeforeUploadFile = (file: File) => {
             "Загрузка файлов с расширением PPTX, EXE не допускается. Измените формат прикладываемых файлов"
         )
 
-        return false
+        onInvalid?.()
+        return Upload.LIST_IGNORE
     }
 
     return true
@@ -85,6 +87,8 @@ export const FormSupplierStepFour: React.FC<IFormSupplierStepFourProps> = memo(
                     className="FormSupplierComponent__download"
                 >
                     {props.filesResponse?.map((f) => {
+                        const formFieldName = ["files", f.code] as const
+
                         return (
                             <ProFormUploadButton
                                 className="FormSupplierComponent__downloadButton"
@@ -96,17 +100,23 @@ export const FormSupplierStepFour: React.FC<IFormSupplierStepFourProps> = memo(
                                         {f.title}
                                     </p>
                                 }
-                                name={["files", f.code]}
+                                name={formFieldName}
                                 max={1}
-                                fileList={props.returnFileList(f.code)}
+                                fileList={props.returnFileList(f.code) || []}
                                 fieldProps={{
                                     beforeUpload: (file) =>
-                                        handleBeforeUploadFile(file),
+                                        handleBeforeUploadFile(file, () => {
+                                            props.formMapRef?.current?.[3]?.current?.setFieldValue(
+                                                formFieldName,
+                                                undefined
+                                            )
+                                            props.formMapRef?.current?.[3]?.current?.validateFields(
+                                                [formFieldName]
+                                            )
+                                        }),
                                     customRequest: (
-                                        options: UploadRequestOption<any>
-                                    ) => {
-                                        return props.uploadFile(options, f.code)
-                                    },
+                                        options: UploadRequestOption
+                                    ) => props.uploadFile(options, f.code),
                                     onRemove: props.deleteFile,
                                 }}
                                 rules={[
