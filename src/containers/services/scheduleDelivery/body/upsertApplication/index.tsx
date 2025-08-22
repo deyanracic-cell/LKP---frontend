@@ -32,6 +32,7 @@ import { calculateDeliveryDays } from "./utils"
 import {
     calcDeliveryFromOrder,
     calcOrderFromDelivery,
+    convertDeliveryDaysToFieldsValue,
     convertDeliveryTimeToFieldsValue,
 } from "components/services/scheduleDelivery/body/upsertApplication/utils"
 
@@ -61,6 +62,7 @@ export const ModalChangeApplicationContainer: FC<
     const [infoAboutDelivery, setInfoAboutDelivery] = useState<
         IInfoAboutDelivery[]
     >([])
+    const [lockedBy, setLockedBy] = useState<"delivery" | "order" | null>(null)
 
     const stateCommon = useSelector((state: IRootState) => state.common)
     const stateSchedule = useSelector((state: IRootState) => state.schedule)
@@ -214,6 +216,22 @@ export const ModalChangeApplicationContainer: FC<
                     dateFrom: null,
                 })
             }
+
+            if (values.dayDelivery?.length > 0 && "deliveryDays" in values) {
+                const itemsOrderDays = convertDeliveryDaysToFieldsValue(
+                    values?.deliveryDays || []
+                )
+                const { dayOrder, infoAboutDelivery } = calcOrderFromDelivery(
+                    values.dayDelivery,
+                    itemsOrderDays
+                )
+                form.setFieldsValue({ itemsOrderDays })
+                form.setFieldsValue({ dayOrder })
+                form.validateFields(["dayOrder"])
+                setInfoAboutDelivery(infoAboutDelivery)
+                setLockedBy("delivery")
+            }
+
             if ("deliveryDays" in values) {
                 setInputList({
                     data: values.deliveryDays.map(
@@ -887,6 +905,8 @@ export const ModalChangeApplicationContainer: FC<
             deliveryDaysLine={deliveryDaysLine}
             nearestDelivery={nearestDelivery}
             setInfoAboutDelivery={setInfoAboutDelivery}
+            lockedBy={lockedBy}
+            setLockedBy={setLockedBy}
         />
     )
 }

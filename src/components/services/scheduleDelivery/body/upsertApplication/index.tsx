@@ -44,8 +44,6 @@ const DAYS_ARR = [1, 2, 3, 4, 5, 6, 7]
 export const ModalChangeApplicationForm: FC<
     IModalChangeApplicationFormProps
 > = (props) => {
-    const [lockedBy, setLockedBy] = useState<"delivery" | "order" | null>(null)
-
     const { data: responseSending } =
         scheduleDeliveryApi.endpoints.getSending.useQuery(
             props.user.currentSupplier.id,
@@ -663,7 +661,7 @@ export const ModalChangeApplicationForm: FC<
                             maxTagCount="responsive"
                             placeholder="Укажите дни заказа"
                             optionFilterProp="children"
-                            disabled={lockedBy === "delivery"}
+                            disabled={props.lockedBy === "delivery"}
                             //@ts-ignore
                             onSelect={(value: any, option: Option) => {
                                 //@ts-ignore
@@ -685,7 +683,7 @@ export const ModalChangeApplicationForm: FC<
                                 props.handleRemoveClick(value, "order")
                             }
                             onChange={(value) => {
-                                setLockedBy(value.length ? "order" : null)
+                                props.setLockedBy(value.length ? "order" : null)
                                 props.form.validateFields(["dateFrom"])
                             }}
                         >
@@ -767,7 +765,7 @@ export const ModalChangeApplicationForm: FC<
                                                                             "dayOrder"
                                                                         )
                                                                     const currDays =
-                                                                        lockedBy ===
+                                                                        props.lockedBy ===
                                                                         "delivery"
                                                                             ? daysDelivery
                                                                             : daysOrder
@@ -864,7 +862,7 @@ export const ModalChangeApplicationForm: FC<
                                                                             5 &&
                                                                         currentDays.length >
                                                                             1 &&
-                                                                        lockedBy ===
+                                                                        props.lockedBy ===
                                                                             "delivery"
                                                                     ) {
                                                                         openNotification(
@@ -889,7 +887,7 @@ export const ModalChangeApplicationForm: FC<
                                                                         fridayZero &&
                                                                         currentDays.length >
                                                                             1 &&
-                                                                        lockedBy ===
+                                                                        props.lockedBy ===
                                                                             "delivery"
                                                                     ) {
                                                                         if (
@@ -912,7 +910,7 @@ export const ModalChangeApplicationForm: FC<
                                                                             5 &&
                                                                         currentDays.length >
                                                                             3 &&
-                                                                        lockedBy ===
+                                                                        props.lockedBy ===
                                                                             "delivery"
                                                                     ) {
                                                                         if (
@@ -994,7 +992,7 @@ export const ModalChangeApplicationForm: FC<
                                                                     i,
                                                                     e.target
                                                                         .value,
-                                                                    lockedBy ||
+                                                                    props.lockedBy ||
                                                                         ""
                                                                 )
                                                                 props.handleInputChange(
@@ -1031,7 +1029,7 @@ export const ModalChangeApplicationForm: FC<
                             maxTagCount="responsive"
                             placeholder="Укажите дни поставки"
                             optionFilterProp="children"
-                            disabled={lockedBy === "order"}
+                            disabled={props.lockedBy === "order"}
                             //@ts-ignore
                             onSelect={(value: any, option: Option) => {
                                 //@ts-ignore
@@ -1055,7 +1053,9 @@ export const ModalChangeApplicationForm: FC<
                                 props.handleRemoveClick(value, "delivery")
                             }
                             onChange={(value: string | string[]) => {
-                                setLockedBy(value.length ? "delivery" : null)
+                                props.setLockedBy(
+                                    value.length ? "delivery" : null
+                                )
                                 props.form.validateFields(["dateFrom"])
                             }}
                         >

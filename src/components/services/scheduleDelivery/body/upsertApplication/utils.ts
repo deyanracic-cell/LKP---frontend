@@ -3,7 +3,7 @@ import {
     IItemsOrderDays,
 } from "containers/services/scheduleDelivery/body/upsertApplication"
 import { getWeekDay, getWeekNumber } from "modules/weeksday"
-import { IInfoAboutDelivery } from "types"
+import { IInfoAboutDelivery, IScheduleDeliveryDays } from "types"
 
 export const convertDeliveryTimeToFieldsValue = (
     deliveryTime: IDeliveryTimeList[]
@@ -11,6 +11,17 @@ export const convertDeliveryTimeToFieldsValue = (
     return deliveryTime.reduce((acc, elOfArr) => {
         const { name, orderDays } = elOfArr
         acc[name] = String(orderDays)
+
+        return acc
+    }, {} as IItemsOrderDays)
+}
+
+export const convertDeliveryDaysToFieldsValue = (
+    deliveryDays: IScheduleDeliveryDays[]
+): IItemsOrderDays => {
+    return deliveryDays.reduce((acc, elOfArr) => {
+        const { day, orderDays } = elOfArr
+        acc[day] = String(orderDays)
 
         return acc
     }, {} as IItemsOrderDays)

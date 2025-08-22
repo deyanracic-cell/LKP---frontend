@@ -2,7 +2,7 @@
 
 import "../styles.css"
 import "./stylesConditions.css"
-import { Button, Space, Table, Tag } from "antd"
+import { Button, Space, Table } from "antd"
 import {
     IValue,
     ITableScheduleConditionsFormProps,
@@ -459,14 +459,3 @@ export const TableScheduleConditions: React.FC<
         />
     )
 }
-// pagination={{
-//     className: "undersupply-table__pagination",
-//     current: props.currentPage,
-//     position: ["bottomLeft"],
-//     responsive: true,
-//     showSizeChanger: true,
-//     hideOnSinglePage: true,
-//     total: props.totalPages,
-//     pageSize: props.pageSize,
-//     onShowSizeChange: (current, size) => props.setPageSize(size),
-// }}
