@@ -1,5 +1,9 @@
 import { apiSlice } from "api/apiSlice"
-import { ISmsResultResponse, ISmsResultRequest } from "./types"
+import {
+    ISmsResultResponse,
+    ISmsResultRequest,
+    ICheckBitrixPortalResponse,
+} from "./types"
 
 export const authApi = apiSlice.injectEndpoints({
     endpoints: (builder) => {
@@ -9,10 +13,9 @@ export const authApi = apiSlice.injectEndpoints({
                     return `/auth/sms_result/${params.login}/${params.phone}`
                 },
             }),
-            // TODO доработать запрос, когда будет готов метод на бэке
-            checkBitrixPortal: builder.query<true, void>({
+            checkBitrixPortal: builder.query<ICheckBitrixPortalResponse, void>({
                 query: () => {
-                    return "/check/portal"
+                    return "/auth/checkPortal"
                 },
             }),
         }

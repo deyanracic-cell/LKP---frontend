@@ -1,6 +1,4 @@
-/* eslint-disable */
-
-import { IValue, IValueLabel } from "types"
+import { IValue } from "types"
 
 export interface ICommonResponse {
     resultCode: number
