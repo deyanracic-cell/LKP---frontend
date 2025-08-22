@@ -1,9 +1,10 @@
 /* eslint-disable */
 
 import { AUTH_REFRESH_TOKEN, ENDPOINTS } from "modules/endpoints"
-import { IEndpoints } from "types"
+import { IEndpoints, OnUnauthorized } from "types"
 import {
     lsAccessToken,
+    lsDeleteToken,
     lsRefreshToken,
     lsSaveToken,
 } from "./local_storage/token"
@@ -47,7 +48,7 @@ const refreshToken = async () => {
     }
 
     if (data) {
-        lsSaveToken({ data: data })
+        lsSaveToken({ data })
     }
 }
 
@@ -55,35 +56,45 @@ async function jwtToken() {
     return lsAccessToken()
 }
 
+const onUnauthorized = () => {
+    lsDeleteToken()
+    window.location.href = "/"
+}
+
 const rawErrorEndpoints = ["/api/v1.0/auth/login"]
 
 class Api {
     baseUrl: string
     endpoints: IEndpoints
+    readonly onUnauthorized?: OnUnauthorized
 
-    constructor(baseUrl: string, endpoints: IEndpoints) {
+    constructor(
+        baseUrl: string,
+        endpoints: IEndpoints,
+        onUnauthorized?: OnUnauthorized
+    ) {
         this.baseUrl = baseUrl
         this.endpoints = endpoints
+        this.onUnauthorized = onUnauthorized
     }
 
     _header(accessToken: string | null, contentType?: string) {
-        let headers: {} = {
-            "Content-Type": contentType ? contentType : "application/json",
-            "Allowed-Origins": "*",
-            "Access-Control-Allow-Origin": "*",
+        const headers: Record<string, string> = {
+            "Content-Type": contentType ?? "application/json",
         }
-        headers = accessToken
-            ? { ...headers, Authorization: `JWT ${accessToken}` }
-            : headers
+
+        if (accessToken) {
+            headers.Authorization = `JWT ${accessToken}`
+        }
 
         return headers
     }
 
     async _fetch(
         endpoint: string,
-        params: { [key: string]: string } = {},
-        data: any,
-        queryParams: { [key: string]: string | string[] } = {},
+        params: Record<string, string> = {},
+        data?: any,
+        queryParams: Record<string, string | string[]> = {},
         contentType?: string
     ) {
         const accessToken = await jwtToken()
@@ -110,7 +121,7 @@ class Api {
 
     async fetchWithoutAuth(
         endpoint: string,
-        parameters: { [key: string]: string } = {},
+        parameters: Record<string, string> = {},
         data: any = undefined
     ) {
         const response = await this._fetch(endpoint, parameters, data)
@@ -167,6 +178,11 @@ class Api {
                     )
                 }
             }
+
+            if (response.status === 401) {
+                this.onUnauthorized?.()
+            }
+
             if (response.headers.get("Content-type")?.includes("json")) {
                 const result = await response.json()
                 const isRawErrorEndpoint = rawErrorEndpoints.includes(endpoint)
@@ -194,4 +210,4 @@ class Api {
     }
 }
 
-export default new Api(BASE_URL, ENDPOINTS)
+export default new Api(BASE_URL, ENDPOINTS, onUnauthorized)
