@@ -10,7 +10,7 @@ import {
     IContactsResponse,
     IDiadocCounteragent,
     IFileData,
-    IFilesSystemsResponse,
+    IFilePostData,
     IFreeDeliveryResponse,
     IOrganizationTypesResponse,
     ISaveFormPostSecondStep,
@@ -157,6 +157,7 @@ export interface IFormSupplierStepThreeProps {
 }
 export interface IFormSupplierStepFourProps {
     formMapRef: MutableRefObject<MutableRefObject<any>[]>
+    fileUploadList: IFilePostData[]
     disabledForm: boolean
     blockingFiled: boolean | undefined
     priceListTemplateLink: string | null

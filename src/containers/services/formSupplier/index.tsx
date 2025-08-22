@@ -47,7 +47,7 @@ export const FormSupplierContainer: React.FC = () => {
     const [loading, setLoading] = useState(false)
     const [disabledForm, setDisabledForm] = useState(false)
     const [formId, setFormId] = useState("")
-    const [fileUploadList, setFileUploadList] = useState([] as IFilePostData[])
+    const [fileUploadList, setFileUploadList] = useState<IFilePostData[]>([])
     const [statusName, setStatusName] = useState<string>("")
     const [companyType, setCompanyType] = useState("")
     const [
@@ -332,28 +332,6 @@ export const FormSupplierContainer: React.FC = () => {
         const { file, onSuccess, onError } = options
         const fileHash = await computeFileHash(file)
 
-        if (sizeExceedLimit(file, 10)) {
-            openNotification(
-                "error",
-                "Ошибка",
-                `Размер файла не должен превышать 10MB`
-            )
-            onError()
-            return
-        }
-
-        const duplicateFile = fileUploadList.find((f) => {
-            return f.hash === fileHash
-        })
-        if (duplicateFile) {
-            openNotification(
-                "error",
-                "Ошибка",
-                `Файл ${duplicateFile.fileUserName} уже загружен`
-            )
-            onError()
-            return
-        }
         const formData = new FormData()
         formData.append("file", file)
         formData.append("codeFile", codeFile)
