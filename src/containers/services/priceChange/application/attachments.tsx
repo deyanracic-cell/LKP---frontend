@@ -20,7 +20,7 @@ export const AttachmentsContainer: React.FC = () => {
     )
 
     const { data: response, isFetching: loading } =
-        priceChangeApi.endpoints.getAttachments.useQuery(
+        priceChangeApi.endpoints.getAttachmentsInPriceChange.useQuery(
             priceChangeState.editApplicationId,
             { skip: !priceChangeState.viewApplicationAdd }
         )
