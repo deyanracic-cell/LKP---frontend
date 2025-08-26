@@ -645,7 +645,7 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo(
                                             disabled={props.blockingFiled}
                                             label={
                                                 <p className="FormSupplierComponent__subtitle">
-                                                    №
+                                                    Номер документа
                                                 </p>
                                             }
                                             colProps={{ md: 9, xl: 6 }}
@@ -670,7 +670,7 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo(
                                             disabled={props.blockingFiled}
                                             label={
                                                 <p className="FormSupplierComponent__subtitle">
-                                                    дата
+                                                    Дата
                                                 </p>
                                             }
                                             name="dateBegin"
@@ -921,7 +921,7 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo(
                                             disabled={props.blockingFiled}
                                             label={
                                                 <p className="FormSupplierComponent__subtitle">
-                                                    №
+                                                    Номер документа
                                                 </p>
                                             }
                                             colProps={{ md: 9, xl: 6 }}
@@ -945,7 +945,7 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo(
                                             disabled={props.blockingFiled}
                                             label={
                                                 <p className="FormSupplierComponent__subtitle">
-                                                    дата
+                                                    Дата
                                                 </p>
                                             }
                                             name="dateBeginDover"
