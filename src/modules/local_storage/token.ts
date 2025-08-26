@@ -1,21 +1,19 @@
-/* eslint-disable */
-
 import { IToken } from 'types';
 
-const lsAccess_token = 'zG6zzcTZkKlecSRW';
-const lsRefresh_token = 'q0WzG74wqX3jGVdz';
-const lsExpires_in = 'hlQVGypN3cc7ZFop';
-const tokenStorageName: string = 'smb_lkp_fBqaSaXy81OonoZ2';
+const ACCESS_TOKEN_KEY = 'zG6zzcTZkKlecSRW';
+const REFRESH_TOKEN_KEY = 'q0WzG74wqX3jGVdz';
+const EXPIRES_IN_KEY = 'hlQVGypN3cc7ZFop';
+const TOKEN_STORAGE_NAME: string = 'smb_lkp_fBqaSaXy81OonoZ2';
 
 const mapToken = () => {
     const map = new Map();
 
-    map.set(lsAccess_token, 'accessToken');
-    map.set(lsRefresh_token, 'refreshToken');
-    map.set(lsExpires_in, 'expiresIn');
-    map.set('accessToken', lsAccess_token);
-    map.set('refreshToken', lsRefresh_token);
-    map.set('expiresIn', lsExpires_in);
+    map.set(ACCESS_TOKEN_KEY, 'accessToken');
+    map.set(REFRESH_TOKEN_KEY, 'refreshToken');
+    map.set(EXPIRES_IN_KEY, 'expiresIn');
+    map.set('accessToken', ACCESS_TOKEN_KEY);
+    map.set('refreshToken', REFRESH_TOKEN_KEY);
+    map.set('expiresIn', EXPIRES_IN_KEY);
 
     return map;
 };
@@ -33,8 +31,8 @@ const tokenFromStorage = (tokenData: string) => {
     };
 };
 
-export let lsToken = (): IToken => {
-    const tokenData = localStorage.getItem(tokenStorageName);
+export const lsToken = (): IToken => {
+    const tokenData = localStorage.getItem(TOKEN_STORAGE_NAME);
     try {
         return tokenData
             ? tokenFromStorage(tokenData)
@@ -44,12 +42,12 @@ export let lsToken = (): IToken => {
     }
 };
 
-export let lsAccessToken = (): string | null => {
+export const lsAccessToken = (): string | null => {
     const tokenData = lsToken();
     return tokenData.data.accessToken;
 };
 
-export let lsRefreshToken = (): string | null => {
+export const lsRefreshToken = (): string | null => {
     const tokenData = lsToken();
     return tokenData.data.refreshToken;
 };
@@ -58,7 +56,7 @@ export const lsSaveToken = (token: IToken) => {
     const map = mapToken();
 
     localStorage.setItem(
-        tokenStorageName,
+        TOKEN_STORAGE_NAME,
         JSON.stringify({
             data: {
                 [map.get('accessToken')]: token.data.accessToken,
@@ -69,6 +67,6 @@ export const lsSaveToken = (token: IToken) => {
     );
 };
 
-export let lsDeleteToken = () => {
-    localStorage.removeItem(tokenStorageName);
+export const lsDeleteToken = () => {
+    localStorage.removeItem(TOKEN_STORAGE_NAME);
 };

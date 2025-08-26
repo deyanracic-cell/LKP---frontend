@@ -1,6 +1,6 @@
 /* eslint-disable */
 
-import { Dispatch, SetStateAction } from 'react';
+import { Dispatch, MutableRefObject, SetStateAction } from 'react';
 import type { UploadRequestOption } from 'rc-upload/lib/interface';
 import { UploadFile } from 'antd/lib';
 import {
@@ -10,7 +10,7 @@ import {
     IContactsResponse,
     IDiadocCounteragent,
     IFileData,
-    IFilesSystemsResponse,
+    IFilePostData,
     IFreeDeliveryResponse,
     IOrganizationTypesResponse,
     ISaveFormPostSecondStep,
@@ -32,7 +32,7 @@ export interface IFormSupplierStepOneProps {
     disabledForm: boolean;
     blockingFiled: boolean | undefined;
     requiredPriority: boolean;
-    formMapRef: React.MutableRefObject<React.MutableRefObject<any>[]>;
+    formMapRef: MutableRefObject<MutableRefObject<any>[]>;
     debouncedFetch: DebouncedFunc<(text: string) => void>;
     submitStepRegistration(steps: number, needSuccessMess: boolean): Promise<boolean | void>;
     diadocCounteragentsFetch: (inn: string) => void;
@@ -59,7 +59,7 @@ export interface IFormSupplierStepOneProps {
         value: any;
         disabled: boolean;
     }[];
-    setIsAlco: React.Dispatch<React.SetStateAction<number | undefined>>;
+    setIsAlco: Dispatch<SetStateAction<number | undefined>>;
     isAlco: number | undefined;
     handleBikDataFetch: (bik: string) => void;
     loadingInfoBankData: boolean;
@@ -99,7 +99,7 @@ export interface IFormSupplierStepTwoProps {
 export interface IFormSupplierStepThreeProps {
     disabledForm: boolean;
     blockingFiled: boolean | undefined;
-    formMapRef: React.MutableRefObject<React.MutableRefObject<any>[]>;
+    formMapRef: MutableRefObject<MutableRefObject<any>[]>;
     submitStepRegistration(steps: number, needSuccessMess: boolean): Promise<boolean | void>;
     propsRulesTypicalConditions: (
         value: number | undefined,
@@ -133,6 +133,8 @@ export interface IFormSupplierStepThreeProps {
     transferOfOwnershipResponse: IValueLabelTypicalResponse | undefined;
 }
 export interface IFormSupplierStepFourProps {
+    formMapRef: MutableRefObject<MutableRefObject<any>[]>;
+    fileUploadList: IFilePostData[];
     disabledForm: boolean;
     blockingFiled: boolean | undefined;
     priceListTemplateLink: string | null;
@@ -163,7 +165,7 @@ export interface ISupplierState {
 
 export interface ISignUpFormProps {
     submitRegistration(values: any): Promise<boolean | void>;
-    formMapRef: React.MutableRefObject<React.MutableRefObject<any>[]>;
+    formMapRef: MutableRefObject<MutableRefObject<any>[]>;
     setLoading(loading: boolean): any;
     setReCapthca(reCapthca: boolean): any;
     captchaRef: React.LegacyRef<Reaptcha> | undefined;

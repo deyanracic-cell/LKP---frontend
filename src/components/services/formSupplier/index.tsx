@@ -702,6 +702,8 @@ export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo((prop
                         transferOfOwnershipResponse={transferOfOwnershipResponse}
                     />
                     <FormSupplierStepFour
+                        formMapRef={props.formMapRef}
+                        fileUploadList={props.fileUploadList}
                         disabledForm={props.disabledForm}
                         blockingFiled={blockingFiled}
                         priceListTemplateLink={priceListTemplateLink}

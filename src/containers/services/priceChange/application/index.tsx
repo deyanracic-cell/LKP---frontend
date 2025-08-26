@@ -447,6 +447,7 @@ export const ApplicationContainer: React.FC = () => {
                                         min="0"
                                         type="number"
                                         style={{ width: '100%' }}
+                                        onWheel={(e) => e.currentTarget.blur()}
                                         onChange={(value: string | null) =>
                                             onInputChangePrice([
                                                 {
