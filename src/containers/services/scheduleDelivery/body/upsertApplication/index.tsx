@@ -65,7 +65,6 @@ export const ModalChangeApplicationContainer: FC<
     const [lockedBy, setLockedBy] = useState<"delivery" | "order" | null>(null)
 
     const stateCommon = useSelector((state: IRootState) => state.common)
-    const stateSchedule = useSelector((state: IRootState) => state.schedule)
     const [filterStores, setFilterStores] = useState(
         stateCommon.availableStores
     )
@@ -257,7 +256,6 @@ export const ModalChangeApplicationContainer: FC<
             setInputList({ data: [], needValidate: false })
         }
         dispatch(scheduleDeliveryActions.loadingUpsertApplication(false))
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [scheduleState.initialModalValue, scheduleState.newModalValue])
 
     const checkChangeOnForm = (
@@ -885,7 +883,7 @@ export const ModalChangeApplicationContainer: FC<
             filterStores={filterStores}
             upsertLoad={
                 upsertLoad ||
-                stateSchedule.loadingUpsertApplication ||
+                scheduleState.loadingUpsertApplication ||
                 loadingPossibleOptions
             }
             formChange={formChange}
