@@ -171,7 +171,11 @@ export const ApplicationComponent: FC<IApplicationComponentProps> = (props) => {
                     dataIndex: "name",
                     key: "name",
                     align: "center",
-                    width: 120,
+                    width: 300,
+                    ellipsis: true,
+                    onCell: () => ({
+                        style: { width: 300, minWidth: 300, maxWidth: 300 },
+                    }),
                     ...getColumnSearchProps("name", "по наименованию"),
                     render: (name: string, record: IWaresLists) => {
                         return (
@@ -204,8 +208,8 @@ export const ApplicationComponent: FC<IApplicationComponentProps> = (props) => {
                                         ""
                                     )}
                                 </Col>
-                                <Col>
-                                    <span style={{ whiteSpace: "nowrap" }}>
+                                <Col style={{ textAlign: "start" }}>
+                                    <span style={{ whiteSpace: "initial" }}>
                                         {name}
                                     </span>
                                 </Col>
@@ -232,22 +236,6 @@ export const ApplicationComponent: FC<IApplicationComponentProps> = (props) => {
                                     />
                                 </Col>
                             </Row>
-
-                            // <Space direction="horizontal">
-                            //   <span style={{ whiteSpace: "nowrap" }}>{name}</span>
-                            //   <Button
-                            //     type="link"
-                            //     size="small"
-                            //     title="История изменения цены"
-                            //     style={{ padding: 0 }}
-                            //     icon={<InfoCircleOutlined />}
-                            //     onClick={(event) => {
-                            //       // If you don't want click extra trigger collapse, you can prevent this:
-                            //       event.stopPropagation();
-                            //       props.historyClick(record);
-                            //     }}
-                            //   />
-                            // </Space>
                         )
                     },
                 },
@@ -422,6 +410,7 @@ export const ApplicationComponent: FC<IApplicationComponentProps> = (props) => {
                         bordered
                         size="small"
                         pagination={false}
+                        tableLayout="fixed"
                         scroll={{ x: "max-content", y: "calc(30vh)" }}
                         components={vc1}
                         rowClassName={() => "editable-row"}
