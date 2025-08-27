@@ -32,6 +32,7 @@ export interface IUser {
     lkp_1cUrl: string | null
     inn: string
     type: string
+    isAvailable1C: boolean
 }
 
 export type SetUserCurrentSupplierActionType = {

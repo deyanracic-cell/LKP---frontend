@@ -235,7 +235,6 @@ export const OutsourcingApplicationsContainer = () => {
             startDate = startDate.add(1, "day")
         }
 
-        // @ts-ignore
         setColumnsAdd(columns)
     }
 

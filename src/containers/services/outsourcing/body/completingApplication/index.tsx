@@ -9,7 +9,7 @@ import { openNotification } from "modules/common"
 import { commonActions } from "redux/actions"
 import { useAppDispatch } from "redux/store"
 import { checkSelectedStores } from "utils/checkSelectedStores"
-import { DateFormat, IPeriodString } from "types"
+import { DateFormat, DatePickerType, IPeriodString } from "types"
 
 interface IOutsourcingApplicationsCompletingContainerProps {
     applyParameters: (period: IPeriodString) => void
@@ -66,7 +66,7 @@ const OutsourcingApplicationsCompletingContainer: FC<
     }, [stateOutsourcing.period.startDate, stateOutsourcing.period.startDate])
 
     const datePickerOnChangeHandler = (
-        date: object | null,
+        date: DatePickerType,
         dateString: string[]
     ) => {
         if (date === null) {

@@ -15,6 +15,7 @@ import {
     ISendSms,
     IConfirmSms,
     IUnAuthUser,
+    ICustomApiError,
 } from "types"
 import * as _ from "lodash"
 import api from "modules/api"
@@ -120,14 +121,16 @@ function* signInWorker(action: AuthActionsType) {
             signIn as any,
             action.payload
         )
+
         if (resultCode === 1) {
             openNotification("error", "Ошибка при авторизации ", messages[0])
             return
         }
+
         const store: IUnAuthUser = yield select(getUnauth)
 
         if (store.notUsePhone) {
-            yield lsSaveToken({ data: data })
+            yield lsSaveToken({ data })
             yield put(authActions.setAuthInfo(_.pick(data, authInfo) as IAuth))
             yield call(authMe as any)
 
@@ -145,13 +148,33 @@ function* signInWorker(action: AuthActionsType) {
             } else {
                 action.payload.navigate("/", { replace: true })
             }
-            // action.payload.navigate("/", { replace: true });
         } else {
             // открываем страницу с вводом телефона
             yield put(userActions.showPhone(true))
         }
-    } catch (error) {
-        openNotification("error", "Ошибка при авторизации ", "" + error)
+    } catch (error: unknown) {
+        const err = error as ICustomApiError
+        const data = err?.data
+
+        const hasErrorStatus =
+            data &&
+            typeof data === "object" &&
+            ["services_status", "cities_status", "overall_status"].some(
+                (key) => data[key] === "error"
+            )
+
+        if (hasErrorStatus) {
+            console.warn("Ошибка в одном из статусов:", data)
+            yield put(userActions.setAvailable1C(false))
+        } else {
+            const errorText =
+                err.message ||
+                err.detail ||
+                err.messages?.[0] ||
+                "неизвестная ошибка"
+
+            openNotification("error", "Ошибка при авторизации ", errorText)
+        }
     }
 }
 
@@ -193,7 +216,6 @@ function* sendSmsWorker(action: AuthActionsType) {
     try {
         if (!("login" in action.payload) || action.payload["login"] === "") {
             yield put(userActions.clearUser())
-            // yield put(push('/login'))
             action.payload.navigate("/", { replace: true })
             return
         }
@@ -300,7 +322,6 @@ function* sendLegitimacyWorker(action: AuthActionsType) {
         yield put(userActions.setUser(_.omit(data, authInfo) as IUser))
     } catch (error) {
     } finally {
-        // yield put(push('/'))
         action.payload.navigate("/", { replace: true })
     }
 }

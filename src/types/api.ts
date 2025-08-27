@@ -21,3 +21,17 @@ export interface IEndpoint {
 export interface IEndpoints {
     [key: string]: IEndpoint
 }
+
+export type OnUnauthorized = () => void
+
+export interface ICustomApiError {
+    data?: {
+        services_status?: string
+        cities_status?: string
+        overall_status?: string
+        [key: string]: any
+    }
+    message?: string
+    detail?: string
+    messages?: string[]
+}

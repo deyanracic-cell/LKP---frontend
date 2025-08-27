@@ -13,6 +13,7 @@ import {
 import { checkFetchErrorMessage, openNotification } from "modules/common"
 import { useDispatch } from "react-redux"
 import { apiSlice } from "api/apiSlice"
+import { checkErrorToShowNotification } from "utils/checkErrorToShowNotification"
 
 export type InferActionsTypes<T> = T extends {
     [keys: string]: (...args: any[]) => infer U
@@ -22,8 +23,13 @@ export type InferActionsTypes<T> = T extends {
 
 export const rtkQueryErrorLogger: Middleware =
     (api: MiddlewareAPI) => (next) => (action) => {
+        const isShowNotification = checkErrorToShowNotification(
+            action,
+            action?.meta?.arg?.endpointName
+        )
+
         // RTK Query uses `createAsyncThunk` from redux-toolkit under the hood, so we're able to utilize these matchers!
-        if (isRejectedWithValue(action)) {
+        if (isRejectedWithValue(action) && isShowNotification) {
             openNotification(
                 "error",
                 "Ошибка",
