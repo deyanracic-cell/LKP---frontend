@@ -26,13 +26,14 @@ import { BaseButton } from "components/ui/BaseButton/BaseButton"
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
 import { Divider } from "antd/lib"
 import { RuleObject } from "antd/es/form"
-import { FC, useState } from "react"
+import { FC } from "react"
 import {
     calcDeliveryFromOrder,
     calcOrderFromDelivery,
     convertDeliveryTimeToFieldsValue,
 } from "./utils"
 import { IDeliveryTimeList } from "containers/services/scheduleDelivery/body/upsertApplication"
+import { REQUIRED_FIELD_MESSAGE } from "const/constants"
 
 const { Option } = Select
 
@@ -128,7 +129,9 @@ export const ModalChangeApplicationForm: FC<
                 return Promise.resolve()
             }
         }
-        return Promise.reject()
+        return Promise.reject(
+            new Error("Измените дату применения графика поставки")
+        )
     }
 
     const handleChangeDayOrderOrDelivery = (
@@ -370,14 +373,19 @@ export const ModalChangeApplicationForm: FC<
                         </Select>
                     </Form.Item>
                     <Form.Item
-                        className="ModalChangeApplicationForm__item"
+                        className="ModalChangeApplicationForm__item ModalChangeApplicationForm__item_errParent"
                         name="waresGroups"
                         label={
                             <p className="ModalChangeApplicationForm__subtitle">
                                 Товарные группы
                             </p>
                         }
-                        rules={[{ required: !props.modalEdit, message: "" }]}
+                        rules={[
+                            {
+                                required: !props.modalEdit,
+                                message: REQUIRED_FIELD_MESSAGE,
+                            },
+                        ]}
                     >
                         <Select
                             mode="multiple"
@@ -415,14 +423,19 @@ export const ModalChangeApplicationForm: FC<
                         </Select>
                     </Form.Item>
                     <Form.Item
-                        className="ModalChangeApplicationForm__item"
+                        className="ModalChangeApplicationForm__item ModalChangeApplicationForm__item_errParent"
                         name="producers"
                         label={
                             <p className="ModalChangeApplicationForm__subtitle">
                                 Производители
                             </p>
                         }
-                        rules={[{ required: !props.modalEdit, message: "" }]}
+                        rules={[
+                            {
+                                required: !props.modalEdit,
+                                message: REQUIRED_FIELD_MESSAGE,
+                            },
+                        ]}
                     >
                         <Select
                             mode="multiple"
@@ -460,14 +473,19 @@ export const ModalChangeApplicationForm: FC<
                         </Select>
                     </Form.Item>
                     <Form.Item
-                        className="ModalChangeApplicationForm__item"
+                        className="ModalChangeApplicationForm__item ModalChangeApplicationForm__item_errParent"
                         name="tempMode"
                         label={
                             <p className="ModalChangeApplicationForm__subtitle">
                                 &deg;Т режим
                             </p>
                         }
-                        rules={[{ required: !props.modalEdit, message: "" }]}
+                        rules={[
+                            {
+                                required: !props.modalEdit,
+                                message: REQUIRED_FIELD_MESSAGE,
+                            },
+                        ]}
                     >
                         <Select
                             mode="multiple"
@@ -505,14 +523,16 @@ export const ModalChangeApplicationForm: FC<
                         </Select>
                     </Form.Item>
                     <Form.Item
-                        className="ModalChangeApplicationForm__item"
+                        className="ModalChangeApplicationForm__item ModalChangeApplicationForm__item_errParent"
                         name="sending"
                         label={
                             <p className="ModalChangeApplicationForm__subtitle">
                                 Способ отправки
                             </p>
                         }
-                        rules={[{ required: true, message: "" }]}
+                        rules={[
+                            { required: true, message: REQUIRED_FIELD_MESSAGE },
+                        ]}
                     >
                         <Select
                             placeholder="Укажите способ отправки"
@@ -526,14 +546,16 @@ export const ModalChangeApplicationForm: FC<
                         </Select>
                     </Form.Item>
                     <Form.Item
-                        className="ModalChangeApplicationForm__item"
+                        className="ModalChangeApplicationForm__item ModalChangeApplicationForm__item_errParent"
                         name="periodicity"
                         label={
                             <p className="ModalChangeApplicationForm__subtitle">
                                 Периодичность поставки
                             </p>
                         }
-                        rules={[{ required: true, message: "" }]}
+                        rules={[
+                            { required: true, message: REQUIRED_FIELD_MESSAGE },
+                        ]}
                     >
                         <Input
                             type="number"
@@ -566,6 +588,8 @@ export const ModalChangeApplicationForm: FC<
                                         Выходные дни для заказа
                                     </p>
                                 }
+                                className="ModalChangeApplicationForm__item_errParent"
+                                dependencies={["dayOrder"]}
                                 rules={[
                                     ({ getFieldValue }) => ({
                                         validator(_, value) {
@@ -624,7 +648,7 @@ export const ModalChangeApplicationForm: FC<
                         )}
                     </Form.Item>
                     <Form.Item
-                        className="ModalChangeApplicationForm__item"
+                        className="ModalChangeApplicationForm__item ModalChangeApplicationForm__item_errParent"
                         name="dayOrder"
                         label={
                             <p className="ModalChangeApplicationForm__subtitle">
@@ -632,7 +656,7 @@ export const ModalChangeApplicationForm: FC<
                             </p>
                         }
                         rules={[
-                            { required: true, message: "" },
+                            { required: true, message: REQUIRED_FIELD_MESSAGE },
                             ({ getFieldValue }) => ({
                                 validator(_) {
                                     const weekends: string[] =
@@ -1015,14 +1039,16 @@ export const ModalChangeApplicationForm: FC<
                         }
                     </Form.List>
                     <Form.Item
-                        className="ModalChangeApplicationForm__item"
+                        className="ModalChangeApplicationForm__item ModalChangeApplicationForm__item_errParent"
                         name="dayDelivery"
                         label={
                             <p className="ModalChangeApplicationForm__subtitle">
                                 Дни поставки
                             </p>
                         }
-                        rules={[{ required: true, message: "" }]}
+                        rules={[
+                            { required: true, message: REQUIRED_FIELD_MESSAGE },
+                        ]}
                     >
                         <Select
                             mode="multiple"
@@ -1072,14 +1098,16 @@ export const ModalChangeApplicationForm: FC<
                         </Select>
                     </Form.Item>
                     <Form.Item
-                        className="ModalChangeApplicationForm__item"
+                        className="ModalChangeApplicationForm__item ModalChangeApplicationForm__item_errParent"
                         name="timeOrder"
                         label={
                             <p className="ModalChangeApplicationForm__subtitle">
                                 Время заказа, до
                             </p>
                         }
-                        rules={[{ required: true, message: "" }]}
+                        rules={[
+                            { required: true, message: REQUIRED_FIELD_MESSAGE },
+                        ]}
                     >
                         <TimePicker
                             style={{ width: "100%" }}
@@ -1140,7 +1168,11 @@ export const ModalChangeApplicationForm: FC<
                                         : ""
                                 }
                                 rules={[
-                                    { required: true, message: "" },
+                                    {
+                                        required: true,
+                                        message:
+                                            "Укажите дату применения графика поставки",
+                                    },
                                     ({ getFieldValue }) => ({
                                         validator(_, value) {
                                             return validatorDate(

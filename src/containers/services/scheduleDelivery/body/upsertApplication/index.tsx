@@ -534,7 +534,14 @@ export const ModalChangeApplicationContainer: FC<
                         )
                     })
                     .catch((error) => {
-                        openNotification("error", "Ошибка", error.message)
+                        if ("errorFields" in error) {
+                            const message =
+                                error?.errorFields?.length > 1
+                                    ? "Заполните поля"
+                                    : error?.errorFields?.[0]?.errors?.[0] || ""
+
+                            openNotification("error", "Ошибка", message)
+                        }
                     })
             } finally {
             }
