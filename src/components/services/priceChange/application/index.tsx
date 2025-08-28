@@ -1,6 +1,6 @@
 /* eslint-disable */
 
-import { FC, useEffect, useMemo } from "react"
+import { FC, useEffect, useMemo, useRef } from "react"
 import {
     Button,
     Form,
@@ -54,6 +54,8 @@ import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
 import { PageHeader } from "@ant-design/pro-layout"
 import { IApplicationsApi } from "api/priceChange/types"
+import { useVh } from "hooks/useVh"
+import { uuidv4 } from "modules/undersupply"
 import "./styles.css"
 
 interface IApplicationComponentProps {
@@ -96,6 +98,9 @@ interface IApplicationComponentProps {
 export const ApplicationComponent: FC<IApplicationComponentProps> = (props) => {
     const { data: directions } =
         priceChangeApi.endpoints.getDirections.useQuery()
+    const vh30 = useVh(0.3)
+    const needVirtual = (props?.data ?? []).length >= 100
+    const vidRef = useRef(`virtual-application-table-${uuidv4()}`)
 
     useEffect(() => {
         if (directions?.length) {
@@ -229,7 +234,6 @@ export const ApplicationComponent: FC<IApplicationComponentProps> = (props) => {
                                             />
                                         }
                                         onClick={(event) => {
-                                            // If you don't want click extra trigger collapse, you can prevent this:
                                             event.stopPropagation()
                                             props.historyClick(record)
                                         }}
@@ -249,6 +253,19 @@ export const ApplicationComponent: FC<IApplicationComponentProps> = (props) => {
                     key: "producer",
                     align: "left",
                     width: 150,
+                    onCell: () => ({
+                        style: { width: 150, minWidth: 150, maxWidth: 150 },
+                    }),
+                    render: (text: string) => (
+                        <div
+                            style={{
+                                whiteSpace: "normal",
+                                wordBreak: "break-word",
+                            }}
+                        >
+                            {text}
+                        </div>
+                    ),
                 },
             ],
 
@@ -272,13 +289,17 @@ export const ApplicationComponent: FC<IApplicationComponentProps> = (props) => {
         ...props.getColumnsAdd(props.regions, props.approvalPositions),
     ]
 
-    const vc1 = useMemo(() => {
-        return VList({
-            height: "calc(30vh)",
-            vid: "virtual-application-table",
-            resetTopWhenDataChange: true,
-        })
-    }, [])
+    const components = useMemo(
+        () =>
+            needVirtual
+                ? VList({
+                      height: vh30,
+                      vid: vidRef.current,
+                      resetTopWhenDataChange: true,
+                  })
+                : undefined,
+        [needVirtual, vh30]
+    )
 
     const items = [
         {
@@ -406,14 +427,16 @@ export const ApplicationComponent: FC<IApplicationComponentProps> = (props) => {
                         //@ts-ignore
                         columns={columns}
                         dataSource={props.data}
-                        rowKey="id"
+                        rowKey={(record, index) =>
+                            `${record.id ?? "noid"}_${index}`
+                        }
                         bordered
                         size="small"
                         pagination={false}
                         tableLayout="fixed"
-                        scroll={{ x: "max-content", y: "calc(30vh)" }}
-                        components={vc1}
-                        rowClassName={() => "editable-row"}
+                        scroll={{ x: "max-content", y: vh30 }}
+                        components={components}
+                        sticky={false}
                         onRow={(record, rowIndex) => {
                             return {
                                 onDoubleClick: (event) => {
@@ -621,9 +644,7 @@ export const ApplicationComponent: FC<IApplicationComponentProps> = (props) => {
                                                 closable: false,
                                                 maskClosable: false,
                                                 keyboard: false,
-                                                onOk() {
-                                                    console.log("Подтверждено")
-                                                },
+                                                onOk() {},
                                             })
                                         }
                                     )
