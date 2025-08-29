@@ -1,20 +1,30 @@
-/* eslint-disable */
-
-import { Spin } from "antd"
+import { Fragment } from "react"
+import { Divider, Spin } from "antd"
 import { useSelector } from "react-redux"
 import { IRootState } from "redux/reducers/state"
-import "./styles.css"
 import { ApplicationContainer } from "containers/services/priceChange/application"
+import "./styles.css"
 
-export default function PriceChangeApplicationPage() {
-    const loading = useSelector(
-        (state: IRootState) => state.priceChange.loading
+const PriceChangeApplicationPage = () => {
+    const priceChangeState = useSelector(
+        (state: IRootState) => state.priceChange
     )
+    const applicationIds = priceChangeState.editApplicationId
+
     return (
         <div id="ApplicationPage" className="ApplicationPage">
-            <Spin size="large" spinning={loading}>
-                <ApplicationContainer />
+            <Spin size="large" spinning={priceChangeState.loading}>
+                {(applicationIds || []).map((id, idx) => (
+                    <Fragment key={id || idx}>
+                        <ApplicationContainer applicationId={id} />
+                        {applicationIds.length - 1 !== idx && (
+                            <Divider type="horizontal" />
+                        )}
+                    </Fragment>
+                ))}
             </Spin>
         </div>
     )
 }
+
+export default PriceChangeApplicationPage
