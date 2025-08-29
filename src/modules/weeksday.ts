@@ -42,25 +42,6 @@ export const getWeekNumber = (num: string) => {
             return -1
     }
 }
-export const getDisabledWeekendsDays = (
-    objectDays: any,
-    dayDelivery: string[]
-) => {
-    const arrDisabledWeekends: string[] = []
-    if (!objectDays || !dayDelivery) {
-        return arrDisabledWeekends
-    }
-    const arrDays = [1, 2, 3, 4, 5, 6, 7]
-    dayDelivery.forEach((i) => {
-        const deliveryDay = getWeekNumber(i) - 1
-        const orderDay = objectDays[i]
-        const disabledWeekends = arrDays.at(deliveryDay - orderDay)
-        if (disabledWeekends) {
-            arrDisabledWeekends.push(getWeekDay(disabledWeekends))
-        }
-    })
-    return arrDisabledWeekends
-}
 
 export const arrWeeksDay = (): IWeekDay[] => {
     const arr = []

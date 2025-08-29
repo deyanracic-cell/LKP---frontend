@@ -251,3 +251,7 @@
     line-height: 100%;
     margin: 0;
 }
+
+.ModalShowCreatingApplication .ant-modal-confirm-btns {
+    grid: unset !important;
+}

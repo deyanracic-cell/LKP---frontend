@@ -39,7 +39,6 @@ export const TableScheduleConditionsPreview: React.FC<
         <Modal
             className="modal preview-application TableScheduleConditionsPreview"
             width="calc(90dvw)"
-            // bodyStyle={{ overflowY: "auto" }}
             styles={{ body: { overflowY: "auto" } }}
             centered
             keyboard
@@ -48,16 +47,14 @@ export const TableScheduleConditionsPreview: React.FC<
             title="Предварительный просмотр графиков"
             open={props.visible}
             closeIcon={<ModalCloseIcon />}
-            onCancel={() => {
-                props.setVisible(false)
-            }}
+            onCancel={() => props.setVisible(false)}
             footer={null}
         >
             <TableScheduleConditions
                 id="schedule-conditions-preview-table"
                 loading={loading}
                 tableContent={isError ? [] : data ? data.data : []}
-                scroll={"calc(50vh)"}
+                scroll="calc(50vh)"
                 tableConditionsFilters={data ? data.filter : defaultFilter}
                 onTableChange={props.onTableChange}
                 tableConditionsFiltersValue={props.tableConditionsFiltersValue}
