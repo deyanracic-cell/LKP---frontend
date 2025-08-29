@@ -1,3 +1,5 @@
+import { FC } from 'react';
+
 import { PageHeader } from '@ant-design/pro-layout';
 import { Space, Tooltip } from 'antd';
 import { Checkbox } from 'antd/lib';
@@ -8,13 +10,26 @@ import { ReactComponent as ExcelIcon } from 'icons/btn-excel.svg';
 import { ReactComponent as ManualIcon } from 'icons/btn-instruction.svg';
 import { ReactComponent as RefreshIcon } from 'icons/btn-refresh.svg';
 import { ReactComponent as PlusIcon } from 'icons/plus.svg';
-import { IHeaderPriceChangeComponent } from 'types';
 
 import './style.css';
 
-export const HeaderPriceChangeComponent: React.FC<IHeaderPriceChangeComponent> = (
-    props: IHeaderPriceChangeComponent,
-) => {
+interface IHeaderPriceChangeComponentProps {
+    instruction: string | null;
+    downloadExcel: () => void;
+    showInactivePriceChange: (checked: boolean) => void;
+    waresGroupDisabled: boolean;
+    clickAddApplication: () => void;
+    reLoad: () => void;
+}
+
+export const HeaderPriceChangeComponent: FC<IHeaderPriceChangeComponentProps> = ({
+    instruction,
+    downloadExcel,
+    showInactivePriceChange,
+    waresGroupDisabled,
+    clickAddApplication,
+    reLoad,
+}) => {
     return (
         <PageHeader
             className="price-change-page-header HeaderPriceChangeComponent"
@@ -28,15 +43,9 @@ export const HeaderPriceChangeComponent: React.FC<IHeaderPriceChangeComponent> =
                     <Tooltip title="Показывать неактивные прайс-листы" key="disabled">
                         <Space className="HeaderPriceChangeComponent__checkboxContainer">
                             Показать неактивные
-                            {/* <Switch
-                                defaultChecked={props.waresGroupDisabled}
-                                onChange={props.disabledClick}
-                            /> */}
                             <Checkbox
-                                defaultChecked={props.waresGroupDisabled}
-                                onChange={(e) => {
-                                    props.disabledClick(e.target.checked);
-                                }}
+                                defaultChecked={waresGroupDisabled}
+                                onChange={(e) => showInactivePriceChange(e.target.checked)}
                             />
                         </Space>
                     </Tooltip>
@@ -45,9 +54,7 @@ export const HeaderPriceChangeComponent: React.FC<IHeaderPriceChangeComponent> =
                             width={98}
                             text="Создать"
                             icon={<PlusIcon />}
-                            onClick={(e) => {
-                                props.handleClickAddApplication(e);
-                            }}
+                            onClick={clickAddApplication}
                         />
                     </Tooltip>
                     <div className="HeaderPriceChangeComponent__btns">
@@ -55,28 +62,24 @@ export const HeaderPriceChangeComponent: React.FC<IHeaderPriceChangeComponent> =
                             key="excel"
                             title="Выгрузить"
                             icon={<ExcelIcon />}
-                            onClick={(e) => {
-                                props.handleClickExcel(e);
-                            }}
+                            onClick={downloadExcel}
                         />
                         <ButtonIcon
                             key="refresh"
                             title="Обновить"
                             className="button-refresh"
                             icon={<RefreshIcon />}
-                            onClick={() => {
-                                props.reLoad();
-                            }}
+                            onClick={reLoad}
                         />
 
-                        {props.instruction ? (
+                        {instruction && (
                             <Tooltip title="Инструкция" key="manual">
                                 <a
                                     key="instruction"
                                     download
                                     target="_blank"
                                     rel="noreferrer"
-                                    href={props.instruction}
+                                    href={instruction}
                                 >
                                     <ButtonIcon
                                         key="manual"
@@ -85,7 +88,7 @@ export const HeaderPriceChangeComponent: React.FC<IHeaderPriceChangeComponent> =
                                     />
                                 </a>
                             </Tooltip>
-                        ) : null}
+                        )}
                     </div>
                 </div>
             }

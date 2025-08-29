@@ -11,7 +11,7 @@ const initialState: IStatePriceChange = {
     viewApplicationAdd: false,
     reLoadApplications: true,
     reLoadWaresGroups: false,
-    editApplicationId: '',
+    editApplicationId: [''],
     expandedRowKeys: [],
 };
 

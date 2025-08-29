@@ -1,17 +1,17 @@
 import { ProFormInstance } from '@ant-design/pro-components';
 import { RuleObject } from 'antd/es/form';
 import { CustomValidateErrorEntity } from 'api/formSupplier/types';
-import { REQUIRED_FIELDS_USER } from 'const/constants';
+import { REQUIRED_FIELD_MESSAGE, REQUIRED_FIELDS_USER } from 'const/constants';
 import { openNotification } from 'modules/common';
 
 export const validationRules = {
     required: {
         required: REQUIRED_FIELDS_USER,
-        message: 'Поле обязательно для заполнения',
+        message: REQUIRED_FIELD_MESSAGE,
     },
     employeeCard: {
         required: REQUIRED_FIELDS_USER,
-        message: 'Поле обязательно для заполнения',
+        message: REQUIRED_FIELD_MESSAGE,
     },
 };
 
@@ -397,7 +397,7 @@ export const validateUrl = (url: string): Promise<void> => {
  *             props.formMapRef
  *         )
  * }
-},
+ },
  * />
  *
  * @sideeffects

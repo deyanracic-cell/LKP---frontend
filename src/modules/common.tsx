@@ -1,23 +1,26 @@
 /* eslint-disable */
-import React from 'react';
+import { ReactNode } from 'react';
 import { notification } from 'antd';
 import { isString } from 'lodash';
 
 export const openNotification = (
     type: 'success' | 'info' | 'error' | 'warning',
     message: string,
-    description: string,
+    description: string | ReactNode,
 ) => {
     notification.open({
         type,
         message,
-        description: (
-            <div>
-                {description.split('\n').map((line, index) => (
-                    <div key={index}>{line}</div>
-                ))}
-            </div>
-        ),
+        description:
+            typeof description === 'string' ? (
+                <div>
+                    {description.split('\n').map((line, index) => (
+                        <div key={index}>{line}</div>
+                    ))}
+                </div>
+            ) : (
+                description
+            ),
     });
 };
 

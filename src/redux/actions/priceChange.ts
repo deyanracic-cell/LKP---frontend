@@ -51,7 +51,7 @@ export const priceChangeActions = {
             type: PRICE_CHANGE_ACTIONS.SET_RE_LOAD_WARESGROUPS,
             payload,
         }) as const,
-    setEditApplicationID: (payload: string) =>
+    setEditApplicationID: (payload: string[]) =>
         ({
             type: PRICE_CHANGE_ACTIONS.SET_EDIT_APPLICATION_ID,
             payload,

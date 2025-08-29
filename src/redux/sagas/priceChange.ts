@@ -6,7 +6,7 @@ function* SetViewApplicationAdd(action: PriceChangeActionsType) {
     try {
         const view = action.payload as boolean;
         if (!view) {
-            yield put(priceChangeActions.setEditApplicationID(''));
+            yield put(priceChangeActions.setEditApplicationID(['']));
         }
     } catch (error) {
         openNotification('error', 'Ошибка', `${error}`);

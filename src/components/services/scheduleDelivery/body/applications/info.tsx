@@ -113,7 +113,17 @@ export const ModalInfoApplicationComponent: React.FC<IModalInfoApplicationProps>
             {
                 title: (
                     <span>
-                        Дни поставки --{'>'} <br /> Дней до заказа{' '}
+                        Дни заказа --{'>'} <br /> Дней до поставки{' '}
+                    </span>
+                ),
+                dataIndex: 'productOrderDays',
+                align: 'left',
+                width: 130,
+            },
+            {
+                title: (
+                    <span>
+                        Дни поставки --{'>'} <br /> Дней до поставки{' '}
                     </span>
                 ),
                 dataIndex: 'deliveryDays',

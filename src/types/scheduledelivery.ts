@@ -1,7 +1,7 @@
 /* eslint-disable */ // временное отключиь - за один раз все не поправишь // нужно постепенно
 import { DateFormat, IAvailableStores, ICommon, IPeriodString } from './common';
 import { FormInstance } from 'antd';
-import { DateType, ISupplier, IUser, IValue } from 'types';
+import { DateType, IUser } from 'types';
 import {
     IApplicationPreviewRequest,
     IApplicationsResponse,
@@ -17,11 +17,9 @@ import {
     TablePaginationConfig,
 } from 'antd/lib/table/interface';
 import dayjs, { Dayjs } from 'dayjs';
+import { IDeliveryTimeList } from '../containers/services/scheduleDelivery/body/upsertApplication';
+import { Dispatch, SetStateAction } from 'react';
 
-export interface IPeriodSchedule {
-    startDate: DateType;
-    endDate: DateType;
-}
 export interface IScheduleDeliveryDays {
     day: string;
     orderDays: number;
@@ -40,6 +38,7 @@ export interface IScheduleInitialModalContent {
     dayDelivery: string[];
     itemsOrderDays: {};
     deliveryDays: IScheduleDeliveryDays[];
+    productOrderDays: IScheduleDeliveryDays[];
     dateFrom: string;
     dateTo: string;
     temporarySchedule: boolean;
@@ -78,15 +77,6 @@ export interface IPageHeaderScheduleDeliveryContainerProps {
     handleClickAddConditions: (event: any) => void;
 }
 
-export interface IParamsScheduleDeliveryContainerProps {
-    parametersVisible: boolean;
-    setParametersVisible: (visible: boolean) => void;
-    formatsParamsValue: any;
-    setFormatsParamsValue: (value: any) => void;
-    citiesParamsValue: any;
-    setCitiesParamsValue: (value: any) => void;
-}
-
 export interface ISettingsScheduleDeliveryContainerProps {
     settingsVisible: boolean;
     setSettingsVisible: (visible: boolean) => void;
@@ -102,22 +92,6 @@ export interface ITabsScheduleDeliveryContainerProps {
     visibleModalCancel: boolean;
     setVisibleModalCancel: (i: boolean) => void;
 }
-
-// export interface IParamsScheduleDeliveryFormProps {
-//   form: FormInstance<any>;
-//   parametersVisible: boolean;
-//   setParametersVisible: (visible: boolean) => void;
-//   applyParameters: () => void;
-//   setDefaultParameters: () => void;
-//   period: IPeriodSchedule;
-//   datePickerOnChangeHandler: (date: any, dateString: string[]) => void;
-//   stateCommon: ICommon;
-//   formatsParamsValue: any;
-//   setFormatsParamsValue: (value: any) => void;
-//   citiesParamsValue: any;
-//   setCitiesParamsValue: (value: any) => void;
-//   setCheckStoresValue: (value: any) => void;
-// }
 
 export interface ISettingsScheduleDeliveryFormProps {
     form: FormInstance<any>;
@@ -263,6 +237,12 @@ export interface IModalChangeApplicationContainerProps {
     previewClick: (requestData: IApplicationAddRequest) => void;
 }
 
+export interface IInfoAboutDelivery {
+    delivery: string;
+    order: string;
+    time: number;
+}
+
 export interface IModalChangeApplicationFormProps {
     visible: boolean;
     upsertLoad: boolean;
@@ -279,12 +259,12 @@ export interface IModalChangeApplicationFormProps {
     setFormChange: (visible: boolean) => void;
     title: string;
     inputList: {
-        data: { name: string; number: number; orderDays: number }[] | [];
+        data: IDeliveryTimeList[];
         needValidate: boolean;
     };
-    handleAddFullClick: () => void;
-    handleAddClick: (name: string, number: number) => void;
-    handleRemoveClick: (name: string) => void;
+    handleAddFullClick: (lockedBy: string, weeksDay: string[]) => void;
+    handleAddClick: (name: string, number: number, lockedBy: string) => void;
+    handleRemoveClick: (name: string, lockedBy: string) => void;
     handleInputChange: (e: any, index: number) => void;
     modalEdit: boolean;
     changeWaresGroupsForm: (value: string[]) => void;
@@ -292,8 +272,11 @@ export interface IModalChangeApplicationFormProps {
     changeTempModeForm: (value: string[]) => void;
     previewClick: () => void;
     user: IUser;
-    // deliveryDaysLine: string
-    // nearestDelivery: string | null
+    deliveryDaysLine: string;
+    nearestDelivery: string | null;
+    setInfoAboutDelivery: Dispatch<SetStateAction<IInfoAboutDelivery[]>>;
+    lockedBy: 'delivery' | 'order' | null;
+    setLockedBy: Dispatch<SetStateAction<'delivery' | 'order' | null>>;
 }
 
 export enum NotCompareWithInitial {
@@ -324,17 +307,6 @@ export interface IModalChangeApprovalProps {
     loading: boolean;
 }
 
-export interface IApplicationsInfoFormProps {
-    user: IUser;
-}
-
-export interface IApplicationDataChgApprovalApi {
-    sdApplicationId: string;
-    approval: boolean;
-    comment: string;
-    userUuid: string | null;
-}
-
 export interface ICancelScheduleCondContainerProps {
     visible: boolean;
     setVisible: (visible: boolean) => void;
@@ -355,26 +327,6 @@ export interface ICancelScheduleProps {
     setFormatsParamsValue: (value: any) => void;
     setCitiesParamsValue: (value: any) => void;
     filterStores: IAvailableStores[];
-}
-
-export interface IModalApplicationCancelScheduleGroupFormProps {
-    visible: boolean;
-    loading: boolean;
-    form: FormInstance<any>;
-    closeModal: () => void;
-    applyParameters: (needSend: boolean) => void;
-    stateCommon: ICommon;
-    setFormatsParamsValue: (value: any) => void;
-    setCitiesParamsValue: (value: any) => void;
-    filterStores: IAvailableStores[];
-    sending: IValue[];
-}
-
-export interface IModalApplicationCancelScheduleGroupContainerProps {
-    visible: boolean;
-    setVisible: (visible: boolean) => void;
-    currentSupplier: ISupplier;
-    setSdApplicationIdUpdateTbl: (sdApplicationId: string) => void;
 }
 
 export interface ITableScheduleConditionsPreviewFormProps {

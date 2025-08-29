@@ -131,3 +131,5 @@ export const EXCELJS_BORDER: Partial<ExcelJS.Borders> = {
     left: { style: 'thin' },
     right: { style: 'thin' },
 };
+
+export const REQUIRED_FIELD_MESSAGE = 'Поле обязательно для заполнения';

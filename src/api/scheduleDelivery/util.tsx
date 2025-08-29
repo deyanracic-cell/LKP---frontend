@@ -97,7 +97,7 @@ const differentDeliveryDaysData = (
 ) => {
     let t = isApplicationAddDelete ? (
         <Space direction="vertical">
-            {newData.map((params: IScheduleDeliveryDays) => {
+            {newData?.map((params: IScheduleDeliveryDays) => {
                 return (
                     <Space size={1}>
                         <Tag color="red">
@@ -109,8 +109,8 @@ const differentDeliveryDaysData = (
         </Space>
     ) : (
         <Space direction="vertical">
-            {newData.map((params: IScheduleDeliveryDays) => {
-                const old = oldData.find((i) => i.day === params.day);
+            {newData?.map((params: IScheduleDeliveryDays) => {
+                const old = oldData?.find((i) => i.day === params.day);
                 return old ? (
                     <Space size={1}>
                         {params.day} -{' '}
@@ -127,8 +127,8 @@ const differentDeliveryDaysData = (
                     </Space>
                 );
             })}
-            {oldData.map((params: IScheduleDeliveryDays) => {
-                const v = newData.find((i) => i.day === params.day);
+            {oldData?.map((params: IScheduleDeliveryDays) => {
+                const v = newData?.find((i) => i.day === params.day);
                 return !v ? (
                     <Space size={1}>
                         <Tag color="red">
@@ -201,6 +201,15 @@ export const getContentInfoModal = (data: IScheduleApplicationInfoApi) => {
                     {data.oldData.tempMode.map((params) => params.value)}
                 </Space>
             ),
+            productOrderDays: (
+                <Space direction="vertical">
+                    {data.oldData.productOrderDays.map((i: IScheduleDeliveryDays) => (
+                        <span key={i.day}>
+                            {i.day} - {i.orderDays}
+                        </span>
+                    ))}
+                </Space>
+            ),
             deliveryDays: (
                 <Space direction="vertical">
                     {data.oldData.deliveryDays.map((i: IScheduleDeliveryDays) => (
@@ -263,6 +272,13 @@ export const getContentInfoModal = (data: IScheduleApplicationInfoApi) => {
         tempMode: differentData(
             data.newData.tempMode.map((params) => params.value),
             oldDataNotEmpty ? data.oldData.tempMode.map((params) => params.value) : [],
+            data.isApplicationAddDelete,
+        ),
+        productOrderDays: differentDeliveryDaysData(
+            data.newData.productOrderDays,
+            oldDataNotEmpty && data.oldData.productOrderDays.length > 0
+                ? data.oldData.productOrderDays
+                : [],
             data.isApplicationAddDelete,
         ),
         deliveryDays: differentDeliveryDaysData(
@@ -405,6 +421,7 @@ export const getConditionsTable = (data: IScheduleTableConditionsContentApi[]) =
             arrObjFormats: arrObjFormats,
             storeList: element.storeList,
             deliveryDays: element.deliveryDays ? element.deliveryDays : [],
+            productOrderDays: element.productOrderDays ? element.productOrderDays : [],
             dateFromTo:
                 element.dateFrom && element.dateTo
                     ? 'с ' + element.dateFrom + ' по ' + element.dateTo

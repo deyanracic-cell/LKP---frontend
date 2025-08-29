@@ -81,6 +81,7 @@ export interface IScheduleTableConditionsContentApi {
     dateTo: string;
     isTemporarySchedule: boolean;
     deliveryDays: IScheduleDeliveryDays[];
+    productOrderDays: IScheduleDeliveryDays[];
 }
 
 export interface IScheduleTableConditionsContent {
@@ -104,6 +105,7 @@ export interface IScheduleTableConditionsContent {
     arrObjFormats: IValue[];
     storeList: IAvailableStores[];
     deliveryDays: IScheduleDeliveryDays[];
+    productOrderDays: IScheduleDeliveryDays[];
     dateFromTo: string;
     dateFrom: string;
     dateTo: string;
@@ -145,8 +147,9 @@ export interface IScheduleApplicationDataAddApi {
     dateFrom: string;
     dateTo: string;
     deliveryDays: IScheduleDeliveryDays[];
-    // deliveryDaysLine: string
-    // nearestDelivery: string | null
+    productOrderDays: IScheduleDeliveryDays[];
+    deliveryDaysLine: string;
+    nearestDelivery: string | null;
 }
 
 export interface IApplicationAddRequest {
@@ -206,6 +209,7 @@ export interface IApplicationInfoResponse {
     timeOrder: JSX.Element;
     sending: JSX.Element;
     tempMode: JSX.Element;
+    productOrderDays: JSX.Element;
     deliveryDays: JSX.Element;
 }
 

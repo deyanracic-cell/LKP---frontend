@@ -142,12 +142,12 @@ export interface IWaresListResponse {
 }
 
 export interface IRegionsPriceApi {
+    id: string;
     newPrice: number;
     comment: string;
-    id: string;
     lastPrice: number;
-    lastDate: string;
     yearPrice: number;
+    lastDate: string;
 }
 
 export interface IChangeWaresPriceApi {
@@ -156,14 +156,17 @@ export interface IChangeWaresPriceApi {
 }
 
 export interface IPostApplicationRequest {
-    direction: string;
-    priceGroup: string | undefined;
-    dateFrom: string;
-    changeWares: IChangeWaresPriceApi[];
     supplierCode: string;
     status: string;
     comment: string;
-    // applicationId: string;
+    direction: string;
+    priceGroup: string;
+    dateFrom: string;
+    changeWares: IChangeWaresPriceApi[];
+}
+
+export interface IDataSendToApproveApplicationRequest extends IPostApplicationRequest {
+    priceChangeAppId: string;
 }
 
 export interface IPutApplicationRequest {
@@ -178,8 +181,9 @@ export interface IReApproveApplicationRequest {
     supplierId: string;
 }
 export interface ICancelFormationApplicationRequest extends IReApproveApplicationRequest {}
+
 export interface ISendToApproveApplicationRequest extends IReApproveApplicationRequest {
-    data: IPostApplicationRequest;
+    data: IDataSendToApproveApplicationRequest[];
     oldStatus: string;
 }
 export interface IWaresPriceHistoryRequest {

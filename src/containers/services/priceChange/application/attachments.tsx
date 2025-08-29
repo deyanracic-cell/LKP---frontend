@@ -12,13 +12,16 @@ import { useAppDispatch } from 'redux/store';
 import { isString } from 'lodash';
 import { AttachmentsComponent } from 'components/main/uploadAttachments/attachments';
 
-export const AttachmentsContainer: React.FC = () => {
+interface IAttachmentsContainerProps {
+    applicationId: string;
+}
+export const AttachmentsContainer: React.FC<IAttachmentsContainerProps> = ({ applicationId }) => {
     const dispatch = useAppDispatch();
     const userUuid = useSelector((state: IRootState) => state.user.uuid);
     const priceChangeState = useSelector((state: IRootState) => state.priceChange);
 
     const { data: response, isFetching: loading } =
-        priceChangeApi.endpoints.getAttachments.useQuery(priceChangeState.editApplicationId, {
+        priceChangeApi.endpoints.getAttachments.useQuery(applicationId, {
             skip: !priceChangeState.viewApplicationAdd,
         });
 
@@ -39,7 +42,7 @@ export const AttachmentsContainer: React.FC = () => {
                 dispatch(priceChangeActions.loadingApplicationModal(true));
                 try {
                     await attachmentsPostPerformFetch({
-                        applicationId: priceChangeState.editApplicationId,
+                        applicationId,
                         name: file.name.slice(0, b),
                         extension: file.name.slice(b + 1),
                         data: fileBase64.slice(i + k.length),
@@ -64,7 +67,7 @@ export const AttachmentsContainer: React.FC = () => {
             dispatch(priceChangeActions.loadingApplicationModal(true));
             try {
                 await attachmentsDelPerformFetch({
-                    applicationId: priceChangeState.editApplicationId,
+                    applicationId,
                     fileId: fileId,
                 }).unwrap();
                 openNotification('success', 'Готово', 'Файл удален');
@@ -72,12 +75,12 @@ export const AttachmentsContainer: React.FC = () => {
                 dispatch(priceChangeActions.loadingApplicationModal(false));
             }
         },
-        [attachmentsDelPerformFetch, dispatch, priceChangeState.editApplicationId],
+        [attachmentsDelPerformFetch, dispatch, applicationId],
     );
 
     return (
         <AttachmentsComponent
-            applicationId={priceChangeState.editApplicationId}
+            applicationId={applicationId}
             visible={priceChangeState.viewApplicationAdd}
             uploadFile={uploadFile}
             deleteFile={deleteFile}

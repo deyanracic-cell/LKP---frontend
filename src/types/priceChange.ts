@@ -1,12 +1,7 @@
 /* eslint-disable */
 
 import { FormInstance } from 'antd';
-import {
-    IApplications,
-    IWaresGroupsResponse,
-    IRegionPriceWaresApi,
-    IWaresPriceHistoryRequest,
-} from 'api/priceChange/types';
+import { IRegionPriceWaresApi, IWaresPriceHistoryRequest } from 'api/priceChange/types';
 import { IValue } from './common';
 import { Dayjs } from 'dayjs';
 
@@ -42,7 +37,7 @@ export const actionStatus = new Map([
         StatusApplication.agreed,
         {
             value: 'Согласована',
-            access: ['download', 'reApprove'],
+            access: ['download'],
             orderNum: 4,
         },
     ],
@@ -72,72 +67,8 @@ export interface IStatePriceChange {
     viewApplicationAdd: boolean;
     reLoadApplications: boolean;
     reLoadWaresGroups: boolean;
-    editApplicationId: string;
+    editApplicationId: string[];
     expandedRowKeys: string[];
-}
-
-export interface IHeaderPriceChangeComponent {
-    instruction: string | null;
-    handleClickExcel: (e: any) => void;
-    disabledClick: (checked: boolean) => void;
-    waresGroupDisabled: boolean;
-    handleClickAddApplication: (e: any) => void;
-    reLoad: () => void;
-}
-
-export interface IApplicationAdd {
-    supplierId: string;
-    applicationId: string;
-}
-
-export interface IApplicationsProps {
-    loading: boolean;
-    data: IApplications[];
-    rowOnClick: (record: IApplications, rowIndex: number) => void;
-    expandedRowKeys: string[];
-    onExpand: (expanded: boolean, key: string) => void;
-    editApplicationId: string;
-    confirmSearch: (value: string, field: string) => void;
-    datePickerOnChangeHandler: (date: Dayjs | null) => void;
-    filterParams: { name: string; number: string; date: any };
-}
-
-export interface IWaresGroupsProps {
-    loading: boolean;
-    data: IWaresGroupsResponse[];
-    rowOnClick: (record: IWaresGroupsResponse) => void;
-    waresGroupState: IValue | null;
-}
-
-export interface IApplicationProps {
-    loading: boolean;
-    visible: boolean;
-    closeModal: () => void;
-    applyParameters: (status: string, funcAfter?: (applicationId: string) => void) => void;
-    data: IWaresLists[];
-    waresGroup?: string;
-    activeWares: boolean;
-    setActiveWares: (activeWares: boolean) => void;
-    form: FormInstance<any>;
-
-    getColumnsAdd: (regions: IValue[], approvalPosition: string[]) => any;
-    regions: IValue[];
-    openCommentModal: (rowIndex: number, regId: string, text: string, recordId: string) => void;
-    historyClick: (record: IWaresLists) => any;
-    titleApplication: string;
-    uploadExcel: any;
-    approvalPositions: string[];
-    handleClickDownloadExcel: () => void;
-    reApproveClick: () => void;
-    sendToApproveClick: (applicationId?: string) => void;
-    cancelFormationClick: () => void;
-    statusApplication: IValue;
-    groupClick: () => void;
-    editApplicationId: string;
-    baseDocument: IValue;
-    confirmSearch: (value: string, field: string) => void;
-    activeKey: string;
-    setActiveKey: (activeKey: string) => void;
 }
 
 export interface IWaresLists {
@@ -232,4 +163,10 @@ export interface IAttachmentsProps {
     visible: boolean;
     uploadFile: any;
     deleteFile: (fileId: string) => void;
+}
+
+export interface IFilterParamsForApplications {
+    name: string;
+    number: string;
+    date: Dayjs | null;
 }

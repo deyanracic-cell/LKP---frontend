@@ -2,7 +2,7 @@
 
 import '../styles.css';
 import './stylesConditions.css';
-import { Button, Space, Table, Tag } from 'antd';
+import { Button, Space, Table } from 'antd';
 import { IValue, ITableScheduleConditionsFormProps, IScheduleDeliveryDays } from 'types';
 import { filterList, filterSearch } from 'modules/utils';
 import { RightOutlined, LeftOutlined } from '@ant-design/icons';
@@ -237,20 +237,29 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                     <p className="scheduleDelivery__cellText">{periodicityString}</p>
                 ),
             },
-            // {
-            //     title: (
-            //         <p className="scheduleDelivery__headerTitle">
-            //             Ближайшая дата заказа
-            //         </p>
-            //     ),
-            //     dataIndex: "numberOfOrder",
-            //     className: "min-width",
-            //     align: "left",
-            //     width: 128,
-            // },
             {
                 title: (
-                    <p className="scheduleDelivery__headerTitle">Дни поставки - дней до заказа</p>
+                    <p className="scheduleDelivery__headerTitle">Дни заказа - дней до поставки</p>
+                ),
+                dataIndex: 'productOrderDays',
+                className: 'min-width',
+                align: 'left',
+                width: 128,
+                render: (productOrderDays: IScheduleDeliveryDays[]) => {
+                    return (
+                        <Space direction="vertical" size={1}>
+                            {productOrderDays?.map((i: IScheduleDeliveryDays) => (
+                                <p className="scheduleDelivery__cellText" key={i.day + i.orderDays}>
+                                    {i.day} - {i.orderDays}
+                                </p>
+                            ))}
+                        </Space>
+                    );
+                },
+            },
+            {
+                title: (
+                    <p className="scheduleDelivery__headerTitle">Дни поставки - дней до поставки</p>
                 ),
                 dataIndex: 'deliveryDays',
                 className: 'min-width',
@@ -268,17 +277,6 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                     );
                 },
             },
-            // {
-            //     title: (
-            //         <p className="scheduleDelivery__headerTitle">
-            //             Даты поставки
-            //         </p>
-            //     ),
-            //     dataIndex: "deliveryDay",
-            //     className: "min-width",
-            //     align: "left",
-            //     width: 128,
-            // },
             {
                 title: <p className="scheduleDelivery__headerTitle">Время заказа, до</p>,
                 dataIndex: 'timeOrder',
@@ -332,14 +330,3 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
         />
     );
 };
-// pagination={{
-//     className: "undersupply-table__pagination",
-//     current: props.currentPage,
-//     position: ["bottomLeft"],
-//     responsive: true,
-//     showSizeChanger: true,
-//     hideOnSinglePage: true,
-//     total: props.totalPages,
-//     pageSize: props.pageSize,
-//     onShowSizeChange: (current, size) => props.setPageSize(size),
-// }}

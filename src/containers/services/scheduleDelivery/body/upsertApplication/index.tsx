@@ -1,6 +1,6 @@
 /* eslint-disable */
 
-import { useCallback, useEffect, useState } from 'react';
+import { ChangeEvent, FC, useCallback, useEffect, useState } from 'react';
 import { Form } from 'antd';
 import {
     IAvailableStores,
@@ -11,6 +11,7 @@ import {
     IValue,
     IOptions,
     DateFormat,
+    IInfoAboutDelivery,
 } from 'types';
 import { ModalChangeApplicationForm } from 'components/services/scheduleDelivery/body/upsertApplication';
 import { openNotification } from 'modules/common';
@@ -28,24 +29,40 @@ import { scheduleDeliveryApi } from 'api/scheduleDelivery/api';
 import dayjs from 'dayjs';
 import { useAppDispatch } from 'redux/store';
 import { calculateDeliveryDays } from './utils';
+import {
+    calcDeliveryFromOrder,
+    calcOrderFromDelivery,
+    convertDeliveryDaysToFieldsValue,
+    convertDeliveryTimeToFieldsValue,
+} from 'components/services/scheduleDelivery/body/upsertApplication/utils';
 
 const weeksday = arrWeeksDay();
 
-export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationContainerProps> = (
+export interface IDeliveryTimeList {
+    name: string;
+    number: number;
+    orderDays: number;
+}
+
+export interface IItemsOrderDays {
+    [key: string]: string;
+}
+
+export const ModalChangeApplicationContainer: FC<IModalChangeApplicationContainerProps> = (
     props,
 ) => {
     const dispatch = useAppDispatch();
     const [form] = Form.useForm();
     // подписываемся на поля формы
     const dateFrom = Form.useWatch('dateFrom', form);
-    const dayDelivery = Form.useWatch('dayDelivery', form);
-    const itemsOrderDays = Form.useWatch('itemsOrderDays', form);
+    const dayOrder = Form.useWatch('dayOrder', form);
 
-    // const [deliveryDaysLine, setDeliveryDaysLine] = useState<string>("")
-    // const [nearestDelivery, setNearestDelivery] = useState<string | null>(null)
+    const [deliveryDaysLine, setDeliveryDaysLine] = useState<string>('');
+    const [nearestDelivery, setNearestDelivery] = useState<string | null>(null);
+    const [infoAboutDelivery, setInfoAboutDelivery] = useState<IInfoAboutDelivery[]>([]);
+    const [lockedBy, setLockedBy] = useState<'delivery' | 'order' | null>(null);
 
     const stateCommon = useSelector((state: IRootState) => state.common);
-    const stateSchedule = useSelector((state: IRootState) => state.schedule);
     const [filterStores, setFilterStores] = useState(stateCommon.availableStores);
     const [selAllFilterStores, setSelAllFilterStores] = useState(true);
 
@@ -60,11 +77,7 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
     const scheduleState = useSelector((state: IRootState) => state.schedule);
     const [inputList, setInputList] = useState(
         {} as {
-            data: {
-                name: string;
-                number: number;
-                orderDays: number;
-            }[];
+            data: IDeliveryTimeList[];
             needValidate: boolean;
         },
     );
@@ -79,24 +92,11 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
         scheduleDeliveryApi.endpoints.addApplication.useMutation();
 
     useEffect(() => {
-        const currentDayDelivery = Array.isArray(dayDelivery) ? dayDelivery : [];
+        const dateValues = calculateDeliveryDays(dateFrom, dayOrder, weeksday);
 
-        // необходимо очистить те дни которые убрали из dayDelivery, нужна синхронизация
-        const filteredItemsOrderDays: Record<string, number> = {};
-        for (let key in itemsOrderDays) {
-            if (currentDayDelivery.includes(key)) {
-                filteredItemsOrderDays[key] = itemsOrderDays[key];
-            }
-        }
-        const dateValues = calculateDeliveryDays(
-            dateFrom,
-            dayDelivery,
-            filteredItemsOrderDays,
-            weeksday,
-        );
-        // setDeliveryDaysLine(dateValues.join(", "))
-        // setNearestDelivery(dateValues[0]) // пишем ближайшую дату
-    }, [dateFrom, dayDelivery, itemsOrderDays, form]);
+        setDeliveryDaysLine(dateValues.join(', '));
+        setNearestDelivery(dateValues[0]); // пишем ближайшую дату
+    }, [dateFrom, dayOrder, form]);
 
     useEffect(() => {
         setFormatsParamsValue(stateCommon.availableFormats.map((param: IValue) => param.id));
@@ -194,6 +194,20 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
                     dateFrom: null,
                 });
             }
+
+            if (values.dayDelivery?.length > 0 && 'deliveryDays' in values) {
+                const itemsOrderDays = convertDeliveryDaysToFieldsValue(values?.deliveryDays || []);
+                const { dayOrder, infoAboutDelivery } = calcOrderFromDelivery(
+                    values.dayDelivery,
+                    itemsOrderDays,
+                );
+                form.setFieldsValue({ itemsOrderDays });
+                form.setFieldsValue({ dayOrder });
+                form.validateFields(['dayOrder']);
+                setInfoAboutDelivery(infoAboutDelivery);
+                setLockedBy('delivery');
+            }
+
             if ('deliveryDays' in values) {
                 setInputList({
                     data: values.deliveryDays.map((p: IScheduleDeliveryDays, i: number) => ({
@@ -217,7 +231,6 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
             setInputList({ data: [], needValidate: false });
         }
         dispatch(scheduleDeliveryActions.loadingUpsertApplication(false));
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [scheduleState.initialModalValue, scheduleState.newModalValue]);
 
     const checkChangeOnForm = (oldValues: IScheduleInitialModalContent | null, values: any) => {
@@ -270,8 +283,9 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
                 dateFrom: '',
                 dateTo: '',
                 deliveryDays: [],
-                // deliveryDaysLine: deliveryDaysLine,
-                // nearestDelivery: nearestDelivery,
+                productOrderDays: [],
+                deliveryDaysLine: deliveryDaysLine,
+                nearestDelivery: nearestDelivery,
             };
             const newDataObj: IScheduleApplicationDataAddApi = { ...data };
             const oldDataObj: IScheduleApplicationDataAddApi = { ...data };
@@ -288,14 +302,17 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
             newDataObj.dateTo = values.temporarySchedule
                 ? values.dateTo.format(DateFormat.toStringYYY)
                 : '';
-            const deliveryDays: IScheduleDeliveryDays[] = [];
-            values.dayDelivery.map((i: string) =>
-                deliveryDays.push({
-                    day: i,
-                    orderDays: values.itemsOrderDays[i],
-                } as IScheduleDeliveryDays),
-            );
+
+            const deliveryDays: IScheduleDeliveryDays[] = infoAboutDelivery.map((item) => ({
+                day: item.delivery,
+                orderDays: item.time,
+            }));
+            const productOrderDays: IScheduleDeliveryDays[] = infoAboutDelivery.map((item) => ({
+                day: item.order,
+                orderDays: item.time,
+            }));
             newDataObj.deliveryDays = deliveryDays;
+            newDataObj.productOrderDays = productOrderDays;
 
             if (scheduleState.initialModalValue) {
                 oldDataObj.storeList = scheduleState.initialModalValue.stores.join(',');
@@ -321,6 +338,9 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
                 oldDataObj.deliveryDays = scheduleState.initialModalValue.deliveryDays
                     ? scheduleState.initialModalValue.deliveryDays
                     : [];
+                oldDataObj.productOrderDays = scheduleState.initialModalValue.productOrderDays
+                    ? scheduleState.initialModalValue.productOrderDays
+                    : [];
                 oldDataObj.dateFrom = scheduleState.initialModalValue.dateFrom
                     ? dayjs(scheduleState.initialModalValue.dateFrom).format(DateFormat.toStringYYY)
                     : '';
@@ -345,8 +365,8 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
             currentUser.currentSupplier.id,
             props.sdApplicationId,
             scheduleState.initialModalValue,
-            // deliveryDaysLine,
-            // nearestDelivery,
+            deliveryDaysLine,
+            nearestDelivery,
         ],
     );
 
@@ -445,7 +465,14 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
                         );
                     })
                     .catch((error) => {
-                        openNotification('error', 'Ошибка', error.message);
+                        if ('errorFields' in error) {
+                            const message =
+                                error?.errorFields?.length > 1
+                                    ? 'Заполните поля'
+                                    : error?.errorFields?.[0]?.errors?.[0] || '';
+
+                            openNotification('error', 'Ошибка', message);
+                        }
                     });
             } finally {
             }
@@ -463,50 +490,110 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
     );
 
     const handleInputChange = useCallback(
-        (e: any, index: number) => {
+        (e: ChangeEvent<HTMLInputElement>, index: number) => {
             const { value } = e.target;
             const list = [...inputList.data];
-            list[index].orderDays = value;
+            list[index].orderDays = Number(value);
             setInputList({ data: list, needValidate: false });
         },
         [inputList],
     );
 
     const handleRemoveClick = useCallback(
-        (name: string) => {
+        (name: string, lockedBy: string) => {
             const list = [...inputList.data];
-            setInputList({
-                data: list.filter(
-                    (l: { name: string; number: number; orderDays: number }) => l.name !== name,
-                ),
-                needValidate: true,
-            });
+            const filteredDays = list.filter(
+                (l: { name: string; number: number; orderDays: number }) => l.name !== name,
+            );
+            form.setFieldValue(['itemsOrderDays', name], undefined);
+            const itemsOrderDays = convertDeliveryTimeToFieldsValue(filteredDays);
+            form.setFieldsValue({ itemsOrderDays });
+
+            if (lockedBy === 'delivery') {
+                const { dayOrder, infoAboutDelivery } = calcOrderFromDelivery(
+                    form.getFieldValue('dayDelivery'),
+                    itemsOrderDays,
+                );
+                form.validateFields(['dayOrder']);
+                form.setFieldsValue({ dayOrder });
+                setInfoAboutDelivery(infoAboutDelivery);
+            }
+
+            if (lockedBy === 'order') {
+                const { dayDelivery, infoAboutDelivery } = calcDeliveryFromOrder(
+                    form.getFieldValue('dayOrder'),
+                    itemsOrderDays,
+                );
+                form.setFieldsValue({ dayDelivery });
+                setInfoAboutDelivery(infoAboutDelivery);
+            }
+
+            setInputList({ data: filteredDays, needValidate: true });
         },
         [inputList],
     );
 
     const handleAddClick = useCallback(
-        (name: string, number: number) => {
-            const newList = [...inputList.data, { name: name, number: number, orderDays: 1 }].sort(
-                (a, b) => {
-                    return a.number > b.number ? 1 : -1;
-                },
+        (name: string, number: number, lockedBy: string) => {
+            const newList = [...inputList.data, { name, number, orderDays: 1 }].sort(
+                (a, b) => a.number - b.number,
             );
+
+            const itemsOrderDays = convertDeliveryTimeToFieldsValue(newList);
+            form.setFieldsValue({ itemsOrderDays });
+
+            if (lockedBy === 'delivery') {
+                const { dayOrder, infoAboutDelivery } = calcOrderFromDelivery(
+                    form.getFieldValue('dayDelivery'),
+                    itemsOrderDays,
+                );
+                form.setFieldsValue({ dayOrder });
+                form.validateFields(['dayOrder']);
+                setInfoAboutDelivery(infoAboutDelivery);
+            }
+
+            if (lockedBy === 'order') {
+                const { dayDelivery, infoAboutDelivery } = calcDeliveryFromOrder(
+                    form.getFieldValue('dayOrder'),
+                    itemsOrderDays,
+                );
+                form.setFieldsValue({ dayDelivery });
+                setInfoAboutDelivery(infoAboutDelivery);
+            }
+
             setInputList({ data: newList, needValidate: true });
         },
         [inputList],
     );
 
-    const handleAddFullClick = useCallback(() => {
+    const handleAddFullClick = useCallback((lockedBy: string, weeksDay: string[]) => {
         const weeksday = arrWeeksDay();
-        setInputList({
-            data: weeksday.map((param) => ({
-                name: param.name,
-                number: param.number,
-                orderDays: 1,
-            })),
-            needValidate: false,
-        });
+        const allDays = weeksday.map((param) => ({
+            name: param.name,
+            number: param.number,
+            orderDays: 1,
+        }));
+
+        const itemsOrderDays = convertDeliveryTimeToFieldsValue(allDays);
+        form.setFieldsValue({ itemsOrderDays });
+
+        if (lockedBy === 'delivery') {
+            const { dayOrder, infoAboutDelivery } = calcOrderFromDelivery(weeksDay, itemsOrderDays);
+            form.setFieldsValue({ dayOrder });
+            form.validateFields(['dayOrder']);
+            setInfoAboutDelivery(infoAboutDelivery);
+        }
+
+        if (lockedBy === 'order') {
+            const { dayDelivery, infoAboutDelivery } = calcDeliveryFromOrder(
+                weeksDay,
+                itemsOrderDays,
+            );
+            form.setFieldsValue({ dayDelivery });
+            setInfoAboutDelivery(infoAboutDelivery);
+        }
+
+        setInputList({ data: allDays, needValidate: false });
     }, []);
 
     const changePossibleOptionsForm = useCallback(
@@ -693,7 +780,7 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
                 const requestData: IApplicationAddRequest = getApplicationDataAddApi(values, false);
                 props.previewClick(requestData);
             })
-            .catch((error) => {});
+            .catch(() => {});
     }, [form, getApplicationDataAddApi, props]);
 
     return (
@@ -709,7 +796,7 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
             setCitiesParamsValue={setCitiesParamsValue}
             filterStores={filterStores}
             upsertLoad={
-                upsertLoad || stateSchedule.loadingUpsertApplication || loadingPossibleOptions
+                upsertLoad || scheduleState.loadingUpsertApplication || loadingPossibleOptions
             }
             formChange={formChange}
             setFormChange={setFormChange}
@@ -725,8 +812,11 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
             changeTempModeForm={changeTempModeForm}
             previewClick={previewClick}
             user={currentUser}
-            // deliveryDaysLine={deliveryDaysLine}
-            // nearestDelivery={nearestDelivery}
+            deliveryDaysLine={deliveryDaysLine}
+            nearestDelivery={nearestDelivery}
+            setInfoAboutDelivery={setInfoAboutDelivery}
+            lockedBy={lockedBy}
+            setLockedBy={setLockedBy}
         />
     );
 };

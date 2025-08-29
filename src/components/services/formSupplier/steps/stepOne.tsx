@@ -18,7 +18,7 @@ import { AutoComplete, Spin, Typography } from 'antd';
 import { RuleObject } from 'antd/es/form';
 import { getWaresGroupUniqueData } from 'api/common/util';
 import { BaseButton } from 'components/ui/BaseButton/BaseButton';
-import { NO_NUMBER, YES_NO_VALUES } from 'const/constants';
+import { NO_NUMBER, REQUIRED_FIELD_MESSAGE, YES_NO_VALUES } from 'const/constants';
 import dayjs from 'dayjs';
 import { openNotification } from 'modules/common';
 import { DateFormat, IFormSupplierStepOneProps } from 'types';
@@ -179,7 +179,7 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo((props) =
                             rules={[
                                 {
                                     required: isKppRequired,
-                                    message: 'Поле обязательно для заполнения',
+                                    message: REQUIRED_FIELD_MESSAGE,
                                 },
                                 { validator: validateKpp },
                             ]}
@@ -531,7 +531,7 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo((props) =
                                         rules={[
                                             {
                                                 required: !props.blockingFiled,
-                                                message: 'Поле обязательно для заполнения',
+                                                message: REQUIRED_FIELD_MESSAGE,
                                             },
                                         ]}
                                         name="documentManagerNumber"
@@ -557,7 +557,7 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo((props) =
                                         rules={[
                                             {
                                                 required: !props.blockingFiled,
-                                                message: 'Поле обязательно для заполнения',
+                                                message: REQUIRED_FIELD_MESSAGE,
                                             },
                                         ]}
                                     />
@@ -941,7 +941,7 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo((props) =
                                         rules={[
                                             {
                                                 required: isGroupRequired,
-                                                message: 'Поле обязательно для заполнения',
+                                                message: REQUIRED_FIELD_MESSAGE,
                                             },
                                             {
                                                 validator: validateOnlyRussianLetter,
@@ -1009,7 +1009,7 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo((props) =
                                         rules={[
                                             {
                                                 required: isGroupRequired,
-                                                message: 'Поле обязательно для заполнения',
+                                                message: REQUIRED_FIELD_MESSAGE,
                                             },
                                             {
                                                 validator: validateOnlyRussianLetter,
@@ -1079,7 +1079,7 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo((props) =
                                         rules={[
                                             {
                                                 required: isGroupRequired,
-                                                message: 'Поле обязательно для заполнения',
+                                                message: REQUIRED_FIELD_MESSAGE,
                                             },
                                             {
                                                 validator: validatePhoneNumber,
@@ -1144,7 +1144,7 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo((props) =
                                         rules={[
                                             {
                                                 required: isGroupRequired,
-                                                message: 'Поле обязательно для заполнения',
+                                                message: REQUIRED_FIELD_MESSAGE,
                                             },
                                             {
                                                 type: 'email',

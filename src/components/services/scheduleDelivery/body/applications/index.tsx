@@ -5,8 +5,7 @@ import './styles.css';
 import { Button, DatePicker, Popconfirm, Space, Spin, Table, Tag, Tooltip } from 'antd';
 import { DateFormat, ITableScheduleAppProps } from 'types';
 import locale from 'antd/es/date-picker/locale/ru_RU';
-import { LoadingOutlined, EditOutlined, SendOutlined, DeleteOutlined } from '@ant-design/icons';
-import { COLOR_GREEN_BUTTON, COLOR_PRIMARY_BUTTON } from 'const/constants';
+import { LoadingOutlined, SendOutlined } from '@ant-design/icons';
 import { getColumnSearchProps } from 'modules/utils';
 import { SelectAuthor } from './selectAuthor';
 import { SelectStatuses } from './selectStatuses';
@@ -31,7 +30,6 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (props
                     <Button
                         type="link"
                         onClick={() => {
-                            console.log('record', record);
                             props.scheduleApplicationInfo(
                                 record.sdApplicationId,
                                 record.number,
@@ -140,25 +138,6 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (props
                     <Fragment key={'action' + record.key}>
                         {status.editable && record.authorIsSupplier ? (
                             <Space size={2} direction="horizontal">
-                                {/* <Tooltip title="Редактировать заявку">
-                                    <Button
-                                        className="button-action"
-                                        icon={<EditOutlined rev={undefined} />}
-                                        style={{
-                                            backgroundColor: COLOR_GREEN_BUTTON,
-                                            color: "white",
-                                        }}
-                                        // ghost={true}
-                                        shape="circle"
-                                        onClick={() => {
-                                            props.scheduleApplicationEditData(
-                                                record.sdApplicationId,
-                                                record.number,
-                                                record.comment
-                                            )
-                                        }}
-                                    />
-                                </Tooltip> */}
                                 <ButtonActionIcon
                                     title="Редактировать заявку"
                                     className="action-accept"
@@ -167,7 +146,7 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (props
                                         props.scheduleApplicationEditData(
                                             record.sdApplicationId,
                                             record.number,
-                                            record.comment,
+                                            record.comment || '',
                                         );
                                     }}
                                 />

@@ -61,9 +61,7 @@ export const TableScheduleConditionsContainer: React.FC<ITableScheduleCondContai
                             key="edit"
                             className="action-accept"
                             icon={<EditIcon />}
-                            onClick={() => {
-                                editScheduleDelivery(record);
-                            }}
+                            onClick={() => editScheduleDelivery(record)}
                         />
                     ) : (
                         ''
@@ -73,9 +71,7 @@ export const TableScheduleConditionsContainer: React.FC<ITableScheduleCondContai
                         key="cancel"
                         className="action-cancel"
                         icon={<CancelIcon />}
-                        onClick={() => {
-                            cancelScheduleDelivery(record);
-                        }}
+                        onClick={() => cancelScheduleDelivery(record)}
                     />
                 </div>
             ),
