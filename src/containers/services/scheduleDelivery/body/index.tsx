@@ -93,8 +93,13 @@ export const TabsScheduleDeliveryContainer: React.FC<
     const editScheduleDelivery = useCallback(
         (row: IScheduleTableConditionsContent) => {
             dispatch(scheduleDeliveryActions.loadingUpsertApplication(true))
+            const deliveryDays: Record<string, number> = {}
             const orderDays: Record<string, number> = {}
             row.deliveryDays.map(
+                (p: IScheduleDeliveryDays) =>
+                    (deliveryDays[p.day] = p.orderDays)
+            )
+            row.productOrderDays.map(
                 (p: IScheduleDeliveryDays) => (orderDays[p.day] = p.orderDays)
             )
             const data: IScheduleInitialModalContent = {
@@ -117,6 +122,7 @@ export const TabsScheduleDeliveryContainer: React.FC<
                     (p: IScheduleDeliveryDays) => p.day
                 ),
                 deliveryDays: row.deliveryDays,
+                productOrderDays: row.productOrderDays,
                 dateFrom: row.dateFrom,
                 dateTo: row.dateTo,
                 temporarySchedule: row.isTemporarySchedule,

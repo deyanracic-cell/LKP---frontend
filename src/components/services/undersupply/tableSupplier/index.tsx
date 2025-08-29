@@ -243,13 +243,9 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                 hideOnSinglePage: true,
                 total: props.totalPages,
                 pageSize: props.pageSize,
-                onShowSizeChange: (current, size) => props.setPageSize(size),
+                onShowSizeChange: (_, size) => props.setPageSize(size),
             }}
-            // scroll={{ x: "max-content", y: props.scroll }}
             scroll={{ x: "max-content", y: 540 }}
-            // rowClassName={(record, index) =>
-            //     index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
-            // }
         />
     )
 }

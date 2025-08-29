@@ -850,6 +850,8 @@ export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo(
                             }
                         />
                         <FormSupplierStepFour
+                            formMapRef={props.formMapRef}
+                            fileUploadList={props.fileUploadList}
                             disabledForm={props.disabledForm}
                             blockingFiled={blockingFiled}
                             priceListTemplateLink={priceListTemplateLink}

@@ -61,7 +61,7 @@ export const FormSupplierContainer = () => {
     const [loading, setLoading] = useState(false)
     const [disabledForm, setDisabledForm] = useState(true)
     const [formId, setFormId] = useState("")
-    const [fileUploadList, setFileUploadList] = useState([] as IFileList[])
+    const [fileUploadList, setFileUploadList] = useState<IFileList[]>([])
     const [statusName, setStatusName] = useState<string>("")
     const [companyType, setCompanyType] = useState("")
     const [statusModalObject, setStatusModalObject] =
@@ -259,28 +259,6 @@ export const FormSupplierContainer = () => {
         const { file, onSuccess, onError } = options
         const fileHash = await computeFileHash(file)
 
-        if (sizeExceedLimit(file, 10)) {
-            openNotification(
-                "error",
-                "Ошибка",
-                `Размер файла не должен превышать 10MB`
-            )
-            onError()
-            return
-        }
-
-        const duplicateFile = fileUploadList.find((f) => f.hash === fileHash)
-
-        if (duplicateFile) {
-            openNotification(
-                "error",
-                "Ошибка",
-                `Файл ${duplicateFile.fileUserName} уже загружен`
-            )
-            onError()
-            return
-        }
-
         const formData = new FormData()
         formData.append("file", file)
         formData.append("codeFile", codeFile)
@@ -294,9 +272,7 @@ export const FormSupplierContainer = () => {
 
         setLoading(true)
         try {
-            const response = await uploadFileToServer({
-                formData: formData,
-            }).unwrap()
+            const response = await uploadFileToServer({ formData }).unwrap()
             if (response.data.id) {
                 openNotification("success", "Готово", "Файл загружен")
                 const data = {

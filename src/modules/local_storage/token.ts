@@ -33,7 +33,7 @@ const tokenFromStorage = (tokenData: string) => {
     }
 }
 
-export let lsToken = (): IToken => {
+export const lsToken = (): IToken => {
     const tokenData = localStorage.getItem(tokenStorageName)
     try {
         return tokenData
@@ -44,12 +44,12 @@ export let lsToken = (): IToken => {
     }
 }
 
-export let lsAccessToken = (): string | null => {
+export const lsAccessToken = (): string | null => {
     const tokenData = lsToken()
     return tokenData.data.accessToken
 }
 
-export let lsRefreshToken = (): string | null => {
+export const lsRefreshToken = (): string | null => {
     const tokenData = lsToken()
     return tokenData.data.refreshToken
 }
@@ -69,6 +69,6 @@ export const lsSaveToken = (token: IToken) => {
     )
 }
 
-export let lsDeleteToken = () => {
+export const lsDeleteToken = () => {
     localStorage.removeItem(tokenStorageName)
 }
