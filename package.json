@@ -1,6 +1,6 @@
 {
     "name": "lkp",
-    "version": "2.2.6",
+    "version": "2.2.10",
     "private": true,
     "scripts": {
         "start": "react-scripts start",
@@ -86,9 +86,6 @@
         "uuid": "^10.0.0",
         "virtuallist-antd": "0.7.4",
         "web-vitals": "^2.1.4"
-    },
-    "overrides": {
-        "@ant-design/icons": "5.0.1"
     },
     "devDependencies": {
         "@babel/plugin-proposal-private-property-in-object": "^7.21.11",

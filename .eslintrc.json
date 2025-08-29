@@ -13,7 +13,7 @@
         "airbnb",
         "eslint:recommended",
         "plugin:@typescript-eslint/recommended",
-        //        "plugin:react-hooks/recommended",
+        "plugin:react-hooks/recommended",
         "plugin:jsx-a11y/recommended",
         "plugin:prettier/recommended"
     ],
@@ -69,7 +69,7 @@
         ],
         "react/destructuring-assignment": "off", // позволяет не использовать деструктуризацию props или state
         "react/jsx-no-useless-fragment": "error",
-        "no-param-reassign": ["error", { "props": false }], // "props": true сделать
+        "no-param-reassign": ["error", { "props": false }],
         "import/order": "off",
         "simple-import-sort/imports": [
             "error",
@@ -83,7 +83,14 @@
                 ]
             }
         ],
-        "simple-import-sort/exports": "error"
+        "react-hooks/rules-of-hooks": "error",
+        "react-hooks/exhaustive-deps": "warn",
+        "simple-import-sort/exports": "error",
+        "object-shorthand": ["error", "always"],
+        "no-unneeded-ternary": ["error", { "defaultAssignment": false }],
+        "no-var": "error",
+        "prefer-const": ["error", { "destructuring": "all" }],
+        "no-useless-rename": "error"
     },
     "ignorePatterns": [".eslintrc.js", "node_modules/", "build/", "dist/"]
 }
