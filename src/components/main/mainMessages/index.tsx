@@ -1,9 +1,9 @@
 /* eslint-disable */
 
-import "./styles.css"
+import './styles.css';
 
 interface MainMessagesComponentProps {
-    color: string
+    color: string;
 }
 
 export const MainMessagesComponent = () => {
@@ -12,15 +12,12 @@ export const MainMessagesComponent = () => {
             <article
                 className="MainMessagesComponent__promo"
                 style={{
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
                 }}
             >
-                <p
-                    className="MainMessagesComponent__text"
-                    style={{ textAlign: "center" }}
-                >
+                <p className="MainMessagesComponent__text" style={{ textAlign: 'center' }}>
                     Сервис подачи заявок на промо в разработке
                 </p>
             </article>
@@ -58,5 +55,5 @@ export const MainMessagesComponent = () => {
                 </button>
             </article> */}
         </section>
-    )
-}
+    );
+};

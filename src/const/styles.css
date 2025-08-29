@@ -8,18 +8,16 @@
     --COLLAPSE_HEAD_HEIGHT: 56px;
     --ANT_TABS_HEIGHT: 46px;
     --CONTENT_WITHOUT_HEAD_HEIGHT: calc(
-        100dvh - var(--HEAD_HEIGHT) - var(--FOOTER_HEIGHT) -
-            var(--PAGE_HEAD_HEIGHT) - var(--CONTENT_MAIN_PAGGING_TOP) -
-            var(--CONTENT_MAIN_PAGGING_BOTTOM)
+        100dvh - var(--HEAD_HEIGHT) - var(--FOOTER_HEIGHT) - var(--PAGE_HEAD_HEIGHT) -
+            var(--CONTENT_MAIN_PAGGING_TOP) - var(--CONTENT_MAIN_PAGGING_BOTTOM)
     );
     --CONTENT_WITHOUT_HEAD_AND_TABS_HEIGHT: calc(
-        100dvh - var(--HEAD_HEIGHT) - var(--FOOTER_HEIGHT) -
-            var(--PAGE_HEAD_HEIGHT) - var(--PADDING_TOP) -
-            var(--PADDING_BOTTOM) - var(--ANT_TABS_HEIGHT)
+        100dvh - var(--HEAD_HEIGHT) - var(--FOOTER_HEIGHT) - var(--PAGE_HEAD_HEIGHT) -
+            var(--PADDING_TOP) - var(--PADDING_BOTTOM) - var(--ANT_TABS_HEIGHT)
     );
     --CONTENT_HEIGHT: calc(
-        100dvh - var(--HEAD_HEIGHT) - var(--FOOTER_HEIGHT) -
-            var(--CONTENT_MAIN_PAGGING_TOP) - var(--CONTENT_MAIN_PAGGING_BOTTOM)
+        100dvh - var(--HEAD_HEIGHT) - var(--FOOTER_HEIGHT) - var(--CONTENT_MAIN_PAGGING_TOP) -
+            var(--CONTENT_MAIN_PAGGING_BOTTOM)
     );
 
     --MODAL_MAX_WIDTH: 500px;
@@ -31,13 +29,12 @@
     --LEFT_MENU_HEIGHT_HEADER: 133px;
     --LEFT_MENU_HEIGHT_FOOTER: 71px;
     --LEFT_MENU_HEIGHT_MAIN: calc(
-        var(--LEFT_MENU_HEIGHT) - var(--LEFT_MENU_HEIGHT_HEADER) -
-            var(--LEFT_MENU_HEIGHT_FOOTER)
+        var(--LEFT_MENU_HEIGHT) - var(--LEFT_MENU_HEIGHT_HEADER) - var(--LEFT_MENU_HEIGHT_FOOTER)
     );
     --LEFT_MENU_PADDING_LEFT: 12px;
 
-    --BASE_FONT: "Circe";
-    --BASE_FONT_SECOND: "Evolventa";
+    --BASE_FONT: 'Circe';
+    --BASE_FONT_SECOND: 'Evolventa';
 
     --CONTENT_HEADER_PADDING_BOTTOM: 40px;
 
@@ -45,17 +42,16 @@
     --CONTENT_MAIN_PAGGING_RIGHT: 20px;
     --CONTENT_MAIN_PAGGING_BOTTOM: 50px;
     --CONTENT_MAIN_PAGGING_LEFT: 20px;
-    --CONTENT_MAIN_PAGGINGS: var(--CONTENT_MAIN_PAGGING_TOP)
-        var(--CONTENT_MAIN_PAGGING_RIGHT) var(--CONTENT_MAIN_PAGGING_BOTTOM)
-        var(--CONTENT_MAIN_PAGGING_LEFT);
+    --CONTENT_MAIN_PAGGINGS: var(--CONTENT_MAIN_PAGGING_TOP) var(--CONTENT_MAIN_PAGGING_RIGHT)
+        var(--CONTENT_MAIN_PAGGING_BOTTOM) var(--CONTENT_MAIN_PAGGING_LEFT);
 
     --MARGIN_MAIN: 0 0 0 35px;
     --PADDING_TOP: 16px; /* старое значение */
     --PADDING_RIGHT: 24px; /* старое значение */
     --PADDING_BOTTOM: 16px; /* старое значение */
     --PADDING_LEFT: 35px; /* старое значение */
-    --PADDING_MAIN: var(--PADDING_TOP) var(--PADDING_RIGHT)
-        var(--PADDING_BOTTOM) var(--PADDING_LEFT); /* старое значение */
+    --PADDING_MAIN: var(--PADDING_TOP) var(--PADDING_RIGHT) var(--PADDING_BOTTOM)
+        var(--PADDING_LEFT); /* старое значение */
 
     --LAYOUT_COLOR: #f6f7f8;
     --SERVICE_LAYOUT_COLOR: #f6f7f8;

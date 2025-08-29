@@ -1,4 +1,4 @@
-@import "/src/const/styles.css";
+@import '/src/const/styles.css';
 .router-lazy-spin {
     width: 100%;
     height: var(--LAYOUT_HEIGHT);
@@ -103,8 +103,7 @@
     border-radius: 10px;
     width: 10px !important;
 }
-.rc-virtual-list-scrollbar.rc-virtual-list-scrollbar-vertical
-    .rc-virtual-list-scrollbar-thumb {
+.rc-virtual-list-scrollbar.rc-virtual-list-scrollbar-vertical .rc-virtual-list-scrollbar-thumb {
     background: var(--COLOR_SELECTED_ITEMS_FIRST) !important;
     border-radius: 10px !important;
 }
@@ -140,9 +139,7 @@
     background-color: var(--COLOR_SELECTED_ITEMS_FIRST);
     border-color: var(--COLOR_SELECTED_ITEMS_FIRST);
 }
-.ant-checkbox-wrapper:hover
-    .ant-checkbox.ant-checkbox-checked
-    .ant-checkbox-inner {
+.ant-checkbox-wrapper:hover .ant-checkbox.ant-checkbox-checked .ant-checkbox-inner {
     background-color: var(--COLOR_HOVER_FIRST) !important;
     border-color: var(--COLOR_HOVER_FIRST) !important;
 }
@@ -387,10 +384,7 @@
     line-height: 100%;
     margin: 0;
 }
-.ant-modal
-    .ant-modal-content
-    .ant-modal-confirm-btns
-    .ant-btn:hover:last-of-type {
+.ant-modal .ant-modal-content .ant-modal-confirm-btns .ant-btn:hover:last-of-type {
     opacity: 0.8;
 }
 

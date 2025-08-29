@@ -1,3 +1,3 @@
 export interface IServices {
-    penaltyRegistryVisible: boolean
+    penaltyRegistryVisible: boolean;
 }

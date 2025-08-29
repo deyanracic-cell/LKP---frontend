@@ -1,4 +1,4 @@
-@import "/src/const/styles.css";
+@import '/src/const/styles.css';
 
 .OutsourcingApplicationReportHeader .ant-page-header-heading {
     padding: 0 0 var(--CONTENT_HEADER_PADDING_BOTTOM) 0 !important;
@@ -131,7 +131,7 @@ td {
 }
 
 .ApplicationTemplate__stickyCol::after {
-    content: "";
+    content: '';
     position: absolute;
     top: 0;
     right: 0;
@@ -142,7 +142,7 @@ td {
 }
 
 .ApplicationTemplate__stickyCol:first-child::before {
-    content: "";
+    content: '';
     position: absolute;
     top: 0;
     left: 0;

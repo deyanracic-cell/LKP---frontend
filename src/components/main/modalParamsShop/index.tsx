@@ -1,42 +1,40 @@
 /* eslint-disable */
-import { Dispatch, FC, SetStateAction } from "react"
-import { Modal, Tooltip, Select, Form, FormInstance, DatePicker } from "antd"
-import { Spin } from "antd/lib"
-import locale from "antd/es/date-picker/locale/ru_RU"
-import { DefaultOptionType } from "antd/lib/select"
-import { BaseButton } from "components/ui/BaseButton/BaseButton"
-import { TitleModal } from "components/ui/titleModal/titleModal"
-import { IOutsourcingEmployeesTableRow } from "api/outsourcing/types"
-import { inputContainOption } from "modules/antd/utils"
-import { ReactComponent as ModalCloseIcon } from "icons/cancel.svg"
-import { DatePickerOnChangeHandlerType, ICommon, IPeriodString } from "types"
-import "./style.css"
+import { Dispatch, FC, SetStateAction } from 'react';
+import { Modal, Tooltip, Select, Form, FormInstance, DatePicker } from 'antd';
+import { Spin } from 'antd/lib';
+import locale from 'antd/es/date-picker/locale/ru_RU';
+import { DefaultOptionType } from 'antd/lib/select';
+import { BaseButton } from 'components/ui/BaseButton/BaseButton';
+import { TitleModal } from 'components/ui/titleModal/titleModal';
+import { IOutsourcingEmployeesTableRow } from 'api/outsourcing/types';
+import { inputContainOption } from 'modules/antd/utils';
+import { ReactComponent as ModalCloseIcon } from 'icons/cancel.svg';
+import { DatePickerOnChangeHandlerType, ICommon, IPeriodString } from 'types';
+import './style.css';
 
-const { Option } = Select
+const { Option } = Select;
 
 interface IModalParamsShopsComponentProps {
-    form: FormInstance
-    parametersVisible: boolean
-    isLoadingEmployees: boolean
-    listEmployees: IOutsourcingEmployeesTableRow[]
-    setEmployeesValues: Dispatch<SetStateAction<string[]>>
-    periodVisible: boolean
-    setParametersVisible: Dispatch<SetStateAction<boolean>>
-    applyParameters: () => void
-    setDefaultParameters: () => void
-    period: IPeriodString
-    datePickerOnChangeHandler: DatePickerOnChangeHandlerType
-    stateCommon: ICommon
-    formatsParamsValue: string[]
-    setFormatsParamsValue: Dispatch<SetStateAction<string[]>>
-    citiesParamsValue: string[]
-    setCitiesParamsValue: Dispatch<SetStateAction<string[]>>
-    setCheckStoresValue: Dispatch<SetStateAction<string[]>>
+    form: FormInstance;
+    parametersVisible: boolean;
+    isLoadingEmployees: boolean;
+    listEmployees: IOutsourcingEmployeesTableRow[];
+    setEmployeesValues: Dispatch<SetStateAction<string[]>>;
+    periodVisible: boolean;
+    setParametersVisible: Dispatch<SetStateAction<boolean>>;
+    applyParameters: () => void;
+    setDefaultParameters: () => void;
+    period: IPeriodString;
+    datePickerOnChangeHandler: DatePickerOnChangeHandlerType;
+    stateCommon: ICommon;
+    formatsParamsValue: string[];
+    setFormatsParamsValue: Dispatch<SetStateAction<string[]>>;
+    citiesParamsValue: string[];
+    setCitiesParamsValue: Dispatch<SetStateAction<string[]>>;
+    setCheckStoresValue: Dispatch<SetStateAction<string[]>>;
 }
 
-export const ModalParamsShopsComponent: FC<IModalParamsShopsComponentProps> = (
-    props
-) => {
+export const ModalParamsShopsComponent: FC<IModalParamsShopsComponentProps> = (props) => {
     return (
         <Modal
             forceRender
@@ -45,7 +43,7 @@ export const ModalParamsShopsComponent: FC<IModalParamsShopsComponentProps> = (
             open={props.parametersVisible}
             onCancel={() => {
                 // props.setParametersVisible(false)
-                props.setDefaultParameters()
+                props.setDefaultParameters();
             }}
             closeIcon={<ModalCloseIcon />}
             footer={
@@ -79,28 +77,19 @@ export const ModalParamsShopsComponent: FC<IModalParamsShopsComponentProps> = (
             >
                 <Spin
                     size="small"
-                    spinning={
-                        props.stateCommon.loadingAvailableStores ||
-                        props.isLoadingEmployees
-                    }
+                    spinning={props.stateCommon.loadingAvailableStores || props.isLoadingEmployees}
                 >
                     {props.periodVisible && (
                         <Form.Item
                             name="period"
-                            label={
-                                <p className="ModalParamsShopsComponent__subtitle">
-                                    Период
-                                </p>
-                            }
+                            label={<p className="ModalParamsShopsComponent__subtitle">Период</p>}
                         >
                             <DatePicker.RangePicker
                                 className="range-picker ModalParamsShopsComponent__rangePicker"
                                 format="DD.MM.YYYY"
                                 locale={locale}
                                 // @ts-ignore
-                                getPopupContainer={(trigger) =>
-                                    trigger.parentElement
-                                }
+                                getPopupContainer={(trigger) => trigger.parentElement}
                                 onChange={props.datePickerOnChangeHandler}
                             />
                         </Form.Item>
@@ -108,32 +97,25 @@ export const ModalParamsShopsComponent: FC<IModalParamsShopsComponentProps> = (
                     <Form.Item
                         className="ModalParamsShopsComponent__item"
                         name="formats"
-                        label={
-                            <p className="ModalParamsShopsComponent__subtitle">
-                                Форматы
-                            </p>
-                        }
-                        rules={[{ required: true, message: "" }]}
+                        label={<p className="ModalParamsShopsComponent__subtitle">Форматы</p>}
+                        rules={[{ required: true, message: '' }]}
                     >
                         <Select
                             mode="multiple"
                             maxTagCount="responsive"
                             placeholder="Укажите форматы"
                             optionFilterProp="children"
-                            filterOption={(
-                                input: string,
-                                option: DefaultOptionType | undefined
-                            ) => inputContainOption(input, option)}
+                            filterOption={(input: string, option: DefaultOptionType | undefined) =>
+                                inputContainOption(input, option)
+                            }
                             onChange={(value: string[]) => {
-                                props.setFormatsParamsValue(value)
+                                props.setFormatsParamsValue(value);
                             }}
                             allowClear
                         >
                             {props.stateCommon.availableFormats.map((param) => (
                                 <Option key={param.id} value={param.id}>
-                                    {param.id
-                                        ? param.value
-                                        : "Формат не настроен"}
+                                    {param.id ? param.value : 'Формат не настроен'}
                                 </Option>
                             ))}
                         </Select>
@@ -141,32 +123,25 @@ export const ModalParamsShopsComponent: FC<IModalParamsShopsComponentProps> = (
                     <Form.Item
                         className="ModalParamsShopsComponent__item"
                         name="cities"
-                        label={
-                            <p className="ModalParamsShopsComponent__subtitle">
-                                Города
-                            </p>
-                        }
-                        rules={[{ required: true, message: "" }]}
+                        label={<p className="ModalParamsShopsComponent__subtitle">Города</p>}
+                        rules={[{ required: true, message: '' }]}
                     >
                         <Select
                             mode="multiple"
                             maxTagCount="responsive"
                             placeholder="Укажите города"
                             optionFilterProp="children"
-                            filterOption={(
-                                input: string,
-                                option: DefaultOptionType | undefined
-                            ) => inputContainOption(input, option)}
+                            filterOption={(input: string, option: DefaultOptionType | undefined) =>
+                                inputContainOption(input, option)
+                            }
                             onChange={(value: string[]) => {
-                                props.setCitiesParamsValue(value)
+                                props.setCitiesParamsValue(value);
                             }}
                             allowClear
                         >
                             {props.stateCommon.availableCities.map((param) => (
                                 <Option key={param.id} value={param.id}>
-                                    {param.id
-                                        ? param.value
-                                        : "Город неопределен"}
+                                    {param.id ? param.value : 'Город неопределен'}
                                 </Option>
                             ))}
                         </Select>
@@ -174,12 +149,8 @@ export const ModalParamsShopsComponent: FC<IModalParamsShopsComponentProps> = (
                     <Form.Item
                         className="ModalParamsShopsComponent__item"
                         name="stores"
-                        label={
-                            <p className="ModalParamsShopsComponent__subtitle">
-                                Магазины
-                            </p>
-                        }
-                        rules={[{ required: true, message: "" }]}
+                        label={<p className="ModalParamsShopsComponent__subtitle">Магазины</p>}
+                        rules={[{ required: true, message: '' }]}
                     >
                         <Select
                             mode="multiple"
@@ -187,22 +158,20 @@ export const ModalParamsShopsComponent: FC<IModalParamsShopsComponentProps> = (
                             placeholder="Укажите магазины"
                             optionFilterProp="children"
                             allowClear
-                            filterOption={(
-                                input: string,
-                                option: DefaultOptionType | undefined
-                            ) => inputContainOption(input, option)}
+                            filterOption={(input: string, option: DefaultOptionType | undefined) =>
+                                inputContainOption(input, option)
+                            }
                             onChange={(value: string[]) => {
-                                if (value.includes("all")) {
-                                    const fr =
-                                        props.stateCommon.filterStores.map(
-                                            (param) => param.id
-                                        )
-                                    props.setCheckStoresValue(fr)
+                                if (value.includes('all')) {
+                                    const fr = props.stateCommon.filterStores.map(
+                                        (param) => param.id,
+                                    );
+                                    props.setCheckStoresValue(fr);
                                     props.form.setFieldsValue({
                                         stores: fr,
-                                    })
+                                    });
                                 } else {
-                                    props.setCheckStoresValue(value)
+                                    props.setCheckStoresValue(value);
                                 }
                             }}
                         >
@@ -219,11 +188,7 @@ export const ModalParamsShopsComponent: FC<IModalParamsShopsComponentProps> = (
                     <Form.Item
                         className="ModalParamsShopsComponent__item"
                         name="employees"
-                        label={
-                            <p className="ModalParamsShopsComponent__subtitle">
-                                Сотрудники
-                            </p>
-                        }
+                        label={<p className="ModalParamsShopsComponent__subtitle">Сотрудники</p>}
                     >
                         <Select
                             mode="multiple"
@@ -231,21 +196,20 @@ export const ModalParamsShopsComponent: FC<IModalParamsShopsComponentProps> = (
                             placeholder="Укажите сотрудников"
                             optionFilterProp="children"
                             allowClear
-                            filterOption={(
-                                input: string,
-                                option: DefaultOptionType | undefined
-                            ) => inputContainOption(input, option)}
+                            filterOption={(input: string, option: DefaultOptionType | undefined) =>
+                                inputContainOption(input, option)
+                            }
                             onChange={(value: string[]) => {
-                                if (value.includes("all")) {
+                                if (value.includes('all')) {
                                     const fr = props.listEmployees.map(
-                                        (employee) => employee.employeeGuid
-                                    )
-                                    props.setEmployeesValues(fr)
+                                        (employee) => employee.employeeGuid,
+                                    );
+                                    props.setEmployeesValues(fr);
                                     props.form.setFieldsValue({
                                         employees: fr,
-                                    })
+                                    });
                                 } else {
-                                    props.setEmployeesValues(value)
+                                    props.setEmployeesValues(value);
                                 }
                             }}
                         >
@@ -253,10 +217,7 @@ export const ModalParamsShopsComponent: FC<IModalParamsShopsComponentProps> = (
                                 Выбрать всех
                             </Option>
                             {props.listEmployees.map((param) => (
-                                <Option
-                                    key={param.employeeGuid}
-                                    value={param.employeeGuid}
-                                >
+                                <Option key={param.employeeGuid} value={param.employeeGuid}>
                                     {param.employee}
                                 </Option>
                             ))}
@@ -265,5 +226,5 @@ export const ModalParamsShopsComponent: FC<IModalParamsShopsComponentProps> = (
                 </Spin>
             </Form>
         </Modal>
-    )
-}
+    );
+};

@@ -1,4 +1,4 @@
-@import "/src/const/styles.css";
+@import '/src/const/styles.css';
 
 .ParametersTableSupplierForm {
     width: 100%;
@@ -21,9 +21,7 @@
 .ParametersTableSupplierForm .ParametersTableSupplierForm__select.ant-select {
     height: 40px;
 }
-.ParametersTableSupplierForm
-    .ParametersTableSupplierForm__select.ant-select
-    .ant-select-selector {
+.ParametersTableSupplierForm .ParametersTableSupplierForm__select.ant-select .ant-select-selector {
     border-radius: 0;
     padding: 6px;
 }

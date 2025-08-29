@@ -1,4 +1,4 @@
-@import "/src/const/styles.css";
+@import '/src/const/styles.css';
 .creation {
     background: #828282 !important;
     color: white;
@@ -38,10 +38,7 @@
     border: 1px solid #e2e2e2;
     padding: 10px 6px;
 }
-#application-table
-    .range-picker
-    .ant-picker-range-separator
-    .ant-picker-separator {
+#application-table .range-picker .ant-picker-range-separator .ant-picker-separator {
     display: none;
 }
 #application-table .range-picker .ant-picker-range-separator {
@@ -51,7 +48,7 @@
 }
 #application-table .range-picker .ant-picker-range-separator::after {
     position: absolute;
-    content: "-";
+    content: '-';
     font-size: 12px;
     top: 50%;
     left: 50%;

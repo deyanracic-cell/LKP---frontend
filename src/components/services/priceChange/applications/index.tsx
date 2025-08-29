@@ -1,22 +1,24 @@
-import { FC } from "react"
-import { Button, DatePicker, Space, Table } from "antd"
-import { Dayjs } from "dayjs"
-import locale from "antd/es/date-picker/locale/ru_RU"
-import { getColumnSearchProps } from "modules/utils"
-import { DateFormat, IFilterParamsForApplications } from "types"
-import { IApplications } from "api/priceChange/types"
-import "./style.css"
+import { FC } from 'react';
+
+import { Button, DatePicker, Space, Table } from 'antd';
+import locale from 'antd/es/date-picker/locale/ru_RU';
+import { IApplications } from 'api/priceChange/types';
+import { Dayjs } from 'dayjs';
+import { getColumnSearchProps } from 'modules/utils';
+import { DateFormat, IFilterParamsForApplications } from 'types';
+
+import './style.css';
 
 interface IApplicationsComponentProps {
-    isLoading: boolean
-    applications: IApplications[]
-    clickOnRowInTable: (record: IApplications) => void
-    expandedRowKeys: string[]
-    expandRowInTable: (expanded: boolean, key: string) => void
-    editApplicationId: string
-    confirmSearch: (value: string, field: string) => void
-    datePickerOnChangeHandler: (date: Dayjs | null) => void
-    filterParams: IFilterParamsForApplications
+    isLoading: boolean;
+    applications: IApplications[];
+    clickOnRowInTable: (record: IApplications) => void;
+    expandedRowKeys: string[];
+    expandRowInTable: (expanded: boolean, key: string) => void;
+    editApplicationId: string;
+    confirmSearch: (value: string, field: string) => void;
+    datePickerOnChangeHandler: (date: Dayjs | null) => void;
+    filterParams: IFilterParamsForApplications;
 }
 
 export const ApplicationsComponent: FC<IApplicationsComponentProps> = ({
@@ -32,19 +34,14 @@ export const ApplicationsComponent: FC<IApplicationsComponentProps> = ({
 }) => {
     const columns = [
         {
-            title: (
-                <p className="ApplicationsComponent__headerTitle">
-                    Заявки на изменение цен
-                </p>
-            ),
+            title: <p className="ApplicationsComponent__headerTitle">Заявки на изменение цен</p>,
             width: 500,
-            dataIndex: "name",
-            key: "name",
-            align: "left",
-            sortOrder: "ascend",
+            dataIndex: 'name',
+            key: 'name',
+            align: 'left',
+            sortOrder: 'ascend',
             sorter: (a: IApplications, b: IApplications) =>
-                (a.sortStatus ? a.sortStatus : 0) -
-                (b.sortStatus ? b.sortStatus : 0),
+                (a.sortStatus ? a.sortStatus : 0) - (b.sortStatus ? b.sortStatus : 0),
             render: (name: string, record: IApplications) => {
                 return (
                     <Button
@@ -52,52 +49,48 @@ export const ApplicationsComponent: FC<IApplicationsComponentProps> = ({
                         size="small"
                         className="ApplicationsComponent__btnName"
                         onClick={(event) => {
-                            event.stopPropagation()
-                            clickOnRowInTable(record)
+                            event.stopPropagation();
+                            clickOnRowInTable(record);
                         }}
                     >
                         <p
-                            className={`ApplicationsComponent__cellText ${record.error ? "ApplicationsComponent__cellText_danger" : ""}`}
+                            className={`ApplicationsComponent__cellText ${record.error ? 'ApplicationsComponent__cellText_danger' : ''}`}
                         >
                             {name}
                         </p>
                     </Button>
-                )
+                );
             },
             ...getColumnSearchProps(
-                "name",
-                "по заявке",
+                'name',
+                'по заявке',
                 confirmSearch,
                 undefined,
                 undefined,
-                !!filterParams.name
+                !!filterParams.name,
             ),
         },
         {
             title: <p className="ApplicationsComponent__headerTitle">Номер</p>,
-            dataIndex: "number",
-            key: "number",
-            align: "left",
+            dataIndex: 'number',
+            key: 'number',
+            align: 'left',
             ...getColumnSearchProps(
-                "number",
-                "по номеру",
+                'number',
+                'по номеру',
                 confirmSearch,
                 undefined,
                 undefined,
-                !!filterParams.number
+                !!filterParams.number,
             ),
             render: (number: string) => {
-                return (
-                    <p className="ApplicationsComponent__cellText">{number}</p>
-                )
+                return <p className="ApplicationsComponent__cellText">{number}</p>;
             },
         },
         {
             title: (
                 <Space>
-                    <p className="ApplicationsComponent__headerTitle">
-                        Дата применения цены
-                    </p>
+                    <p className="ApplicationsComponent__headerTitle">Дата применения цены</p>
                     <DatePicker
                         format={DateFormat.toStringDDDot}
                         size="small"
@@ -107,14 +100,14 @@ export const ApplicationsComponent: FC<IApplicationsComponentProps> = ({
                     />
                 </Space>
             ),
-            dataIndex: "date",
-            key: "date",
-            align: "left",
+            dataIndex: 'date',
+            key: 'date',
+            align: 'left',
             render: (date: string) => {
-                return <p className="ApplicationsComponent__cellText">{date}</p>
+                return <p className="ApplicationsComponent__cellText">{date}</p>;
             },
         },
-    ]
+    ];
 
     return (
         <Table
@@ -131,20 +124,20 @@ export const ApplicationsComponent: FC<IApplicationsComponentProps> = ({
                 expandedRowKeys,
                 expandRowByClick: true,
                 onExpand: (expanded: boolean, record: IApplications) => {
-                    expandRowInTable(expanded, record.key)
+                    expandRowInTable(expanded, record.key);
                 },
             }}
             rowClassName={(record) =>
-                (record.focus ? "scroll-to-row" : "") +
+                (record.focus ? 'scroll-to-row' : '') +
                 (editApplicationId && record.applicationId === editApplicationId
-                    ? " ant-table-row-selected ApplicationsComponent__row ApplicationsComponent__row_selected"
-                    : "ApplicationsComponent__row")
+                    ? ' ant-table-row-selected ApplicationsComponent__row ApplicationsComponent__row_selected'
+                    : 'ApplicationsComponent__row')
             }
             onRow={(record) => {
                 return {
                     onDoubleClick: () => clickOnRowInTable(record),
-                }
+                };
             }}
         />
-    )
-}
+    );
+};

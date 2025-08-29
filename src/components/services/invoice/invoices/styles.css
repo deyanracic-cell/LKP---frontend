@@ -1,4 +1,4 @@
-@import "/src/const/styles.css";
+@import '/src/const/styles.css';
 .col-invoices .min-width {
     min-width: 120px;
     width: 120px;
@@ -61,10 +61,7 @@
     cursor: pointer;
     background-color: var(--COLOR_HOVER_FIRST);
 }
-.Invoices
-    .Invoices__ant-table-row:hover
-    .ant-table-cell-row-hover
-    .Invoices__cellText {
+.Invoices .Invoices__ant-table-row:hover .ant-table-cell-row-hover .Invoices__cellText {
     color: var(--COLOR_HOVER_SECOND);
 }
 .Invoices__ant-table-row:hover svg circle {
@@ -95,10 +92,7 @@
     align-items: center;
     justify-content: center;
 }
-.Invoices
-    table
-    .ant-table-thead
-    .ant-table-cell.Invoices__selectAll.Invoices__selectAll__fill {
+.Invoices table .ant-table-thead .ant-table-cell.Invoices__selectAll.Invoices__selectAll__fill {
     background-color: var(--COLOR_ITEMS-FIRST);
 }
 .Invoices__selectAllBtn {

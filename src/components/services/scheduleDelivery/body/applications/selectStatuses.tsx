@@ -1,20 +1,19 @@
 /* eslint-disable */
 
-import React from "react"
-import { Select } from "antd"
-import "./styles.css"
-import { scheduleDeliveryApi } from "api/scheduleDelivery/api"
-import { ISelectStatusesProps } from "types"
+import React from 'react';
+import { Select } from 'antd';
+import './styles.css';
+import { scheduleDeliveryApi } from 'api/scheduleDelivery/api';
+import { ISelectStatusesProps } from 'types';
 
-const { Option } = Select
+const { Option } = Select;
 
 export const SelectStatuses: React.FC<ISelectStatusesProps> = ({
     statusParamsValue,
     statusOnChange,
     spin,
 }) => {
-    const { data: response } =
-        scheduleDeliveryApi.endpoints.getApplicationStatuses.useQuery()
+    const { data: response } = scheduleDeliveryApi.endpoints.getApplicationStatuses.useQuery();
     return (
         <Select
             className="SelectStatuses"
@@ -34,5 +33,5 @@ export const SelectStatuses: React.FC<ISelectStatusesProps> = ({
                 </Option>
             ))}
         </Select>
-    )
-}
+    );
+};

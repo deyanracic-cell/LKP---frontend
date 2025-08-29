@@ -1,4 +1,11 @@
 build
+dist
+coverage
 node_modules
+.git
+.gitignore
 .vscode
-yarn.lock
+.idea
+.DS_Store
+npm-debug.log
+yarn-error.log
