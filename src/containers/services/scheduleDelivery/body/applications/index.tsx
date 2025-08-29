@@ -46,7 +46,6 @@ export const ScheduleApplicationContainer: React.FC<
 
     const [newStartDate, setNewStartDate] = useState(initialDate.start)
     const [newEndDate, setNewEndDate] = useState(initialDate.end)
-    const [comment, setComment] = useState("")
 
     const timer = useRef(null)
     const timerMs = 1000
@@ -150,13 +149,11 @@ export const ScheduleApplicationContainer: React.FC<
     const scheduleApplicationEditData = async (
         sdApplicationId: string,
         applicationNumber: number,
-        // eslint-disable-next-line
         comment: string
     ) => {
         try {
             dispatch(scheduleDeliveryActions.loadingUpsertApplication(true))
             props.setVisibleModalChg(true)
-            setComment(comment)
             props.setTitle("Редактирование заявки №" + applicationNumber)
             const response =
                 await scheduleApplicationEditDataPerformFetch(
@@ -167,12 +164,12 @@ export const ScheduleApplicationContainer: React.FC<
                 props.setModalEdit(true)
                 dispatch(
                     scheduleDeliveryActions.setInitialModalValue(
-                        getContentOldNewData(response.data.oldData)
+                        getContentOldNewData(response.data.oldData, comment)
                     )
                 )
             }
             props.setSdApplicationId(response.data.sdApplicationId)
-            const newData = getContentOldNewData(response.data.newData)
+            const newData = getContentOldNewData(response.data.newData, comment)
 
             dispatch(scheduleDeliveryActions.setNewModalValue(newData))
         } finally {
@@ -195,7 +192,10 @@ export const ScheduleApplicationContainer: React.FC<
         })
     }
 
-    const getContentOldNewData = (row: IScheduleTableConditionsContentApi) => {
+    const getContentOldNewData = (
+        row: IScheduleTableConditionsContentApi,
+        comment: string
+    ) => {
         const arrStores: string[] = []
         const arrCities: string[] = []
         const arrFormats: string[] = []
@@ -208,11 +208,13 @@ export const ScheduleApplicationContainer: React.FC<
                 arrFormats.push(d.format.id)
             }
         })
-        let orderDays = {}
+        let deliveryDays: Record<string, number> = {}
+        let orderDays: Record<string, number> = {}
         row.deliveryDays.map(
-            (
-                p: IScheduleDeliveryDays //@ts-ignore
-            ) => (orderDays[p.day] = p.orderDays)
+            (p: IScheduleDeliveryDays) => (deliveryDays[p.day] = p.orderDays)
+        )
+        row.productOrderDays.map(
+            (p: IScheduleDeliveryDays) => (orderDays[p.day] = p.orderDays)
         )
         return {
             formats: arrFormats,
@@ -231,8 +233,9 @@ export const ScheduleApplicationContainer: React.FC<
             dayDelivery: row.deliveryDays.map(
                 (p: IScheduleDeliveryDays) => p.day
             ),
-            comment: comment,
+            comment,
             deliveryDays: row.deliveryDays,
+            productOrderDays: row.productOrderDays,
             dateFrom: row.dateFrom,
             dateTo: row.dateTo,
             temporarySchedule: row.isTemporarySchedule,
