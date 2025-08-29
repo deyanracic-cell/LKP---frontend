@@ -1,4 +1,4 @@
-@import "/src/const/styles.css";
+@import '/src/const/styles.css';
 .select-solution {
     font-size: 11pt;
     width: 100%;
@@ -82,9 +82,7 @@
     background: var(--COLOR-ACTIVE_ITEMS);
     transition: all 0.3s ease;
 }
-.penalty-table
-    .penalty-table__pagination
-    .ant-pagination-item.ant-pagination-item-active:hover {
+.penalty-table .penalty-table__pagination .ant-pagination-item.ant-pagination-item-active:hover {
     opacity: 0.8;
     color: var(--COLOR-ACTIVE_ITEMS);
 }
@@ -105,14 +103,10 @@
 .penalty-table__pagination .ant-pagination-item:hover a {
     color: var(--COLOR-ACTIVE_ITEMS);
 }
-.penalty-table__pagination
-    .anticon-double-left.ant-pagination-item-link-icon
-    svg {
+.penalty-table__pagination .anticon-double-left.ant-pagination-item-link-icon svg {
     fill: var(--COLOR-ACTIVE_ITEMS);
 }
-.penalty-table__pagination
-    .anticon-double-right.ant-pagination-item-link-icon
-    svg {
+.penalty-table__pagination .anticon-double-right.ant-pagination-item-link-icon svg {
     fill: var(--COLOR-ACTIVE_ITEMS);
 }
 .penalty-table__pagination .ant-select-selector {
@@ -132,14 +126,10 @@
     fill: var(--COLOR-ITEMS-SECOND);
 }
 
-.penalty-table__pagination
-    .ant-pagination-jump-next.ant-pagination-jump-next-custom-icon
-    svg {
+.penalty-table__pagination .ant-pagination-jump-next.ant-pagination-jump-next-custom-icon svg {
     fill: var(--COLOR-ITEMS-SECOND);
 }
-.penalty-table__pagination
-    .ant-pagination-jump-prev.ant-pagination-jump-prev-custom-icon
-    svg {
+.penalty-table__pagination .ant-pagination-jump-prev.ant-pagination-jump-prev-custom-icon svg {
     fill: var(--COLOR-ITEMS-SECOND);
 }
 

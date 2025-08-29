@@ -1,32 +1,30 @@
 /* eslint-disable */
-import React, { useCallback, useEffect, useMemo, useState } from "react"
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
     IScheduleDeliveryDays,
     IScheduleInitialModalContent,
     ITabsScheduleDeliveryContainerProps,
-} from "types"
-import { TableScheduleFormContainer } from "containers/services/scheduleDelivery/body/common"
-import { TableScheduleConditionsContainer } from "containers/services/scheduleDelivery/body/conditions"
-import { ScheduleApplicationContainer } from "containers/services/scheduleDelivery/body/applications"
-import { ModalChangeApplicationContainer } from "containers/services/scheduleDelivery/body/upsertApplication"
-import dayjs from "dayjs"
-import { openNotification } from "modules/common"
-import { useSelector } from "react-redux"
-import { scheduleDeliveryActions } from "redux/actions"
-import { IRootState } from "redux/reducers/state"
+} from 'types';
+import { TableScheduleFormContainer } from 'containers/services/scheduleDelivery/body/common';
+import { TableScheduleConditionsContainer } from 'containers/services/scheduleDelivery/body/conditions';
+import { ScheduleApplicationContainer } from 'containers/services/scheduleDelivery/body/applications';
+import { ModalChangeApplicationContainer } from 'containers/services/scheduleDelivery/body/upsertApplication';
+import dayjs from 'dayjs';
+import { openNotification } from 'modules/common';
+import { useSelector } from 'react-redux';
+import { scheduleDeliveryActions } from 'redux/actions';
+import { IRootState } from 'redux/reducers/state';
 import {
     IScheduleTableConditionsContent,
     IApplicationPreviewRequest,
-} from "api/scheduleDelivery/types"
-import { scheduleDeliveryApi } from "api/scheduleDelivery/api"
-import { useAppDispatch } from "redux/store"
-import { TAB_KEYS } from "const/constants"
-import { ModalCancelScheduleDeliveryContainer } from "./cancelSchedule"
-import { ModalConditionsPreviewContainer } from "./applicationPreview"
-import "./styles.css"
-export const TabsScheduleDeliveryContainer: React.FC<
-    ITabsScheduleDeliveryContainerProps
-> = ({
+} from 'api/scheduleDelivery/types';
+import { scheduleDeliveryApi } from 'api/scheduleDelivery/api';
+import { useAppDispatch } from 'redux/store';
+import { TAB_KEYS } from 'const/constants';
+import { ModalCancelScheduleDeliveryContainer } from './cancelSchedule';
+import { ModalConditionsPreviewContainer } from './applicationPreview';
+import './styles.css';
+export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContainerProps> = ({
     visibleModalChg,
     setVisibleModalChg,
     title,
@@ -37,71 +35,60 @@ export const TabsScheduleDeliveryContainer: React.FC<
     needSetDefaultParams,
     setVisibleModalCancel,
 }) => {
-    const dispatch = useAppDispatch()
-    const newModalValue = useSelector(
-        (state: IRootState) => state.schedule.newModalValue
-    )
-    const initialModalValue = useSelector(
-        (state: IRootState) => state.schedule.initialModalValue
-    )
-    const user = useSelector((state: IRootState) => state.user)
-    const [scroll, setScroll] = useState(0)
-    const [sdApplicationId, setSdApplicationId] = useState("")
+    const dispatch = useAppDispatch();
+    const newModalValue = useSelector((state: IRootState) => state.schedule.newModalValue);
+    const initialModalValue = useSelector((state: IRootState) => state.schedule.initialModalValue);
+    const user = useSelector((state: IRootState) => state.user);
+    const [scroll, setScroll] = useState(0);
+    const [sdApplicationId, setSdApplicationId] = useState('');
     const [paramsApplicationRequest, setParamsApplicationRequest] = useState(
-        {} as IApplicationPreviewRequest
-    )
-    const [rowDelete, setRowDelete] = useState(
-        {} as IScheduleTableConditionsContent
-    )
-    const [modalEdit, setModalEdit] = useState(false)
+        {} as IApplicationPreviewRequest,
+    );
+    const [rowDelete, setRowDelete] = useState({} as IScheduleTableConditionsContent);
+    const [modalEdit, setModalEdit] = useState(false);
 
     const [sendScheduleApplicationPerformFetch] =
-        scheduleDeliveryApi.endpoints.sendApplication.useMutation()
+        scheduleDeliveryApi.endpoints.sendApplication.useMutation();
 
     useEffect(() => {
         if (!visibleModalChg && (initialModalValue || newModalValue)) {
-            dispatch(scheduleDeliveryActions.setInitialModalValue(null))
-            dispatch(scheduleDeliveryActions.setNewModalValue(null))
-            setModalEdit(false)
-            setSdApplicationId("")
+            dispatch(scheduleDeliveryActions.setInitialModalValue(null));
+            dispatch(scheduleDeliveryActions.setNewModalValue(null));
+            setModalEdit(false);
+            setSdApplicationId('');
         }
-    }, [initialModalValue, newModalValue, visibleModalChg])
+    }, [initialModalValue, newModalValue, visibleModalChg]);
 
     const getHeightSCroll = () => {
-        const divCom = document.getElementById("div-common")
-        let yDivComm = 0
-        let yDivNav = 0
-        let yDivHead = 0
+        const divCom = document.getElementById('div-common');
+        let yDivComm = 0;
+        let yDivNav = 0;
+        let yDivHead = 0;
         if (divCom) {
-            yDivComm = divCom.getBoundingClientRect().height
-            const divNav = divCom.getElementsByClassName("ant-tabs-nav")[0]
-            if (divNav) yDivNav = divNav.getBoundingClientRect().height
+            yDivComm = divCom.getBoundingClientRect().height;
+            const divNav = divCom.getElementsByClassName('ant-tabs-nav')[0];
+            if (divNav) yDivNav = divNav.getBoundingClientRect().height;
 
-            const divHead = divCom.getElementsByClassName(
-                "schedule-page-header"
-            )[0]
+            const divHead = divCom.getElementsByClassName('schedule-page-header')[0];
             if (divHead) {
-                yDivHead = divHead.getBoundingClientRect().height
+                yDivHead = divHead.getBoundingClientRect().height;
             }
         }
-        return yDivComm - yDivNav - yDivHead
-    }
+        return yDivComm - yDivNav - yDivHead;
+    };
     useEffect(() => {
-        setScroll(getHeightSCroll())
-    }, [])
+        setScroll(getHeightSCroll());
+    }, []);
 
     const editScheduleDelivery = useCallback(
         (row: IScheduleTableConditionsContent) => {
-            dispatch(scheduleDeliveryActions.loadingUpsertApplication(true))
-            const deliveryDays: Record<string, number> = {}
-            const orderDays: Record<string, number> = {}
-            row.deliveryDays.map(
-                (p: IScheduleDeliveryDays) =>
-                    (deliveryDays[p.day] = p.orderDays)
-            )
+            dispatch(scheduleDeliveryActions.loadingUpsertApplication(true));
+            const deliveryDays: Record<string, number> = {};
+            const orderDays: Record<string, number> = {};
+            row.deliveryDays.map((p: IScheduleDeliveryDays) => (deliveryDays[p.day] = p.orderDays));
             row.productOrderDays.map(
-                (p: IScheduleDeliveryDays) => (orderDays[p.day] = p.orderDays)
-            )
+                (p: IScheduleDeliveryDays) => (orderDays[p.day] = p.orderDays),
+            );
             const data: IScheduleInitialModalContent = {
                 formats: row.arrObjFormats.map((param) => param.id),
                 cities: row.arrObjCities.map((param) => param.id),
@@ -111,68 +98,54 @@ export const TabsScheduleDeliveryContainer: React.FC<
                 tempMode: row.tempMode.map((param) => param.id),
                 periodicity: row.periodicity.value,
                 sending: row.sending.id,
-                weekendsOrder:
-                    row.weekendsOrder !== ""
-                        ? row.weekendsOrder.split(", ")
-                        : [],
-                timeOrder:
-                    row.timeOrder !== "" ? dayjs(row.timeOrder, "HH:mm") : null,
+                weekendsOrder: row.weekendsOrder !== '' ? row.weekendsOrder.split(', ') : [],
+                timeOrder: row.timeOrder !== '' ? dayjs(row.timeOrder, 'HH:mm') : null,
                 itemsOrderDays: orderDays,
-                dayDelivery: row.deliveryDays.map(
-                    (p: IScheduleDeliveryDays) => p.day
-                ),
+                dayDelivery: row.deliveryDays.map((p: IScheduleDeliveryDays) => p.day),
                 deliveryDays: row.deliveryDays,
                 productOrderDays: row.productOrderDays,
                 dateFrom: row.dateFrom,
                 dateTo: row.dateTo,
                 temporarySchedule: row.isTemporarySchedule,
-            }
-            setModalEdit(true)
-            setVisibleModalChg(true)
-            setTitle("Редактирование условий поставки")
-            dispatch(scheduleDeliveryActions.setInitialModalValue(data))
-            dispatch(scheduleDeliveryActions.loadingUpsertApplication(false))
+            };
+            setModalEdit(true);
+            setVisibleModalChg(true);
+            setTitle('Редактирование условий поставки');
+            dispatch(scheduleDeliveryActions.setInitialModalValue(data));
+            dispatch(scheduleDeliveryActions.loadingUpsertApplication(false));
         },
-        [dispatch, setModalEdit, setVisibleModalChg, setTitle]
-    )
+        [dispatch, setModalEdit, setVisibleModalChg, setTitle],
+    );
 
     const sendSheduleApplication = async (sdApplicationId: string) => {
         try {
-            dispatch(scheduleDeliveryActions.loading(true))
+            dispatch(scheduleDeliveryActions.loading(true));
             const response = await sendScheduleApplicationPerformFetch({
                 sdApplicationId: sdApplicationId,
                 userUuid: user.uuid,
-            }).unwrap()
-            dispatch(
-                scheduleDeliveryActions.setSdApplicationIdUpdateTbl(
-                    response.data.id
-                )
-            )
+            }).unwrap();
+            dispatch(scheduleDeliveryActions.setSdApplicationIdUpdateTbl(response.data.id));
 
-            openNotification(
-                "success",
-                "Готово",
-                "Заявка отправлена на согласование!"
-            )
+            openNotification('success', 'Готово', 'Заявка отправлена на согласование!');
         } finally {
-            dispatch(scheduleDeliveryActions.loading(false))
+            dispatch(scheduleDeliveryActions.loading(false));
         }
-    }
+    };
 
     const cancelScheduleDelivery = useCallback(
         (row: IScheduleTableConditionsContent) => {
-            setRowDelete(row)
-            setVisibleModalCancel(true)
+            setRowDelete(row);
+            setVisibleModalCancel(true);
         },
         // [props]
-        [setVisibleModalCancel, setRowDelete]
-    )
-    const [visiblePreview, setVisiblePreview] = useState(false)
+        [setVisibleModalCancel, setRowDelete],
+    );
+    const [visiblePreview, setVisiblePreview] = useState(false);
 
     const previewClick = (requestData: IApplicationPreviewRequest) => {
-        setVisiblePreview(true)
-        setParamsApplicationRequest(requestData)
-    }
+        setVisiblePreview(true);
+        setParamsApplicationRequest(requestData);
+    };
 
     const tableContent = useMemo(() => {
         switch (activeTab) {
@@ -182,13 +155,13 @@ export const TabsScheduleDeliveryContainer: React.FC<
                         className="TabsScheduleDeliveryContainer__tableContent"
                         style={{
                             maxHeight: scroll,
-                            overflowY: "auto",
-                            overflowX: "hidden",
+                            overflowY: 'auto',
+                            overflowX: 'hidden',
                         }}
                     >
                         <TableScheduleFormContainer />
                     </div>
-                )
+                );
             case TAB_KEYS.CONDITIONS:
                 return (
                     <div
@@ -200,7 +173,7 @@ export const TabsScheduleDeliveryContainer: React.FC<
                             cancelScheduleDelivery={cancelScheduleDelivery}
                         />
                     </div>
-                )
+                );
             case TAB_KEYS.APPLICATIONS:
                 return (
                     <div
@@ -217,9 +190,9 @@ export const TabsScheduleDeliveryContainer: React.FC<
                             setModalEdit={setModalEdit}
                         />
                     </div>
-                )
+                );
             default:
-                return <div />
+                return <div />;
         }
     }, [
         activeTab,
@@ -231,7 +204,7 @@ export const TabsScheduleDeliveryContainer: React.FC<
         visibleModalChg,
         scroll,
         sendSheduleApplication,
-    ])
+    ]);
 
     return (
         <div className="TabsScheduleDeliveryContainer">
@@ -259,5 +232,5 @@ export const TabsScheduleDeliveryContainer: React.FC<
                 paramsApplicationRequest={paramsApplicationRequest}
             />
         </div>
-    )
-}
+    );
+};

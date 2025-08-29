@@ -1,20 +1,20 @@
 /* eslint-disable */
 
-import { Checkbox, Col, DatePicker, Form, Row, Select } from "antd"
-import { IOutsourcingSheetCompletedReportProps } from "types"
-import { inputContainOption } from "modules/antd/utils"
-import locale from "antd/es/date-picker/locale/ru_RU"
-import { PageHeader } from "@ant-design/pro-layout"
-import { TitlePage } from "components/ui/titlePage/titlePage"
-import { BaseButton } from "components/ui/BaseButton/BaseButton"
-import "./styles.css"
-import { useNavigate } from "react-router-dom"
-const { Option } = Select
+import { Checkbox, Col, DatePicker, Form, Row, Select } from 'antd';
+import { IOutsourcingSheetCompletedReportProps } from 'types';
+import { inputContainOption } from 'modules/antd/utils';
+import locale from 'antd/es/date-picker/locale/ru_RU';
+import { PageHeader } from '@ant-design/pro-layout';
+import { TitlePage } from 'components/ui/titlePage/titlePage';
+import { BaseButton } from 'components/ui/BaseButton/BaseButton';
+import './styles.css';
+import { useNavigate } from 'react-router-dom';
+const { Option } = Select;
 
 export const OutsourcingSheetCompletedReportHeader: React.FC<
     IOutsourcingSheetCompletedReportProps
 > = (props: IOutsourcingSheetCompletedReportProps) => {
-    const navigate = useNavigate()
+    const navigate = useNavigate();
     return (
         <div className="OutsourcingSheetCompletedReportHeader">
             <PageHeader
@@ -36,7 +36,7 @@ export const OutsourcingSheetCompletedReportHeader: React.FC<
                         disabled={props.loading}
                         key="linkReport"
                         onClick={() => {
-                            return navigate(-1)
+                            return navigate(-1);
                         }}
                     />,
                 ]}
@@ -57,9 +57,7 @@ export const OutsourcingSheetCompletedReportHeader: React.FC<
                                 format="DD.MM.YYYY"
                                 locale={locale}
                                 // @ts-ignore
-                                getPopupContainer={(trigger) =>
-                                    trigger.parentElement
-                                }
+                                getPopupContainer={(trigger) => trigger.parentElement}
                             />
                         </Form.Item>
                     </Col>
@@ -75,7 +73,7 @@ export const OutsourcingSheetCompletedReportHeader: React.FC<
                         >
                             <Checkbox
                                 onChange={(value) => {
-                                    props.form.setFieldsValue(value)
+                                    props.form.setFieldsValue(value);
                                 }}
                             ></Checkbox>
                         </Form.Item>
@@ -105,9 +103,7 @@ export const OutsourcingSheetCompletedReportHeader: React.FC<
                             >
                                 {props.workTypes?.map((param) => (
                                     <Option key={param.guid} value={param.guid}>
-                                        {param.guid
-                                            ? param.name
-                                            : "Типы работ отстутствуют"}
+                                        {param.guid ? param.name : 'Типы работ отстутствуют'}
                                     </Option>
                                 ))}
                             </Select>
@@ -132,18 +128,17 @@ export const OutsourcingSheetCompletedReportHeader: React.FC<
                                     inputContainOption(input, option)
                                 }
                                 onChange={(value: string | string[]) => {
-                                    if (value.includes("all")) {
-                                        const fr =
-                                            props.stateCommon.filterStores.map(
-                                                (param) => param.id
-                                            )
+                                    if (value.includes('all')) {
+                                        const fr = props.stateCommon.filterStores.map(
+                                            (param) => param.id,
+                                        );
                                         props.form.setFieldsValue({
                                             stores: fr,
-                                        })
+                                        });
                                     } else {
                                         props.form.setFieldsValue({
                                             stores: value,
-                                        })
+                                        });
                                     }
                                 }}
                             >
@@ -158,5 +153,5 @@ export const OutsourcingSheetCompletedReportHeader: React.FC<
                 </Row>
             </div>
         </div>
-    )
-}
+    );
+};

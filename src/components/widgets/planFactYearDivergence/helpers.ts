@@ -1,18 +1,18 @@
-import dayjs from "dayjs"
-import { DateFormat } from "types"
-import { IDayPlanFact, IRowPlanFact } from "api/widgets/types"
+import { IDayPlanFact, IRowPlanFact } from 'api/widgets/types';
+import dayjs from 'dayjs';
+import { DateFormat } from 'types';
 
 export const createYearsArr = () => {
     return new Array(4)
         .fill(1)
         .map((_, idx) =>
             dayjs()
-                .startOf("year")
-                .add(-idx, "year")
-                .locale("ru")
-                .format(DateFormat.toServerString)
-        )
-}
+                .startOf('year')
+                .add(-idx, 'year')
+                .locale('ru')
+                .format(DateFormat.toServerString),
+        );
+};
 
 export const flatAllDaysOfStores = (arr: IRowPlanFact[]) => {
     return arr
@@ -30,67 +30,57 @@ export const flatAllDaysOfStores = (arr: IRowPlanFact[]) => {
                               hoursFact: el.hoursFact + curr.hoursFact,
                               hoursPlan: el.hoursPlan + curr.hoursPlan,
                           }
-                        : el
-                )
+                        : el,
+                );
             } else {
-                acc.push(curr)
+                acc.push(curr);
             }
-            return acc
-        }, [] as IDayPlanFact[])
-}
+            return acc;
+        }, [] as IDayPlanFact[]);
+};
 
 export const createDatesArr = (dateFrom: string, data: IDayPlanFact[]) => {
-    const arrOfDates = []
-    let factHours = 0
-    let planHours = 0
-    let provision = ""
+    const arrOfDates = [];
+    let factHours = 0;
+    let planHours = 0;
+    let provision = '';
 
     for (let i = 0; i < 12; i++) {
-        const start = dayjs(dateFrom).startOf("month").add(i, "month")
-        const end = dayjs(dateFrom).endOf("month").add(i, "month")
-        const elems = (data || []).filter((e) =>
-            dayjs(e.date).isBetween(start, end)
-        )
+        const start = dayjs(dateFrom).startOf('month').add(i, 'month');
+        const end = dayjs(dateFrom).endOf('month').add(i, 'month');
+        const elems = (data || []).filter((e) => dayjs(e.date).isBetween(start, end));
         const finalEl = elems.reduce(
             (acc, el) => {
-                acc.hoursFact += el.hoursFact
+                acc.hoursFact += el.hoursFact;
                 acc.hoursFact =
-                    acc.hoursFact % 1
-                        ? Number(acc.hoursFact.toFixed(2))
-                        : acc.hoursFact
-                acc.hoursPlan += el.hoursPlan
+                    acc.hoursFact % 1 ? Number(acc.hoursFact.toFixed(2)) : acc.hoursFact;
+                acc.hoursPlan += el.hoursPlan;
                 acc.hoursPlan =
-                    acc.hoursPlan % 1
-                        ? Number(acc.hoursPlan.toFixed(2))
-                        : acc.hoursPlan
-                return acc
+                    acc.hoursPlan % 1 ? Number(acc.hoursPlan.toFixed(2)) : acc.hoursPlan;
+                return acc;
             },
-            { hoursFact: 0, hoursPlan: 0, date: start, provision: "" }
-        )
-        const elFact = finalEl?.hoursFact || 0
-        const elPlan = finalEl?.hoursPlan || 0
-        factHours += elFact
-        planHours += elPlan
+            { hoursFact: 0, hoursPlan: 0, date: start, provision: '' },
+        );
+        const elFact = finalEl?.hoursFact || 0;
+        const elPlan = finalEl?.hoursPlan || 0;
+        factHours += elFact;
+        planHours += elPlan;
         provision =
-            elFact && elPlan
-                ? `${(100 * (Number(elFact) / Number(elPlan))).toFixed(2)}%`
-                : "0%"
+            elFact && elPlan ? `${(100 * (Number(elFact) / Number(elPlan))).toFixed(2)}%` : '0%';
 
         arrOfDates.push({
             ...finalEl,
-            date: dayjs(start, DateFormat.toServerString)
-                .locale("ru")
-                .format("MMM"),
+            date: dayjs(start, DateFormat.toServerString).locale('ru').format('MMM'),
             provision,
-        })
+        });
     }
 
-    let diffHours: number | string = factHours - planHours
-    diffHours = `${diffHours % 1 ? diffHours.toFixed(2) : diffHours} ч`
+    let diffHours: number | string = factHours - planHours;
+    diffHours = `${diffHours % 1 ? diffHours.toFixed(2) : diffHours} ч`;
     const provisionData =
         factHours && planHours
             ? `${(100 * (Number(factHours) / Number(planHours))).toFixed(2)}%`
-            : "0%"
+            : '0%';
 
-    return { arrOfDates, diffHours, provisionData }
-}
+    return { arrOfDates, diffHours, provisionData };
+};

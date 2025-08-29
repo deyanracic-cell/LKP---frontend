@@ -1,33 +1,38 @@
-import { FC } from "react"
-import { useNavigate } from "react-router-dom"
-import { useSelector } from "react-redux"
-import { Col, DatePicker, Form, FormInstance, Row, Select } from "antd"
-import locale from "antd/es/date-picker/locale/ru_RU"
-import { PageHeader } from "@ant-design/pro-layout"
-import { DefaultOptionType } from "antd/lib/select"
-import { IOutsourcingApplicationReportForm, IOutsourcingTypeWorks } from "types"
-import { inputContainOption } from "modules/antd/utils"
-import { TitlePage } from "components/ui/titlePage/titlePage"
-import { BaseButton } from "components/ui/BaseButton/BaseButton"
-import { IRootState } from "redux/reducers/state"
-import "./styles.css"
+import { FC } from 'react';
+import { useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 
-const { Option } = Select
+import { PageHeader } from '@ant-design/pro-layout';
+import { Col, DatePicker, Form, FormInstance, Row, Select } from 'antd';
+import locale from 'antd/es/date-picker/locale/ru_RU';
+import { DefaultOptionType } from 'antd/lib/select';
+import { BaseButton } from 'components/ui/BaseButton/BaseButton';
+import { TitlePage } from 'components/ui/titlePage/titlePage';
+import { inputContainOption } from 'modules/antd/utils';
+import { IRootState } from 'redux/reducers/state';
+import { IOutsourcingApplicationReportForm, IOutsourcingTypeWorks } from 'types';
+
+import './styles.css';
+
+const { Option } = Select;
 
 export interface IOutsourcingApplicationReportHeaderProps {
-    form: FormInstance<IOutsourcingApplicationReportForm>
-    isDisabled: boolean
-    workTypes: IOutsourcingTypeWorks[]
-    generateReport: () => void
+    form: FormInstance<IOutsourcingApplicationReportForm>;
+    isDisabled: boolean;
+    workTypes: IOutsourcingTypeWorks[];
+    generateReport: () => void;
 }
 
-export const OutsourcingApplicationReportHeader: FC<
-    IOutsourcingApplicationReportHeaderProps
-> = ({ form, isDisabled, workTypes, generateReport }) => {
-    const navigate = useNavigate()
+export const OutsourcingApplicationReportHeader: FC<IOutsourcingApplicationReportHeaderProps> = ({
+    form,
+    isDisabled,
+    workTypes,
+    generateReport,
+}) => {
+    const navigate = useNavigate();
     const stateCommon = useSelector((state: IRootState) => {
-        return state.common
-    })
+        return state.common;
+    });
 
     return (
         <div className="OutsourcingApplicationReportHeader">
@@ -68,9 +73,7 @@ export const OutsourcingApplicationReportHeader: FC<
                                 format="DD.MM.YYYY"
                                 locale={locale}
                                 // @ts-ignore
-                                getPopupContainer={(trigger) =>
-                                    trigger.parentElement
-                                }
+                                getPopupContainer={(trigger) => trigger.parentElement}
                             />
                         </Form.Item>
                     </Col>
@@ -91,7 +94,7 @@ export const OutsourcingApplicationReportHeader: FC<
                                 allowClear
                                 filterOption={(
                                     input: string,
-                                    option: DefaultOptionType | undefined
+                                    option: DefaultOptionType | undefined,
                                 ) => inputContainOption(input, option)}
                                 onChange={(value: string[]) =>
                                     form.setFieldsValue({ checkStores: value })
@@ -124,15 +127,13 @@ export const OutsourcingApplicationReportHeader: FC<
                                 optionFilterProp="children"
                                 filterOption={(
                                     input: string,
-                                    option: DefaultOptionType | undefined
+                                    option: DefaultOptionType | undefined,
                                 ) => inputContainOption(input, option)}
                                 allowClear
                             >
                                 {workTypes?.map((param) => (
                                     <Option key={param.guid} value={param.guid}>
-                                        {param.guid
-                                            ? param.name
-                                            : "Типы работ отстутствуют"}
+                                        {param.guid ? param.name : 'Типы работ отстутствуют'}
                                     </Option>
                                 ))}
                             </Select>
@@ -142,5 +143,5 @@ export const OutsourcingApplicationReportHeader: FC<
                 </Row>
             </div>
         </div>
-    )
-}
+    );
+};

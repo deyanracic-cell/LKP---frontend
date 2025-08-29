@@ -40,8 +40,6 @@
     display: flex;
     align-items: center;
 }
-.ParamsUndersupplyReportForm
-    .ParamsUndersupplyReportForm__form
-    .ant-select-selector {
+.ParamsUndersupplyReportForm .ParamsUndersupplyReportForm__form .ant-select-selector {
     height: 40px;
 }

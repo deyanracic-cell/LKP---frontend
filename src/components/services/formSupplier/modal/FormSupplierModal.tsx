@@ -1,46 +1,41 @@
-import { Dispatch, FC, SetStateAction } from "react"
-import { Button, Modal, Space, Typography } from "antd"
-import dayjs from "dayjs"
-import { useSelector } from "react-redux"
-import { ExclamationCircleOutlined } from "@ant-design/icons"
-import { formSupplierApi } from "api/formSupplier/api"
-import { IFormSupplierEditRequest } from "api/formSupplier/types"
-import { IRootState } from "redux/reducers/state"
-import { useAppDispatch } from "redux/store"
-import { userActions } from "redux/actions"
-import "./styles.css"
+import { Dispatch, FC, SetStateAction } from 'react';
+import { useSelector } from 'react-redux';
 
-const { Text } = Typography
+import { ExclamationCircleOutlined } from '@ant-design/icons';
+import { Button, Modal, Space, Typography } from 'antd';
+import { formSupplierApi } from 'api/formSupplier/api';
+import { IFormSupplierEditRequest } from 'api/formSupplier/types';
+import dayjs from 'dayjs';
+import { userActions } from 'redux/actions';
+import { IRootState } from 'redux/reducers/state';
+import { useAppDispatch } from 'redux/store';
+
+import './styles.css';
+
+const { Text } = Typography;
 
 interface IFormSupplierModalProps {
-    isOpen: boolean
-    cancelModal: Dispatch<SetStateAction<boolean>>
-    statusCode: string
-    statusName: string
-    sentAt: string
+    isOpen: boolean;
+    cancelModal: Dispatch<SetStateAction<boolean>>;
+    statusCode: string;
+    statusName: string;
+    sentAt: string;
 }
 
-export const STATUSES_THAT_CANNOT_BE_EDITED = ["2", "4", "6", "7"]
-export const STATUSES_THAT_CAN_BE_EDITED = ["1", "3", "5", "8"]
+export const STATUSES_THAT_CANNOT_BE_EDITED = ['2', '4', '6', '7'];
+export const STATUSES_THAT_CAN_BE_EDITED = ['1', '3', '5', '8'];
 
-const checkShowCanEditQuestionnaireButton = (
-    status: string,
-    sentAt: string
-) => {
-    if (
-        status === "3" &&
-        STATUSES_THAT_CAN_BE_EDITED.includes(status) &&
-        sentAt
-    ) {
-        const sentDate = dayjs(sentAt)
-        const now = dayjs()
-        const diffInDays = now.diff(sentDate, "day")
+const checkShowCanEditQuestionnaireButton = (status: string, sentAt: string) => {
+    if (status === '3' && STATUSES_THAT_CAN_BE_EDITED.includes(status) && sentAt) {
+        const sentDate = dayjs(sentAt);
+        const now = dayjs();
+        const diffInDays = now.diff(sentDate, 'day');
 
-        return diffInDays >= 90
+        return diffInDays >= 90;
     }
 
-    return STATUSES_THAT_CAN_BE_EDITED.includes(status)
-}
+    return STATUSES_THAT_CAN_BE_EDITED.includes(status);
+};
 
 const FormSupplierModal: FC<IFormSupplierModalProps> = ({
     isOpen,
@@ -49,54 +44,46 @@ const FormSupplierModal: FC<IFormSupplierModalProps> = ({
     statusName,
     sentAt,
 }) => {
-    const dispatch = useAppDispatch()
-    const [modal, contextHolder] = Modal.useModal()
-    const userState = useSelector((state: IRootState) => state.user)
-    const canEditQuestionnaire = checkShowCanEditQuestionnaireButton(
-        statusCode,
-        sentAt
-    )
+    const dispatch = useAppDispatch();
+    const [modal, contextHolder] = Modal.useModal();
+    const userState = useSelector((state: IRootState) => state.user);
+    const canEditQuestionnaire = checkShowCanEditQuestionnaireButton(statusCode, sentAt);
 
     const [changeQuestionnaireCanEdit] =
-        formSupplierApi.endpoints.changeQuestionnaireCanEdit.useMutation()
+        formSupplierApi.endpoints.changeQuestionnaireCanEdit.useMutation();
 
     const handleClickEditQuestionnaireButton = async () => {
         try {
             const requestBody: IFormSupplierEditRequest = {
-                email: userState.email || "",
-                inn: userState.inn || "",
-            }
-            const response =
-                await changeQuestionnaireCanEdit(requestBody).unwrap()
+                email: userState.email || '',
+                inn: userState.inn || '',
+            };
+            const response = await changeQuestionnaireCanEdit(requestBody).unwrap();
 
-            dispatch(
-                userActions.changeQuestionnaireCanEdit(
-                    response.data.questionnaireCanEdit
-                )
-            )
+            dispatch(userActions.changeQuestionnaireCanEdit(response.data.questionnaireCanEdit));
 
             if (response) {
                 modal.confirm({
-                    title: "Редактирование анкеты доступно",
+                    title: 'Редактирование анкеты доступно',
                     centered: true,
                     icon: <ExclamationCircleOutlined rev={undefined} />,
-                    okText: "ОК",
-                    cancelButtonProps: { style: { display: "none" } },
+                    okText: 'ОК',
+                    cancelButtonProps: { style: { display: 'none' } },
                     closable: false,
                     maskClosable: false,
                     keyboard: false,
                     onOk() {
-                        cancelModal(false)
+                        cancelModal(false);
                     },
                     okButtonProps: {
-                        style: { gridColumn: "1 / -1", justifySelf: "center" },
+                        style: { gridColumn: '1 / -1', justifySelf: 'center' },
                     },
-                })
+                });
             }
         } catch {
             /* empty */
         }
-    }
+    };
 
     return (
         <>
@@ -114,12 +101,8 @@ const FormSupplierModal: FC<IFormSupplierModalProps> = ({
                             <Text strong className="FormSupplierModal__title">
                                 Редактирование анкеты недоступно
                             </Text>
-                            <Text className="FormSupplierModal__text">
-                                {statusName}
-                            </Text>
-                            <Text className="FormSupplierModal__text2">
-                                Дождитесь ответа
-                            </Text>
+                            <Text className="FormSupplierModal__text">{statusName}</Text>
+                            <Text className="FormSupplierModal__text2">Дождитесь ответа</Text>
                         </>
                     ) : (
                         <Text strong className="FormSupplierModal__title">
@@ -127,10 +110,7 @@ const FormSupplierModal: FC<IFormSupplierModalProps> = ({
                         </Text>
                     )}
 
-                    <Space
-                        size="middle"
-                        className="FormSupplierModal__space_buttons"
-                    >
+                    <Space size="middle" className="FormSupplierModal__space_buttons">
                         <Button
                             type="default"
                             onClick={() => cancelModal(false)}
@@ -152,7 +132,7 @@ const FormSupplierModal: FC<IFormSupplierModalProps> = ({
             </Modal>
             {contextHolder}
         </>
-    )
-}
+    );
+};
 
-export default FormSupplierModal
+export default FormSupplierModal;

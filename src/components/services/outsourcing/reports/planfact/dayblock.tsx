@@ -1,16 +1,14 @@
 /* eslint-disable */
 
 interface PlanFactDayBlockProps {
-    isHead: boolean
-    employeePlan?: Number
-    employeeFact?: Number
-    hoursPlan?: Number
-    hoursFact?: Number
+    isHead: boolean;
+    employeePlan?: Number;
+    employeeFact?: Number;
+    hoursPlan?: Number;
+    hoursFact?: Number;
 }
 
-const PlanFactDayBlock: React.FC<PlanFactDayBlockProps> = (
-    props: PlanFactDayBlockProps
-) => {
+const PlanFactDayBlock: React.FC<PlanFactDayBlockProps> = (props: PlanFactDayBlockProps) => {
     return props.isHead ? (
         <>
             <th>План, чел</th>
@@ -28,10 +26,10 @@ const PlanFactDayBlock: React.FC<PlanFactDayBlockProps> = (
             <td className="td_center">
                 {props.hoursFact && props.hoursPlan
                     ? `${(100 * (Number(props.hoursFact) / Number(props.hoursPlan))).toFixed(2)}%`
-                    : "0%"}
+                    : '0%'}
             </td>
         </>
-    )
-}
+    );
+};
 
-export default PlanFactDayBlock
+export default PlanFactDayBlock;

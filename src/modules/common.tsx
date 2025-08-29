@@ -1,43 +1,43 @@
 /* eslint-disable */
-import React, { ReactNode } from "react"
-import { notification } from "antd"
-import { isString } from "lodash"
+import { ReactNode } from 'react';
+import { notification } from 'antd';
+import { isString } from 'lodash';
 
 export const openNotification = (
-    type: "success" | "info" | "error" | "warning",
+    type: 'success' | 'info' | 'error' | 'warning',
     message: string,
-    description: string | ReactNode
+    description: string | ReactNode,
 ) => {
     notification.open({
         type,
         message,
         description:
-            typeof description === "string" ? (
+            typeof description === 'string' ? (
                 <div>
-                    {description.split("\n").map((line, index) => (
+                    {description.split('\n').map((line, index) => (
                         <div key={index}>{line}</div>
                     ))}
                 </div>
             ) : (
                 description
             ),
-    })
-}
+    });
+};
 
 export const checkFetchErrorMessage = (error: any) => {
-    let errorMsg = ""
+    let errorMsg = '';
     if (isString(error)) {
-        errorMsg = error
-    } else if ("data" in error) {
-        if ("messages" in error.data) {
-            errorMsg = error.data.messages[0]
-        } else if ("detail" in error.data) {
-            errorMsg = error.data.detail
+        errorMsg = error;
+    } else if ('data' in error) {
+        if ('messages' in error.data) {
+            errorMsg = error.data.messages[0];
+        } else if ('detail' in error.data) {
+            errorMsg = error.data.detail;
         } else {
-            errorMsg = error.data
+            errorMsg = error.data;
         }
-    } else if ("error" in error) {
-        errorMsg = error.error
+    } else if ('error' in error) {
+        errorMsg = error.error;
     }
-    return errorMsg
-}
+    return errorMsg;
+};

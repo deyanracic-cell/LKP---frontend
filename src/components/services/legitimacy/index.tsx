@@ -1,33 +1,33 @@
 /* eslint-disable */
 
 // import React, {createRef, useRef } from 'react'
-import { Modal, Button, Checkbox, Spin, Row, Col } from "antd"
-import { IUser } from "types"
-import "./styles.css"
-import Reaptcha from "reaptcha"
-import environment from "config"
+import { Modal, Button, Checkbox, Spin, Row, Col } from 'antd';
+import { IUser } from 'types';
+import './styles.css';
+import Reaptcha from 'reaptcha';
+import environment from 'config';
 
-const CheckboxGroup = Checkbox.Group
+const CheckboxGroup = Checkbox.Group;
 
 interface LegatimacyModalProps {
-    user: IUser
-    onChange(list: any): void
-    onCheckAllChange(e: any): void
-    onSubmit(): void
-    checkedList: any
-    setCheckedList: any
-    indeterminate: boolean
-    checkAll: boolean
-    setCheckAll: any
-    plainOptions: { value: never; label: JSX.Element }[]
-    reCapthca: boolean
-    setReCapthca: any
+    user: IUser;
+    onChange(list: any): void;
+    onCheckAllChange(e: any): void;
+    onSubmit(): void;
+    checkedList: any;
+    setCheckedList: any;
+    indeterminate: boolean;
+    checkAll: boolean;
+    setCheckAll: any;
+    plainOptions: { value: never; label: JSX.Element }[];
+    reCapthca: boolean;
+    setReCapthca: any;
     // logout(): void,
-    visibleModal: boolean
-    setVisibleModal(e: boolean): any
-    loading: boolean
-    setLoading(loading: boolean): any
-    captchaRef: any
+    visibleModal: boolean;
+    setVisibleModal(e: boolean): any;
+    loading: boolean;
+    setLoading(loading: boolean): any;
+    captchaRef: any;
 }
 
 export const LegitimacyComponent: React.FC<LegatimacyModalProps> = (props) => {
@@ -35,7 +35,7 @@ export const LegitimacyComponent: React.FC<LegatimacyModalProps> = (props) => {
         <Modal
             open={props.visibleModal}
             title="Юридическая легитимность"
-            width={"80%"}
+            width={'80%'}
             closable={false}
             footer={[
                 <Checkbox
@@ -50,13 +50,11 @@ export const LegitimacyComponent: React.FC<LegatimacyModalProps> = (props) => {
                     key="submit"
                     type="primary"
                     onClick={props.onSubmit}
-                    disabled={
-                        !props.reCapthca || !props.checkAll ? true : false
-                    }
+                    disabled={!props.reCapthca || !props.checkAll ? true : false}
                     title={
                         !props.reCapthca || !props.checkAll
-                            ? "Подтвердите, что вы не робот и выберите все пункты соглашения"
-                            : ""
+                            ? 'Подтвердите, что вы не робот и выберите все пункты соглашения'
+                            : ''
                     }
                 >
                     Подтвердить
@@ -66,9 +64,7 @@ export const LegitimacyComponent: React.FC<LegatimacyModalProps> = (props) => {
                     type="primary"
                     onClick={() => props.setVisibleModal(false)}
                     disabled={!props.reCapthca}
-                    title={
-                        !props.reCapthca ? "Подтвердите, что вы не робот" : ""
-                    }
+                    title={!props.reCapthca ? 'Подтвердите, что вы не робот' : ''}
                 >
                     Не согласен
                 </Button>,
@@ -82,7 +78,7 @@ export const LegitimacyComponent: React.FC<LegatimacyModalProps> = (props) => {
         ></CheckboxGroup> */}
 
                 <Checkbox.Group
-                    style={{ width: "100%" }}
+                    style={{ width: '100%' }}
                     onChange={props.onChange}
                     value={props.checkedList}
                 >
@@ -106,5 +102,5 @@ export const LegitimacyComponent: React.FC<LegatimacyModalProps> = (props) => {
                 </div>
             </Spin>
         </Modal>
-    )
-}
+    );
+};

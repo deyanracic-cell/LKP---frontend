@@ -1,5 +1,6 @@
-import PrintPage from "components/main/printPage"
-import ReactDOMServer from "react-dom/server"
+import ReactDOMServer from 'react-dom/server';
+
+import PrintPage from 'components/main/printPage';
 
 const printStyles = `
         table th{
@@ -11,16 +12,16 @@ const printStyles = `
         .WorkRatingCompletedTemplate__tableHeaderTitle{
             margin: 0px;
             font-size: 12px;
-        }`
+        }`;
 
 export const printPage = (title: string, body: JSX.Element) => {
-    const mywindow = window.open("")
+    const mywindow = window.open('');
 
     if (!mywindow) {
-        return
+        return;
     }
 
-    const html = PrintPage(title, body)
+    const html = PrintPage(title, body);
     mywindow.document.write(`
             <html>
                 <head>
@@ -33,7 +34,7 @@ export const printPage = (title: string, body: JSX.Element) => {
                     ${ReactDOMServer.renderToString(html)}
                 </body>
             </html>
-         `)
+         `);
 
-    mywindow.document.close()
-}
+    mywindow.document.close();
+};

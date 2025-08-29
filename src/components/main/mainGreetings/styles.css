@@ -1,4 +1,4 @@
-@import "const/styles.css";
+@import 'const/styles.css';
 
 .MainGreetingsComponent {
     padding-bottom: var(--CONTENT_HEADER_PADDING_BOTTOM);

@@ -1,51 +1,45 @@
 /* eslint-disable */
 
-import React, { useCallback } from "react"
-import { UploadCustomRequestType } from "types"
-import { openNotification } from "modules/common"
-import { useSelector } from "react-redux"
-import { IRootState } from "redux/reducers/state"
-import { priceChangeActions } from "redux/actions"
-import { fileToBase64 } from "containers/main/excel"
-import { priceChangeApi } from "api/priceChange/api"
-import { useAppDispatch } from "redux/store"
-import { isString } from "lodash"
-import { AttachmentsComponent } from "components/main/uploadAttachments/attachments"
+import React, { useCallback } from 'react';
+import { UploadCustomRequestType } from 'types';
+import { openNotification } from 'modules/common';
+import { useSelector } from 'react-redux';
+import { IRootState } from 'redux/reducers/state';
+import { priceChangeActions } from 'redux/actions';
+import { fileToBase64 } from 'containers/main/excel';
+import { priceChangeApi } from 'api/priceChange/api';
+import { useAppDispatch } from 'redux/store';
+import { isString } from 'lodash';
+import { AttachmentsComponent } from 'components/main/uploadAttachments/attachments';
 
 interface IAttachmentsContainerProps {
-    applicationId: string
+    applicationId: string;
 }
-export const AttachmentsContainer: React.FC<IAttachmentsContainerProps> = ({
-    applicationId,
-}) => {
-    const dispatch = useAppDispatch()
-    const userUuid = useSelector((state: IRootState) => state.user.uuid)
-    const priceChangeState = useSelector(
-        (state: IRootState) => state.priceChange
-    )
+export const AttachmentsContainer: React.FC<IAttachmentsContainerProps> = ({ applicationId }) => {
+    const dispatch = useAppDispatch();
+    const userUuid = useSelector((state: IRootState) => state.user.uuid);
+    const priceChangeState = useSelector((state: IRootState) => state.priceChange);
 
     const { data: response, isFetching: loading } =
         priceChangeApi.endpoints.getAttachments.useQuery(applicationId, {
             skip: !priceChangeState.viewApplicationAdd,
-        })
+        });
 
-    const [attachmentsDelPerformFetch] =
-        priceChangeApi.endpoints.delAttachment.useMutation()
+    const [attachmentsDelPerformFetch] = priceChangeApi.endpoints.delAttachment.useMutation();
 
-    const [attachmentsPostPerformFetch] =
-        priceChangeApi.endpoints.postAttachment.useMutation()
+    const [attachmentsPostPerformFetch] = priceChangeApi.endpoints.postAttachment.useMutation();
 
     const uploadFile = async (options: UploadCustomRequestType) => {
-        const { file } = options
+        const { file } = options;
         await fileToBase64(file)
             .then(async (fileBase64: string | unknown) => {
-                if (typeof fileBase64 !== "string") return
-                const k = "base64,"
-                const i = fileBase64.indexOf(k)
-                if (i === -1) return
-                const b = file.name.lastIndexOf(".")
+                if (typeof fileBase64 !== 'string') return;
+                const k = 'base64,';
+                const i = fileBase64.indexOf(k);
+                if (i === -1) return;
+                const b = file.name.lastIndexOf('.');
 
-                dispatch(priceChangeActions.loadingApplicationModal(true))
+                dispatch(priceChangeActions.loadingApplicationModal(true));
                 try {
                     await attachmentsPostPerformFetch({
                         applicationId,
@@ -53,36 +47,36 @@ export const AttachmentsContainer: React.FC<IAttachmentsContainerProps> = ({
                         extension: file.name.slice(b + 1),
                         data: fileBase64.slice(i + k.length),
                         userUuid: userUuid,
-                    }).unwrap()
-                    openNotification("success", "Готово", "Файл загружен")
+                    }).unwrap();
+                    openNotification('success', 'Готово', 'Файл загружен');
                 } finally {
-                    dispatch(priceChangeActions.loadingApplicationModal(false))
+                    dispatch(priceChangeActions.loadingApplicationModal(false));
                 }
             })
             .catch((e) => {
-                dispatch(priceChangeActions.loadingApplicationModal(false))
+                dispatch(priceChangeActions.loadingApplicationModal(false));
                 if (isString(e)) {
                     //не знаю для каких случаев
-                    openNotification("error", "Ошибка", e)
+                    openNotification('error', 'Ошибка', e);
                 }
-            })
-    }
+            });
+    };
 
     const deleteFile = useCallback(
         async (fileId: string) => {
-            dispatch(priceChangeActions.loadingApplicationModal(true))
+            dispatch(priceChangeActions.loadingApplicationModal(true));
             try {
                 await attachmentsDelPerformFetch({
                     applicationId,
                     fileId: fileId,
-                }).unwrap()
-                openNotification("success", "Готово", "Файл удален")
+                }).unwrap();
+                openNotification('success', 'Готово', 'Файл удален');
             } finally {
-                dispatch(priceChangeActions.loadingApplicationModal(false))
+                dispatch(priceChangeActions.loadingApplicationModal(false));
             }
         },
-        [attachmentsDelPerformFetch, dispatch, applicationId]
-    )
+        [attachmentsDelPerformFetch, dispatch, applicationId],
+    );
 
     return (
         <AttachmentsComponent
@@ -93,5 +87,5 @@ export const AttachmentsContainer: React.FC<IAttachmentsContainerProps> = ({
             response={response}
             loading={loading}
         />
-    )
-}
+    );
+};

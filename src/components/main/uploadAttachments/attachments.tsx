@@ -1,66 +1,54 @@
-import { Button, Table, Upload, Popconfirm, Row, Col } from "antd"
 // eslint-disable-next-line import/no-extraneous-dependencies
-import { DeleteOutlined, PlusCircleOutlined } from "@ant-design/icons"
-import { beforeUploadFile, onChangeUpload } from "containers/main/excel"
-import dayjs from "dayjs"
-import { IAttachmentsResponse } from "api/types"
-import { DateFormat } from "types"
-import "./styles.css"
+import { DeleteOutlined, PlusCircleOutlined } from '@ant-design/icons';
+import { Button, Col, Popconfirm, Row, Table, Upload } from 'antd';
+import { IAttachmentsResponse } from 'api/types';
+import dayjs from 'dayjs';
+import { DateFormat } from 'types';
+
+import { beforeUploadFile, onChangeUpload } from 'containers/main/excel';
+
+import './styles.css';
 
 interface IAttachmentsProps {
-    applicationId: string
-    visible: boolean
-    loading: boolean
+    applicationId: string;
+    visible: boolean;
+    loading: boolean;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    uploadFile: any
-    deleteFile: (fileId: string) => void
-    response: IAttachmentsResponse | undefined
+    uploadFile: any;
+    deleteFile: (fileId: string) => void;
+    response: IAttachmentsResponse | undefined;
     // eslint-disable-next-line react/require-default-props
-    accept?: string[]
+    accept?: string[];
 }
 
-export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
-    props: IAttachmentsProps
-) => {
+export const AttachmentsComponent: React.FC<IAttachmentsProps> = (props: IAttachmentsProps) => {
     function getColumns() {
         const commonColumns = [
             {
-                title: (
-                    <p className="AttachmentsComponent__tableTitle">
-                        Наименование
-                    </p>
-                ),
-                dataIndex: "name",
-                align: "left",
-                className: "min-width",
+                title: <p className="AttachmentsComponent__tableTitle">Наименование</p>,
+                dataIndex: 'name',
+                align: 'left',
+                className: 'min-width',
             },
             {
-                title: (
-                    <p className="AttachmentsComponent__tableTitle">
-                        Дата изменения
-                    </p>
-                ),
-                dataIndex: "date",
-                align: "left",
-                className: "min-width",
+                title: <p className="AttachmentsComponent__tableTitle">Дата изменения</p>,
+                dataIndex: 'date',
+                align: 'left',
+                className: 'min-width',
                 render: (date: string) => {
-                    return dayjs(date, DateFormat.toStringYYY).format(
-                        "DD.MM.YYYY HH:mm"
-                    )
+                    return dayjs(date, DateFormat.toStringYYY).format('DD.MM.YYYY HH:mm');
                 },
             },
             {
-                title: (
-                    <p className="AttachmentsComponent__tableTitle">Изменил</p>
-                ),
-                dataIndex: "author",
-                align: "left",
-                className: "min-width",
+                title: <p className="AttachmentsComponent__tableTitle">Изменил</p>,
+                dataIndex: 'author',
+                align: 'left',
+                className: 'min-width',
             },
             {
-                title: "",
-                dataIndex: "id",
-                align: "center",
+                title: '',
+                dataIndex: 'id',
+                align: 'center',
                 width: 40,
                 render: (id: string) => {
                     return (
@@ -69,7 +57,7 @@ export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
                             okText="Да"
                             cancelText="Отмена"
                             onConfirm={() => {
-                                props.deleteFile(id)
+                                props.deleteFile(id);
                             }}
                         >
                             <Button
@@ -78,33 +66,28 @@ export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
                                 shape="circle"
                             />
                         </Popconfirm>
-                    )
+                    );
                 },
             },
-        ]
+        ];
 
-        return commonColumns
+        return commonColumns;
     }
 
-    const columns = getColumns()
+    const columns = getColumns();
     return (
         <div className="AttachmentsComponent">
-            <Row style={{ width: "100%", paddingBottom: 20 }}>
+            <Row style={{ width: '100%', paddingBottom: 20 }}>
                 <Col>
                     <Upload
                         customRequest={props.uploadFile}
                         onChange={onChangeUpload}
                         showUploadList={false}
-                        {...(props.accept
-                            ? { accept: props.accept.toString() }
-                            : {})}
+                        {...(props.accept ? { accept: props.accept.toString() } : {})}
                         {...(props.accept
                             ? {
                                   beforeUpload: (file) => {
-                                      return beforeUploadFile(
-                                          file,
-                                          props.accept
-                                      )
+                                      return beforeUploadFile(file, props.accept);
                                   },
                               }
                             : {})}
@@ -118,7 +101,7 @@ export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
                                 <PlusCircleOutlined
                                     rev={undefined}
                                     style={{
-                                        color: "var(--COLOR_BASE_BTN)",
+                                        color: 'var(--COLOR_BASE_BTN)',
                                     }}
                                 />
                             }
@@ -139,8 +122,8 @@ export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
                 bordered={false}
                 size="small"
                 pagination={false}
-                scroll={{ x: "max-content", y: 300 }}
+                scroll={{ x: 'max-content', y: 300 }}
             />
         </div>
-    )
-}
+    );
+};

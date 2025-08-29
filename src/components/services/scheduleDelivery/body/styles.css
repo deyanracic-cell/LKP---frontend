@@ -13,10 +13,7 @@
     flex-direction: column;
 }
 .info-application .ant-modal-content .ant-spin-nested-loading,
-.info-application
-    .ant-modal-content
-    .ant-spin-nested-loading
-    .ant-spin-container {
+.info-application .ant-modal-content .ant-spin-nested-loading .ant-spin-container {
     max-height: 100%;
 }
 .info-application .ant-modal-body {

@@ -1,20 +1,17 @@
-import { useEffect } from "react"
-import { useSelector } from "react-redux"
-import { IRootState } from "redux/reducers/state"
-import { useAppDispatch } from "redux/store"
-import { priceChangeActions } from "redux/actions"
-import { WaresGroupsComponent } from "components/services/priceChange/waresGroups"
-import { priceChangeApi } from "api/priceChange/api"
-import { IWaresGroupsResponse } from "api/priceChange/types"
+import { useEffect } from 'react';
+import { useSelector } from 'react-redux';
+
+import { priceChangeApi } from 'api/priceChange/api';
+import { IWaresGroupsResponse } from 'api/priceChange/types';
+import { WaresGroupsComponent } from 'components/services/priceChange/waresGroups';
+import { priceChangeActions } from 'redux/actions';
+import { IRootState } from 'redux/reducers/state';
+import { useAppDispatch } from 'redux/store';
 
 export const WaresGroupsContainer = () => {
-    const dispatch = useAppDispatch()
-    const supplierId = useSelector(
-        (state: IRootState) => state.user.currentSupplier.id
-    )
-    const priceChangeState = useSelector(
-        (state: IRootState) => state.priceChange
-    )
+    const dispatch = useAppDispatch();
+    const supplierId = useSelector((state: IRootState) => state.user.currentSupplier.id);
+    const priceChangeState = useSelector((state: IRootState) => state.priceChange);
 
     const {
         data: waresGroups,
@@ -23,23 +20,23 @@ export const WaresGroupsContainer = () => {
     } = priceChangeApi.endpoints.getWaresGroups.useQuery({
         supplierId,
         showDisabled: priceChangeState.waresGroupDisabled,
-    })
+    });
 
     useEffect(() => {
         if (priceChangeState.reLoadApplications) {
-            refetchWaresGroups()
-            dispatch(priceChangeActions.reLoadWaresgroups(false))
+            refetchWaresGroups();
+            dispatch(priceChangeActions.reLoadWaresgroups(false));
         }
-    }, [priceChangeState.reLoadApplications])
+    }, [priceChangeState.reLoadApplications]);
 
     const handleClickOnRowInTable = (record: IWaresGroupsResponse) => {
         dispatch(
             priceChangeActions.setWaresGroup({
                 id: record.id,
                 value: record.name,
-            })
-        )
-    }
+            }),
+        );
+    };
 
     return (
         <WaresGroupsComponent
@@ -48,5 +45,5 @@ export const WaresGroupsContainer = () => {
             clickOnRowInTable={handleClickOnRowInTable}
             selectedWaresGroup={priceChangeState.waresGroup}
         />
-    )
-}
+    );
+};

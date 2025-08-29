@@ -1,19 +1,20 @@
-import React from "react"
-import { Form, Input } from "antd"
-import { ICommentProps } from "types"
-import "./styles.css"
-import { ModalDraggable } from "containers/main/draggableModal"
-import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
-import { BaseButton } from "components/ui/BaseButton/BaseButton"
-import { ReactComponent as ModalCloseIcon } from "icons/cancel.svg"
-import { Space } from "antd/lib"
-import { TitleModal } from "components/ui/titleModal/titleModal"
+import React from 'react';
 
-const { TextArea } = Input
+import { Form, Input } from 'antd';
+import { Space } from 'antd/lib';
+import { BaseButton } from 'components/ui/BaseButton/BaseButton';
+import { ButtonDashed } from 'components/ui/buttonDashed/buttonDashed';
+import { TitleModal } from 'components/ui/titleModal/titleModal';
+import { ReactComponent as ModalCloseIcon } from 'icons/cancel.svg';
+import { ICommentProps } from 'types';
 
-export const CommentComponent: React.FC<ICommentProps> = (
-    props: ICommentProps
-) => {
+import { ModalDraggable } from 'containers/main/draggableModal';
+
+import './styles.css';
+
+const { TextArea } = Input;
+
+export const CommentComponent: React.FC<ICommentProps> = (props: ICommentProps) => {
     return (
         <ModalDraggable
             className="modal"
@@ -28,16 +29,12 @@ export const CommentComponent: React.FC<ICommentProps> = (
             onCancel={props.closeModal}
             footer={
                 <Space>
-                    <ButtonDashed
-                        text="Отмена"
-                        onClick={props.closeModal}
-                        key="cancel"
-                    />
+                    <ButtonDashed text="Отмена" onClick={props.closeModal} key="cancel" />
                     <BaseButton
                         type="button"
                         text="Записать и закрыть"
                         onClick={() => {
-                            props.applyParameters()
+                            props.applyParameters();
                         }}
                         key="save"
                     />
@@ -53,5 +50,5 @@ export const CommentComponent: React.FC<ICommentProps> = (
                 </Form.Item>
             </Form>
         </ModalDraggable>
-    )
-}
+    );
+};

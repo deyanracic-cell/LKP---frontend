@@ -1,8 +1,8 @@
-import { RuleObject } from "antd/es/form"
-import { REQUIRED_FIELD_MESSAGE, REQUIRED_FIELDS_USER } from "const/constants"
-import { ProFormInstance } from "@ant-design/pro-components"
-import { CustomValidateErrorEntity } from "api/formSupplier/types"
-import { openNotification } from "modules/common"
+import { ProFormInstance } from '@ant-design/pro-components';
+import { RuleObject } from 'antd/es/form';
+import { CustomValidateErrorEntity } from 'api/formSupplier/types';
+import { REQUIRED_FIELD_MESSAGE, REQUIRED_FIELDS_USER } from 'const/constants';
+import { openNotification } from 'modules/common';
 
 export const validationRules = {
     required: {
@@ -13,7 +13,7 @@ export const validationRules = {
         required: REQUIRED_FIELDS_USER,
         message: REQUIRED_FIELD_MESSAGE,
     },
-}
+};
 
 /**
  * Валидатор адреса
@@ -43,16 +43,14 @@ export const validationRules = {
 
 export const validateAddress = (_: RuleObject, value: string) => {
     if (!value) {
-        return Promise.resolve()
+        return Promise.resolve();
     } else if (/^[!?,./а-яА-ЯёЁ0-9\s\-()IVXLCDMivxlcdm]+$/.test(value)) {
-        return Promise.resolve()
+        return Promise.resolve();
     }
     return Promise.reject(
-        new Error(
-            "Поле может содержать только русские буквы, цифры, римские цифры и знаки"
-        )
-    )
-}
+        new Error('Поле может содержать только русские буквы, цифры, римские цифры и знаки'),
+    );
+};
 /**
  * Валидатор русских букв
  *
@@ -79,14 +77,12 @@ export const validateAddress = (_: RuleObject, value: string) => {
  */
 export const validateOnlyRussianLetter = (_: RuleObject, value: string) => {
     if (!value) {
-        return Promise.resolve()
+        return Promise.resolve();
     } else if (/^[-а-яА-ЯёЁ\s]+$/.test(value)) {
-        return Promise.resolve()
+        return Promise.resolve();
     }
-    return Promise.reject(
-        new Error("Поле может содержать только русские буквы")
-    )
-}
+    return Promise.reject(new Error('Поле может содержать только русские буквы'));
+};
 
 /**
  * Валидатор номера телефона (10 цифр без кода страны)
@@ -111,14 +107,12 @@ export const validateOnlyRussianLetter = (_: RuleObject, value: string) => {
  */
 export const validatePhoneNumber = (_: RuleObject, value: string) => {
     if (!value) {
-        return Promise.resolve()
+        return Promise.resolve();
     } else if (/^\d{10}$/.test(value)) {
-        return Promise.resolve()
+        return Promise.resolve();
     }
-    return Promise.reject(
-        new Error("Номер телефон должен состоять из 10 цифр(без +7)")
-    )
-}
+    return Promise.reject(new Error('Номер телефон должен состоять из 10 цифр(без +7)'));
+};
 /**
  * Валидатор номера телефона в формате с маской "+7 XXX XXX XX XX"
  *
@@ -172,12 +166,12 @@ export const validatePhoneNumber = (_: RuleObject, value: string) => {
  */
 export const validateMaskPhoneNumber = (_: RuleObject, value: string) => {
     if (!value) {
-        return Promise.resolve()
+        return Promise.resolve();
     } else if (/^\+7 \d{3} \d{3} \d{2} \d{2}$/.test(value)) {
-        return Promise.resolve()
+        return Promise.resolve();
     }
-    return Promise.reject(new Error("Введите номер в формате +7 XXX XXX XX XX"))
-}
+    return Promise.reject(new Error('Введите номер в формате +7 XXX XXX XX XX'));
+};
 
 /**
  * Валидатор ИНН (Идентификационный Номер Налогоплательщика)
@@ -210,54 +204,49 @@ export const validateMaskPhoneNumber = (_: RuleObject, value: string) => {
  * </Form.Item>
  *
  */
-export const validateInn = (
-    value: string,
-    finishFunc?: (inn: string) => void
-) => {
-    let result = false
-    if (!value) return Promise.resolve()
+export const validateInn = (value: string, finishFunc?: (inn: string) => void) => {
+    let result = false;
+    if (!value) return Promise.resolve();
     else if (/[^0-9]/.test(value)) {
-        return Promise.reject(new Error("ИНН может состоять только из цифр"))
+        return Promise.reject(new Error('ИНН может состоять только из цифр'));
     }
     const checkDigit = (inn: string, coefficients: number[]) => {
-        let sum = 0
+        let sum = 0;
         for (let i = 0; i < coefficients.length; i += 1) {
-            sum += coefficients[i] * Number(inn[i])
+            sum += coefficients[i] * Number(inn[i]);
         }
-        return (sum % 11) % 10
-    }
+        return (sum % 11) % 10;
+    };
 
     switch (value.length) {
         case 10:
             // eslint-disable-next-line no-case-declarations
-            const n10 = checkDigit(value, [2, 4, 10, 3, 5, 9, 4, 6, 8])
+            const n10 = checkDigit(value, [2, 4, 10, 3, 5, 9, 4, 6, 8]);
             if (n10 === Number(value[9])) {
-                result = true
+                result = true;
             }
-            break
+            break;
         case 12:
             // eslint-disable-next-line no-case-declarations
-            const n11 = checkDigit(value, [7, 2, 4, 10, 3, 5, 9, 4, 6, 8])
+            const n11 = checkDigit(value, [7, 2, 4, 10, 3, 5, 9, 4, 6, 8]);
             // eslint-disable-next-line no-case-declarations
-            const n12 = checkDigit(value, [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8])
+            const n12 = checkDigit(value, [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8]);
             if (n11 === Number(value[10]) && n12 === Number(value[11])) {
-                result = true
+                result = true;
             }
-            break
+            break;
         default:
             return Promise.reject(
-                new Error(
-                    "ИНН может состоять только из 10 (юр. лицо) или 12 (физ. лицо) цифр"
-                )
-            )
+                new Error('ИНН может состоять только из 10 (юр. лицо) или 12 (физ. лицо) цифр'),
+            );
     }
 
     if (!result) {
-        return Promise.reject(new Error("Неправильное контрольное число"))
+        return Promise.reject(new Error('Неправильное контрольное число'));
     }
-    if (finishFunc) finishFunc(value)
-    return Promise.resolve()
-}
+    if (finishFunc) finishFunc(value);
+    return Promise.resolve();
+};
 
 /**
  * Валидатор ИНН физического лица (индивидуального предпринимателя)
@@ -292,45 +281,40 @@ export const validateInn = (
  * @note
  * Отличается от validateInn тем, что принимает только 12-значные ИНН (для физ. лиц)
  */
-export const validateInnIndividual = (
-    value: string,
-    finishFunc?: (inn: string) => void
-) => {
-    let result = false
-    if (!value) return Promise.resolve()
+export const validateInnIndividual = (value: string, finishFunc?: (inn: string) => void) => {
+    let result = false;
+    if (!value) return Promise.resolve();
     else if (/[^0-9]/.test(value)) {
-        return Promise.reject(new Error("ИНН может состоять только из цифр"))
+        return Promise.reject(new Error('ИНН может состоять только из цифр'));
     }
     const checkDigit = (inn: string, coefficients: number[]) => {
-        let sum = 0
+        let sum = 0;
         for (let i = 0; i < coefficients.length; i += 1) {
-            sum += coefficients[i] * Number(inn[i])
+            sum += coefficients[i] * Number(inn[i]);
         }
-        return (sum % 11) % 10
-    }
+        return (sum % 11) % 10;
+    };
 
     switch (value.length) {
         case 12:
             // eslint-disable-next-line no-case-declarations
-            const n11 = checkDigit(value, [7, 2, 4, 10, 3, 5, 9, 4, 6, 8])
+            const n11 = checkDigit(value, [7, 2, 4, 10, 3, 5, 9, 4, 6, 8]);
             // eslint-disable-next-line no-case-declarations
-            const n12 = checkDigit(value, [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8])
+            const n12 = checkDigit(value, [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8]);
             if (n11 === Number(value[10]) && n12 === Number(value[11])) {
-                result = true
+                result = true;
             }
-            break
+            break;
         default:
-            return Promise.reject(
-                new Error("ИНН может состоять только из 12 (физ. лицо) цифр")
-            )
+            return Promise.reject(new Error('ИНН может состоять только из 12 (физ. лицо) цифр'));
     }
 
     if (!result) {
-        return Promise.reject(new Error("Неправильное контрольное число"))
+        return Promise.reject(new Error('Неправильное контрольное число'));
     }
-    if (finishFunc) finishFunc(value)
-    return Promise.resolve()
-}
+    if (finishFunc) finishFunc(value);
+    return Promise.resolve();
+};
 
 /**
  * Валидатор URL-адреса
@@ -372,17 +356,14 @@ export const validateInnIndividual = (
  * ^(https?:\/\/)?([a-z0-9.-]+)\.([a-z]{2,})(:[0-9]{2,5})?(\/.*)?$
  */
 export const validateUrl = (url: string): Promise<void> => {
-    const urlRegex =
-        /^(https?:\/\/)?([a-z0-9.-]+)\.([a-z]{2,})(:[0-9]{2,5})?(\/.*)?$/i
+    const urlRegex = /^(https?:\/\/)?([a-z0-9.-]+)\.([a-z]{2,})(:[0-9]{2,5})?(\/.*)?$/i;
     if (!urlRegex.test(url)) {
         return Promise.reject(
-            new Error(
-                "Введите корректный адрес сайта. Пример: https://example.com"
-            )
-        )
+            new Error('Введите корректный адрес сайта. Пример: https://example.com'),
+        );
     }
-    return Promise.resolve()
-}
+    return Promise.resolve();
+};
 
 /**
  * Обработчик ошибок валидации для многошаговой формы
@@ -416,7 +397,7 @@ export const validateUrl = (url: string): Promise<void> => {
  *             props.formMapRef
  *         )
  * }
-},
+ },
  * />
  *
  * @sideeffects
@@ -427,46 +408,38 @@ export const validateUrl = (url: string): Promise<void> => {
 export const validationStepMessage = (
     step: number,
     errorInfo: CustomValidateErrorEntity,
-    actionType: "save" | "next" | "submit",
+    actionType: 'save' | 'next' | 'submit',
     formMapRef: React.MutableRefObject<
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         React.MutableRefObject<ProFormInstance<any> | undefined>[]
-    >
+    >,
 ) => {
-    const errorField = errorInfo.errorFields?.[0]
+    const errorField = errorInfo.errorFields?.[0];
     if (errorField) {
         formMapRef.current[step].current?.scrollToField(errorField.name, {
-            behavior: "smooth",
-            block: "center",
-        })
+            behavior: 'smooth',
+            block: 'center',
+        });
     }
     switch (actionType) {
-        case "save":
+        case 'save':
+            openNotification('error', 'Ошибка', 'Невозможно сохранить анкету, устраните ошибки');
+            break;
+        case 'next':
             openNotification(
-                "error",
-                "Ошибка",
-                "Невозможно сохранить анкету, устраните ошибки"
-            )
-            break
-        case "next":
-            openNotification(
-                "error",
-                "Ошибка",
-                "Невозможно перейти к следующему шагу, устраните ошибки"
-            )
-            break
-        case "submit": {
-            openNotification(
-                "error",
-                "Ошибка",
-                "Невозможно зарегистрировать, устраните ошибки"
-            )
-            break
+                'error',
+                'Ошибка',
+                'Невозможно перейти к следующему шагу, устраните ошибки',
+            );
+            break;
+        case 'submit': {
+            openNotification('error', 'Ошибка', 'Невозможно зарегистрировать, устраните ошибки');
+            break;
         }
         default:
-            break
+            break;
     }
-}
+};
 
 /**
  * Валидатор пароля
@@ -502,32 +475,22 @@ export const validationStepMessage = (
  */
 export const validatePassword = (_: RuleObject, value: string) => {
     if (!value) {
-        return Promise.resolve()
+        return Promise.resolve();
     } else if (!/[A-Z]/.test(value)) {
-        return Promise.reject(
-            new Error("Пароль должен содержать хотя бы одну заглавную букву")
-        )
+        return Promise.reject(new Error('Пароль должен содержать хотя бы одну заглавную букву'));
     } else if (!/[a-z]/.test(value)) {
-        return Promise.reject(
-            new Error("Пароль должен содержать хотя бы одну строчную букву")
-        )
+        return Promise.reject(new Error('Пароль должен содержать хотя бы одну строчную букву'));
     } else if (!/[0-9]/.test(value)) {
-        return Promise.reject(
-            new Error("Пароль должен содержать хотя бы одну цифру")
-        )
+        return Promise.reject(new Error('Пароль должен содержать хотя бы одну цифру'));
     } else if (!/[!@#$%^&*]/.test(value)) {
-        return Promise.reject(
-            new Error("Пароль должен содержать хотя бы один специальный символ")
-        )
+        return Promise.reject(new Error('Пароль должен содержать хотя бы один специальный символ'));
     } else if (/\s/.test(value)) {
-        return Promise.reject(new Error("Пароль не должен содержать пробелы"))
+        return Promise.reject(new Error('Пароль не должен содержать пробелы'));
     } else if (value.length < 8) {
-        return Promise.reject(
-            new Error("Пароль должен быть не менее 8 символов")
-        )
+        return Promise.reject(new Error('Пароль должен быть не менее 8 символов'));
     }
-    return Promise.resolve()
-}
+    return Promise.resolve();
+};
 
 /**
  * Валидатор подтверждения пароля
@@ -552,11 +515,11 @@ export const validatePassword = (_: RuleObject, value: string) => {
 export const validateConfirmPassword = (password: string) => {
     return (_: RuleObject, value: string) => {
         if (!value || password === value) {
-            return Promise.resolve()
+            return Promise.resolve();
         }
-        return Promise.reject(new Error("Пароли не совпадают"))
-    }
-}
+        return Promise.reject(new Error('Пароли не совпадают'));
+    };
+};
 
 /**
  * Валидатор КПП
@@ -584,12 +547,12 @@ export const validateConfirmPassword = (password: string) => {
  */
 export const validateKpp = (_: RuleObject, value: string) => {
     if (!value) {
-        return Promise.resolve()
+        return Promise.resolve();
     } else if (!/^\d{9}$/.test(value)) {
-        return Promise.reject(new Error("КПП может состоять только из 9 цифр"))
+        return Promise.reject(new Error('КПП может состоять только из 9 цифр'));
     }
-    return Promise.resolve()
-}
+    return Promise.resolve();
+};
 
 /**
  * Валидатор ОГРН
@@ -619,14 +582,14 @@ export const validateKpp = (_: RuleObject, value: string) => {
  */
 export const validateOgrn = (_: RuleObject, value: string) => {
     if (!value) {
-        return Promise.resolve()
+        return Promise.resolve();
     } else if (!/^\d+$/.test(value)) {
-        return Promise.reject(new Error("ОГРН может состоять только из цифр"))
+        return Promise.reject(new Error('ОГРН может состоять только из цифр'));
     } else if (!value || value.length === 13 || value.length === 15) {
-        return Promise.resolve()
+        return Promise.resolve();
     }
-    return Promise.reject(new Error("ОГРН должен состоять из 13 или 15 цифр"))
-}
+    return Promise.reject(new Error('ОГРН должен состоять из 13 или 15 цифр'));
+};
 
 /**
  * Валидатор ОКПО
@@ -656,14 +619,14 @@ export const validateOgrn = (_: RuleObject, value: string) => {
  */
 export const validateOkpo = (_: RuleObject, value: string) => {
     if (!value) {
-        return Promise.resolve()
+        return Promise.resolve();
     } else if (!/^\d+$/.test(value)) {
-        return Promise.reject(new Error("ОКПО может состоять только из цифр"))
+        return Promise.reject(new Error('ОКПО может состоять только из цифр'));
     } else if (!value || value.length === 8 || value.length === 10) {
-        return Promise.resolve()
+        return Promise.resolve();
     }
-    return Promise.reject(new Error("ОКПО должен состоять из 8 или 10 цифр"))
-}
+    return Promise.reject(new Error('ОКПО должен состоять из 8 или 10 цифр'));
+};
 
 /**
  * Валидатор Расчетного счета
@@ -691,14 +654,12 @@ export const validateOkpo = (_: RuleObject, value: string) => {
  */
 export const validateCurrentAccount = (_: RuleObject, value: string) => {
     if (!value) {
-        return Promise.resolve()
+        return Promise.resolve();
     } else if (!/^\d{20}$/.test(value)) {
-        return Promise.reject(
-            new Error("Расчетный счет может состоять из 20 цифр")
-        )
+        return Promise.reject(new Error('Расчетный счет может состоять из 20 цифр'));
     }
-    return Promise.resolve()
-}
+    return Promise.resolve();
+};
 
 /**
  * Валидатор Корреспондентского счета
@@ -726,14 +687,12 @@ export const validateCurrentAccount = (_: RuleObject, value: string) => {
  */
 export const validateCorrespondentAccount = (_: RuleObject, value: string) => {
     if (!value) {
-        return Promise.resolve()
+        return Promise.resolve();
     } else if (!/^\d{20}$/.test(value)) {
-        return Promise.reject(
-            new Error("Корреспондентский счет может состоять из 20 цифр")
-        )
+        return Promise.reject(new Error('Корреспондентский счет может состоять из 20 цифр'));
     }
-    return Promise.resolve()
-}
+    return Promise.resolve();
+};
 
 /**
  * Валидатор БИК
@@ -766,23 +725,19 @@ export const validateCorrespondentAccount = (_: RuleObject, value: string) => {
  * />
  *
  */
-export const validateBik = (
-    _: RuleObject,
-    value: string,
-    finishFunc?: (bik: string) => void
-) => {
+export const validateBik = (_: RuleObject, value: string, finishFunc?: (bik: string) => void) => {
     if (!value) {
-        return Promise.resolve()
+        return Promise.resolve();
     } else if (!/^\d{9}$/.test(value)) {
-        return Promise.reject(new Error("БИК может состоять только из 9 цифр"))
+        return Promise.reject(new Error('БИК может состоять только из 9 цифр'));
     }
-    if (finishFunc) finishFunc(value)
-    return Promise.resolve()
-}
+    if (finishFunc) finishFunc(value);
+    return Promise.resolve();
+};
 
 export const validateBikOnChange = (value: string) => {
-    return /^\d{9}$/.test(value)
-}
+    return /^\d{9}$/.test(value);
+};
 
 /**
  * Валидатор дней схемы поставки
@@ -812,14 +767,14 @@ export const validateBikOnChange = (value: string) => {
  */
 export const validateDays = (_: RuleObject, value: string) => {
     if (!value) {
-        return Promise.resolve()
+        return Promise.resolve();
     } else if (!/^\d+$/.test(value)) {
-        return Promise.reject(new Error("Можно указывать только цифры"))
+        return Promise.reject(new Error('Можно указывать только цифры'));
     } else if (Number(value) < 1) {
-        return Promise.reject(new Error("Необходимо указать больше 0 дней"))
+        return Promise.reject(new Error('Необходимо указать больше 0 дней'));
     }
-    return Promise.resolve()
-}
+    return Promise.resolve();
+};
 
 /**
  * Валидатор серия паспорта РФ
@@ -850,15 +805,15 @@ export const validateDays = (_: RuleObject, value: string) => {
  */
 export const validateSeriesPassport = (_: RuleObject, value: string) => {
     if (!value) {
-        return Promise.resolve()
+        return Promise.resolve();
     } else if (!/^\d{4}$/.test(value)) {
-        return Promise.reject(new Error("Серия может состоять из 4 цифр"))
-    } else if (value === "0000") {
-        return Promise.reject(new Error("Не корректная серия"))
+        return Promise.reject(new Error('Серия может состоять из 4 цифр'));
+    } else if (value === '0000') {
+        return Promise.reject(new Error('Не корректная серия'));
     }
 
-    return Promise.resolve()
-}
+    return Promise.resolve();
+};
 
 /**
  * Валидатор номера паспорта РФ
@@ -889,14 +844,14 @@ export const validateSeriesPassport = (_: RuleObject, value: string) => {
  */
 export const validateNumberPassport = (_: RuleObject, value: string) => {
     if (!value) {
-        return Promise.resolve()
+        return Promise.resolve();
     } else if (!/^\d{6}$/.test(value)) {
-        return Promise.reject(new Error("Номер должен состоять из 6 цифр"))
-    } else if (value === "000000") {
-        return Promise.reject(new Error("Не корректный номер"))
+        return Promise.reject(new Error('Номер должен состоять из 6 цифр'));
+    } else if (value === '000000') {
+        return Promise.reject(new Error('Не корректный номер'));
     }
-    return Promise.resolve()
-}
+    return Promise.resolve();
+};
 
 export const createDependentFieldsValidator = (
     _: RuleObject,
@@ -905,35 +860,33 @@ export const createDependentFieldsValidator = (
     getFieldValue: (name: string) => any,
     dependentFieldNames: string[],
     // eslint-disable-next-line no-shadow
-    customValidate?: (_: RuleObject, value: string) => Promise<void>
+    customValidate?: (_: RuleObject, value: string) => Promise<void>,
 ) => {
-    const dependentValues = dependentFieldNames.map(getFieldValue)
+    const dependentValues = dependentFieldNames.map(getFieldValue);
 
     if (
         !value &&
         dependentValues.every((val) => {
-            return !val
+            return !val;
         })
     ) {
-        return Promise.resolve()
+        return Promise.resolve();
     } else if (
         !value &&
         dependentValues.some((val) => {
-            return val
+            return val;
         })
     ) {
-        return Promise.reject(
-            new Error("Обязателен при заполнении других полей")
-        )
+        return Promise.reject(new Error('Обязателен при заполнении других полей'));
     }
-    if (customValidate) return customValidate(_, value)
-    return Promise.resolve()
-}
+    if (customValidate) return customValidate(_, value);
+    return Promise.resolve();
+};
 
 // проверка валидности email
 export const isValidEmail = (email: string): boolean => {
     const emailRegex =
-        /^(([^<>()[\].,;:\s@"]+(\.[^<>()[\].,;:\s@"]+)*)|(".+"))@(([^<>()[\].,;:\s@"]+\.)+[^<>()[\].,;:\s@"]{2,})$/iu
+        /^(([^<>()[\].,;:\s@"]+(\.[^<>()[\].,;:\s@"]+)*)|(".+"))@(([^<>()[\].,;:\s@"]+\.)+[^<>()[\].,;:\s@"]{2,})$/iu;
 
-    return emailRegex.test(email)
-}
+    return emailRegex.test(email);
+};

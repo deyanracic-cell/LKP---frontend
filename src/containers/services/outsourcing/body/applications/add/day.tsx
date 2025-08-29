@@ -1,66 +1,50 @@
-import {
-    Dispatch,
-    FC,
-    SetStateAction,
-    useCallback,
-    useEffect,
-    useState,
-} from "react"
-import dayjs from "dayjs"
-import { Form } from "antd"
-import { useSelector } from "react-redux"
-import { IRootState } from "redux/reducers/state"
-import { outsourcingApi } from "api/outsourcing/api"
+import { Dispatch, FC, SetStateAction, useCallback, useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
+
+import { Form } from 'antd';
+import { outsourcingApi } from 'api/outsourcing/api';
 import {
     IOutsourcingAddDayEmployeeTableRow,
     IOutsourcingAddDayInfo,
     IOutsourcingApplicationAddDayRequest,
     IOutsourcingEmployeesTableRow,
-} from "api/outsourcing/types"
-import { openNotification } from "modules/common"
-import { OutsourcingApplicationDayAddComponent } from "components/services/outsourcing/body/applications/add/day"
-import { EMPLOYEE_DELETION_ID } from "const/constants"
-import { checkTimeCrossing } from "modules/utils"
-import utc from "dayjs/plugin/utc"
-import timezone from "dayjs/plugin/timezone"
-import {
-    getFormattedTime,
-    getHoursFact,
-    getHoursPlan,
-    getNameGender,
-} from "../utils"
+} from 'api/outsourcing/types';
+import { OutsourcingApplicationDayAddComponent } from 'components/services/outsourcing/body/applications/add/day';
+import { EMPLOYEE_DELETION_ID } from 'const/constants';
+import dayjs from 'dayjs';
+import timezone from 'dayjs/plugin/timezone';
+import utc from 'dayjs/plugin/utc';
+import { openNotification } from 'modules/common';
+import { checkTimeCrossing } from 'modules/utils';
+import { IRootState } from 'redux/reducers/state';
+
+import { getFormattedTime, getHoursFact, getHoursPlan, getNameGender } from '../utils';
 
 // подключаем плагины
-dayjs.extend(utc)
-dayjs.extend(timezone)
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
 interface IOutsourcingApplicationDayAddContainerProps {
-    visible: boolean
-    setVisible: Dispatch<SetStateAction<boolean>>
-    addDayRecord: IOutsourcingAddDayInfo
-    refreshTableApplications: () => void
+    visible: boolean;
+    setVisible: Dispatch<SetStateAction<boolean>>;
+    addDayRecord: IOutsourcingAddDayInfo;
+    refreshTableApplications: () => void;
 }
 
 export const OutsourcingApplicationDayAddContainer: FC<
     IOutsourcingApplicationDayAddContainerProps
 > = ({ visible, setVisible, addDayRecord, refreshTableApplications }) => {
-    const stateOutsourcing = useSelector(
-        (state: IRootState) => state.outsourcing
-    )
-    const stateCommon = useSelector((state: IRootState) => state.common)
-    const currentSupplierId = useSelector(
-        (state: IRootState) => state.user.currentSupplier.id
-    )
-    const [form] = Form.useForm()
+    const stateOutsourcing = useSelector((state: IRootState) => state.outsourcing);
+    const stateCommon = useSelector((state: IRootState) => state.common);
+    const currentSupplierId = useSelector((state: IRootState) => state.user.currentSupplier.id);
+    const [form] = Form.useForm();
     const [filteredListEmployees, setFilteredListEmployees] = useState<
         IOutsourcingEmployeesTableRow[]
-    >([])
-    const [tableEmployees, setTableEmployees] = useState<
-        IOutsourcingAddDayEmployeeTableRow[]
-    >([])
+    >([]);
+    const [tableEmployees, setTableEmployees] = useState<IOutsourcingAddDayEmployeeTableRow[]>([]);
 
     const [changeApplicationDay, { isLoading: isChangingApplicationDay }] =
-        outsourcingApi.endpoints.addOutsourcingApplicationDay.useMutation()
+        outsourcingApi.endpoints.addOutsourcingApplicationDay.useMutation();
 
     const {
         data: outsourcingEmployees,
@@ -71,16 +55,16 @@ export const OutsourcingApplicationDayAddContainer: FC<
             supplierCode: currentSupplierId,
             stores: addDayRecord?.shopId,
         },
-        { skip: !visible && !addDayRecord }
-    )
+        { skip: !visible && !addDayRecord },
+    );
 
     useEffect(() => {
         const filteredEmployees =
             outsourcingEmployees?.data?.tableContent.filter(
-                (employee) => employee.statusName === "VERIFICATION_PASSED"
-            ) || []
-        setFilteredListEmployees(filteredEmployees)
-    }, [outsourcingEmployees])
+                (employee) => employee.statusName === 'VERIFICATION_PASSED',
+            ) || [];
+        setFilteredListEmployees(filteredEmployees);
+    }, [outsourcingEmployees]);
 
     const {
         data: applicationDayEmployees,
@@ -92,22 +76,16 @@ export const OutsourcingApplicationDayAddContainer: FC<
             store: addDayRecord?.shopId,
             direction: addDayRecord?.directionId,
             typeWork: addDayRecord?.typeWorkId,
-            timeStart: getFormattedTime(
-                addDayRecord?.date,
-                addDayRecord?.timeStart
-            ),
-            timeEnd: getFormattedTime(
-                addDayRecord?.date,
-                addDayRecord?.timeEnd
-            ),
+            timeStart: getFormattedTime(addDayRecord?.date, addDayRecord?.timeStart),
+            timeEnd: getFormattedTime(addDayRecord?.date, addDayRecord?.timeEnd),
             gender: getNameGender(addDayRecord?.gender),
             guidTask: addDayRecord?.guidTask,
         },
         {
             skip: !visible && !addDayRecord?.date,
             refetchOnMountOrArgChange: true,
-        }
-    )
+        },
+    );
 
     useEffect(() => {
         if (visible && addDayRecord) {
@@ -118,57 +96,44 @@ export const OutsourcingApplicationDayAddContainer: FC<
                 period: {
                     date: dayjs(addDayRecord.date),
                     time: [
-                        dayjs(addDayRecord.timeStart, "HH:mm:ss"),
-                        dayjs(addDayRecord.timeEnd, "HH:mm:ss"),
+                        dayjs(addDayRecord.timeStart, 'HH:mm:ss'),
+                        dayjs(addDayRecord.timeEnd, 'HH:mm:ss'),
                     ],
                 },
-            })
+            });
         }
-    }, [visible, addDayRecord])
+    }, [visible, addDayRecord]);
 
     useEffect(() => {
         if (visible) {
-            refetchOutsourcingEmployees()
-            refetchApplicationDayEmployees()
+            refetchOutsourcingEmployees();
+            refetchApplicationDayEmployees();
         }
-    }, [visible])
+    }, [visible]);
 
     useEffect(() => {
         if (!isFetchingApplicationDayEmployees && applicationDayEmployees) {
-            form.setFieldValue(
-                "hoursPlan",
-                getHoursPlan(applicationDayEmployees.data)
-            )
-            form.setFieldValue(
-                "hoursFact",
-                getHoursFact(applicationDayEmployees.data)
-            )
+            form.setFieldValue('hoursPlan', getHoursPlan(applicationDayEmployees.data));
+            form.setFieldValue('hoursFact', getHoursFact(applicationDayEmployees.data));
 
             if (applicationDayEmployees.data.length > 0) {
-                setTableEmployees(applicationDayEmployees.data)
+                setTableEmployees(applicationDayEmployees.data);
 
                 form.setFieldsValue({
                     // если ранее был назначен неблагонадежный сотрудник, вычисляем его и рисуем его имя
-                    employee: applicationDayEmployees.data.map(
-                        (employeeData) => {
-                            const isEmployeePresent =
-                                filteredListEmployees.some(
-                                    (emp) =>
-                                        emp.employeeGuid ===
-                                        employeeData.employeeGuid
-                                )
+                    employee: applicationDayEmployees.data.map((employeeData) => {
+                        const isEmployeePresent = filteredListEmployees.some(
+                            (emp) => emp.employeeGuid === employeeData.employeeGuid,
+                        );
 
-                            if (isEmployeePresent) {
-                                return employeeData.employeeGuid || undefined
-                            }
-
-                            return outsourcingEmployees?.data.tableContent.find(
-                                (emp) =>
-                                    emp.employeeGuid ===
-                                    employeeData.employeeGuid
-                            )?.employee
+                        if (isEmployeePresent) {
+                            return employeeData.employeeGuid || undefined;
                         }
-                    ),
+
+                        return outsourcingEmployees?.data.tableContent.find(
+                            (emp) => emp.employeeGuid === employeeData.employeeGuid,
+                        )?.employee;
+                    }),
 
                     // СКАЗАЛИ ВРЕМЕННО СКРЫТЬ
                     // comment: dataApplicationEmployees.data.map(
@@ -177,7 +142,7 @@ export const OutsourcingApplicationDayAddContainer: FC<
                     // note: dataApplicationEmployees.data
                     //     .map((employeeData) => employeeData.comment)
                     //     .join(","),
-                })
+                });
             } else {
                 setTableEmployees([
                     {
@@ -188,58 +153,57 @@ export const OutsourcingApplicationDayAddContainer: FC<
                         timeBreak: 0,
                         guidStringTask: addDayRecord.guidStringTask,
                     },
-                ])
+                ]);
             }
         }
-    }, [isFetchingApplicationDayEmployees, applicationDayEmployees])
+    }, [isFetchingApplicationDayEmployees, applicationDayEmployees]);
 
     const close = () => {
-        form.resetFields()
-        setVisible(false)
-    }
+        form.resetFields();
+        setVisible(false);
+    };
 
     const checkEmployeeAvailability = (
         employeeGuid: string | undefined,
         startTime: string,
         endTime: string,
-        employeeName: string | undefined
+        employeeName: string | undefined,
     ) => {
         const foundEmployees = tableEmployees.filter(
-            (employee) => employee.employeeGuid === employeeGuid
-        )
+            (employee) => employee.employeeGuid === employeeGuid,
+        );
 
         if (foundEmployees.length === 0) {
-            return true // сотрудник доступен, если не найден
+            return true; // сотрудник доступен, если не найден
         }
 
-        let isAvailable = true
+        let isAvailable = true;
 
         foundEmployees.forEach((employee) => {
             const isOverlapping = checkTimeCrossing(
                 employee.timeStart,
                 employee.timeEnd,
                 startTime,
-                endTime
-            )
+                endTime,
+            );
 
             if (isOverlapping) {
                 openNotification(
-                    "info",
-                    employeeName || "",
+                    'info',
+                    employeeName || '',
                     `Сотрудник уже выбран в форме на время с ${dayjs(
                         employee.timeStart,
-                        "HH:mm:ss"
-                    ).format("HH:mm:ss")} до ${dayjs(
-                        employee.timeEnd,
-                        "HH:mm:ss"
-                    ).format("HH:mm:ss")}`
-                )
-                isAvailable = false
+                        'HH:mm:ss',
+                    ).format(
+                        'HH:mm:ss',
+                    )} до ${dayjs(employee.timeEnd, 'HH:mm:ss').format('HH:mm:ss')}`,
+                );
+                isAvailable = false;
             }
-        })
+        });
 
-        return isAvailable
-    }
+        return isAvailable;
+    };
 
     const changeTableEmployee = useCallback(
         (
@@ -248,105 +212,98 @@ export const OutsourcingApplicationDayAddContainer: FC<
             startTime: string,
             endTime: string,
             guidStringTask: string,
-            employeeName: string | undefined
+            employeeName: string | undefined,
         ) => {
             const updateEmployeeGuid = (guid: string) => {
                 setTableEmployees((employees) =>
                     employees.map((employee) =>
                         employee.guidStringTask === guidStringTask
                             ? { ...employee, employeeGuid: guid }
-                            : employee
-                    )
-                )
-            }
+                            : employee,
+                    ),
+                );
+            };
 
             if (!employeeGuid) {
-                updateEmployeeGuid("")
-                return
+                updateEmployeeGuid('');
+                return;
             }
 
-            if (employeeGuid !== "") {
+            if (employeeGuid !== '') {
                 const isAvailable = checkEmployeeAvailability(
                     employeeGuid,
                     startTime,
                     endTime,
-                    employeeName
-                )
+                    employeeName,
+                );
 
                 if (isAvailable) {
-                    const newData = [...tableEmployees]
+                    const newData = [...tableEmployees];
                     newData[index] = {
                         ...newData[index],
                         employeeGuid,
                         timeStart: startTime,
                         timeEnd: endTime,
                         guidStringTask,
-                    }
-                    setTableEmployees(newData)
-                    form.setFieldValue("hoursFact", getHoursFact(newData))
+                    };
+                    setTableEmployees(newData);
+                    form.setFieldValue('hoursFact', getHoursFact(newData));
                 } else {
-                    updateEmployeeGuid("")
-                    form.setFieldsValue({ employee: { [index]: null } })
+                    updateEmployeeGuid('');
+                    form.setFieldsValue({ employee: { [index]: null } });
                 }
             }
         },
-        [form, tableEmployees]
-    )
+        [form, tableEmployees],
+    );
 
     const applyParameters = useCallback(async () => {
         form.validateFields().then(async (formValues) => {
             const requestData: IOutsourcingApplicationAddDayRequest = {
                 supplierCode: currentSupplierId,
                 dateFrom: dayjs
-                    .tz(formValues.period.starDate, "Etc/GMT-10") // устанавливаем часово пояс
-                    .startOf("day") // сбрасываем время на 00:00:00
+                    .tz(formValues.period.starDate, 'Etc/GMT-10') // устанавливаем часово пояс
+                    .startOf('day') // сбрасываем время на 00:00:00
                     .format(), // преобразуем в строку
                 // харкожим - без таких преоразований в 1с не умеют работать с датой
                 dateTo: dayjs
-                    .tz(formValues.period.endDate, "Etc/GMT-10")
-                    .startOf("day") // сбрасываем время на 00:00:00
+                    .tz(formValues.period.endDate, 'Etc/GMT-10')
+                    .startOf('day') // сбрасываем время на 00:00:00
                     .format(), // преобразуем в строку
                 // харкожим - без таких преоразований в 1с не умеют работать с датой
                 stores:
-                    stateCommon.checkStores.length !==
-                    stateCommon.availableStores.length
-                        ? stateCommon.checkStores
-                              .map((param) => param.id)
-                              .join(",")
-                        : "None",
+                    stateCommon.checkStores.length !== stateCommon.availableStores.length
+                        ? stateCommon.checkStores.map((param) => param.id).join(',')
+                        : 'None',
                 store: addDayRecord.shopId,
                 direction: addDayRecord.directionId,
                 typeWork: addDayRecord.typeWorkId,
                 guidStringTask: addDayRecord.guidStringTask,
                 guidTask: addDayRecord.guidTask,
                 date: dayjs
-                    .tz(formValues.period.date, "Etc/GMT-10")
-                    .startOf("day") // сбрасываем время на 00:00:00
+                    .tz(formValues.period.date, 'Etc/GMT-10')
+                    .startOf('day') // сбрасываем время на 00:00:00
                     .format(), // преобразуем в строку
                 // харкожим - без таких преоразований в 1с не умеют работать с датой
                 employees: tableEmployees.map((employee) => {
-                    if (employee.employeeGuid === "") {
+                    if (employee.employeeGuid === '') {
                         return {
                             ...employee,
                             employeeGuid: EMPLOYEE_DELETION_ID,
-                        }
+                        };
                     }
-                    return employee
+                    return employee;
                 }),
-            }
+            };
             try {
-                await changeApplicationDay(requestData).unwrap()
-                openNotification(
-                    "success",
-                    "Готово",
-                    "Успешное изменение смены"
-                )
-                close()
-                refreshTableApplications()
+                await changeApplicationDay(requestData).unwrap();
+                openNotification('success', 'Готово', 'Успешное изменение смены');
+                close();
+                refreshTableApplications();
             } catch (_error) {
                 /* empty */
             }
-        })
+        });
     }, [
         changeApplicationDay,
         close,
@@ -362,7 +319,7 @@ export const OutsourcingApplicationDayAddContainer: FC<
         stateOutsourcing.period.endDate,
         stateOutsourcing.period.startDate,
         tableEmployees,
-    ])
+    ]);
 
     return (
         <OutsourcingApplicationDayAddComponent
@@ -376,5 +333,5 @@ export const OutsourcingApplicationDayAddContainer: FC<
             tableEmployees={tableEmployees}
             changeTableEmployee={changeTableEmployee}
         />
-    )
-}
+    );
+};

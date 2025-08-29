@@ -1,34 +1,34 @@
-import { IWaresGroupsComm } from "api/common/types"
-import { ICommonResponse } from "api/types"
-import { IValueLabel } from "types"
+import { IWaresGroupsComm } from 'api/common/types';
+import { ICommonResponse } from 'api/types';
+import { IValueLabel } from 'types';
 
 export interface IPartnerInfoByInnData {
-    shortName: string
-    address: string
-    isSupplier: boolean // проверки на наличие поставщика в 1с
+    shortName: string;
+    address: string;
+    isSupplier: boolean; // проверки на наличие поставщика в 1с
 }
 export interface IPartnerInfoByInnResponse extends ICommonResponse {
-    data: IPartnerInfoByInnData
+    data: IPartnerInfoByInnData;
 }
 
 export interface IRegisterPartnerRequest {
-    type: string
-    contract: string
-    inn: string
-    name: string
-    address: string
-    job: string
-    lastname: string
-    firstname: string
-    surname: string
-    phone: string
-    email: string
-    password: string
-    waresGroup: string[]
-    services: string[]
+    type: string;
+    contract: string;
+    inn: string;
+    name: string;
+    address: string;
+    job: string;
+    lastname: string;
+    firstname: string;
+    surname: string;
+    phone: string;
+    email: string;
+    password: string;
+    waresGroup: string[];
+    services: string[];
 }
 
 export interface IWaresGroupsRegistrationResponse {
-    data: IWaresGroupsComm[]
-    waresType: IValueLabel[]
+    data: IWaresGroupsComm[];
+    waresType: IValueLabel[];
 }
