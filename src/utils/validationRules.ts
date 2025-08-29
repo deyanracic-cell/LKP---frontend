@@ -1,5 +1,5 @@
 import { RuleObject } from "antd/es/form"
-import { REQUIRED_FIELDS_USER } from "const/constants"
+import { REQUIRED_FIELD_MESSAGE, REQUIRED_FIELDS_USER } from "const/constants"
 import { ProFormInstance } from "@ant-design/pro-components"
 import { CustomValidateErrorEntity } from "api/formSupplier/types"
 import { openNotification } from "modules/common"
@@ -7,11 +7,11 @@ import { openNotification } from "modules/common"
 export const validationRules = {
     required: {
         required: REQUIRED_FIELDS_USER,
-        message: "Поле обязательно для заполнения",
+        message: REQUIRED_FIELD_MESSAGE,
     },
     employeeCard: {
         required: REQUIRED_FIELDS_USER,
-        message: "Поле обязательно для заполнения",
+        message: REQUIRED_FIELD_MESSAGE,
     },
 }
 
