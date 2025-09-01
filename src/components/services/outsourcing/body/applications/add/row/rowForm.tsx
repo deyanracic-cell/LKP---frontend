@@ -1,50 +1,33 @@
-import { FC } from "react"
-import { Select, Form, DatePicker, Flex, FormInstance } from "antd"
-import locale from "antd/es/date-picker/locale/ru_RU"
-import {
-    IOutsourcingEmployeesTableRow,
-    ISelectedEmployees,
-} from "api/outsourcing/types"
-import { DatePickerOnChangeHandlerType } from "types"
-import "./styles.css"
+import { FC } from 'react';
 
-const { Option } = Select
+import { DatePicker, Flex, Form, FormInstance, Select } from 'antd';
+import locale from 'antd/es/date-picker/locale/ru_RU';
+import { IOutsourcingEmployeesTableRow, ISelectedEmployees } from 'api/outsourcing/types';
+import { DatePickerOnChangeHandlerType } from 'types';
+
+import './styles.css';
+
+const { Option } = Select;
 
 interface IOutsourcingApplicationRowAddFormComponentProps {
-    form: FormInstance
-    listEmployees: IOutsourcingEmployeesTableRow[]
-    datePickerOnChangeHandler: DatePickerOnChangeHandlerType
-    changeTableEmployee: (employees: ISelectedEmployees[]) => void
+    form: FormInstance;
+    listEmployees: IOutsourcingEmployeesTableRow[];
+    datePickerOnChangeHandler: DatePickerOnChangeHandlerType;
+    changeTableEmployee: (employees: ISelectedEmployees[]) => void;
 }
 
 interface IEmployeesSelectOption {
-    children: string
-    label: string
-    value: string
+    children: string;
+    label: string;
+    value: string;
 }
 
 export const OutsourcingApplicationRowAddFormComponent: FC<
     IOutsourcingApplicationRowAddFormComponentProps
-> = ({
-    form,
-    listEmployees,
-    datePickerOnChangeHandler,
-    changeTableEmployee,
-}) => {
+> = ({ form, listEmployees, datePickerOnChangeHandler, changeTableEmployee }) => {
     return (
-        <Form
-            form={form}
-            layout="horizontal"
-            size="small"
-            className="addRow__form"
-        >
-            <Flex
-                gap={10}
-                style={{ width: "100%" }}
-                wrap="wrap"
-                justify="center"
-                align="center"
-            >
+        <Form form={form} layout="horizontal" size="small" className="addRow__form">
+            <Flex gap={10} style={{ width: '100%' }} wrap="wrap" justify="center" align="center">
                 <Form.Item
                     name="period"
                     label={
@@ -77,40 +60,36 @@ export const OutsourcingApplicationRowAddFormComponent: FC<
                         maxTagCount="responsive"
                         placeholder="Укажите сотрудников"
                         optionFilterProp="children"
-                        getPopupContainer={(triggerNode) =>
-                            triggerNode.parentNode
-                        }
+                        getPopupContainer={(triggerNode) => triggerNode.parentNode}
                         allowClear
                         filterOption={(input, option) =>
-                            String(option?.label ?? "")
+                            String(option?.label ?? '')
                                 .toLowerCase()
                                 .includes(input.toLowerCase())
                         }
                         onChange={(value: string[], options) => {
-                            let selectedEmployees: ISelectedEmployees[]
+                            let selectedEmployees: ISelectedEmployees[];
 
-                            if (value.includes("all")) {
+                            if (value.includes('all')) {
                                 selectedEmployees = listEmployees.map(
                                     (emp: IOutsourcingEmployeesTableRow) => ({
                                         employeeGuid: emp.employeeGuid,
                                         employee: emp.employee,
-                                    })
-                                )
+                                    }),
+                                );
                                 form.setFieldsValue({
-                                    employees: selectedEmployees.map(
-                                        (e) => e.employeeGuid
-                                    ),
-                                })
+                                    employees: selectedEmployees.map((e) => e.employeeGuid),
+                                });
                             } else {
                                 selectedEmployees = (options || [])?.map(
                                     (option: IEmployeesSelectOption) => ({
                                         employeeGuid: option.value,
                                         employee: option.label,
-                                    })
-                                )
+                                    }),
+                                );
                             }
 
-                            changeTableEmployee(selectedEmployees)
+                            changeTableEmployee(selectedEmployees);
                         }}
                     >
                         <Option label="all" value="all">
@@ -125,5 +104,5 @@ export const OutsourcingApplicationRowAddFormComponent: FC<
                 </Form.Item>
             </Flex>
         </Form>
-    )
-}
+    );
+};

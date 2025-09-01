@@ -1,7 +1,7 @@
 /* eslint-disable */
 
-import { FC } from "react"
-import dayjs from "dayjs"
+import { FC } from 'react';
+import dayjs from 'dayjs';
 import {
     Modal,
     Select,
@@ -12,43 +12,43 @@ import {
     TimePicker,
     Table,
     FormInstance,
-} from "antd"
-import { Tooltip } from "antd/lib"
+} from 'antd';
+import { Tooltip } from 'antd/lib';
 import {
     IOutsourcingAddDayEmployeeTableRow,
     IOutsourcingAddDayInfo,
     IOutsourcingEmployeesTableRow,
-} from "api/outsourcing/types"
-import { TitleModal } from "components/ui/titleModal/titleModal"
-import { ReactComponent as ModalCloseIcon } from "icons/cancel.svg"
-import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
-import { BaseButton } from "components/ui/BaseButton/BaseButton"
-import "./styles.css"
+} from 'api/outsourcing/types';
+import { TitleModal } from 'components/ui/titleModal/titleModal';
+import { ReactComponent as ModalCloseIcon } from 'icons/cancel.svg';
+import { ButtonDashed } from 'components/ui/buttonDashed/buttonDashed';
+import { BaseButton } from 'components/ui/BaseButton/BaseButton';
+import './styles.css';
 
 interface IOutsourcingApplicationDayAddComponentProps {
-    visible: boolean
-    loading: boolean
-    applyParameters: () => void
-    close: () => void
-    form: FormInstance
-    listEmployees: IOutsourcingEmployeesTableRow[]
-    addDayRecord: IOutsourcingAddDayInfo
-    tableEmployees: IOutsourcingAddDayEmployeeTableRow[]
+    visible: boolean;
+    loading: boolean;
+    applyParameters: () => void;
+    close: () => void;
+    form: FormInstance;
+    listEmployees: IOutsourcingEmployeesTableRow[];
+    addDayRecord: IOutsourcingAddDayInfo;
+    tableEmployees: IOutsourcingAddDayEmployeeTableRow[];
     changeTableEmployee: (
         index: number,
         employeeGuid: string | undefined,
         startTime: string,
         endTime: string,
         guidStringTask: string,
-        employeeName: string | undefined
-    ) => void
+        employeeName: string | undefined,
+    ) => void;
 }
 
 const formEditingAvailable = (addDayRecord: IOutsourcingAddDayInfo) => {
-    if (!addDayRecord) return true
+    if (!addDayRecord) return true;
 
-    return new Date(addDayRecord.date) > new Date(Date.now() - 86400000)
-}
+    return new Date(addDayRecord.date) > new Date(Date.now() - 86400000);
+};
 
 export const OutsourcingApplicationDayAddComponent: FC<
     IOutsourcingApplicationDayAddComponentProps
@@ -61,44 +61,38 @@ export const OutsourcingApplicationDayAddComponent: FC<
                         Период
                     </p>
                 ),
-                dataIndex: "startTime",
-                align: "center",
+                dataIndex: 'startTime',
+                align: 'center',
                 width: 80,
                 render: (
                     startTime: string,
                     record: IOutsourcingAddDayEmployeeTableRow,
-                    index: number
+                    index: number,
                 ) => {
                     return (
                         <TimePicker.RangePicker
                             className="OutsourcingApplicationDayAddComponent__period"
                             style={{ width: 140 }}
                             disabled
-                            onChange={(
-                                values: any,
-                                formatString: [string, string]
-                            ) =>
+                            onChange={(values: any, formatString: [string, string]) =>
                                 props.changeTableEmployee(
                                     index,
                                     record.employeeGuid,
                                     formatString[0],
                                     formatString[1],
                                     record.guidStringTask,
-                                    ""
+                                    '',
                                 )
                             }
                             format="HH:mm"
                             allowClear={false}
                             minuteStep={15}
-                            disabledTime={(_, type?: "start" | "end") => {
+                            disabledTime={(_, type?: 'start' | 'end') => {
                                 const hStart = dayjs(
                                     props.addDayRecord.timeStart,
-                                    "HH:mm:ss"
-                                ).hour()
-                                const hEnd = dayjs(
-                                    props.addDayRecord.timeEnd,
-                                    "HH:mm:ss"
-                                ).hour()
+                                    'HH:mm:ss',
+                                ).hour();
+                                const hEnd = dayjs(props.addDayRecord.timeEnd, 'HH:mm:ss').hour();
                                 // if (type === "start") {
                                 //   return { disabledHours: () => [...Array(hStart).keys()] };
                                 // } else {
@@ -107,35 +101,33 @@ export const OutsourcingApplicationDayAddComponent: FC<
                                         ...Array(hStart).keys(),
                                         ...Array.from(
                                             { length: 24 - hEnd + 1 },
-                                            (n, i) => i + hEnd
+                                            (n, i) => i + hEnd,
                                         ),
                                     ],
-                                }
+                                };
                                 // }
                             }}
                             value={[
-                                dayjs(record.timeStart, "HH:mm"),
-                                dayjs(record.timeEnd, "HH:mm"),
+                                dayjs(record.timeStart, 'HH:mm'),
+                                dayjs(record.timeEnd, 'HH:mm'),
                             ]}
                         />
-                    )
+                    );
                 },
             },
             {
                 title: (
-                    <p className="OutsourcingApplicationDayAddComponent__tableHeaderTitle">
-                        Пол
-                    </p>
+                    <p className="OutsourcingApplicationDayAddComponent__tableHeaderTitle">Пол</p>
                 ),
-                dataIndex: "gender",
-                align: "center",
+                dataIndex: 'gender',
+                align: 'center',
                 width: 45,
                 render: (index: number) => {
                     return (
                         <p className="OutsourcingApplicationDayAddComponent__tableValue">
                             {props.addDayRecord.gender}
                         </p>
-                    )
+                    );
                 },
             },
             {
@@ -144,15 +136,11 @@ export const OutsourcingApplicationDayAddComponent: FC<
                         Комментарий заказчика
                     </p>
                 ),
-                dataIndex: "comment",
-                align: "left",
+                dataIndex: 'comment',
+                align: 'left',
                 width: 200,
                 render: (text: string, record: any) => {
-                    return (
-                        <Tooltip title={record.comment}>
-                            {record.comment}
-                        </Tooltip>
-                    )
+                    return <Tooltip title={record.comment}>{record.comment}</Tooltip>;
                 },
             },
             {
@@ -161,16 +149,16 @@ export const OutsourcingApplicationDayAddComponent: FC<
                         Сотрудник
                     </p>
                 ),
-                dataIndex: "employeeGuid",
-                align: "left",
+                dataIndex: 'employeeGuid',
+                align: 'left',
                 width: 140,
                 render: (
                     employeeGuid: string,
                     record: IOutsourcingAddDayEmployeeTableRow,
-                    index: number
+                    index: number,
                 ) => {
                     return (
-                        <Form.Item noStyle name={["employee", record.key]}>
+                        <Form.Item noStyle name={['employee', record.key]}>
                             <Select
                                 showSearch
                                 placeholder="Выберите сотрудника"
@@ -178,24 +166,20 @@ export const OutsourcingApplicationDayAddComponent: FC<
                                 allowClear
                                 onChange={(employeeGuid: string) => {
                                     const employee = props.listEmployees.find(
-                                        (employee) =>
-                                            employee.employeeGuid ===
-                                            employeeGuid
-                                    )
-                                    const emp = employeeGuid
-                                        ? employeeGuid
-                                        : undefined
+                                        (employee) => employee.employeeGuid === employeeGuid,
+                                    );
+                                    const emp = employeeGuid ? employeeGuid : undefined;
                                     props.changeTableEmployee(
                                         index,
                                         emp,
                                         record.timeStart,
                                         record.timeEnd,
                                         record.guidStringTask,
-                                        employee?.employee
-                                    )
+                                        employee?.employee,
+                                    );
                                 }}
                                 filterOption={(input, option) =>
-                                    (option?.label ?? "")
+                                    (option?.label ?? '')
                                         .toLowerCase()
                                         .includes(input.toLowerCase())
                                 }
@@ -205,15 +189,15 @@ export const OutsourcingApplicationDayAddComponent: FC<
                                 }))}
                             />
                         </Form.Item>
-                    )
+                    );
                 },
             },
-        ]
+        ];
 
-        return commonColumns
+        return commonColumns;
     }
 
-    const columns = getColumns()
+    const columns = getColumns();
 
     return (
         <Modal
@@ -239,15 +223,13 @@ export const OutsourcingApplicationDayAddComponent: FC<
             >
                 <Form.Item
                     label={
-                        <p className="OutsourcingApplicationDayAddComponent__keyTitle">
-                            Период
-                        </p>
+                        <p className="OutsourcingApplicationDayAddComponent__keyTitle">Период</p>
                     }
                 >
                     <Space.Compact>
                         <Form.Item
                             className="OutsourcingApplicationDayAddComponent__formItem"
-                            name={["period", "date"]}
+                            name={['period', 'date']}
                             noStyle
                         >
                             <DatePicker
@@ -258,7 +240,7 @@ export const OutsourcingApplicationDayAddComponent: FC<
                         </Form.Item>
                         <Form.Item
                             className="OutsourcingApplicationDayAddComponent__formItem"
-                            name={["period", "time"]}
+                            name={['period', 'time']}
                             noStyle
                         >
                             <TimePicker.RangePicker
@@ -274,9 +256,7 @@ export const OutsourcingApplicationDayAddComponent: FC<
                     className="OutsourcingApplicationDayAddComponent__formItem"
                     name="store"
                     label={
-                        <p className="OutsourcingApplicationDayAddComponent__keyTitle">
-                            Магазин
-                        </p>
+                        <p className="OutsourcingApplicationDayAddComponent__keyTitle">Магазин</p>
                     }
                 >
                     <Input readOnly disabled />
@@ -296,9 +276,7 @@ export const OutsourcingApplicationDayAddComponent: FC<
                     className="OutsourcingApplicationDayAddComponent__formItem"
                     name="typeWork"
                     label={
-                        <p className="OutsourcingApplicationDayAddComponent__keyTitle">
-                            Вид работ
-                        </p>
+                        <p className="OutsourcingApplicationDayAddComponent__keyTitle">Вид работ</p>
                     }
                 >
                     <Input readOnly disabled />
@@ -323,7 +301,7 @@ export const OutsourcingApplicationDayAddComponent: FC<
                         pagination={false}
                         size="small"
                         sticky
-                        scroll={{ y: 300, x: "max-content" }}
+                        scroll={{ y: 300, x: 'max-content' }}
                     />
                 </Form.Item>
                 <Form.Item
@@ -372,14 +350,9 @@ export const OutsourcingApplicationDayAddComponent: FC<
                         disabled={props.loading}
                         onClick={props.close}
                     />
-                    <BaseButton
-                        width={200}
-                        text="Сохранить"
-                        key="save"
-                        type="submit"
-                    />
+                    <BaseButton width={200} text="Сохранить" key="save" type="submit" />
                 </div>
             </Form>
         </Modal>
-    )
-}
+    );
+};

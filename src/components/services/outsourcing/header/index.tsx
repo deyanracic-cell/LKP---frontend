@@ -1,45 +1,38 @@
-import { FC, useMemo } from "react"
-import { NavLink } from "react-router-dom"
-import { Dropdown, MenuProps, Tooltip, Upload } from "antd"
-import { PageHeader } from "@ant-design/pro-layout"
-import {
-    DownloadOutlined,
-    UploadOutlined,
-    SnippetsOutlined,
-} from "@ant-design/icons"
-import type { UploadRequestOption } from "rc-upload/lib/interface"
-import { ReactComponent as FilterIcon } from "icons/btn-filter.svg"
-import { ReactComponent as ExcelIcon } from "icons/btn-excel.svg"
-import { ReactComponent as RefreshIcon } from "icons/btn-refresh.svg"
-import { ReactComponent as ManualIcon } from "icons/btn-instruction.svg"
-import { ReactComponent as PlusIcon } from "icons/plus.svg"
-import {
-    excelMimeTypes,
-    beforeUploadExcel,
-    onChangeUpload,
-} from "containers/main/excel"
-import { TitlePage } from "components/ui/titlePage/titlePage"
-import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
-import { ButtonIcon } from "components/ui/buttonIcon/buttonIcon"
-import { BaseButton } from "components/ui/BaseButton/BaseButton"
-import { TAB_KEYS_OUTSORSING } from "const/constants"
-import { SERVER } from "modules/api"
-import "./style.css"
+import { FC, useMemo } from 'react';
+import { NavLink } from 'react-router-dom';
+
+import { DownloadOutlined, SnippetsOutlined, UploadOutlined } from '@ant-design/icons';
+import { PageHeader } from '@ant-design/pro-layout';
+import { Dropdown, MenuProps, Tooltip, Upload } from 'antd';
+import { BaseButton } from 'components/ui/BaseButton/BaseButton';
+import { ButtonDashed } from 'components/ui/buttonDashed/buttonDashed';
+import { ButtonIcon } from 'components/ui/buttonIcon/buttonIcon';
+import { TitlePage } from 'components/ui/titlePage/titlePage';
+import { TAB_KEYS_OUTSORSING } from 'const/constants';
+import { ReactComponent as ExcelIcon } from 'icons/btn-excel.svg';
+import { ReactComponent as FilterIcon } from 'icons/btn-filter.svg';
+import { ReactComponent as ManualIcon } from 'icons/btn-instruction.svg';
+import { ReactComponent as RefreshIcon } from 'icons/btn-refresh.svg';
+import { ReactComponent as PlusIcon } from 'icons/plus.svg';
+import { SERVER } from 'modules/api';
+import type { UploadRequestOption } from 'rc-upload/lib/interface';
+
+import { beforeUploadExcel, excelMimeTypes, onChangeUpload } from 'containers/main/excel';
+
+import './style.css';
 
 interface IPageHeaderOutsourcingComponentProps {
-    setParametersVisible: (visible: boolean) => void
-    refreshTables: () => void
-    activeTab: string
-    setActiveTab: (activeTab: string) => void
-    instruction: string | null
-    handleClickAddEmployee: () => void
-    uploadFileEmployees: (options: UploadRequestOption<object>) => void
-    handleClickAddPretension: () => void
+    setParametersVisible: (visible: boolean) => void;
+    refreshTables: () => void;
+    activeTab: string;
+    setActiveTab: (activeTab: string) => void;
+    instruction: string | null;
+    handleClickAddEmployee: () => void;
+    uploadFileEmployees: (options: UploadRequestOption<object>) => void;
+    handleClickAddPretension: () => void;
 }
 
-export const PageHeaderOutsourcingForm: FC<
-    IPageHeaderOutsourcingComponentProps
-> = ({
+export const PageHeaderOutsourcingForm: FC<IPageHeaderOutsourcingComponentProps> = ({
     activeTab,
     setActiveTab,
     uploadFileEmployees,
@@ -49,7 +42,7 @@ export const PageHeaderOutsourcingForm: FC<
     refreshTables,
     instruction,
 }) => {
-    const excelMenuItems: MenuProps["items"] = [
+    const excelMenuItems: MenuProps['items'] = [
         {
             label: (
                 <a
@@ -62,7 +55,7 @@ export const PageHeaderOutsourcingForm: FC<
                     Скачать шаблон
                 </a>
             ),
-            key: "excelDownload",
+            key: 'excelDownload',
             icon: <DownloadOutlined rev={undefined} />,
         },
         {
@@ -77,19 +70,15 @@ export const PageHeaderOutsourcingForm: FC<
                     Загрузить сотрудников
                 </Upload>
             ),
-            key: "excelUpload",
+            key: 'excelUpload',
             icon: <UploadOutlined rev={undefined} />,
         },
-    ]
+    ];
 
-    const reportMenuItems: MenuProps["items"] = [
+    const reportMenuItems: MenuProps['items'] = [
         {
-            label: (
-                <NavLink to="/services/outsourcing/reports/applications">
-                    Заявки
-                </NavLink>
-            ),
-            key: "applicationsReport",
+            label: <NavLink to="/services/outsourcing/reports/applications">Заявки</NavLink>,
+            key: 'applicationsReport',
         },
         {
             label: (
@@ -97,15 +86,11 @@ export const PageHeaderOutsourcingForm: FC<
                     Лист учета оказанных услуг
                 </NavLink>
             ),
-            key: "sheetCompletedReport",
+            key: 'sheetCompletedReport',
         },
         {
-            label: (
-                <NavLink to="/services/outsourcing/reports/pf">
-                    План-факт (расхождения)
-                </NavLink>
-            ),
-            key: "planFact",
+            label: <NavLink to="/services/outsourcing/reports/pf">План-факт (расхождения)</NavLink>,
+            key: 'planFact',
         },
         {
             label: (
@@ -113,32 +98,26 @@ export const PageHeaderOutsourcingForm: FC<
                     Отчет оценки качества работ
                 </NavLink>
             ),
-            key: "sheetWorkRaitingReport",
+            key: 'sheetWorkRaitingReport',
         },
-    ]
+    ];
 
     const tabs = useMemo(() => {
         return (
             <div className="PageHeaderOutsourcingForm__tabs">
                 <BaseButton
                     className={`border-r20 ${
-                        activeTab === TAB_KEYS_OUTSORSING.APPLICATIONS
-                            ? ""
-                            : "not-active"
+                        activeTab === TAB_KEYS_OUTSORSING.APPLICATIONS ? '' : 'not-active'
                     }`}
                     width={75}
                     text="Заявки"
                     type="button"
                     key={TAB_KEYS_OUTSORSING.APPLICATIONS}
-                    onClick={() =>
-                        setActiveTab(TAB_KEYS_OUTSORSING.APPLICATIONS)
-                    }
+                    onClick={() => setActiveTab(TAB_KEYS_OUTSORSING.APPLICATIONS)}
                 />
                 <BaseButton
                     className={`border-r20 ${
-                        activeTab === TAB_KEYS_OUTSORSING.EMPLOYEES
-                            ? ""
-                            : "not-active"
+                        activeTab === TAB_KEYS_OUTSORSING.EMPLOYEES ? '' : 'not-active'
                     }`}
                     width={108}
                     text="Сотрудники"
@@ -162,8 +141,8 @@ export const PageHeaderOutsourcingForm: FC<
                     }
                 /> */}
             </div>
-        )
-    }, [activeTab, setActiveTab])
+        );
+    }, [activeTab, setActiveTab]);
 
     return (
         <PageHeader
@@ -197,11 +176,8 @@ export const PageHeaderOutsourcingForm: FC<
                         )}
                     </div>
                     <div className="PageHeaderOutsourcingForm__btns">
-                        {activeTab === "employees" && (
-                            <Dropdown
-                                menu={{ items: excelMenuItems }}
-                                trigger={["click"]}
-                            >
+                        {activeTab === 'employees' && (
+                            <Dropdown menu={{ items: excelMenuItems }} trigger={['click']}>
                                 <ButtonIcon
                                     key="excel"
                                     title="Загрузка сотрудников из файла"
@@ -209,7 +185,7 @@ export const PageHeaderOutsourcingForm: FC<
                                 />
                             </Dropdown>
                         )}
-                        {activeTab === "applications" && (
+                        {activeTab === 'applications' && (
                             <ButtonIcon
                                 key="filter"
                                 title="Фильтры"
@@ -225,19 +201,16 @@ export const PageHeaderOutsourcingForm: FC<
                             icon={<RefreshIcon />}
                             onClick={refreshTables}
                         />
-                        {activeTab === "applications" && (
-                            <Dropdown
-                                menu={{ items: reportMenuItems }}
-                                trigger={["click"]}
-                            >
+                        {activeTab === 'applications' && (
+                            <Dropdown menu={{ items: reportMenuItems }} trigger={['click']}>
                                 <ButtonIcon
                                     key="reports"
                                     title="Отчеты"
                                     icon={
                                         <SnippetsOutlined
                                             style={{
-                                                color: "#ACACAC",
-                                                fontSize: "19px",
+                                                color: '#ACACAC',
+                                                fontSize: '19px',
                                             }}
                                         />
                                     }
@@ -265,5 +238,5 @@ export const PageHeaderOutsourcingForm: FC<
                 </div>,
             ]}
         />
-    )
-}
+    );
+};

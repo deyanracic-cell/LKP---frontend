@@ -1,4 +1,4 @@
-@import "/src/const/styles.css";
+@import '/src/const/styles.css';
 
 .ParametersPenaltyRegistryForm__subtitle {
     color: var(--COLOR_TEXT_FIRST);
@@ -39,8 +39,7 @@
     line-height: 100%;
 }
 
-.ParametersPenaltyRegistryForm
-    .ParametersPenaltyRegistryForm__select.ant-select {
+.ParametersPenaltyRegistryForm .ParametersPenaltyRegistryForm__select.ant-select {
     height: 40px;
 }
 .ParametersPenaltyRegistryForm

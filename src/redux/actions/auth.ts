@@ -1,19 +1,19 @@
 /* eslint-disable */
 
-import { InferActionsTypes } from "redux/store"
-import { IAuth, ILogin, ICheckLogin, ISendSms, IConfirmSms } from "types"
+import { InferActionsTypes } from 'redux/store';
+import { IAuth, ILogin, ICheckLogin, ISendSms, IConfirmSms } from 'types';
 
 export enum AUTH_ACTIONS {
-    SIGN_IN = "LKP/AUTH/SIGN_IN",
-    LOGOUT = "LKP/AUTH/LOGOUT",
-    SIGN_UP = "LKP/AUTH/SIGN_UP",
-    SET_AUTH = "LKP/AUTH/SET_AUTH",
-    REFRESH_TOKEN = "LKP/AUTH/REFRESH_TOKEN",
-    TOKEN_IS_REFRESH = "LKP/AUTH/TOKEN_IS_REFRESH",
-    CHECK_LOGIN = "LKP/AUTH/CHECK_LOGIN",
-    SEND_SMS = "SEND_SMS",
-    CONFIRM_SMS = "CONFIRM_SMS",
-    SEND_LEGITIMACY = "SEND_LEGITIMACY",
+    SIGN_IN = 'LKP/AUTH/SIGN_IN',
+    LOGOUT = 'LKP/AUTH/LOGOUT',
+    SIGN_UP = 'LKP/AUTH/SIGN_UP',
+    SET_AUTH = 'LKP/AUTH/SET_AUTH',
+    REFRESH_TOKEN = 'LKP/AUTH/REFRESH_TOKEN',
+    TOKEN_IS_REFRESH = 'LKP/AUTH/TOKEN_IS_REFRESH',
+    CHECK_LOGIN = 'LKP/AUTH/CHECK_LOGIN',
+    SEND_SMS = 'SEND_SMS',
+    CONFIRM_SMS = 'CONFIRM_SMS',
+    SEND_LEGITIMACY = 'SEND_LEGITIMACY',
 }
 
 export const authActions = {
@@ -62,6 +62,6 @@ export const authActions = {
             type: AUTH_ACTIONS.SEND_LEGITIMACY,
             payload,
         }) as const,
-}
+};
 
-export type AuthActionsType = InferActionsTypes<typeof authActions>
+export type AuthActionsType = InferActionsTypes<typeof authActions>;

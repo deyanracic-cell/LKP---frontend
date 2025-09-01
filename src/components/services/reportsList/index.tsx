@@ -1,26 +1,26 @@
 /* eslint-disable */
 
-import "./styles.css"
-import { authorizedServices, Services } from "base/router"
-import { NavLink } from "react-router-dom"
-import { IUser } from "types"
-import React from "react"
-import { Select } from "antd/lib"
+import './styles.css';
+import { authorizedServices, Services } from 'base/router';
+import { NavLink } from 'react-router-dom';
+import { IUser } from 'types';
+import React from 'react';
+import { Select } from 'antd/lib';
 // import { ReactComponent as DowloadIcon } from "icons/dowload_icon.svg"
 // import { ReactComponent as PlusIcon } from "icons/plus.svg"
 // import { MONTH } from "const/constants"
 // import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
 
-const { Option } = Select
+const { Option } = Select;
 
 interface ReportsListFormProps {
-    user: IUser
-    currentMonth: number
-    setSelectiedMonth: React.Dispatch<React.SetStateAction<string>>
+    user: IUser;
+    currentMonth: number;
+    setSelectiedMonth: React.Dispatch<React.SetStateAction<string>>;
 }
 
 export const ReportsListForm: React.FC<ReportsListFormProps> = (props) => {
-    let authServices = authorizedServices(props.user.roles)
+    let authServices = authorizedServices(props.user.roles);
     return (
         <section className="ReportsListForm">
             <div className="ReportsListForm__header">
@@ -47,17 +47,14 @@ export const ReportsListForm: React.FC<ReportsListFormProps> = (props) => {
                     {authServices.has(Services.undersupplyReport) ? (
                         <NavLink
                             className="ReportsListForm__link"
-                            to={
-                                authServices.get(Services.undersupplyReport)
-                                    .path
-                            }
+                            to={authServices.get(Services.undersupplyReport).path}
                         >
                             Сформировать
                             {/* {authServices.get(Services.undersupplyReport).title}
                             <DowloadIcon className="ReportsListForm__dowload-icon" /> */}
                         </NavLink>
                     ) : (
-                        ""
+                        ''
                     )}
                 </div>
                 {/*  ВРЕМЕННО СКРЫЛИ
@@ -69,5 +66,5 @@ export const ReportsListForm: React.FC<ReportsListFormProps> = (props) => {
                 </div> */}
             </div>
         </section>
-    )
-}
+    );
+};

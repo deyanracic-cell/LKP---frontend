@@ -1,11 +1,12 @@
-import { FC } from "react"
-import { Table } from "antd"
-import { ColumnsType } from "antd/es/table"
-import type { TableProps as RcTableProps } from "rc-table/lib/Table"
+import { FC } from 'react';
+
+import { Table } from 'antd';
+import { ColumnsType } from 'antd/es/table';
+import type { TableProps as RcTableProps } from 'rc-table/lib/Table';
 
 interface IOutsourcingApplicationRowAddTableProps {
-    columns: ColumnsType
-    tableRows: RcTableProps["data"]
+    columns: ColumnsType;
+    tableRows: RcTableProps['data'];
 }
 
 export const OutsourcingApplicationRowAddTableComponent: FC<
@@ -21,8 +22,8 @@ export const OutsourcingApplicationRowAddTableComponent: FC<
             bordered
             pagination={false}
             size="small"
-            scroll={{ x: "max-content" }}
+            scroll={{ x: 'max-content' }}
             sticky
         />
-    )
-}
+    );
+};

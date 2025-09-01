@@ -65,7 +65,7 @@ buildImage:
   rules:
     - if: '$CI_COMMIT_BRANCH == "develop" || $CI_COMMIT_BRANCH == "master" || $CI_PIPELINE_SOURCE == "merge_request_event"'
       exists:
-        - Dockerfile
+        - Dockerfile-prod
 
 deploy-prod:
     stage: deployProd
@@ -94,8 +94,8 @@ deploy-dev:
           when: manual # отключаем авто деплой, теперь он по кнопке
 
 deploy-multi-dev:
-  extends: 
-    - .multiDevScript 
+  extends:
+    - .multiDevScript
   stage: deployMultiDev
   image: nexus.samberi.com:5001/samberi/rhel_builder8:latest
   when: manual

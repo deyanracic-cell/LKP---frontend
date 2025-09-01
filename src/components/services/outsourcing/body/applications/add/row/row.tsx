@@ -1,36 +1,39 @@
-import { FC } from "react"
-import { FormInstance, Modal } from "antd"
-import { ColumnsType } from "antd/es/table"
-import type { TableProps as RcTableProps } from "rc-table/lib/Table"
+import { FC } from 'react';
+
+import { FormInstance, Modal } from 'antd';
+import { ColumnsType } from 'antd/es/table';
 import {
     IOutsourcingApplicationsTableRow,
     IOutsourcingEmployeesTableRow,
     ISelectedEmployees,
-} from "api/outsourcing/types"
-import { DatePickerOnChangeHandlerType } from "types"
-import { TitleModal } from "components/ui/titleModal/titleModal"
-import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
-import { BaseButton } from "components/ui/BaseButton/BaseButton"
-import { ReactComponent as ModalCloseIcon } from "icons/cancel.svg"
-import { OutsourcingApplicationRowAddTableComponent } from "./rowTable"
-import { OutsourcingApplicationRowAddFormComponent } from "./rowForm"
-import { OutsourcingApplicationLegendComponent } from "../../legend/legend"
-import "./styles.css"
+} from 'api/outsourcing/types';
+import { BaseButton } from 'components/ui/BaseButton/BaseButton';
+import { ButtonDashed } from 'components/ui/buttonDashed/buttonDashed';
+import { TitleModal } from 'components/ui/titleModal/titleModal';
+import { ReactComponent as ModalCloseIcon } from 'icons/cancel.svg';
+import type { TableProps as RcTableProps } from 'rc-table/lib/Table';
+import { DatePickerOnChangeHandlerType } from 'types';
+
+import { OutsourcingApplicationLegendComponent } from '../../legend/legend';
+import { OutsourcingApplicationRowAddFormComponent } from './rowForm';
+import { OutsourcingApplicationRowAddTableComponent } from './rowTable';
+
+import './styles.css';
 
 interface IOutsourcingApplicationRowAddComponentProps {
-    form: FormInstance
-    listEmployees: IOutsourcingEmployeesTableRow[]
-    addRowRecord: IOutsourcingApplicationsTableRow
-    datePickerOnChangeHandler: DatePickerOnChangeHandlerType
-    changeTableEmployee: (employees: ISelectedEmployees[]) => void
-    columns: ColumnsType
-    tableRows: RcTableProps["data"]
-    visible: boolean
-    isLoading: boolean
-    close: () => void
-    applyParameters: () => void
-    isDisabledBtnSendEmployees: boolean
-    resetTableData: () => void
+    form: FormInstance;
+    listEmployees: IOutsourcingEmployeesTableRow[];
+    addRowRecord: IOutsourcingApplicationsTableRow;
+    datePickerOnChangeHandler: DatePickerOnChangeHandlerType;
+    changeTableEmployee: (employees: ISelectedEmployees[]) => void;
+    columns: ColumnsType;
+    tableRows: RcTableProps['data'];
+    visible: boolean;
+    isLoading: boolean;
+    close: () => void;
+    applyParameters: () => void;
+    isDisabledBtnSendEmployees: boolean;
+    resetTableData: () => void;
 }
 
 export const OutsourcingApplicationRowAddComponent: FC<
@@ -51,9 +54,9 @@ export const OutsourcingApplicationRowAddComponent: FC<
     resetTableData,
 }) => {
     const closeRowAddModal = () => {
-        resetTableData()
-        close()
-    }
+        resetTableData();
+        close();
+    };
 
     return (
         <Modal
@@ -85,8 +88,8 @@ export const OutsourcingApplicationRowAddComponent: FC<
                         disabled={isLoading || isDisabledBtnSendEmployees}
                         key="save"
                         onClick={() => {
-                            applyParameters()
-                            resetTableData()
+                            applyParameters();
+                            resetTableData();
                         }}
                         text="Сохранить"
                     />
@@ -99,14 +102,8 @@ export const OutsourcingApplicationRowAddComponent: FC<
                 datePickerOnChangeHandler={datePickerOnChangeHandler}
                 changeTableEmployee={changeTableEmployee}
             />
-            <OutsourcingApplicationLegendComponent
-                redText="не назначен"
-                greenText="назначен"
-            />
-            <OutsourcingApplicationRowAddTableComponent
-                columns={columns}
-                tableRows={tableRows}
-            />
+            <OutsourcingApplicationLegendComponent redText="не назначен" greenText="назначен" />
+            <OutsourcingApplicationRowAddTableComponent columns={columns} tableRows={tableRows} />
         </Modal>
-    )
-}
+    );
+};

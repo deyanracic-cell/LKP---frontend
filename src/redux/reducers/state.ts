@@ -12,20 +12,20 @@ import {
     IStateInvoices,
     IStatePriceChange,
     IOutsourcingState,
-} from "types"
+} from 'types';
 
 export interface IRootState {
-    api: any
-    app: IApp
-    main: IMain
-    auth: IAuth
-    user: IUser
-    undersupply: IUndersupply
-    common: ICommon
-    services: IServices
-    schedule: IScheduleDelivery
-    invoices: IStateInvoices
-    priceChange: IStatePriceChange
-    outsourcing: IOutsourcingState
-    apiSlice: any
+    api: any;
+    app: IApp;
+    main: IMain;
+    auth: IAuth;
+    user: IUser;
+    undersupply: IUndersupply;
+    common: ICommon;
+    services: IServices;
+    schedule: IScheduleDelivery;
+    invoices: IStateInvoices;
+    priceChange: IStatePriceChange;
+    outsourcing: IOutsourcingState;
+    apiSlice: any;
 }

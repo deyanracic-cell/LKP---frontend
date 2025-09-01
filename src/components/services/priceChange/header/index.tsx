@@ -1,28 +1,28 @@
-import { FC } from "react"
-import { Space, Tooltip } from "antd"
-import { PageHeader } from "@ant-design/pro-layout"
-import { Checkbox } from "antd/lib"
-import { ReactComponent as ExcelIcon } from "icons/btn-excel.svg"
-import { ReactComponent as RefreshIcon } from "icons/btn-refresh.svg"
-import { ReactComponent as ManualIcon } from "icons/btn-instruction.svg"
-import { ReactComponent as PlusIcon } from "icons/plus.svg"
-import { TitlePage } from "components/ui/titlePage/titlePage"
-import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
-import { ButtonIcon } from "components/ui/buttonIcon/buttonIcon"
-import "./style.css"
+import { FC } from 'react';
+
+import { PageHeader } from '@ant-design/pro-layout';
+import { Space, Tooltip } from 'antd';
+import { Checkbox } from 'antd/lib';
+import { ButtonDashed } from 'components/ui/buttonDashed/buttonDashed';
+import { ButtonIcon } from 'components/ui/buttonIcon/buttonIcon';
+import { TitlePage } from 'components/ui/titlePage/titlePage';
+import { ReactComponent as ExcelIcon } from 'icons/btn-excel.svg';
+import { ReactComponent as ManualIcon } from 'icons/btn-instruction.svg';
+import { ReactComponent as RefreshIcon } from 'icons/btn-refresh.svg';
+import { ReactComponent as PlusIcon } from 'icons/plus.svg';
+
+import './style.css';
 
 interface IHeaderPriceChangeComponentProps {
-    instruction: string | null
-    downloadExcel: () => void
-    showInactivePriceChange: (checked: boolean) => void
-    waresGroupDisabled: boolean
-    clickAddApplication: () => void
-    reLoad: () => void
+    instruction: string | null;
+    downloadExcel: () => void;
+    showInactivePriceChange: (checked: boolean) => void;
+    waresGroupDisabled: boolean;
+    clickAddApplication: () => void;
+    reLoad: () => void;
 }
 
-export const HeaderPriceChangeComponent: FC<
-    IHeaderPriceChangeComponentProps
-> = ({
+export const HeaderPriceChangeComponent: FC<IHeaderPriceChangeComponentProps> = ({
     instruction,
     downloadExcel,
     showInactivePriceChange,
@@ -40,24 +40,16 @@ export const HeaderPriceChangeComponent: FC<
                     key="price-change-header-subtitle"
                     className="HeaderPriceChangeComponent__container"
                 >
-                    <Tooltip
-                        title="Показывать неактивные прайс-листы"
-                        key="disabled"
-                    >
+                    <Tooltip title="Показывать неактивные прайс-листы" key="disabled">
                         <Space className="HeaderPriceChangeComponent__checkboxContainer">
                             Показать неактивные
                             <Checkbox
                                 defaultChecked={waresGroupDisabled}
-                                onChange={(e) =>
-                                    showInactivePriceChange(e.target.checked)
-                                }
+                                onChange={(e) => showInactivePriceChange(e.target.checked)}
                             />
                         </Space>
                     </Tooltip>
-                    <Tooltip
-                        title="Создать заявку на изменение цен прайса"
-                        key="add"
-                    >
+                    <Tooltip title="Создать заявку на изменение цен прайса" key="add">
                         <ButtonDashed
                             width={98}
                             text="Создать"
@@ -101,5 +93,5 @@ export const HeaderPriceChangeComponent: FC<
                 </div>
             }
         />
-    )
-}
+    );
+};

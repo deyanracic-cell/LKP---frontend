@@ -1,4 +1,4 @@
-@import "/src/const/styles.css";
+@import '/src/const/styles.css';
 .EmployeeEmploymentCell__cell {
     display: flex;
     flex-direction: column;
@@ -16,8 +16,7 @@
     margin: 0;
     text-align: center;
 }
-.outsourcing-change-plan.EmployeeEmploymentCell__cell
-    .EmployeeEmploymentCell__cellText {
+.outsourcing-change-plan.EmployeeEmploymentCell__cell .EmployeeEmploymentCell__cellText {
     color: var(--COLOR_TEXT_FIRST);
 }
 

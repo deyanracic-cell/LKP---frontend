@@ -1,24 +1,22 @@
 /* eslint-disable */
 
-import { InvoicesContainer } from "containers/services/invoice/invoices"
-import { RegisterContainer } from "containers/services/invoice/register"
-import { InvoiceHeaderContainer } from "containers/services/invoice/header"
-import { Spin } from "antd"
-import { RegisterDataContainer } from "containers/services/invoice/registerData"
-import { InvoiceDataContainer } from "containers/services/invoice/invoice"
-import { useSelector } from "react-redux"
-import { IRootState } from "redux/reducers/state"
-import { InvoiceDataModalContainer } from "containers/services/invoice/invoice/modal"
-import "./styles.css"
+import { InvoicesContainer } from 'containers/services/invoice/invoices';
+import { RegisterContainer } from 'containers/services/invoice/register';
+import { InvoiceHeaderContainer } from 'containers/services/invoice/header';
+import { Spin } from 'antd';
+import { RegisterDataContainer } from 'containers/services/invoice/registerData';
+import { InvoiceDataContainer } from 'containers/services/invoice/invoice';
+import { useSelector } from 'react-redux';
+import { IRootState } from 'redux/reducers/state';
+import { InvoiceDataModalContainer } from 'containers/services/invoice/invoice/modal';
+import './styles.css';
 
 export default function InvoicePage() {
-    const stateLoadingCommon = useSelector(
-        (state: IRootState) => state.invoices.loadingCommon
-    )
+    const stateLoadingCommon = useSelector((state: IRootState) => state.invoices.loadingCommon);
     const stateCollapseRegister = useSelector(
-        (state: IRootState) => state.invoices.collapseRegisters
-    )
-    const stateInvoices = useSelector((state: IRootState) => state.invoices)
+        (state: IRootState) => state.invoices.collapseRegisters,
+    );
+    const stateInvoices = useSelector((state: IRootState) => state.invoices);
 
     return (
         <div className="InvoicePage" id="invoice-content">
@@ -27,13 +25,12 @@ export default function InvoicePage() {
 
                 <div className="InvoicePage__mainContainer">
                     <InvoicesContainer />
-                    {stateInvoices.showInvoiceData ||
-                    stateInvoices.showRegisterData ? (
+                    {stateInvoices.showInvoiceData || stateInvoices.showRegisterData ? (
                         <div
                             className={
                                 stateCollapseRegister
-                                    ? "col-data collapse InvoicePage__invoice"
-                                    : "col-data InvoicePage__invoice"
+                                    ? 'col-data collapse InvoicePage__invoice'
+                                    : 'col-data InvoicePage__invoice'
                             }
                         >
                             <InvoiceDataContainer />
@@ -44,8 +41,8 @@ export default function InvoicePage() {
                 <div
                     className={
                         stateCollapseRegister
-                            ? "col-registers collapse InvoicePage__footer"
-                            : "col-registers InvoicePage__footer"
+                            ? 'col-registers collapse InvoicePage__footer'
+                            : 'col-registers InvoicePage__footer'
                     }
                 >
                     <RegisterContainer />
@@ -87,5 +84,5 @@ export default function InvoicePage() {
             </Spin> */}
             <InvoiceDataModalContainer />
         </div>
-    )
+    );
 }

@@ -1,14 +1,15 @@
-import { apiSlice } from "api/apiSlice"
-import { ISmsResultResponse, ISmsResultRequest } from "./types"
+import { apiSlice } from 'api/apiSlice';
+
+import { ISmsResultRequest, ISmsResultResponse } from './types';
 
 export const authApi = apiSlice.injectEndpoints({
     endpoints: (builder) => {
         return {
             getSmsResult: builder.query<ISmsResultResponse, ISmsResultRequest>({
                 query: (params) => {
-                    return `/auth/sms_result/${params.login}/${params.phone}`
+                    return `/auth/sms_result/${params.login}/${params.phone}`;
                 },
             }),
-        }
+        };
     },
-})
+});

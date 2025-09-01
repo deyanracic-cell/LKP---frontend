@@ -1,4 +1,4 @@
-@import "/src/const/styles.css";
+@import '/src/const/styles.css';
 .sign-up-form-container {
     display: grid;
     place-items: center;
@@ -85,10 +85,7 @@
 .SignUpForm .ant-spin-container {
     padding-top: 15px;
 }
-.SignUpForm
-    .ant-pro-steps-form-container
-    .ant-pro-steps-form-step
-    .ant-form-item {
+.SignUpForm .ant-pro-steps-form-container .ant-pro-steps-form-step .ant-form-item {
     margin-bottom: 15px;
 }
 .SignUpForm .ant-steps-item .ant-steps-item-content .ant-steps-item-title {

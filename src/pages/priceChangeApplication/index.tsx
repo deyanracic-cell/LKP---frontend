@@ -1,15 +1,16 @@
-import { Fragment } from "react"
-import { Divider, Spin } from "antd"
-import { useSelector } from "react-redux"
-import { IRootState } from "redux/reducers/state"
-import { ApplicationContainer } from "containers/services/priceChange/application"
-import "./styles.css"
+import { Fragment } from 'react';
+import { useSelector } from 'react-redux';
+
+import { Divider, Spin } from 'antd';
+import { IRootState } from 'redux/reducers/state';
+
+import { ApplicationContainer } from 'containers/services/priceChange/application';
+
+import './styles.css';
 
 const PriceChangeApplicationPage = () => {
-    const priceChangeState = useSelector(
-        (state: IRootState) => state.priceChange
-    )
-    const applicationIds = priceChangeState.editApplicationId
+    const priceChangeState = useSelector((state: IRootState) => state.priceChange);
+    const applicationIds = priceChangeState.editApplicationId;
 
     return (
         <div id="ApplicationPage" className="ApplicationPage">
@@ -17,14 +18,12 @@ const PriceChangeApplicationPage = () => {
                 {(applicationIds || []).map((id, idx) => (
                     <Fragment key={id || idx}>
                         <ApplicationContainer applicationId={id} />
-                        {applicationIds.length - 1 !== idx && (
-                            <Divider type="horizontal" />
-                        )}
+                        {applicationIds.length - 1 !== idx && <Divider type="horizontal" />}
                     </Fragment>
                 ))}
             </Spin>
         </div>
-    )
-}
+    );
+};
 
-export default PriceChangeApplicationPage
+export default PriceChangeApplicationPage;

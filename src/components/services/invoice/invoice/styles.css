@@ -1,4 +1,4 @@
-@import "/src/const/styles.css";
+@import '/src/const/styles.css';
 .Invoice {
     padding: 8px 10px 20px 10px;
     position: relative;
@@ -103,10 +103,7 @@
 .Invoice__table th {
     padding: 5px !important;
 }
-.Invoice__table
-    .ant-table-tbody
-    .ant-table-row.Invoice__tableRow
-    .ant-table-cell {
+.Invoice__table .ant-table-tbody .ant-table-row.Invoice__tableRow .ant-table-cell {
     padding: 5px;
 }
 .Invoice__tableTitle {

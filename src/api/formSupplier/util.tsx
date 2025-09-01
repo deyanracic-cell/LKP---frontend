@@ -1,23 +1,16 @@
-import { Space, Typography } from "antd"
-import { ISupplierDataByName } from "types"
-import { SupplierStatusType } from "types/formSupplier"
+import { Space, Typography } from 'antd';
+import { ISupplierDataByName } from 'types';
+import { SupplierStatusType } from 'types/formSupplier';
 
-const { Text } = Typography
+const { Text } = Typography;
 
-export const getSupplierByNameAutocompleteData = (
-    data: { data: ISupplierDataByName }[]
-) => {
+export const getSupplierByNameAutocompleteData = (data: { data: ISupplierDataByName }[]) => {
     return data.map((i, index) => {
         return {
             value: index,
             label: (
                 <Space direction="vertical" size={1}>
-                    <Text
-                        strong
-                        delete={
-                            i.data.state.status !== SupplierStatusType.active
-                        }
-                    >
+                    <Text strong delete={i.data.state.status !== SupplierStatusType.active}>
                         {i.data.name.short_with_opf}
                     </Text>
                     <Text>
@@ -25,6 +18,6 @@ export const getSupplierByNameAutocompleteData = (
                     </Text>
                 </Space>
             ),
-        }
-    })
-}
+        };
+    });
+};

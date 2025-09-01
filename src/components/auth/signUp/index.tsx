@@ -1,14 +1,17 @@
-import "./styles.css"
-import { StepsForm } from "@ant-design/pro-components"
-import React, { memo } from "react"
-import { TitleModal } from "components/ui/titleModal/titleModal"
-import { renameButton } from "utils/renameButtom"
-import { CustomValidateErrorEntity } from "api/formSupplier/types"
-import { validationStepMessage } from "utils/validationRules"
-import { ISignUpFormProps } from "types"
-import { SignUpFormStepOne } from "./steps/stepOne"
-import { SignUpFormStepTwo } from "./steps/stepTwo"
-import { SignUpFormStepThree } from "./steps/stepThree"
+import React, { memo } from 'react';
+
+import { StepsForm } from '@ant-design/pro-components';
+import { CustomValidateErrorEntity } from 'api/formSupplier/types';
+import { TitleModal } from 'components/ui/titleModal/titleModal';
+import { ISignUpFormProps } from 'types';
+import { renameButton } from 'utils/renameButtom';
+import { validationStepMessage } from 'utils/validationRules';
+
+import { SignUpFormStepOne } from './steps/stepOne';
+import { SignUpFormStepThree } from './steps/stepThree';
+import { SignUpFormStepTwo } from './steps/stepTwo';
+
+import './styles.css';
 
 export const SignUpForm: React.FC<ISignUpFormProps> = memo((props) => {
     return (
@@ -17,45 +20,41 @@ export const SignUpForm: React.FC<ISignUpFormProps> = memo((props) => {
             <StepsForm
                 formMapRef={props.formMapRef}
                 onFinish={(values) => {
-                    return props.submitRegistration(values)
+                    return props.submitRegistration(values);
                 }}
                 submitter={{
                     render: (_, dom) => {
                         return React.Children.map(dom, (child) => {
                             return React.cloneElement(child, {
-                                className: "SignUpForm__btn BaseButton",
-                                children: renameButton(
-                                    child.key,
-                                    child.props.children
-                                ),
+                                className: 'SignUpForm__btn BaseButton',
+                                children: renameButton(child.key, child.props.children),
                                 disabled: props.contactErrorInfo.visible,
                                 onClick: async () => {
                                     // если шаг назад, то не валидируем поля
-                                    if (child.key === "pre") {
-                                        child.props.onClick?.() // переход к следующему шагу
+                                    if (child.key === 'pre') {
+                                        child.props.onClick?.(); // переход к следующему шагу
                                     } else {
                                         try {
                                             await props.formMapRef.current[
                                                 _.step
-                                            ].current?.validateFields()
-                                            child.props.onClick?.() // переход к следующему шагу
+                                            ].current?.validateFields();
+                                            child.props.onClick?.(); // переход к следующему шагу
                                         } catch (errorInfo) {
                                             const actionType =
-                                                (child.key as string) ===
-                                                "submit"
-                                                    ? "submit"
-                                                    : "next"
+                                                (child.key as string) === 'submit'
+                                                    ? 'submit'
+                                                    : 'next';
                                             validationStepMessage(
                                                 _.step,
                                                 errorInfo as CustomValidateErrorEntity,
                                                 actionType,
-                                                props.formMapRef
-                                            )
+                                                props.formMapRef,
+                                            );
                                         }
                                     }
                                 },
-                            })
-                        })
+                            });
+                        });
                     },
                 }}
             >
@@ -83,5 +82,5 @@ export const SignUpForm: React.FC<ISignUpFormProps> = memo((props) => {
                 />
             </StepsForm>
         </div>
-    )
-})
+    );
+});

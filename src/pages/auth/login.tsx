@@ -1,34 +1,37 @@
-import { Layout, Result } from "antd"
-import { shallowEqual, useSelector } from "react-redux"
-import { selectUserState } from "selectors/layout"
-import LoginContainer from "containers/auth/login"
-import PhoneContainer from "containers/auth/phone"
-import "./styles.css"
+import { shallowEqual, useSelector } from 'react-redux';
 
-const { Content } = Layout
+import { Layout, Result } from 'antd';
+import { selectUserState } from 'selectors/layout';
+
+import LoginContainer from 'containers/auth/login';
+import PhoneContainer from 'containers/auth/phone';
+
+import './styles.css';
+
+const { Content } = Layout;
 
 const LoginPage = () => {
-    const userState = useSelector(selectUserState, shallowEqual)
+    const userState = useSelector(selectUserState, shallowEqual);
 
-    return userState?.isAvailable1C ? (
-        <>
-            {userState && userState.unauth.showPhone === true ? (
-                <PhoneContainer />
-            ) : (
-                <LoginContainer />
-            )}
-        </>
+    if (!userState?.isAvailable1C) {
+        return (
+            <Layout>
+                <Content className="Login__error_wrapper">
+                    <Result
+                        status="500"
+                        title="Извините, сервис 1С недоступен"
+                        subTitle="Попробуйте позднее. Либо обратитесь в тех. поддержку"
+                    />
+                </Content>
+            </Layout>
+        );
+    }
+
+    return userState && userState.unauth.showPhone === true ? (
+        <PhoneContainer />
     ) : (
-        <Layout>
-            <Content className="Login__error_wrapper">
-                <Result
-                    status="500"
-                    title="Извините, сервис 1С недоступен"
-                    subTitle="Попробуйте позднее. Либо обратитесь в тех. поддержку"
-                />
-            </Content>
-        </Layout>
-    )
-}
+        <LoginContainer />
+    );
+};
 
-export default LoginPage
+export default LoginPage;

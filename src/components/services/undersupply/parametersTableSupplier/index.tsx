@@ -1,19 +1,19 @@
 /* eslint-disable */
 
-import React from "react"
-import { Modal, Tooltip, Select, DatePicker, Form } from "antd"
-import "./style.css"
-import locale from "antd/es/date-picker/locale/ru_RU"
-import { DateFormat, ParametersTableSupplierFormPropsType } from "types"
-import { TitleModal } from "components/ui/titleModal/titleModal"
-import { BaseButton } from "components/ui/BaseButton/BaseButton"
-import { ReactComponent as CloseIcon } from "icons/cancel.svg"
+import React from 'react';
+import { Modal, Tooltip, Select, DatePicker, Form } from 'antd';
+import './style.css';
+import locale from 'antd/es/date-picker/locale/ru_RU';
+import { DateFormat, ParametersTableSupplierFormPropsType } from 'types';
+import { TitleModal } from 'components/ui/titleModal/titleModal';
+import { BaseButton } from 'components/ui/BaseButton/BaseButton';
+import { ReactComponent as CloseIcon } from 'icons/cancel.svg';
 
-const { Option } = Select
+const { Option } = Select;
 
-export const ParametersTableSupplierForm: React.FC<
-    ParametersTableSupplierFormPropsType
-> = (props) => {
+export const ParametersTableSupplierForm: React.FC<ParametersTableSupplierFormPropsType> = (
+    props,
+) => {
     return (
         <Modal
             className="modal ParametersTableSupplierForm"
@@ -22,8 +22,8 @@ export const ParametersTableSupplierForm: React.FC<
             open={props.parametersVisible}
             closeIcon={<CloseIcon />}
             onCancel={() => {
-                props.setParametersVisible(false)
-                props.setDefaultParameters()
+                props.setParametersVisible(false);
+                props.setDefaultParameters();
             }}
             footer={
                 <Tooltip title="Применить фильтры" key="ok">
@@ -41,8 +41,8 @@ export const ParametersTableSupplierForm: React.FC<
                         text="Применить фильтры"
                         type="button"
                         onClick={() => {
-                            props.applyParameters()
-                            props.setParametersVisible(false)
+                            props.applyParameters();
+                            props.setParametersVisible(false);
                         }}
                     />
                 </Tooltip>
@@ -57,10 +57,7 @@ export const ParametersTableSupplierForm: React.FC<
                 hideRequiredMark
                 initialValues={{
                     status: props.status.id,
-                    period: [
-                        props.period.startDate.dayjs,
-                        props.period.endDate.dayjs,
-                    ],
+                    period: [props.period.startDate.dayjs, props.period.endDate.dayjs],
                 }}
             >
                 <Form.Item
@@ -78,7 +75,7 @@ export const ParametersTableSupplierForm: React.FC<
                     rules={[
                         {
                             required: true,
-                            message: "Укажите статус заказа",
+                            message: 'Укажите статус заказа',
                         },
                     ]}
                 >
@@ -86,11 +83,11 @@ export const ParametersTableSupplierForm: React.FC<
                         className="ParametersTableSupplierForm__select"
                         placeholder="Укажите статус заказа"
                         onChange={(value: string, optionData: any) => {
-                            if ("children" in optionData) {
+                            if ('children' in optionData) {
                                 props.setNewStatus({
                                     id: value,
                                     value: optionData.children,
-                                })
+                                });
                             }
                         }}
                     >
@@ -105,11 +102,7 @@ export const ParametersTableSupplierForm: React.FC<
                 <Form.Item
                     className="ParametersTableSupplierForm__form-item"
                     name="period"
-                    label={
-                        <p className="ParametersTableSupplierForm__subtitle">
-                            Период
-                        </p>
-                    }
+                    label={<p className="ParametersTableSupplierForm__subtitle">Период</p>}
                 >
                     <DatePicker.RangePicker
                         className="range-picker ParametersTableSupplierForm__range-picker"
@@ -122,5 +115,5 @@ export const ParametersTableSupplierForm: React.FC<
                 </Form.Item>
             </Form>
         </Modal>
-    )
-}
+    );
+};

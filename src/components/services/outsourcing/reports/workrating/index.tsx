@@ -1,12 +1,14 @@
-import { Form, Spin } from "antd"
-import { IOutsourcingWorkRatingCompletedReportProps } from "types"
-import "../styles.css"
-import { OutsourcingWorkRatingReportHeader } from "./header"
-import { OutsourcingWorkRatingReportBody } from "./body"
+import { Form, Spin } from 'antd';
+import { IOutsourcingWorkRatingCompletedReportProps } from 'types';
 
-export const OutsourcingWorkRatingForm: React.FC<
-    IOutsourcingWorkRatingCompletedReportProps
-> = (props: IOutsourcingWorkRatingCompletedReportProps) => {
+import { OutsourcingWorkRatingReportBody } from './body';
+import { OutsourcingWorkRatingReportHeader } from './header';
+
+import '../styles.css';
+
+export const OutsourcingWorkRatingForm: React.FC<IOutsourcingWorkRatingCompletedReportProps> = (
+    props: IOutsourcingWorkRatingCompletedReportProps,
+) => {
     return (
         <div id="sheet-completed-content">
             <Spin size="large" spinning={props.loading}>
@@ -22,5 +24,5 @@ export const OutsourcingWorkRatingForm: React.FC<
                 </Form>
             </Spin>
         </div>
-    )
-}
+    );
+};

@@ -1,12 +1,12 @@
 /* eslint-disable */
 
-import { InferActionsTypes } from "redux/store"
+import { InferActionsTypes } from 'redux/store';
 
 export enum APP_ACTIONS {
-    INITIALIZE = "LKP/APP/INITIALIZE",
-    INITIALIZED_SUCCESS = "LKP/APP/INITIALIZED_SUCCESS",
-    MENU_FOLD = "MENU_FOLD",
-    MODAL_LEGITIMACY = "MODAL_LEGITIMACY",
+    INITIALIZE = 'LKP/APP/INITIALIZE',
+    INITIALIZED_SUCCESS = 'LKP/APP/INITIALIZED_SUCCESS',
+    MENU_FOLD = 'MENU_FOLD',
+    MODAL_LEGITIMACY = 'MODAL_LEGITIMACY',
 }
 
 export const appActions = {
@@ -30,6 +30,6 @@ export const appActions = {
             type: APP_ACTIONS.MODAL_LEGITIMACY,
             payload,
         }) as const,
-}
+};
 
-export type AppActionsType = InferActionsTypes<typeof appActions>
+export type AppActionsType = InferActionsTypes<typeof appActions>;
