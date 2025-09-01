@@ -100,7 +100,7 @@ export const priceChangeApi = apiSlice.injectEndpoints({
                 return getWaresGroupsTable(response.data);
             },
         }),
-        getAttachments: builder.query<IAttachmentsResponse, string>({
+        getAttachmentsInPriceChange: builder.query<IAttachmentsResponse, string>({
             query: (applicationId) => `/price_change/application/attachments/${applicationId}`,
         }),
         delAttachment: builder.mutation<IIdResponse, IApplicationsDeleteRequest>({
@@ -118,7 +118,7 @@ export const priceChangeApi = apiSlice.injectEndpoints({
                     await queryFulfilled;
                     dispatch(
                         priceChangeApi.util.updateQueryData(
-                            'getAttachments',
+                            'getAttachmentsInPriceChange',
                             params.applicationId,
                             (draft) => {
                                 // The `draft` is Immer-wrapped and can be "mutated" like in createSlice
@@ -149,7 +149,7 @@ export const priceChangeApi = apiSlice.injectEndpoints({
                     const response = await queryFulfilled;
                     dispatch(
                         priceChangeApi.util.updateQueryData(
-                            'getAttachments',
+                            'getAttachmentsInPriceChange',
                             params.applicationId,
                             (draft) => {
                                 // The `draft` is Immer-wrapped and can be "mutated" like in createSlice
