@@ -1,4 +1,4 @@
-@import "const/styles.css";
+@import 'const/styles.css';
 
 .HeaderApp {
     width: 100%;
@@ -56,27 +56,27 @@
     height: 36px;
 }
 .HeaderApp__logoIcon_zero {
-    background-image: url("assets/images/raz-dva_logo.png");
+    background-image: url('assets/images/raz-dva_logo.png');
     width: 22px;
 }
 .HeaderApp__logoIcon_one {
-    background-image: url("assets/images/evro-fresh_logo.png");
+    background-image: url('assets/images/evro-fresh_logo.png');
     width: 30px;
 }
 .HeaderApp__logoIcon_two {
-    background-image: url("assets/images/blizkiy_logo.png");
+    background-image: url('assets/images/blizkiy_logo.png');
     width: 45px;
 }
 .HeaderApp__logoIcon_three {
-    background-image: url("assets/images/brosko_logo.png");
+    background-image: url('assets/images/brosko_logo.png');
     width: 40px;
 }
 .HeaderApp__logoIcon_four {
-    background-image: url("assets/images/sambery_logo.png");
+    background-image: url('assets/images/sambery_logo.png');
     width: 35px;
 }
 .HeaderApp__logoIcon_five {
-    background-image: url("assets/images/price-hit_logo.png");
+    background-image: url('assets/images/price-hit_logo.png');
     width: 70px;
 }
 .HeaderApp__search-icon {

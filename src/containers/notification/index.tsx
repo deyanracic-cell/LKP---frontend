@@ -1,45 +1,34 @@
 /* eslint-disable */
 
-import "./styles.css"
-import React, { useCallback, useEffect, useMemo, useState } from "react"
-import dayjs from "dayjs"
-import { Button, List } from "antd"
-import { NotificationComponent } from "components/notification"
-import { notificationApi } from "api/notification/api"
-import { useNavigate } from "react-router-dom"
-import { INotification } from "api/notification/types"
-import { NotificationContentItem } from "components/notification/content/contentItem"
+import './styles.css';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import dayjs from 'dayjs';
+import { Button, List } from 'antd';
+import { NotificationComponent } from 'components/notification';
+import { notificationApi } from 'api/notification/api';
+import { useNavigate } from 'react-router-dom';
+import { INotification } from 'api/notification/types';
+import { NotificationContentItem } from 'components/notification/content/contentItem';
 interface NotificationContainerProps {
-    menuFold: boolean
-    editCollapsed: () => void
+    menuFold: boolean;
+    editCollapsed: () => void;
 }
 
-const PAGE_SIZE = 20
-const NOTIFICATION_UPDATE_INTERVAL = 30_000
+const PAGE_SIZE = 20;
+const NOTIFICATION_UPDATE_INTERVAL = 30_000;
 
-export const NotificationContainer: React.FC<NotificationContainerProps> = (
-    props
-) => {
-    const navigate = useNavigate()
-    const [
-        loadMoreNotificationsPageNumber,
-        setLoadMoreNotificationsPageNumber,
-    ] = useState(2)
-    const [notificationList, setNotificationList] = useState<INotification[]>(
-        []
-    )
-    const [activeSpinLoadingItems, setActiveSpinLoadingItems] = useState<
-        string[]
-    >([])
-    const [countActiveNotifications, setActiveNotifications] = useState(0)
-    const [isDropdownOpen, setIsDropdownOpen] = useState(false)
+export const NotificationContainer: React.FC<NotificationContainerProps> = (props) => {
+    const navigate = useNavigate();
+    const [loadMoreNotificationsPageNumber, setLoadMoreNotificationsPageNumber] = useState(2);
+    const [notificationList, setNotificationList] = useState<INotification[]>([]);
+    const [activeSpinLoadingItems, setActiveSpinLoadingItems] = useState<string[]>([]);
+    const [countActiveNotifications, setActiveNotifications] = useState(0);
+    const [isDropdownOpen, setIsDropdownOpen] = useState(false);
     const [triggerGetNotifications, { isLoading: isLoadingNotification }] =
-        notificationApi.useLazyGetNotificationsQuery()
+        notificationApi.useLazyGetNotificationsQuery();
 
-    const [triggerMarkAsRead] =
-        notificationApi.usePostReadNotificationMutation()
-    const [triggerMarkAllAsRead] =
-        notificationApi.usePostReadsNotificationsMutation()
+    const [triggerMarkAsRead] = notificationApi.usePostReadNotificationMutation();
+    const [triggerMarkAllAsRead] = notificationApi.usePostReadsNotificationsMutation();
 
     const getNotifications = useCallback(async () => {
         try {
@@ -47,105 +36,103 @@ export const NotificationContainer: React.FC<NotificationContainerProps> = (
                 page_num: 1,
                 is_read: null,
                 page_size: PAGE_SIZE,
-            }).unwrap()
-            setNotificationList(response.data)
-            setActiveNotifications(response.countUnread)
-            setLoadMoreNotificationsPageNumber(2)
+            }).unwrap();
+            setNotificationList(response.data);
+            setActiveNotifications(response.countUnread);
+            setLoadMoreNotificationsPageNumber(2);
         } catch (e) {
-            console.error("Failed get notifications", e)
+            console.error('Failed get notifications', e);
         }
-    }, [triggerGetNotifications])
+    }, [triggerGetNotifications]);
 
     useEffect(() => {
         const intervalId = setInterval(() => {
             if (!isDropdownOpen) {
-                getNotifications()
+                getNotifications();
             }
-        }, NOTIFICATION_UPDATE_INTERVAL)
-        return () => clearInterval(intervalId)
-    }, [getNotifications, isDropdownOpen])
+        }, NOTIFICATION_UPDATE_INTERVAL);
+        return () => clearInterval(intervalId);
+    }, [getNotifications, isDropdownOpen]);
 
     const handleNavigateNotification = useCallback(
         (url: string | null) => {
             if (url) {
-                navigate(url, { replace: true })
+                navigate(url, { replace: true });
             }
         },
-        [navigate]
-    )
+        [navigate],
+    );
     const handleMarkAsRead = useCallback(
         async (id: string, isRead: boolean) => {
-            setActiveSpinLoadingItems((prev) => [...prev, id])
+            setActiveSpinLoadingItems((prev) => [...prev, id]);
             try {
                 await triggerMarkAsRead({
                     id,
                     isRead: !isRead,
-                }).unwrap()
-                setActiveNotifications((prev) => prev - 1)
+                }).unwrap();
+                setActiveNotifications((prev) => prev - 1);
                 setNotificationList((prev) =>
                     prev.map((notification) => {
                         if (notification.id === id) {
                             return {
                                 ...notification,
                                 isRead: !isRead,
-                            }
+                            };
                         }
-                        return notification
-                    })
-                )
+                        return notification;
+                    }),
+                );
             } catch (e) {
-                console.error("Failed to mark as read", e)
+                console.error('Failed to mark as read', e);
             } finally {
-                setActiveSpinLoadingItems((prev) =>
-                    prev.filter((itemId) => itemId !== id)
-                )
+                setActiveSpinLoadingItems((prev) => prev.filter((itemId) => itemId !== id));
             }
         },
-        [triggerMarkAsRead, setActiveSpinLoadingItems]
-    )
+        [triggerMarkAsRead, setActiveSpinLoadingItems],
+    );
 
     const markAllAsRead = useCallback(async () => {
         try {
-            await triggerMarkAllAsRead().unwrap()
+            await triggerMarkAllAsRead().unwrap();
             setNotificationList((prev) =>
                 prev.map((notification) => {
                     return {
                         ...notification,
                         isRead: true,
-                    }
-                })
-            )
-            setActiveNotifications(0)
+                    };
+                }),
+            );
+            setActiveNotifications(0);
         } catch (e) {
-            console.error("Failed to mark all as read", e)
+            console.error('Failed to mark all as read', e);
         }
-    }, [triggerMarkAllAsRead])
+    }, [triggerMarkAllAsRead]);
 
     const loadMoreNotifications = useCallback(async () => {
         if (isLoadingNotification) {
-            return
+            return;
         }
         try {
             const response = await triggerGetNotifications({
                 page_num: loadMoreNotificationsPageNumber,
                 is_read: null,
                 page_size: PAGE_SIZE,
-            }).unwrap()
-            setNotificationList((prev) => [...prev, ...response.data])
-            setLoadMoreNotificationsPageNumber((prev) => prev + 1)
+            }).unwrap();
+            setNotificationList((prev) => [...prev, ...response.data]);
+            setLoadMoreNotificationsPageNumber((prev) => prev + 1);
         } catch (e) {
-            console.error("Failed to load more notifications", e)
+            console.error('Failed to load more notifications', e);
         }
     }, [
         triggerGetNotifications,
         setNotificationList,
         loadMoreNotificationsPageNumber,
         isLoadingNotification,
-    ])
+    ]);
 
     useEffect(() => {
-        getNotifications()
-    }, [getNotifications])
+        getNotifications();
+    }, [getNotifications]);
 
     const content = useMemo(
         () => (
@@ -163,27 +150,19 @@ export const NotificationContainer: React.FC<NotificationContainerProps> = (
                 <List
                     locale={{
                         emptyText: (
-                            <p className="NotificationContent__empty-text">
-                                Новых уведомлений нет
-                            </p>
+                            <p className="NotificationContent__empty-text">Новых уведомлений нет</p>
                         ),
                     }}
                     loading={isLoadingNotification}
                     className="NotificationContent__news"
                     dataSource={notificationList
-                        .filter((notif) =>
-                            dayjs(notif.createdAt).isSame(dayjs(), "day")
-                        )
-                        .sort((a, b) =>
-                            dayjs(b.createdAt).diff(dayjs(a.createdAt))
-                        )}
+                        .filter((notif) => dayjs(notif.createdAt).isSame(dayjs(), 'day'))
+                        .sort((a, b) => dayjs(b.createdAt).diff(dayjs(a.createdAt)))}
                     renderItem={(item) => (
                         <NotificationContentItem
                             item={item}
                             activeSpinLoadingItems={activeSpinLoadingItems}
-                            handleNavigateNotification={
-                                handleNavigateNotification
-                            }
+                            handleNavigateNotification={handleNavigateNotification}
                             handleMarkAsRead={handleMarkAsRead}
                         />
                     )}
@@ -194,28 +173,19 @@ export const NotificationContainer: React.FC<NotificationContainerProps> = (
                 <List
                     locale={{
                         emptyText: (
-                            <p className="NotificationContent__empty-text">
-                                Уведомлений нет
-                            </p>
+                            <p className="NotificationContent__empty-text">Уведомлений нет</p>
                         ),
                     }}
                     loading={isLoadingNotification}
                     className="NotificationContent__news"
                     dataSource={notificationList
-                        .filter(
-                            (notif) =>
-                                !dayjs(notif.createdAt).isSame(dayjs(), "day")
-                        )
-                        .sort((a, b) =>
-                            dayjs(b.createdAt).diff(dayjs(a.createdAt))
-                        )}
+                        .filter((notif) => !dayjs(notif.createdAt).isSame(dayjs(), 'day'))
+                        .sort((a, b) => dayjs(b.createdAt).diff(dayjs(a.createdAt)))}
                     renderItem={(item) => (
                         <NotificationContentItem
                             item={item}
                             activeSpinLoadingItems={activeSpinLoadingItems}
-                            handleNavigateNotification={
-                                handleNavigateNotification
-                            }
+                            handleNavigateNotification={handleNavigateNotification}
                             handleMarkAsRead={handleMarkAsRead}
                         />
                     )}
@@ -229,8 +199,8 @@ export const NotificationContainer: React.FC<NotificationContainerProps> = (
             markAllAsRead,
             activeSpinLoadingItems,
             handleNavigateNotification,
-        ]
-    )
+        ],
+    );
     return (
         <NotificationComponent
             setIsDropdownOpen={setIsDropdownOpen}
@@ -242,5 +212,5 @@ export const NotificationContainer: React.FC<NotificationContainerProps> = (
             notificationListLength={notificationList.length}
             loadMoreNotifications={loadMoreNotifications}
         />
-    )
-}
+    );
+};

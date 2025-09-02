@@ -1,15 +1,16 @@
-import { useCallback, useEffect, useState } from "react"
-import { Form } from "antd"
-import { useSelector } from "react-redux"
-import { IRootState } from "redux/reducers/state"
-import { useAppDispatch } from "redux/store"
-import { outsourcingApi } from "api/outsourcing/api"
-import { IOutsourcingEmployeeUpdateRequest } from "api/outsourcing/types"
-import { outsourcingActions } from "redux/actions"
-import { OutsourcingEmployeeAddComponent } from "components/services/outsourcing/body/employees/add"
-import { openNotification } from "modules/common"
-import dayjs from "dayjs"
-import { IFormItemRevision } from "types"
+import { useCallback, useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
+
+import { Form } from 'antd';
+import { outsourcingApi } from 'api/outsourcing/api';
+import { IOutsourcingEmployeeUpdateRequest } from 'api/outsourcing/types';
+import { OutsourcingEmployeeAddComponent } from 'components/services/outsourcing/body/employees/add';
+import dayjs from 'dayjs';
+import { openNotification } from 'modules/common';
+import { outsourcingActions } from 'redux/actions';
+import { IRootState } from 'redux/reducers/state';
+import { useAppDispatch } from 'redux/store';
+import { IFormItemRevision } from 'types';
 
 const formItemRevisionInitValue: IFormItemRevision = {
     fileData: false,
@@ -26,10 +27,10 @@ const formItemRevisionInitValue: IFormItemRevision = {
     address: false,
     city: false,
     date: false,
-}
+};
 
 const changeFormItemRevisionValues = (statusName: string) => {
-    if (statusName === "WAITING_CHECKING" || statusName === "UNKNOWN") {
+    if (statusName === 'WAITING_CHECKING' || statusName === 'UNKNOWN') {
         return {
             ...formItemRevisionInitValue,
             surname: true,
@@ -42,46 +43,44 @@ const changeFormItemRevisionValues = (statusName: string) => {
             passportIssueDate: true,
             inn: true,
             address: true,
-        }
+        };
     }
 
-    if (statusName === "VERIFICATION_PASSED") {
+    if (statusName === 'VERIFICATION_PASSED') {
         return {
             ...formItemRevisionInitValue,
             inn: true,
-        }
+        };
     }
 
-    if (statusName === "REJECTION") {
-        const allDisabledObj: IFormItemRevision = {} as IFormItemRevision
+    if (statusName === 'REJECTION') {
+        const allDisabledObj: IFormItemRevision = {} as IFormItemRevision;
         Object.keys(formItemRevisionInitValue).forEach((key) => {
-            allDisabledObj[key as keyof IFormItemRevision] = true
-        })
+            allDisabledObj[key as keyof IFormItemRevision] = true;
+        });
 
-        return allDisabledObj
+        return allDisabledObj;
     }
 
-    return formItemRevisionInitValue
-}
+    return formItemRevisionInitValue;
+};
 
 const changeEditMoreColumns = (statusName: string): boolean => {
-    return statusName === "VERIFICATION_PASSED" || statusName === "REVISION"
-}
+    return statusName === 'VERIFICATION_PASSED' || statusName === 'REVISION';
+};
 
 export const OutsourcingEmployeeEditContainer = () => {
-    const dispatch = useAppDispatch()
-    const [form] = Form.useForm()
-    const { currentEmployeeUpdateGuid, viewEditEmployee } = useSelector(
-        (state: IRootState) => {
-            return state.outsourcing
-        }
-    )
+    const dispatch = useAppDispatch();
+    const [form] = Form.useForm();
+    const { currentEmployeeUpdateGuid, viewEditEmployee } = useSelector((state: IRootState) => {
+        return state.outsourcing;
+    });
     const stateCommon = useSelector((state: IRootState) => {
-        return state.common
-    })
+        return state.common;
+    });
     const currentSupplier = useSelector((state: IRootState) => {
-        return state.user.currentSupplier
-    })
+        return state.user.currentSupplier;
+    });
 
     const {
         data: getCurrentEmployee,
@@ -90,56 +89,51 @@ export const OutsourcingEmployeeEditContainer = () => {
     } = outsourcingApi.endpoints.getOtsourcingEmployees.useQuery({
         supplierCode: currentSupplier.id,
         stores:
-            stateCommon.checkStores.length !==
-            stateCommon.availableStores.length
+            stateCommon.checkStores.length !== stateCommon.availableStores.length
                 ? stateCommon.checkStores
                       .map((param) => {
-                          return param.id
+                          return param.id;
                       })
-                      .join(",")
-                : "None",
+                      .join(',')
+                : 'None',
         returnFiles: true,
         employeeGuid: currentEmployeeUpdateGuid,
-    })
+    });
 
     useEffect(() => {
         if (viewEditEmployee) {
-            refreshCurrentEmployee()
+            refreshCurrentEmployee();
         }
-    }, [viewEditEmployee])
+    }, [viewEditEmployee]);
 
     const [employeeUpdatePerformFetch, { isLoading: loading }] =
-        outsourcingApi.endpoints.updateOtsourcingEmployee.useMutation()
+        outsourcingApi.endpoints.updateOtsourcingEmployee.useMutation();
 
-    const [formItemRevision, setFormItemRevision] = useState<IFormItemRevision>(
-        formItemRevisionInitValue
-    )
-    const [employeePhoto, setEmployeePhoto] = useState<null | string>(null)
+    const [formItemRevision, setFormItemRevision] =
+        useState<IFormItemRevision>(formItemRevisionInitValue);
+    const [employeePhoto, setEmployeePhoto] = useState<null | string>(null);
 
-    const formatPhoneForMaskedInput = useCallback(
-        (rawPhone: string): string => {
-            if (!rawPhone) return rawPhone
-            const digitsOnly = rawPhone.replace(/\D/g, "")
-            let formattedPhone = digitsOnly
+    const formatPhoneForMaskedInput = useCallback((rawPhone: string): string => {
+        if (!rawPhone) return rawPhone;
+        const digitsOnly = rawPhone.replace(/\D/g, '');
+        let formattedPhone = digitsOnly;
 
-            if (
-                (digitsOnly.length === 11 && digitsOnly.startsWith("7")) ||
-                digitsOnly.startsWith("8")
-            ) {
-                formattedPhone = `+7 ${digitsOnly.substring(1, 4)} ${digitsOnly.substring(4, 7)} ${digitsOnly.substring(7, 9)} ${digitsOnly.substring(9, 11)}`
-            } else if (digitsOnly.length === 10 && digitsOnly.startsWith("9")) {
-                formattedPhone = `+7 ${digitsOnly.substring(0, 3)} ${digitsOnly.substring(3, 6)} ${digitsOnly.substring(6, 8)} ${digitsOnly.substring(8, 10)}`
-            }
+        if (
+            (digitsOnly.length === 11 && digitsOnly.startsWith('7')) ||
+            digitsOnly.startsWith('8')
+        ) {
+            formattedPhone = `+7 ${digitsOnly.substring(1, 4)} ${digitsOnly.substring(4, 7)} ${digitsOnly.substring(7, 9)} ${digitsOnly.substring(9, 11)}`;
+        } else if (digitsOnly.length === 10 && digitsOnly.startsWith('9')) {
+            formattedPhone = `+7 ${digitsOnly.substring(0, 3)} ${digitsOnly.substring(3, 6)} ${digitsOnly.substring(6, 8)} ${digitsOnly.substring(8, 10)}`;
+        }
 
-            return formattedPhone
-        },
-        []
-    )
+        return formattedPhone;
+    }, []);
 
     useEffect(() => {
         if (getCurrentEmployee?.data.tableContent && viewEditEmployee) {
-            const employeeData = getCurrentEmployee.data.tableContent[0]
-            const formattedPhone = formatPhoneForMaskedInput(employeeData.phone)
+            const employeeData = getCurrentEmployee.data.tableContent[0];
+            const formattedPhone = formatPhoneForMaskedInput(employeeData.phone);
             form.setFieldsValue({
                 inn: employeeData.inn,
                 surname: employeeData.surname,
@@ -149,63 +143,47 @@ export const OutsourcingEmployeeEditContainer = () => {
                 passportNumber: employeeData.passportNumber,
                 address: employeeData.address,
                 phone: formattedPhone,
-                birthdate: dayjs(employeeData.birthdate, "DD.MM.YYYY"),
+                birthdate: dayjs(employeeData.birthdate, 'DD.MM.YYYY'),
                 city: employeeData.city,
-                date: dayjs(employeeData.date, "DD.MM.YYYY"),
+                date: dayjs(employeeData.date, 'DD.MM.YYYY'),
                 oldSurname: employeeData.oldSurname,
-                passportIssueDate: dayjs(
-                    employeeData.passportIssueDate,
-                    "YYYY.MM.DD"
-                ),
-            })
-            setFormItemRevision(
-                changeFormItemRevisionValues(employeeData.statusName)
-            )
-            setEmployeePhoto(employeeData.fileData)
+                passportIssueDate: dayjs(employeeData.passportIssueDate, 'YYYY.MM.DD'),
+            });
+            setFormItemRevision(changeFormItemRevisionValues(employeeData.statusName));
+            setEmployeePhoto(employeeData.fileData);
         }
-    }, [
-        form,
-        setEmployeePhoto,
-        getCurrentEmployee,
-        viewEditEmployee,
-        currentEmployeeUpdateGuid,
-    ])
+    }, [form, setEmployeePhoto, getCurrentEmployee, viewEditEmployee, currentEmployeeUpdateGuid]);
 
     const close = useCallback(() => {
-        form.resetFields()
-        dispatch(outsourcingActions.setViewEditEmployee(false))
-        setEmployeePhoto(null)
-    }, [form, setEmployeePhoto])
+        form.resetFields();
+        dispatch(outsourcingActions.setViewEditEmployee(false));
+        setEmployeePhoto(null);
+    }, [form, setEmployeePhoto]);
 
     const applyParameters = useCallback(async () => {
-        await form.validateFields()
+        await form.validateFields();
         if (!employeePhoto) {
-            openNotification(
-                "warning",
-                "Редактирование сотрудника",
-                "Загрузите, пожалуйста фото"
-            )
-            return
+            openNotification('warning', 'Редактирование сотрудника', 'Загрузите, пожалуйста фото');
+            return;
         }
 
-        const formValues = form.getFieldsValue()
+        const formValues = form.getFieldsValue();
         const matchingCity = stateCommon.availableCities.find((city) => {
-            return city.value === formValues.city
-        })
-        const cityValues = matchingCity ? matchingCity.id : formValues.city
-        const employeeData = getCurrentEmployee?.data?.tableContent[0]
+            return city.value === formValues.city;
+        });
+        const cityValues = matchingCity ? matchingCity.id : formValues.city;
+        const employeeData = getCurrentEmployee?.data?.tableContent[0];
         const requestData: IOutsourcingEmployeeUpdateRequest = {
             employeeGuid: currentEmployeeUpdateGuid,
             supplierCode: currentSupplier.id,
             stores:
-                stateCommon.checkStores.length !==
-                stateCommon.availableStores.length
+                stateCommon.checkStores.length !== stateCommon.availableStores.length
                     ? stateCommon.checkStores
                           .map((param) => {
-                              return param.id
+                              return param.id;
                           })
-                          .join(",")
-                    : "None",
+                          .join(',')
+                    : 'None',
             inn: formValues.inn,
             name: `${formValues.surname} ${formValues.firstname} ${formValues.patronymic}`,
             firstname: formValues.firstname,
@@ -214,30 +192,24 @@ export const OutsourcingEmployeeEditContainer = () => {
             passportSeries: formValues.passportSeries,
             passportNumber: formValues.passportNumber,
             address: formValues.address,
-            phone: formValues.phone.replace(/[^\d]/g, ""),
-            fileData: employeePhoto || "",
-            birthdate: dayjs(formValues.birthdate).format("YYYY-MM-DD"),
+            phone: formValues.phone.replace(/[^\d]/g, ''),
+            fileData: employeePhoto || '',
+            birthdate: dayjs(formValues.birthdate).format('YYYY-MM-DD'),
             cityGuid: cityValues,
-            date: dayjs(formValues.date).format("YYYY-MM-DD"),
-            guidUnreliable: employeeData?.guidUnreliable || "",
+            date: dayjs(formValues.date).format('YYYY-MM-DD'),
+            guidUnreliable: employeeData?.guidUnreliable || '',
             oldSurname: formValues.oldSurname,
             passportIssueDate: formValues.passportIssueDate,
-            checkID: employeeData?.checkID || "",
-            editMoreColumns: changeEditMoreColumns(
-                employeeData?.statusName || ""
-            ),
-        }
+            checkID: employeeData?.checkID || '',
+            editMoreColumns: changeEditMoreColumns(employeeData?.statusName || ''),
+        };
         try {
-            await employeeUpdatePerformFetch(requestData).unwrap()
-            openNotification(
-                "success",
-                "Готово",
-                "Информация о сотруднике обновлена"
-            )
-            refreshCurrentEmployee() // после обновления данных - получаем новые данные по обновленному пользователю
-            close()
-        } catch (error) {
-            console.error(error)
+            await employeeUpdatePerformFetch(requestData).unwrap();
+            openNotification('success', 'Готово', 'Информация о сотруднике обновлена');
+            refreshCurrentEmployee(); // после обновления данных - получаем новые данные по обновленному пользователю
+            close();
+        } catch {
+            /* empty */
         }
     }, [
         refreshCurrentEmployee,
@@ -248,7 +220,7 @@ export const OutsourcingEmployeeEditContainer = () => {
         currentEmployeeUpdateGuid,
         currentSupplier.id,
         employeePhoto,
-    ])
+    ]);
 
     return (
         <OutsourcingEmployeeAddComponent
@@ -263,5 +235,5 @@ export const OutsourcingEmployeeEditContainer = () => {
             setEmployeePhoto={setEmployeePhoto}
             employeePhoto={employeePhoto}
         />
-    )
-}
+    );
+};

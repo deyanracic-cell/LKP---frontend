@@ -1,4 +1,4 @@
-@import "const/styles.css";
+@import 'const/styles.css';
 
 .FooterTechnicalSupport {
     height: var(--LEFT_MENU_HEIGHT_FOOTER);

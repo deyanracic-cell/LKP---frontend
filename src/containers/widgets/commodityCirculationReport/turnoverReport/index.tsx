@@ -1,28 +1,31 @@
-import { Spin } from "antd/lib"
-import { widgetsApi } from "api/widgets/api"
-import { ITurnoverReportData } from "api/widgets/types"
-import { TurnoverReportComponent } from "components/widgets/commodityCirculationReport"
+import { useCallback, useEffect, useState } from 'react';
+import { shallowEqual, useSelector } from 'react-redux';
+import { useLocation } from 'react-router-dom';
+
+import { Spin } from 'antd/lib';
+import { widgetsApi } from 'api/widgets/api';
+import { ITurnoverReportData } from 'api/widgets/types';
+import { TurnoverReportComponent } from 'components/widgets/commodityCirculationReport';
+import dayjs from 'dayjs';
+import { useResize } from 'hooks/useResize';
+import { IRootState } from 'redux/reducers/state';
+import { menuSelector } from 'selectors';
+
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 // import { mockTurnoverReportDate } from "containers/widgets/commodityCirculationReport/turnoverReport/const" // моковые данные
-import dayjs from "dayjs"
-import { useCallback, useEffect, useState } from "react"
-import { useSelector, shallowEqual } from "react-redux"
-import { IRootState } from "redux/reducers/state"
-import { menuSelector } from "selectors"
-import { useLocation } from "react-router-dom"
-import { useTurnoverWidth } from "containers/widgets/commodityCirculationReport/turnoverReport/useTurnoverWidth"
-import { useResize } from "hooks/useResize"
-import { useTurnoverData } from "./useTurnoverData"
+import { useTurnoverWidth } from 'containers/widgets/commodityCirculationReport/turnoverReport/useTurnoverWidth';
+
+import { useTurnoverData } from './useTurnoverData';
 
 export const TurnoverReportContainer: React.FC = () => {
-    const location = useLocation()
-    const currentYear = dayjs().year()
-    const menuState = useSelector(menuSelector(location.pathname), shallowEqual)
+    const location = useLocation();
+    const currentYear = dayjs().year();
+    const menuState = useSelector(menuSelector(location.pathname), shallowEqual);
     const supplierId = useSelector((state: IRootState) => {
-        return state.user.currentSupplier.id
-    })
-    const [selectedBars, setSelectedBars] = useState<ITurnoverReportData[]>([]) // выбранные столбцы
-    const [selectedYears, setSelectedYears] = useState([String(currentYear)])
+        return state.user.currentSupplier.id;
+    });
+    const [selectedBars, setSelectedBars] = useState<ITurnoverReportData[]>([]); // выбранные столбцы
+    const [selectedYears, setSelectedYears] = useState([String(currentYear)]);
     const {
         data: turnoverReportData,
         isLoading,
@@ -31,58 +34,55 @@ export const TurnoverReportContainer: React.FC = () => {
         supplierId,
         dateStart: `${currentYear - 3}-01-01`,
         dateEnd: `${currentYear}-12-31`,
-    })
+    });
 
-    const [hoveredBarId, setHoveredBarId] = useState<number | null>(null)
+    const [hoveredBarId, setHoveredBarId] = useState<number | null>(null);
     const { filteredData, yAxisTicks, totalTurnover } = useTurnoverData(
         turnoverReportData?.data || [],
         selectedYears,
-        selectedBars
-    )
-    const { currentWidth } = useResize()
+        selectedBars,
+    );
+    const { currentWidth } = useResize();
     const { turnoverContainerWidth, barChartWidth } = useTurnoverWidth(
         currentWidth,
         menuState.menuFold,
-        filteredData
-    )
+        filteredData,
+    );
 
     // сбрасываем выбранные bars если год удален из выбора
     useEffect(() => {
         const filteredBarsYears = selectedBars.filter((bar) => {
-            return selectedYears.includes(bar.year)
-        })
-        setSelectedBars(filteredBarsYears)
-    }, [selectedYears])
+            return selectedYears.includes(bar.year);
+        });
+        setSelectedBars(filteredBarsYears);
+    }, [selectedYears]);
 
     // сбрасываем значения bars и years если изменился текущий supplier
     useEffect(() => {
-        setSelectedBars([])
-        setSelectedYears([String(currentYear)])
-    }, [supplierId])
+        setSelectedBars([]);
+        setSelectedYears([String(currentYear)]);
+    }, [supplierId]);
 
     // обработчик клика по столбцу
     const handleBarClick = useCallback(
         (data: ITurnoverReportData) => {
-            const { month, year, turnover, id } = data
+            const { month, year, turnover, id } = data;
             if (
                 selectedBars.some((b) => {
-                    return b.month === month && b.year === year
+                    return b.month === month && b.year === year;
                 })
             ) {
                 setSelectedBars(
                     selectedBars.filter((m) => {
-                        return !(m.month === month && m.year === year)
-                    })
-                ) // удаляем, если уже выбран
+                        return !(m.month === month && m.year === year);
+                    }),
+                ); // удаляем, если уже выбран
             } else {
-                setSelectedBars([
-                    ...selectedBars,
-                    { month, year, turnover, id },
-                ]) // добавляем в выбранные
+                setSelectedBars([...selectedBars, { month, year, turnover, id }]); // добавляем в выбранные
             }
         },
-        [selectedBars, setSelectedBars]
-    )
+        [selectedBars, setSelectedBars],
+    );
     return (
         <Spin spinning={isLoading || isFetching}>
             <TurnoverReportComponent
@@ -99,5 +99,5 @@ export const TurnoverReportContainer: React.FC = () => {
                 hoveredBarId={hoveredBarId}
             />
         </Spin>
-    )
-}
+    );
+};

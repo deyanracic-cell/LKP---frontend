@@ -1,4 +1,4 @@
-@import "/src/const/styles.css";
+@import '/src/const/styles.css';
 
 .ModalCancelScheduleDelivery__footer {
     display: grid;
@@ -13,9 +13,7 @@
     font-weight: 400;
     line-height: 100%;
 }
-.ModalCancelScheduleDelivery
-    .ModalCancelScheduleDelivery__item
-    .ant-select-selector {
+.ModalCancelScheduleDelivery .ModalCancelScheduleDelivery__item .ant-select-selector {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;
@@ -26,10 +24,7 @@
 .ModalCancelScheduleDelivery .ModalCancelScheduleDelivery__item .ant-picker {
     height: 24px;
 }
-.ModalCancelScheduleDelivery
-    .ModalCancelScheduleDelivery__item
-    .ant-picker
-    input {
+.ModalCancelScheduleDelivery .ModalCancelScheduleDelivery__item .ant-picker input {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;

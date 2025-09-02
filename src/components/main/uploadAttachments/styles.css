@@ -1,4 +1,4 @@
-@import "/src/const/styles.css";
+@import '/src/const/styles.css';
 .AttachmentsComponent__uploadButton:hover {
     color: var(--COLOR_HOVER_FIRST) !important;
     border-color: var(--COLOR_HOVER_FIRST) !important;

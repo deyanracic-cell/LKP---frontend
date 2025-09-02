@@ -1,19 +1,19 @@
 /* eslint-disable */
 
-import { Button, Flex, Modal, Row, Space, Typography } from "antd"
+import { Button, Flex, Modal, Row, Space, Typography } from 'antd';
 
-import { LogoutOutlined } from "@ant-design/icons"
+import { LogoutOutlined } from '@ant-design/icons';
 interface ModalUserNoUuidProps {
-    logout: () => void
-    isActiveModalUserNoUuid: boolean
-    setIsActiveModalUserNoUuid: React.Dispatch<React.SetStateAction<boolean>>
+    logout: () => void;
+    isActiveModalUserNoUuid: boolean;
+    setIsActiveModalUserNoUuid: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 export const ModalUserNoUuid: React.FC<ModalUserNoUuidProps> = (props) => {
     return (
         <Modal
             title={
-                <Typography.Title level={5} style={{ textAlign: "center" }}>
+                <Typography.Title level={5} style={{ textAlign: 'center' }}>
                     Внимание!
                 </Typography.Title>
             }
@@ -32,7 +32,7 @@ export const ModalUserNoUuid: React.FC<ModalUserNoUuidProps> = (props) => {
                     key="exit"
                     size="middle"
                     htmlType="button"
-                    style={{ marginLeft: "3px" }}
+                    style={{ marginLeft: '3px' }}
                     onClick={props.logout}
                 >
                     <Space>
@@ -42,5 +42,5 @@ export const ModalUserNoUuid: React.FC<ModalUserNoUuidProps> = (props) => {
                 </Button>
             </Flex>
         </Modal>
-    )
-}
+    );
+};

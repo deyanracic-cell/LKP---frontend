@@ -1,39 +1,39 @@
 /* eslint-disable */
 
-import { Modal } from "antd"
-import { getScrollPaginationTable } from "modules/utils"
-import React, { useCallback, useEffect, useState } from "react"
-import { useSelector } from "react-redux"
-import { invoicesActions } from "redux/actions/invoices"
-import { IRootState } from "redux/reducers/state"
-import { useAppDispatch } from "redux/store"
-import { InvoiceCommonContainer } from "./common"
-import "./styles.css"
+import { Modal } from 'antd';
+import { getScrollPaginationTable } from 'modules/utils';
+import React, { useCallback, useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
+import { invoicesActions } from 'redux/actions/invoices';
+import { IRootState } from 'redux/reducers/state';
+import { useAppDispatch } from 'redux/store';
+import { InvoiceCommonContainer } from './common';
+import './styles.css';
 
 export const InvoiceDataModalContainer: React.FC = () => {
-    const stateInvoices = useSelector((state: IRootState) => state.invoices)
-    const dispatch = useAppDispatch()
-    const [scroll, setScroll] = useState(0)
-    const divId = "modal-invoice-data"
+    const stateInvoices = useSelector((state: IRootState) => state.invoices);
+    const dispatch = useAppDispatch();
+    const [scroll, setScroll] = useState(0);
+    const divId = 'modal-invoice-data';
 
     const closeInvoiceData = useCallback(() => {
-        dispatch(invoicesActions.showModalInvoiceData(false))
-    }, [dispatch])
+        dispatch(invoicesActions.showModalInvoiceData(false));
+    }, [dispatch]);
 
     useEffect(() => {
         if (stateInvoices.showModalInvoiceData) {
             setTimeout(() => {
                 const yScroll = getScrollPaginationTable(
-                    "",
-                    divId + "table",
-                    "div-after",
-                    divId
-                ).scroll
-                if (yScroll) setScroll(yScroll)
-            }, 500)
+                    '',
+                    divId + 'table',
+                    'div-after',
+                    divId,
+                ).scroll;
+                if (yScroll) setScroll(yScroll);
+            }, 500);
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [stateInvoices.showModalInvoiceData])
+    }, [stateInvoices.showModalInvoiceData]);
 
     return (
         <Modal
@@ -56,5 +56,5 @@ export const InvoiceDataModalContainer: React.FC = () => {
                 scroll={scroll}
             />
         </Modal>
-    )
-}
+    );
+};

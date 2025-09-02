@@ -1,15 +1,15 @@
 /* eslint-disable */
 
-import { Tooltip } from "antd/lib"
-import "./styles.css"
+import { Tooltip } from 'antd/lib';
+import './styles.css';
 
 interface ButtonIconProps {
-    title: string
-    icon: React.ReactNode
-    onClick?: (e: any) => void
-    className?: string
-    buttonKey?: string
-    disabled?: boolean
+    title: string;
+    icon: React.ReactNode;
+    onClick?: (e: any) => void;
+    className?: string;
+    buttonKey?: string;
+    disabled?: boolean;
 }
 export const ButtonIcon: React.FC<ButtonIconProps> = (props) => {
     return (
@@ -18,10 +18,10 @@ export const ButtonIcon: React.FC<ButtonIconProps> = (props) => {
                 type="button"
                 disabled={props.disabled}
                 onClick={props.onClick}
-                className={`ButtonIcon_btn ${props.className ? props.className : ""}`}
+                className={`ButtonIcon_btn ${props.className ? props.className : ''}`}
             >
                 {props.icon}
             </button>
         </Tooltip>
-    )
-}
+    );
+};

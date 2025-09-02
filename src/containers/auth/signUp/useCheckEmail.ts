@@ -1,56 +1,55 @@
-import { registrationApi } from "api/registrartion/api"
-import { debounce } from "lodash"
-import { openNotification } from "modules/common"
-import { useCallback, useEffect, useState } from "react"
-import { isValidEmail } from "utils/validationRules"
+import { useCallback, useEffect, useState } from 'react';
+
+import { registrationApi } from 'api/registrartion/api';
+import { debounce } from 'lodash';
+import { openNotification } from 'modules/common';
+import { isValidEmail } from 'utils/validationRules';
 
 export const useCheckEmail = () => {
-    const [
-        checkEmailFetch,
-        { data: checkEmailResponse, isFetching: loadingCheckEmail },
-    ] = registrationApi.endpoints.checkEmail.useLazyQuery()
+    const [checkEmailFetch, { data: checkEmailResponse, isFetching: loadingCheckEmail }] =
+        registrationApi.endpoints.checkEmail.useLazyQuery();
 
-    const [emailCheckError, setEmailCheckError] = useState<string | undefined>()
+    const [emailCheckError, setEmailCheckError] = useState<string | undefined>();
 
     // debounce функция проверки email
     const debouncedCheckEmail = useCallback(
         debounce(async (email: string) => {
             try {
-                const response = await checkEmailFetch(email).unwrap()
+                const response = await checkEmailFetch(email).unwrap();
                 if (response?.data?.status) {
-                    setEmailCheckError("Этот email уже используется")
+                    setEmailCheckError('Этот email уже используется');
                     openNotification(
-                        "error",
+                        'error',
                         `Этот email уже используется: ${email}`,
-                        "Пожалуйста, используйте другой email"
-                    )
+                        'Пожалуйста, используйте другой email',
+                    );
                 } else {
-                    setEmailCheckError(undefined)
+                    setEmailCheckError(undefined);
                 }
             } catch {
-                setEmailCheckError("Ошибка при проверке email")
+                setEmailCheckError('Ошибка при проверке email');
             }
         }, 2000),
-        [checkEmailFetch]
-    )
+        [checkEmailFetch],
+    );
 
     const checkHandleEmail = useCallback(
         (email: string) => {
-            setEmailCheckError(undefined) // cбрасываем ошибку при каждом изменении
+            setEmailCheckError(undefined); // cбрасываем ошибку при каждом изменении
             if (email && isValidEmail(email)) {
-                debouncedCheckEmail(email)
+                debouncedCheckEmail(email);
             } else {
-                debouncedCheckEmail.cancel()
+                debouncedCheckEmail.cancel();
             }
         },
-        [debouncedCheckEmail]
-    )
+        [debouncedCheckEmail],
+    );
 
     useEffect(() => {
         return () => {
-            debouncedCheckEmail.cancel()
-        }
-    }, [debouncedCheckEmail])
+            debouncedCheckEmail.cancel();
+        };
+    }, [debouncedCheckEmail]);
 
     return {
         checkEmailResponse,
@@ -58,5 +57,5 @@ export const useCheckEmail = () => {
         checkHandleEmail,
         emailCheckError,
         setEmailCheckError,
-    }
-}
+    };
+};

@@ -1,19 +1,17 @@
 /* eslint-disable */
 
-import "../styles.css"
-import { Button, Form, Input, Modal, Space, Spin } from "antd"
-import { IModalChangeApprovalProps } from "types"
-import { ReactComponent as ButtonOkWhiteIcon } from "icons/button-ok-white.svg"
-import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button-cancel-white.svg"
+import '../styles.css';
+import { Button, Form, Input, Modal, Space, Spin } from 'antd';
+import { IModalChangeApprovalProps } from 'types';
+import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button-ok-white.svg';
+import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button-cancel-white.svg';
 
-const { TextArea } = Input
+const { TextArea } = Input;
 
-export const ModalChangeApproval: React.FC<IModalChangeApprovalProps> = (
-    props
-) => {
+export const ModalChangeApproval: React.FC<IModalChangeApprovalProps> = (props) => {
     const closeModal = () => {
-        props.setVisible(false)
-    }
+        props.setVisible(false);
+    };
 
     return (
         <Modal
@@ -25,8 +23,8 @@ export const ModalChangeApproval: React.FC<IModalChangeApprovalProps> = (
             forceRender
             title={
                 props.approval
-                    ? "Укажите комментарий согласования"
-                    : "Укажите комментарий отклонения"
+                    ? 'Укажите комментарий согласования'
+                    : 'Укажите комментарий отклонения'
             }
             open={props.visible}
             onCancel={closeModal}
@@ -39,10 +37,7 @@ export const ModalChangeApproval: React.FC<IModalChangeApprovalProps> = (
                         </Space>
                     </Button>
 
-                    <Button
-                        className="green"
-                        onClick={() => props.applyApproval()}
-                    >
+                    <Button className="green" onClick={() => props.applyApproval()}>
                         <Space>
                             <ButtonOkWhiteIcon />
                             Подтвердить
@@ -52,21 +47,16 @@ export const ModalChangeApproval: React.FC<IModalChangeApprovalProps> = (
             }
         >
             <Spin spinning={props.loading} delay={300}>
-                <Form
-                    labelCol={{ span: 6 }}
-                    form={props.form}
-                    layout="horizontal"
-                    size="small"
-                >
+                <Form labelCol={{ span: 6 }} form={props.form} layout="horizontal" size="small">
                     <Form.Item
                         name="comment"
                         label="Комментарий"
-                        rules={[{ required: true, message: "" }]}
+                        rules={[{ required: true, message: '' }]}
                     >
                         <TextArea rows={2} />
                     </Form.Item>
                 </Form>
             </Spin>
         </Modal>
-    )
-}
+    );
+};

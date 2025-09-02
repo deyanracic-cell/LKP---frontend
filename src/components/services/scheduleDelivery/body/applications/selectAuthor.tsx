@@ -1,12 +1,12 @@
 /* eslint-disable */
 
-import React from "react"
-import { Select } from "antd"
-import "./styles.css"
-import { scheduleDeliveryApi } from "api/scheduleDelivery/api"
-import { ISelectAuthorProps } from "types"
+import React from 'react';
+import { Select } from 'antd';
+import './styles.css';
+import { scheduleDeliveryApi } from 'api/scheduleDelivery/api';
+import { ISelectAuthorProps } from 'types';
 
-const { Option } = Select
+const { Option } = Select;
 
 export const SelectAuthor: React.FC<ISelectAuthorProps> = ({
     fromParamsValue,
@@ -14,10 +14,9 @@ export const SelectAuthor: React.FC<ISelectAuthorProps> = ({
     spin,
     user,
 }) => {
-    const { data: response } =
-        scheduleDeliveryApi.endpoints.getApplicationAuthor.useQuery(
-            user.currentSupplier.id
-        )
+    const { data: response } = scheduleDeliveryApi.endpoints.getApplicationAuthor.useQuery(
+        user.currentSupplier.id,
+    );
     return (
         <Select
             className="SelectAuthor"
@@ -37,5 +36,5 @@ export const SelectAuthor: React.FC<ISelectAuthorProps> = ({
                 </Option>
             ))}
         </Select>
-    )
-}
+    );
+};
