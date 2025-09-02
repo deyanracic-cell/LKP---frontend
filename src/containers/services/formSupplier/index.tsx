@@ -68,13 +68,8 @@ export const FormSupplierContainer: React.FC = () => {
 
     const { data: formActiveResponse, isFetching: loadingFormActive } =
         formSupplierApi.endpoints.getFormSupplierActive.useQuery(
-            {
-                userLogin: userState.login,
-                // currentSupplier: userState.currentSupplier.id,
-            },
-            {
-                skip: !userState.login,
-            },
+            { userLogin: userState.login },
+            { skip: !userState.login },
         );
 
     const setFormValues = useCallback((formData: ISaveFormPostRequest) => {
@@ -139,10 +134,14 @@ export const FormSupplierContainer: React.FC = () => {
                 edi: formData.firstStep.edi ? 1 : 0,
                 edo: formData.firstStep.edo ? 1 : 0,
                 alcoIs: formData.firstStep.alcoIs ? 1 : 0,
-                documentManagerNoNumber:
-                    formData.firstStep.documentManagerNumber === NO_NUMBER ? 1 : 0,
-                documentViceManagerNoNumber:
-                    formData.firstStep.documentViceManagerNumber === NO_NUMBER ? 1 : 0,
+                documentManagerNoNumber: Boolean(
+                    formData.firstStep.documentManagerNumber &&
+                        formData.firstStep.documentManagerNumber !== NO_NUMBER,
+                ),
+                documentViceManagerNoNumber: Boolean(
+                    formData.firstStep.documentViceManagerNumber &&
+                        formData.firstStep.documentViceManagerNumber !== NO_NUMBER,
+                ),
                 barcodePossibility: formData.firstStep.barcodePossibility ? 1 : 0,
                 nds: formData.firstStep.nds ? 1 : 0,
                 personalAgree: formData.firstStep.personalAgree ? 1 : 0,
