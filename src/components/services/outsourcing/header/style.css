@@ -1,4 +1,4 @@
-@import "/src/const/styles.css";
+@import '/src/const/styles.css';
 .button-active {
     border-color: var(--COLOR_GREEN_BUTTON) !important;
 }

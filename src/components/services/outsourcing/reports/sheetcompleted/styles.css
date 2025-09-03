@@ -1,4 +1,4 @@
-@import "/src/const/styles.css";
+@import '/src/const/styles.css';
 .OutsourcingSheetCompletedReportHeader .ant-page-header-heading {
     padding: 0 0 var(--CONTENT_HEADER_PADDING_BOTTOM) 0;
 }

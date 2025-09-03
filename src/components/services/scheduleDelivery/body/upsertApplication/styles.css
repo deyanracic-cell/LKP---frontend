@@ -1,4 +1,4 @@
-@import "/src/const/styles.css";
+@import '/src/const/styles.css';
 
 .ModalChangeApplicationForm__subtitle {
     color: var(--COLOR_TEXT_FIRST);
@@ -98,5 +98,9 @@
     margin-top: 0;
 }
 .ModalChangeApplicationForm__item_errParent .ant-form-item-explain-error {
-    font-size: 10px;
+    font-size: 12px;
+}
+
+.ModalChangeApplicationForm__whiteSpace {
+    white-space: initial;
 }

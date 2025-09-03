@@ -1,4 +1,4 @@
-@import "/src/const/styles.css";
+@import '/src/const/styles.css';
 
 .SettingsScheduleDeliveryForm__subtitle {
     color: var(--COLOR_TEXT_FIRST);

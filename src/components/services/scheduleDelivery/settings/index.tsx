@@ -1,15 +1,15 @@
 /* eslint-disable */
 
-import { Modal, Tooltip, Form, Switch, Spin, Select } from "antd"
-import { ReactComponent as ModalCloseIcon } from "icons/cancel.svg"
-import "./style.css"
-import { ISettingsScheduleDeliveryFormProps } from "types"
-import { BaseButton } from "components/ui/BaseButton/BaseButton"
-import { TitleModal } from "components/ui/titleModal/titleModal"
-const { Option } = Select
-export const SettingsScheduleDeliveryForm: React.FC<
-    ISettingsScheduleDeliveryFormProps
-> = (props: ISettingsScheduleDeliveryFormProps) => {
+import { Modal, Tooltip, Form, Switch, Spin, Select } from 'antd';
+import { ReactComponent as ModalCloseIcon } from 'icons/cancel.svg';
+import './style.css';
+import { ISettingsScheduleDeliveryFormProps } from 'types';
+import { BaseButton } from 'components/ui/BaseButton/BaseButton';
+import { TitleModal } from 'components/ui/titleModal/titleModal';
+const { Option } = Select;
+export const SettingsScheduleDeliveryForm: React.FC<ISettingsScheduleDeliveryFormProps> = (
+    props: ISettingsScheduleDeliveryFormProps,
+) => {
     return (
         <Modal
             className="modal SettingsScheduleDeliveryForm"
@@ -18,8 +18,8 @@ export const SettingsScheduleDeliveryForm: React.FC<
             title={<TitleModal text="Настройки" />}
             open={props.settingsVisible}
             onCancel={() => {
-                props.setDefaultParameters()
-                props.setSettingsVisible(false)
+                props.setDefaultParameters();
+                props.setSettingsVisible(false);
             }}
             closeIcon={<ModalCloseIcon />}
             footer={
@@ -37,7 +37,7 @@ export const SettingsScheduleDeliveryForm: React.FC<
             <Spin size="large" spinning={props.loading}>
                 <Form
                     labelCol={{ span: 12 }}
-                    initialValues={{ temporaryOrRegular: "None" }}
+                    initialValues={{ temporaryOrRegular: 'None' }}
                     form={props.form}
                     layout="horizontal"
                     size="large"
@@ -63,17 +63,13 @@ export const SettingsScheduleDeliveryForm: React.FC<
                                         Разбивать условия по регионам
                                     </p>
                                 }
-                                rules={[{ required: true, message: "" }]}
+                                rules={[{ required: true, message: '' }]}
                                 valuePropName="checked"
                                 colon={false}
                             >
                                 <Switch
                                     className="switch-crash"
-                                    disabled={
-                                        getFieldValue("crashByCity")
-                                            ? true
-                                            : false
-                                    }
+                                    disabled={getFieldValue('crashByCity') ? true : false}
                                 />
                             </Form.Item>
                         )}
@@ -83,8 +79,7 @@ export const SettingsScheduleDeliveryForm: React.FC<
                         className="SettingsScheduleDeliveryForm__item"
                         noStyle
                         shouldUpdate={(prevValues, currentValues) =>
-                            prevValues.crashByRegion !==
-                            currentValues.crashByRegion
+                            prevValues.crashByRegion !== currentValues.crashByRegion
                         }
                     >
                         {({ getFieldValue }) => (
@@ -95,17 +90,13 @@ export const SettingsScheduleDeliveryForm: React.FC<
                                         Разбивать условия по городам
                                     </p>
                                 }
-                                rules={[{ required: true, message: "" }]}
+                                rules={[{ required: true, message: '' }]}
                                 valuePropName="checked"
                                 colon={false}
                             >
                                 <Switch
                                     className="switch-crash"
-                                    disabled={
-                                        getFieldValue("crashByRegion")
-                                            ? true
-                                            : false
-                                    }
+                                    disabled={getFieldValue('crashByRegion') ? true : false}
                                 />
                             </Form.Item>
                         )}
@@ -113,12 +104,8 @@ export const SettingsScheduleDeliveryForm: React.FC<
                     <Form.Item
                         className="SettingsScheduleDeliveryForm__item"
                         name="temporaryOrRegular"
-                        label={
-                            <p className="SettingsScheduleDeliveryForm__subtitle">
-                                Отображать
-                            </p>
-                        }
-                        rules={[{ required: true, message: "" }]}
+                        label={<p className="SettingsScheduleDeliveryForm__subtitle">Отображать</p>}
+                        rules={[{ required: true, message: '' }]}
                         // valuePropName="checked"
                         colon={false}
                     >
@@ -137,5 +124,5 @@ export const SettingsScheduleDeliveryForm: React.FC<
                 </Form>
             </Spin>
         </Modal>
-    )
-}
+    );
+};

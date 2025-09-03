@@ -26,7 +26,7 @@
     border: 1px solid black;
 }
 
-.print-tamplate[data-size="A4"] {
+.print-tamplate[data-size='A4'] {
     background: white;
     width: 29.7cm;
     display: block;
@@ -47,7 +47,7 @@
 
 @media print {
     body,
-    div[data-size="A4"] {
+    div[data-size='A4'] {
         margin: 0;
         box-shadow: 0;
         padding: 0;

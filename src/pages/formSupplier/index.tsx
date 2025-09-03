@@ -1,7 +1,7 @@
-import { FormSupplierContainer } from "containers/services/formSupplier"
+import { FormSupplierContainer } from 'containers/services/formSupplier';
 
 const FormSupplierPage = () => {
-    return <FormSupplierContainer />
-}
+    return <FormSupplierContainer />;
+};
 
-export default FormSupplierPage
+export default FormSupplierPage;

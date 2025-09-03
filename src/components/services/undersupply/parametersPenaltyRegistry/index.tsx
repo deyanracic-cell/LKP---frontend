@@ -1,31 +1,27 @@
 /* eslint-disable */
 
-import React from "react"
-import { Modal, Tooltip, DatePicker, Form, Select } from "antd"
-import { ReactComponent as CloseIcon } from "icons/cancel.svg"
-import "./style.css"
-import locale from "antd/es/date-picker/locale/ru_RU"
-import {
-    DateFormat,
-    IOptions,
-    ParametersPenaltyRegistryFormPropsType,
-} from "types"
-import { inputContainOption } from "modules/antd/utils"
-import { BaseButton } from "components/ui/BaseButton/BaseButton"
-import { TitleModal } from "components/ui/titleModal/titleModal"
-const { Option } = Select
+import React from 'react';
+import { Modal, Tooltip, DatePicker, Form, Select } from 'antd';
+import { ReactComponent as CloseIcon } from 'icons/cancel.svg';
+import './style.css';
+import locale from 'antd/es/date-picker/locale/ru_RU';
+import { DateFormat, IOptions, ParametersPenaltyRegistryFormPropsType } from 'types';
+import { inputContainOption } from 'modules/antd/utils';
+import { BaseButton } from 'components/ui/BaseButton/BaseButton';
+import { TitleModal } from 'components/ui/titleModal/titleModal';
+const { Option } = Select;
 
-export const ParametersPenaltyRegistryForm: React.FC<
-    ParametersPenaltyRegistryFormPropsType
-> = (props) => {
+export const ParametersPenaltyRegistryForm: React.FC<ParametersPenaltyRegistryFormPropsType> = (
+    props,
+) => {
     return (
         <Modal
             className="modal ParametersPenaltyRegistryForm"
             title={<TitleModal text="Отборы" />}
             open={props.parametersVisible}
             onCancel={() => {
-                props.setParametersVisible(false)
-                props.setDefaultParameters()
+                props.setParametersVisible(false);
+                props.setDefaultParameters();
             }}
             closeIcon={<CloseIcon />}
             footer={
@@ -34,8 +30,8 @@ export const ParametersPenaltyRegistryForm: React.FC<
                         text="Применить фильтры"
                         type="button"
                         onClick={() => {
-                            props.applyParameters()
-                            props.setParametersVisible(false)
+                            props.applyParameters();
+                            props.setParametersVisible(false);
                         }}
                     />
                 </Tooltip>
@@ -48,19 +44,12 @@ export const ParametersPenaltyRegistryForm: React.FC<
                 size="small"
                 hideRequiredMark
                 initialValues={{
-                    period: [
-                        props.period.startDate.dayjs,
-                        props.period.endDate.dayjs,
-                    ],
+                    period: [props.period.startDate.dayjs, props.period.endDate.dayjs],
                 }}
             >
                 <Form.Item
                     name="period"
-                    label={
-                        <p className="ParametersPenaltyRegistryForm__subtitle">
-                            Период
-                        </p>
-                    }
+                    label={<p className="ParametersPenaltyRegistryForm__subtitle">Период</p>}
                     className="ParametersPenaltyRegistryForm__period"
                 >
                     <DatePicker.RangePicker
@@ -74,11 +63,7 @@ export const ParametersPenaltyRegistryForm: React.FC<
                 </Form.Item>
                 <Form.Item
                     name="producers"
-                    label={
-                        <p className="ParametersPenaltyRegistryForm__subtitle">
-                            Производители
-                        </p>
-                    }
+                    label={<p className="ParametersPenaltyRegistryForm__subtitle">Производители</p>}
                 >
                     <Select
                         className="ParametersPenaltyRegistryForm__select"
@@ -90,26 +75,20 @@ export const ParametersPenaltyRegistryForm: React.FC<
                             inputContainOption(input, option)
                         }
                         onChange={(value: any) => {
-                            props.setProducersParamsValue(value)
+                            props.setProducersParamsValue(value);
                         }}
                         allowClear={true}
                     >
-                        {props.stateCommon.availableProducers.map(
-                            (param: IOptions) => (
-                                <Option key={param.id} value={param.id}>
-                                    {param.value}
-                                </Option>
-                            )
-                        )}
+                        {props.stateCommon.availableProducers.map((param: IOptions) => (
+                            <Option key={param.id} value={param.id}>
+                                {param.value}
+                            </Option>
+                        ))}
                     </Select>
                 </Form.Item>
                 <Form.Item
                     name="segments"
-                    label={
-                        <p className="ParametersPenaltyRegistryForm__subtitle">
-                            Сегменты
-                        </p>
-                    }
+                    label={<p className="ParametersPenaltyRegistryForm__subtitle">Сегменты</p>}
                 >
                     <Select
                         className="ParametersPenaltyRegistryForm__select"
@@ -121,7 +100,7 @@ export const ParametersPenaltyRegistryForm: React.FC<
                             inputContainOption(input, option)
                         }
                         onChange={(value: any) => {
-                            props.setSegmentsParamsValue(value)
+                            props.setSegmentsParamsValue(value);
                         }}
                         allowClear={true}
                     >
@@ -134,12 +113,8 @@ export const ParametersPenaltyRegistryForm: React.FC<
                 </Form.Item>
                 <Form.Item
                     name="formats"
-                    label={
-                        <p className="ParametersPenaltyRegistryForm__subtitle">
-                            Форматы
-                        </p>
-                    }
-                    rules={[{ required: false, message: "" }]}
+                    label={<p className="ParametersPenaltyRegistryForm__subtitle">Форматы</p>}
+                    rules={[{ required: false, message: '' }]}
                 >
                     <Select
                         className="ParametersPenaltyRegistryForm__select"
@@ -151,13 +126,13 @@ export const ParametersPenaltyRegistryForm: React.FC<
                             inputContainOption(input, option)
                         }
                         onChange={(value: any) => {
-                            props.setStoreFormatsParamsValue(value)
+                            props.setStoreFormatsParamsValue(value);
                         }}
                         allowClear={true}
                     >
                         {props.stateCommon.availableFormats.map((param) => (
                             <Option key={param.id} value={param.id}>
-                                {param.id ? param.value : "Формат не настроен"}
+                                {param.id ? param.value : 'Формат не настроен'}
                             </Option>
                         ))}
                     </Select>
@@ -165,15 +140,11 @@ export const ParametersPenaltyRegistryForm: React.FC<
 
                 <Form.Item
                     name="promo"
-                    label={
-                        <p className="ParametersPenaltyRegistryForm__subtitle">
-                            Промо
-                        </p>
-                    }
+                    label={<p className="ParametersPenaltyRegistryForm__subtitle">Промо</p>}
                     rules={[
                         {
                             required: false,
-                            message: "Укажите промо",
+                            message: 'Укажите промо',
                         },
                     ]}
                 >
@@ -183,11 +154,11 @@ export const ParametersPenaltyRegistryForm: React.FC<
                         placeholder="Укажите промо"
                         onChange={(value: string, optionData: any) => {
                             if (value === undefined) {
-                                props.setIsPromo(null)
+                                props.setIsPromo(null);
                             } else if (value) {
-                                props.setIsPromo(true)
+                                props.setIsPromo(true);
                             } else {
-                                props.setIsPromo(false)
+                                props.setIsPromo(false);
                             }
                         }}
                     >
@@ -200,15 +171,11 @@ export const ParametersPenaltyRegistryForm: React.FC<
                 </Form.Item>
                 <Form.Item
                     name="status"
-                    label={
-                        <p className="ParametersPenaltyRegistryForm__subtitle">
-                            Статус
-                        </p>
-                    }
+                    label={<p className="ParametersPenaltyRegistryForm__subtitle">Статус</p>}
                     rules={[
                         {
                             required: false,
-                            message: "Укажите статус",
+                            message: 'Укажите статус',
                         },
                     ]}
                 >
@@ -218,7 +185,7 @@ export const ParametersPenaltyRegistryForm: React.FC<
                         allowClear={true}
                         placeholder="Укажите статус"
                         onChange={(value: string, optionData: any) => {
-                            props.setManagerSolutionsStatusParamsValue(value)
+                            props.setManagerSolutionsStatusParamsValue(value);
                         }}
                     >
                         {props.listManagerSolutionsStatus.map((param) => (
@@ -230,5 +197,5 @@ export const ParametersPenaltyRegistryForm: React.FC<
                 </Form.Item>
             </Form>
         </Modal>
-    )
-}
+    );
+};

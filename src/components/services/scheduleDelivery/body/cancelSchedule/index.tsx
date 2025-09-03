@@ -1,21 +1,19 @@
 /* eslint-disable */
 
-import { DatePicker, Form, Modal, Spin, Input, Select } from "antd"
-import { DateFormat, ICancelScheduleProps, IOptions, IValue } from "types"
-import { ReactComponent as ModalCloseIcon } from "icons/cancel.svg"
-import locale from "antd/es/date-picker/locale/ru_RU"
-import dayjs, { Dayjs } from "dayjs"
-import _ from "lodash"
-import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
-import { BaseButton } from "components/ui/BaseButton/BaseButton"
-import "./styles.css"
-import { TitleModal } from "components/ui/titleModal/titleModal"
-const { Option } = Select
-const { TextArea } = Input
+import { DatePicker, Form, Modal, Spin, Input, Select } from 'antd';
+import { DateFormat, ICancelScheduleProps, IOptions, IValue } from 'types';
+import { ReactComponent as ModalCloseIcon } from 'icons/cancel.svg';
+import locale from 'antd/es/date-picker/locale/ru_RU';
+import dayjs, { Dayjs } from 'dayjs';
+import _ from 'lodash';
+import { ButtonDashed } from 'components/ui/buttonDashed/buttonDashed';
+import { BaseButton } from 'components/ui/BaseButton/BaseButton';
+import './styles.css';
+import { TitleModal } from 'components/ui/titleModal/titleModal';
+const { Option } = Select;
+const { TextArea } = Input;
 
-export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
-    props
-) => {
+export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (props) => {
     // const { data: prohibitionRegularPeriod } =
     //   scheduleDeliveryApi.endpoints.getProhibitionRegularPeriod.useQuery();
     return (
@@ -23,7 +21,7 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
             className="modal ModalCancelScheduleDelivery"
             width="700px"
             // bodyStyle={{ overflowY: 'auto' }}
-            styles={{ body: { overflowY: "auto" } }}
+            styles={{ body: { overflowY: 'auto' } }}
             centered
             keyboard={false}
             maskClosable={false}
@@ -32,11 +30,9 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
             title={
                 <TitleModal
                     text={
-                        "Отключение " +
-                        (props.rowDelete?.isTemporarySchedule
-                            ? "временного"
-                            : "регулярного") +
-                        " графика поставки"
+                        'Отключение ' +
+                        (props.rowDelete?.isTemporarySchedule ? 'временного' : 'регулярного') +
+                        ' графика поставки'
                     }
                 />
             }
@@ -45,11 +41,7 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
             closeIcon={<ModalCloseIcon />}
             footer={
                 <div className="ModalCancelScheduleDelivery__footer">
-                    <ButtonDashed
-                        key="close"
-                        text="Отмена"
-                        onClick={props.closeModal}
-                    />
+                    <ButtonDashed key="close" text="Отмена" onClick={props.closeModal} />
                     <BaseButton
                         key="save"
                         text="Подтвердить"
@@ -76,11 +68,9 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
                                 className="ModalCancelScheduleDelivery__item"
                                 name="formats"
                                 label={
-                                    <p className="ModalCancelScheduleDelivery__subtitle">
-                                        Форматы
-                                    </p>
+                                    <p className="ModalCancelScheduleDelivery__subtitle">Форматы</p>
                                 }
-                                rules={[{ required: true, message: "" }]}
+                                rules={[{ required: true, message: '' }]}
                             >
                                 <Select
                                     mode="multiple"
@@ -90,56 +80,44 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
                                     allowClear={true}
                                     filterOption={(
                                         input: string,
-                                        option: { children: string } | undefined
+                                        option: { children: string } | undefined,
                                     ) =>
                                         option
                                             ? option.children
                                                   .toLowerCase()
-                                                  .indexOf(
-                                                      input.toLowerCase()
-                                                  ) >= 0
+                                                  .indexOf(input.toLowerCase()) >= 0
                                             : false
                                     }
                                     onChange={(value: string | string[]) => {
                                         //@ts-ignore
-                                        if (value.includes("all")) {
-                                            let fr =
-                                                props.stateCommon.availableFormats.map(
-                                                    (param) => param.id
-                                                )
-                                            props.setFormatsParamsValue(fr)
+                                        if (value.includes('all')) {
+                                            let fr = props.stateCommon.availableFormats.map(
+                                                (param) => param.id,
+                                            );
+                                            props.setFormatsParamsValue(fr);
                                             props.form.setFieldsValue({
                                                 formats: fr,
-                                            })
+                                            });
                                         } else {
-                                            props.setFormatsParamsValue(value)
+                                            props.setFormatsParamsValue(value);
                                         }
                                     }}
                                 >
                                     <Option value="all">Выбрать всё</Option>
-                                    {props.stateCommon.availableFormats.map(
-                                        (param: IValue) => (
-                                            <Option
-                                                key={param.id}
-                                                value={param.id}
-                                            >
-                                                {param.id
-                                                    ? param.value
-                                                    : "Формат не настроен"}
-                                            </Option>
-                                        )
-                                    )}
+                                    {props.stateCommon.availableFormats.map((param: IValue) => (
+                                        <Option key={param.id} value={param.id}>
+                                            {param.id ? param.value : 'Формат не настроен'}
+                                        </Option>
+                                    ))}
                                 </Select>
                             </Form.Item>
                             <Form.Item
                                 className="ModalCancelScheduleDelivery__item"
                                 name="cities"
                                 label={
-                                    <p className="ModalCancelScheduleDelivery__subtitle">
-                                        Города
-                                    </p>
+                                    <p className="ModalCancelScheduleDelivery__subtitle">Города</p>
                                 }
-                                rules={[{ required: true, message: "" }]}
+                                rules={[{ required: true, message: '' }]}
                             >
                                 <Select
                                     mode="multiple"
@@ -149,45 +127,35 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
                                     allowClear={true}
                                     filterOption={(
                                         input: string,
-                                        option: { children: string } | undefined
+                                        option: { children: string } | undefined,
                                     ) =>
                                         option
                                             ? option.children
                                                   .toLowerCase()
-                                                  .indexOf(
-                                                      input.toLowerCase()
-                                                  ) >= 0
+                                                  .indexOf(input.toLowerCase()) >= 0
                                             : false
                                     }
                                     onChange={(value: string | string[]) => {
                                         //@ts-ignore
-                                        if (value.includes("all")) {
-                                            let fr =
-                                                props.stateCommon.availableCities.map(
-                                                    (param: IValue) => param.id
-                                                )
-                                            props.setCitiesParamsValue(fr)
+                                        if (value.includes('all')) {
+                                            let fr = props.stateCommon.availableCities.map(
+                                                (param: IValue) => param.id,
+                                            );
+                                            props.setCitiesParamsValue(fr);
                                             props.form.setFieldsValue({
                                                 cities: fr,
-                                            })
+                                            });
                                         } else {
-                                            props.setCitiesParamsValue(value)
+                                            props.setCitiesParamsValue(value);
                                         }
                                     }}
                                 >
                                     <Option value="all">Выбрать всё</Option>
-                                    {props.stateCommon.availableCities.map(
-                                        (param: IValue) => (
-                                            <Option
-                                                key={param.id}
-                                                value={param.id}
-                                            >
-                                                {param.id
-                                                    ? param.value
-                                                    : "Город неопределен"}
-                                            </Option>
-                                        )
-                                    )}
+                                    {props.stateCommon.availableCities.map((param: IValue) => (
+                                        <Option key={param.id} value={param.id}>
+                                            {param.id ? param.value : 'Город неопределен'}
+                                        </Option>
+                                    ))}
                                 </Select>
                             </Form.Item>
                             <Form.Item
@@ -198,7 +166,7 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
                                         Магазины
                                     </p>
                                 }
-                                rules={[{ required: true, message: "" }]}
+                                rules={[{ required: true, message: '' }]}
                             >
                                 <Select
                                     mode="multiple"
@@ -208,25 +176,23 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
                                     optionFilterProp="children"
                                     filterOption={(
                                         input: string,
-                                        option: { children: string } | undefined
+                                        option: { children: string } | undefined,
                                     ) =>
                                         option
                                             ? option.children
                                                   .toLowerCase()
-                                                  .indexOf(
-                                                      input.toLowerCase()
-                                                  ) >= 0
+                                                  .indexOf(input.toLowerCase()) >= 0
                                             : false
                                     }
                                     onChange={(value: string | string[]) => {
                                         //@ts-ignore
-                                        if (value.includes("all")) {
+                                        if (value.includes('all')) {
                                             let fr = props.filterStores.map(
-                                                (param: IValue) => param.id
-                                            )
+                                                (param: IValue) => param.id,
+                                            );
                                             props.form.setFieldsValue({
                                                 store: fr,
-                                            })
+                                            });
                                         } else {
                                         }
                                     }}
@@ -247,7 +213,7 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
                                         Товарная группа
                                     </p>
                                 }
-                                rules={[{ required: true, message: "" }]}
+                                rules={[{ required: true, message: '' }]}
                             >
                                 <Select
                                     // mode="multiple"
@@ -258,26 +224,21 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
                                     showSearch
                                     filterOption={(
                                         input: string,
-                                        option: { children: string } | undefined
+                                        option: { children: string } | undefined,
                                     ) =>
                                         option
                                             ? option.children
                                                   .toLowerCase()
-                                                  .indexOf(
-                                                      input.toLowerCase()
-                                                  ) >= 0
+                                                  .indexOf(input.toLowerCase()) >= 0
                                             : false
                                     }
                                 >
                                     {props.stateCommon.availableWaresGroups.map(
                                         (param: IOptions) => (
-                                            <Option
-                                                key={param.id}
-                                                value={param.id}
-                                            >
+                                            <Option key={param.id} value={param.id}>
                                                 {param.value}
                                             </Option>
-                                        )
+                                        ),
                                     )}
                                 </Select>
                             </Form.Item>
@@ -289,7 +250,7 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
                                         Производитель
                                     </p>
                                 }
-                                rules={[{ required: true, message: "" }]}
+                                rules={[{ required: true, message: '' }]}
                             >
                                 <Select
                                     // mode="multiple"
@@ -300,27 +261,20 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
                                     showSearch
                                     filterOption={(
                                         input: string,
-                                        option: { children: string } | undefined
+                                        option: { children: string } | undefined,
                                     ) =>
                                         option
                                             ? option.children
                                                   .toLowerCase()
-                                                  .indexOf(
-                                                      input.toLowerCase()
-                                                  ) >= 0
+                                                  .indexOf(input.toLowerCase()) >= 0
                                             : false
                                     }
                                 >
-                                    {props.stateCommon.availableProducers.map(
-                                        (param: IOptions) => (
-                                            <Option
-                                                key={param.id}
-                                                value={param.id}
-                                            >
-                                                {param.value}
-                                            </Option>
-                                        )
-                                    )}
+                                    {props.stateCommon.availableProducers.map((param: IOptions) => (
+                                        <Option key={param.id} value={param.id}>
+                                            {param.value}
+                                        </Option>
+                                    ))}
                                 </Select>
                             </Form.Item>
                             <Form.Item
@@ -331,7 +285,7 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
                                         &deg;Т режим
                                     </p>
                                 }
-                                rules={[{ required: true, message: "" }]}
+                                rules={[{ required: true, message: '' }]}
                             >
                                 <Select
                                     mode="multiple"
@@ -341,46 +295,37 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
                                     allowClear={true}
                                     filterOption={(
                                         input: string,
-                                        option: { children: string } | undefined
+                                        option: { children: string } | undefined,
                                     ) =>
                                         option
                                             ? option.children
                                                   .toLowerCase()
-                                                  .indexOf(
-                                                      input.toLowerCase()
-                                                  ) >= 0
+                                                  .indexOf(input.toLowerCase()) >= 0
                                             : false
                                     }
                                     onChange={(value: string | string[]) => {
                                         //@ts-ignore
-                                        if (value.includes("all")) {
-                                            let fr =
-                                                props.stateCommon.availableTempModes.map(
-                                                    (param: IOptions) =>
-                                                        param.id
-                                                )
+                                        if (value.includes('all')) {
+                                            let fr = props.stateCommon.availableTempModes.map(
+                                                (param: IOptions) => param.id,
+                                            );
                                             props.form.setFieldsValue({
                                                 tempMode: fr,
-                                            })
+                                            });
                                         }
                                     }}
                                 >
                                     <Option value="all">Выбрать всё</Option>
-                                    {props.stateCommon.availableTempModes.map(
-                                        (param: IOptions) => (
-                                            <Option
-                                                key={param.id}
-                                                value={param.id}
-                                            >
-                                                {param.value}
-                                            </Option>
-                                        )
-                                    )}
+                                    {props.stateCommon.availableTempModes.map((param: IOptions) => (
+                                        <Option key={param.id} value={param.id}>
+                                            {param.value}
+                                        </Option>
+                                    ))}
                                 </Select>
                             </Form.Item>
                         </>
                     ) : (
-                        ""
+                        ''
                     )}
                     <Form.Item
                         className="ModalCancelScheduleDelivery__item"
@@ -398,15 +343,15 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
                         //       prohibitionRegularPeriod?.endDate.dayjs.format(DateFormat.toStringDDDot)
                         //     : ""
                         // }
-                        rules={[{ required: true, message: "" }]}
+                        rules={[{ required: true, message: '' }]}
                     >
                         <DatePicker
                             format={DateFormat.toStringDDDot}
                             size="small"
-                            style={{ width: "100%" }}
+                            style={{ width: '100%' }}
                             locale={locale}
                             disabledDate={(currentDate: Dayjs) => {
-                                return currentDate < dayjs().startOf("day")
+                                return currentDate < dayjs().startOf('day');
                                 // || currentDate.isBetween(
                                 //   prohibitionRegularPeriod?.startDate.dayjs,
                                 //   prohibitionRegularPeriod?.endDate.dayjs,
@@ -424,12 +369,12 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
                                 Причины отключения
                             </p>
                         }
-                        rules={[{ required: true, message: "" }]}
+                        rules={[{ required: true, message: '' }]}
                     >
-                        <TextArea rows={4} style={{ resize: "none" }} />
+                        <TextArea rows={4} style={{ resize: 'none' }} />
                     </Form.Item>
                 </Form>
             </Spin>
         </Modal>
-    )
-}
+    );
+};

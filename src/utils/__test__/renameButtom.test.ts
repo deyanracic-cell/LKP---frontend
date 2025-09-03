@@ -1,56 +1,54 @@
-import { renameButton } from "../renameButtom"
+import { renameButton } from '../renameButtom';
 
-describe("renameButton", () => {
+describe('renameButton', () => {
     const testCases = [
         {
             in: {
-                key: "next",
-                name: "Default",
+                key: 'next',
+                name: 'Default',
             },
-            expected: "Далее",
+            expected: 'Далее',
         },
         {
             in: {
-                key: "pre",
-                name: "Default",
+                key: 'pre',
+                name: 'Default',
             },
-            expected: "Назад",
+            expected: 'Назад',
         },
         {
             in: {
-                key: "submit",
-                name: "Default",
+                key: 'submit',
+                name: 'Default',
             },
-            expected: "Зарегистрировать",
+            expected: 'Зарегистрировать',
         },
         {
             in: {
-                key: "unknown",
-                name: "Default",
+                key: 'unknown',
+                name: 'Default',
             },
-            expected: "Default",
+            expected: 'Default',
         },
         {
             in: {
                 key: null,
-                name: "Default",
+                name: 'Default',
             },
-            expected: "Default",
+            expected: 'Default',
         },
         {
             in: {
                 key: 42,
-                name: "Default",
+                name: 'Default',
             },
-            expected: "Default",
+            expected: 'Default',
         },
-    ]
+    ];
 
     testCases.forEach((test) => {
         it(`in : (key: ${test.in.key}, name: ${test.in.name}), expected: ${test.expected}`, () => {
-            return expect(renameButton(test.in.key, test.in.name)).toBe(
-                test.expected
-            )
-        })
-    })
-})
+            return expect(renameButton(test.in.key, test.in.name)).toBe(test.expected);
+        });
+    });
+});

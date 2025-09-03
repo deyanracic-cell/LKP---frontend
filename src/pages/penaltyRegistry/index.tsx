@@ -1,7 +1,7 @@
-import { PenaltyRegistryContainer } from "containers/services/undersupply/penaltyRegistry"
+import { PenaltyRegistryContainer } from 'containers/services/undersupply/penaltyRegistry';
 
 const PenaltyRegistryPage = () => {
-    return <PenaltyRegistryContainer />
-}
+    return <PenaltyRegistryContainer />;
+};
 
-export default PenaltyRegistryPage
+export default PenaltyRegistryPage;

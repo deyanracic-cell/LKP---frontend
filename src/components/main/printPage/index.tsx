@@ -78,7 +78,7 @@ const css = `
     .space-around {
         justify-content: space-around;
     }
-`
+`;
 const PrintPage = (title: string, body: JSX.Element) => {
     return (
         <html>
@@ -90,7 +90,7 @@ const PrintPage = (title: string, body: JSX.Element) => {
                 <div data-size="A4">{body}</div>
             </body>
         </html>
-    )
-}
+    );
+};
 
-export default PrintPage
+export default PrintPage;

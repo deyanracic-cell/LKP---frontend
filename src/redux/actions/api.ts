@@ -1,11 +1,11 @@
 /* eslint-disable */
 
-import { InferActionsTypes } from "redux/store"
+import { InferActionsTypes } from 'redux/store';
 
 export enum API_ACTIONS {
-    FETCH_START = "FETCH_START_",
-    FETCH_SUCCESS = "FETCH_SUCCESS_",
-    FETCH_FAILURE = "FETCH_FAILURE_",
+    FETCH_START = 'FETCH_START_',
+    FETCH_SUCCESS = 'FETCH_SUCCESS_',
+    FETCH_FAILURE = 'FETCH_FAILURE_',
 }
 
 export const apiActions = {
@@ -21,6 +21,6 @@ export const apiActions = {
         type: `${API_ACTIONS.FETCH_FAILURE}${endpoint.toUpperCase()}`,
         payload,
     }),
-}
+};
 
-export type ApiActionsType = InferActionsTypes<typeof apiActions>
+export type ApiActionsType = InferActionsTypes<typeof apiActions>;
