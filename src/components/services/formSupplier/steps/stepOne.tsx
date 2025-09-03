@@ -497,29 +497,29 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo((props) =
                     />
                 </ProFormGroup>
                 <ProFormGroup>
-                    <ProFormSelect
+                    <ProFormCheckbox
                         disabled={props.blockingFiled}
-                        label={<p className="FormSupplierComponent__subtitle">Без номера</p>}
+                        label={
+                            <p className="FormSupplierComponent__subtitle">Наличие номера и даты</p>
+                        }
                         name="documentManagerNoNumber"
-                        dependencies={['positionManager', 'fioManager', 'documentManager']}
-                        colProps={{ md: 9, xl: 6 }}
                         rules={[validationRules.required]}
+                        colProps={{ flex: '0 0 auto' }}
                         fieldProps={{
-                            onChange: (v) => {
-                                props.handleNoNumberChange(v);
-                            },
+                            onChange: (e) => props.handleNoNumberChange(e.target.checked),
                         }}
-                        options={YES_NO_VALUES}
                     />
 
                     <ProFormDependency name={['documentManagerNoNumber']}>
                         {({ documentManagerNoNumber }) => {
-                            return documentManagerNoNumber === 0 ? (
+                            return documentManagerNoNumber ? (
                                 <>
                                     <ProFormText
                                         disabled={props.blockingFiled}
                                         label={
-                                            <p className="FormSupplierComponent__subtitle">Номер</p>
+                                            <p className="FormSupplierComponent__subtitle">
+                                                Номер документа
+                                            </p>
                                         }
                                         colProps={{ md: 9, xl: 6 }}
                                         dependencies={[
@@ -540,7 +540,7 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo((props) =
                                     <ProFormDatePicker
                                         disabled={props.blockingFiled}
                                         label={
-                                            <p className="FormSupplierComponent__subtitle">от</p>
+                                            <p className="FormSupplierComponent__subtitle">Дата</p>
                                         }
                                         name="dateBegin"
                                         colProps={{ md: 9, xl: 9 }}
@@ -722,64 +722,29 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo((props) =
                         ]}
                         name="documentViceManager"
                     />
-                    <ProFormSelect
+                    <ProFormCheckbox
                         disabled={props.blockingFiled}
-                        label={<p className="FormSupplierComponent__subtitle">Без номера</p>}
+                        label={
+                            <p className="FormSupplierComponent__subtitle">Наличие номера и даты</p>
+                        }
                         name="documentViceManagerNoNumber"
-                        dependencies={[
-                            'positionViceManager',
-                            'fioViceManager',
-                            'documentViceManager',
-                        ]}
-                        colProps={{ md: 9, xl: 6 }}
-                        rules={[
-                            ({ getFieldValue }) => {
-                                return {
-                                    validator(_, value) {
-                                        const positionViceManager =
-                                            getFieldValue('positionViceManager');
-                                        const fioViceManager = getFieldValue('fioViceManager');
-                                        const documentViceManager =
-                                            getFieldValue('documentViceManager');
-                                        const documentViceManagerNumber = getFieldValue(
-                                            'documentViceManagerNumber',
-                                        );
-                                        const dateBeginDover = getFieldValue('dateBeginDover');
-                                        const valueSelected = value === 1 || value === 0;
-                                        if (
-                                            (!valueSelected && positionViceManager) ||
-                                            (!valueSelected && fioViceManager) ||
-                                            (!valueSelected && documentViceManager) ||
-                                            (!valueSelected &&
-                                                documentViceManagerNumber &&
-                                                documentViceManagerNumber !== NO_NUMBER) ||
-                                            (!valueSelected && dateBeginDover)
-                                        ) {
-                                            return Promise.reject(
-                                                new Error('Обязателен при заполнении других полей'),
-                                            );
-                                        }
-                                        return Promise.resolve();
-                                    },
-                                };
-                            },
-                        ]}
+                        colProps={{ flex: '0 0 auto' }}
                         fieldProps={{
-                            onChange: (v) => {
-                                props.handleViceNoNumberChange(v);
-                            },
+                            onChange: (e) => props.handleViceNoNumberChange(e.target.checked),
                         }}
-                        options={YES_NO_VALUES}
+                        rules={[validationRules.required]}
                     />
 
                     <ProFormDependency name={['documentViceManagerNoNumber']}>
                         {({ documentViceManagerNoNumber }) => {
-                            return documentViceManagerNoNumber === 0 ? (
+                            return documentViceManagerNoNumber ? (
                                 <>
                                     <ProFormText
                                         disabled={props.blockingFiled}
                                         label={
-                                            <p className="FormSupplierComponent__subtitle">Номер</p>
+                                            <p className="FormSupplierComponent__subtitle">
+                                                Номер документа
+                                            </p>
                                         }
                                         colProps={{ md: 9, xl: 6 }}
                                         dependencies={[
@@ -789,37 +754,9 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo((props) =
                                             'dateBeginDover',
                                         ]}
                                         rules={[
-                                            ({ getFieldValue }) => {
-                                                return {
-                                                    validator(_, value) {
-                                                        const positionViceManager =
-                                                            getFieldValue('positionViceManager');
-                                                        const fioViceManager =
-                                                            getFieldValue('fioViceManager');
-                                                        const documentViceManager =
-                                                            getFieldValue('documentViceManager');
-                                                        const dateBeginDover =
-                                                            getFieldValue('dateBeginDover');
-
-                                                        if (props.blockingFiled) {
-                                                            return Promise.resolve();
-                                                        }
-
-                                                        if (
-                                                            (!value && positionViceManager) ||
-                                                            (!value && fioViceManager) ||
-                                                            (!value && documentViceManager) ||
-                                                            (!value && dateBeginDover)
-                                                        ) {
-                                                            return Promise.reject(
-                                                                new Error(
-                                                                    'Обязателен при заполнении других полей',
-                                                                ),
-                                                            );
-                                                        }
-                                                        return Promise.resolve();
-                                                    },
-                                                };
+                                            {
+                                                required: !props.blockingFiled,
+                                                message: REQUIRED_FIELD_MESSAGE,
                                             },
                                         ]}
                                         name="documentViceManagerNumber"
@@ -827,7 +764,7 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo((props) =
                                     <ProFormDatePicker
                                         disabled={props.blockingFiled}
                                         label={
-                                            <p className="FormSupplierComponent__subtitle">от</p>
+                                            <p className="FormSupplierComponent__subtitle">Дата</p>
                                         }
                                         name="dateBeginDover"
                                         colProps={{ md: 9, xl: 6 }}
@@ -842,42 +779,9 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo((props) =
                                             'documentViceManagerNumber',
                                         ]}
                                         rules={[
-                                            ({ getFieldValue }: any) => {
-                                                return {
-                                                    validator(_: RuleObject, value: any) {
-                                                        const positionViceManager =
-                                                            getFieldValue('positionViceManager');
-                                                        const fioViceManager =
-                                                            getFieldValue('fioViceManager');
-                                                        const documentViceManager =
-                                                            getFieldValue('documentViceManager');
-                                                        const documentViceManagerNumber =
-                                                            getFieldValue(
-                                                                'documentViceManagerNumber',
-                                                            );
-
-                                                        if (props.blockingFiled) {
-                                                            return Promise.resolve();
-                                                        }
-
-                                                        if (
-                                                            (!value && positionViceManager) ||
-                                                            (!value && fioViceManager) ||
-                                                            (!value && documentViceManager) ||
-                                                            (!value &&
-                                                                documentViceManagerNumber &&
-                                                                documentViceManagerNumber !==
-                                                                    NO_NUMBER)
-                                                        ) {
-                                                            return Promise.reject(
-                                                                new Error(
-                                                                    'Обязателен при заполнении других полей',
-                                                                ),
-                                                            );
-                                                        }
-                                                        return Promise.resolve();
-                                                    },
-                                                };
+                                            {
+                                                required: !props.blockingFiled,
+                                                message: REQUIRED_FIELD_MESSAGE,
                                             },
                                         ]}
                                     />

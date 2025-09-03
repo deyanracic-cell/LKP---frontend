@@ -284,18 +284,21 @@ export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo((prop
         }
         return bool;
     };
-    const handleNoNumber = (v: any) => {
+
+    const handleNoNumber = (value: boolean) => {
         props.formMapRef.current[0]?.current?.setFieldsValue({
-            documentManagerNumber: v === 1 ? NO_NUMBER : '',
+            documentManagerNumber: value ? '' : NO_NUMBER,
             dateBegin: undefined,
         });
     };
-    const handleViceNoNumber = (v: any) => {
+
+    const handleViceNoNumber = (value: boolean) => {
         props.formMapRef.current[0]?.current?.setFieldsValue({
-            documentViceManagerNumber: v === 1 ? NO_NUMBER : '',
+            documentViceManagerNumber: value ? '' : NO_NUMBER,
             dateBeginDover: undefined,
         });
     };
+
     const handlePriorityChange = (e: any, index: number) => {
         // получаем текущее значение формы
         const values: ISupplierWaresGroup[] =
