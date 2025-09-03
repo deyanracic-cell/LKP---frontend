@@ -1,6 +1,6 @@
 /* eslint-disable */
 
-import React, { useEffect, useState, useRef, useCallback } from "react"
+import React, { useEffect, useState, useRef, useCallback } from 'react';
 import {
     IAvailableStores,
     DateType,
@@ -10,103 +10,94 @@ import {
     IScheduleDeliveryDays,
     IModalInfoParams,
     DateFormat,
-} from "types"
-import { TableScheduleApplication } from "components/services/scheduleDelivery/body/applications"
-import { openNotification } from "modules/common"
-import dayjs from "dayjs"
-import { scheduleDeliveryActions } from "redux/actions"
-import { useSelector } from "react-redux"
-import { IRootState } from "redux/reducers/state"
-import { getScrollPaginationTable } from "modules/utils"
-import { IScheduleTableConditionsContentApi } from "api/scheduleDelivery/types"
+} from 'types';
+import { TableScheduleApplication } from 'components/services/scheduleDelivery/body/applications';
+import { openNotification } from 'modules/common';
+import dayjs from 'dayjs';
+import { scheduleDeliveryActions } from 'redux/actions';
+import { useSelector } from 'react-redux';
+import { IRootState } from 'redux/reducers/state';
+import { getScrollPaginationTable } from 'modules/utils';
+import { IScheduleTableConditionsContentApi } from 'api/scheduleDelivery/types';
 // eslint-disable-next-line
-import { ModalInfoApplicationContainer } from "./modalInfo"
-import { scheduleDeliveryApi } from "api/scheduleDelivery/api"
-import { useAppDispatch } from "redux/store"
+import { ModalInfoApplicationContainer } from './modalInfo';
+import { scheduleDeliveryApi } from 'api/scheduleDelivery/api';
+import { useAppDispatch } from 'redux/store';
 
-export const ScheduleApplicationContainer: React.FC<
-    IScheduleApplicationContainerProps
-> = (props) => {
-    const dispatch = useAppDispatch()
-    const stateCommon = useSelector((state: IRootState) => state.common)
-    const stateSchedule = useSelector((state: IRootState) => state.schedule)
-    const user = useSelector((state: IRootState) => state.user)
-    const [statusParamsValue, setStatusParamsValue] = useState("None")
-    const [fromParamsValue, setFromParamsValue] = useState("None")
+export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContainerProps> = (
+    props,
+) => {
+    const dispatch = useAppDispatch();
+    const stateCommon = useSelector((state: IRootState) => state.common);
+    const stateSchedule = useSelector((state: IRootState) => state.schedule);
+    const user = useSelector((state: IRootState) => state.user);
+    const [statusParamsValue, setStatusParamsValue] = useState('None');
+    const [fromParamsValue, setFromParamsValue] = useState('None');
     const initialDate = {
         start: {
-            dayjs: dayjs().add(-1, "month"),
-            dateString: dayjs().add(-1, "month").format(DateFormat.toStringDD),
+            dayjs: dayjs().add(-1, 'month'),
+            dateString: dayjs().add(-1, 'month').format(DateFormat.toStringDD),
         } as DateType,
         end: {
             dayjs: dayjs(),
             dateString: dayjs().format(DateFormat.toStringDD),
         } as DateType,
-    }
+    };
 
-    const [newStartDate, setNewStartDate] = useState(initialDate.start)
-    const [newEndDate, setNewEndDate] = useState(initialDate.end)
-    const [comment, setComment] = useState("")
+    const [newStartDate, setNewStartDate] = useState(initialDate.start);
+    const [newEndDate, setNewEndDate] = useState(initialDate.end);
 
-    const timer = useRef(null)
-    const timerMs = 1000
-    const [spinDate, setSpinDate] = useState(true)
-    const [spinStatus, setSpinStatus] = useState(true)
-    const [spinFrom, setSpinFrom] = useState(true)
+    const timer = useRef(null);
+    const timerMs = 1000;
+    const [spinDate, setSpinDate] = useState(true);
+    const [spinStatus, setSpinStatus] = useState(true);
+    const [spinFrom, setSpinFrom] = useState(true);
 
-    const [visibleModalInfo, setVisibleModalInfo] = useState(false)
-    const [modalInfoParams, setModalInfoParams] = useState(
-        {} as IModalInfoParams
-    )
-    const [pageSize, setPageSize] = useState(10)
+    const [visibleModalInfo, setVisibleModalInfo] = useState(false);
+    const [modalInfoParams, setModalInfoParams] = useState({} as IModalInfoParams);
+    const [pageSize, setPageSize] = useState(10);
     const [
         scheduleApplicationsPerformFetch,
         { data: tableContent, isFetching: loadingApplications },
-    ] = scheduleDeliveryApi.endpoints.getApplications.useLazyQuery()
-    const [
-        scheduleApplicationDataUpdateTblPerformFetch,
-        { isLoading: loadingUpdateApplication },
-    ] = scheduleDeliveryApi.endpoints.updateApplication.useMutation()
+    ] = scheduleDeliveryApi.endpoints.getApplications.useLazyQuery();
+    const [scheduleApplicationDataUpdateTblPerformFetch, { isLoading: loadingUpdateApplication }] =
+        scheduleDeliveryApi.endpoints.updateApplication.useMutation();
 
-    const [
-        deleteScheduleApplicationPerformFetch,
-        { isLoading: loadingDelete },
-    ] = scheduleDeliveryApi.endpoints.deleteApplication.useMutation()
-    const [
-        scheduleApplicationEditDataPerformFetch,
-        { isFetching: loadingApplication },
-    ] = scheduleDeliveryApi.endpoints.getApplicationEditData.useLazyQuery()
+    const [deleteScheduleApplicationPerformFetch, { isLoading: loadingDelete }] =
+        scheduleDeliveryApi.endpoints.deleteApplication.useMutation();
+    const [scheduleApplicationEditDataPerformFetch, { isFetching: loadingApplication }] =
+        scheduleDeliveryApi.endpoints.getApplicationEditData.useLazyQuery();
 
     useEffect(() => {
         const pagePagination = getScrollPaginationTable(
-            "applications-div",
-            "application-table"
-        ).pagination
+            'applications-div',
+            'application-table',
+        ).pagination;
         if (pagePagination) {
-            setPageSize(pagePagination)
+            setPageSize(pagePagination);
         }
-    }, [tableContent])
+    }, [tableContent]);
 
     useEffect(() => {
         if (stateSchedule.reloadApplications) {
             // eslint-disable-next-line
-            refreshTableScheduleApplications()
-            dispatch(scheduleDeliveryActions.setReloadApplications(false))
+            refreshTableScheduleApplications();
+            dispatch(scheduleDeliveryActions.setReloadApplications(false));
         }
-    }, [stateSchedule.reloadApplications])
+    }, [stateSchedule.reloadApplications]);
 
     useEffect(() => {
         if (timer.current) {
             // @ts-ignore
-            clearTimeout(timer.current)
+            clearTimeout(timer.current);
         }
         // @ts-ignore
         timer.current = setTimeout(() => {
             // eslint-disable-next-line
-            refreshTableScheduleApplications()
-        }, timerMs)
+            refreshTableScheduleApplications();
+        }, timerMs);
         // @ts-ignore
-        return () => clearTimeout(timer.current)
+        return () => clearTimeout(timer.current);
     }, [
         user.currentSupplier.id,
         newStartDate,
@@ -114,106 +105,95 @@ export const ScheduleApplicationContainer: React.FC<
         stateCommon.checkStores,
         statusParamsValue,
         fromParamsValue,
-    ])
+    ]);
 
     useEffect(() => {
-        setSpinDate(true)
-        setSpinStatus(true)
-        setSpinFrom(true)
-    }, [stateCommon.checkStores])
+        setSpinDate(true);
+        setSpinStatus(true);
+        setSpinFrom(true);
+    }, [stateCommon.checkStores]);
 
     useEffect(() => {
-        if (stateSchedule.sdApplicationIdUpdateTbl !== "") {
+        if (stateSchedule.sdApplicationIdUpdateTbl !== '') {
             scheduleApplicationDataUpdateTblPerformFetch({
                 sdApplicationId: stateSchedule.sdApplicationIdUpdateTbl,
                 queryApplications: {
                     supplierCode: user.currentSupplier.id,
                     userUuid: user.uuid,
-                    dateFrom: newStartDate.dayjs.format(
-                        DateFormat.toStringDDDot
-                    ),
+                    dateFrom: newStartDate.dayjs.format(DateFormat.toStringDDDot),
                     dateTo: newEndDate.dayjs.format(DateFormat.toStringDDDot),
                     stores:
-                        stateCommon.checkStores.length !==
-                        stateCommon.availableStores.length
-                            ? stateCommon.checkStores
-                                  .map((param: IValue) => param.id)
-                                  .join(",")
-                            : "None",
+                        stateCommon.checkStores.length !== stateCommon.availableStores.length
+                            ? stateCommon.checkStores.map((param: IValue) => param.id).join(',')
+                            : 'None',
                     status: statusParamsValue,
                     from: fromParamsValue,
                 },
-            })
+            });
         }
-    }, [stateSchedule.sdApplicationIdUpdateTbl])
+    }, [stateSchedule.sdApplicationIdUpdateTbl]);
 
     const scheduleApplicationEditData = async (
         sdApplicationId: string,
         applicationNumber: number,
-        // eslint-disable-next-line
-        comment: string
+        comment: string,
     ) => {
         try {
-            dispatch(scheduleDeliveryActions.loadingUpsertApplication(true))
-            props.setVisibleModalChg(true)
-            setComment(comment)
-            props.setTitle("Редактирование заявки №" + applicationNumber)
+            dispatch(scheduleDeliveryActions.loadingUpsertApplication(true));
+            props.setVisibleModalChg(true);
+            props.setTitle('Редактирование заявки №' + applicationNumber);
             const response =
-                await scheduleApplicationEditDataPerformFetch(
-                    sdApplicationId
-                ).unwrap()
+                await scheduleApplicationEditDataPerformFetch(sdApplicationId).unwrap();
 
             if (Object.keys(response.data.oldData).length) {
-                props.setModalEdit(true)
+                props.setModalEdit(true);
                 dispatch(
                     scheduleDeliveryActions.setInitialModalValue(
-                        getContentOldNewData(response.data.oldData)
-                    )
-                )
+                        getContentOldNewData(response.data.oldData, comment),
+                    ),
+                );
             }
-            props.setSdApplicationId(response.data.sdApplicationId)
-            const newData = getContentOldNewData(response.data.newData)
+            props.setSdApplicationId(response.data.sdApplicationId);
+            const newData = getContentOldNewData(response.data.newData, comment);
 
-            dispatch(scheduleDeliveryActions.setNewModalValue(newData))
+            dispatch(scheduleDeliveryActions.setNewModalValue(newData));
         } finally {
-            dispatch(scheduleDeliveryActions.loadingUpsertApplication(false))
+            dispatch(scheduleDeliveryActions.loadingUpsertApplication(false));
         }
-    }
+    };
 
     const scheduleApplicationInfo = (
         sdApplicationId: string,
         applicationNumber: number,
         statusTag: JSX.Element,
-        needApprovalSupplier: boolean
+        needApprovalSupplier: boolean,
     ) => {
-        setVisibleModalInfo(true)
+        setVisibleModalInfo(true);
         setModalInfoParams({
             sdApplicationId: sdApplicationId,
             applicationNumber: applicationNumber,
             statusTag: statusTag,
             needApprovalSupplier: needApprovalSupplier,
-        })
-    }
+        });
+    };
 
-    const getContentOldNewData = (row: IScheduleTableConditionsContentApi) => {
-        const arrStores: string[] = []
-        const arrCities: string[] = []
-        const arrFormats: string[] = []
+    const getContentOldNewData = (row: IScheduleTableConditionsContentApi, comment: string) => {
+        const arrStores: string[] = [];
+        const arrCities: string[] = [];
+        const arrFormats: string[] = [];
         row.storeList.forEach((d: IAvailableStores) => {
-            arrStores.push(d.id)
+            arrStores.push(d.id);
             if (!arrCities.includes(d.city.id)) {
-                arrCities.push(d.city.id)
+                arrCities.push(d.city.id);
             }
             if (!arrFormats.includes(d.format.id)) {
-                arrFormats.push(d.format.id)
+                arrFormats.push(d.format.id);
             }
-        })
-        let orderDays = {}
-        row.deliveryDays.map(
-            (
-                p: IScheduleDeliveryDays //@ts-ignore
-            ) => (orderDays[p.day] = p.orderDays)
-        )
+        });
+        let deliveryDays: Record<string, number> = {};
+        let orderDays: Record<string, number> = {};
+        row.deliveryDays.map((p: IScheduleDeliveryDays) => (deliveryDays[p.day] = p.orderDays));
+        row.productOrderDays.map((p: IScheduleDeliveryDays) => (orderDays[p.day] = p.orderDays));
         return {
             formats: arrFormats,
             cities: arrCities,
@@ -223,30 +203,24 @@ export const ScheduleApplicationContainer: React.FC<
             tempMode: row.tempMode.map((param) => param.id),
             periodicity: row.periodicity.value,
             sending: row.sending.id,
-            weekendsOrder:
-                row.weekendsOrder !== "" ? row.weekendsOrder.split(", ") : [],
-            timeOrder:
-                row.timeOrder !== "" ? dayjs(row.timeOrder, "HH:mm") : null,
+            weekendsOrder: row.weekendsOrder !== '' ? row.weekendsOrder.split(', ') : [],
+            timeOrder: row.timeOrder !== '' ? dayjs(row.timeOrder, 'HH:mm') : null,
             itemsOrderDays: orderDays,
-            dayDelivery: row.deliveryDays.map(
-                (p: IScheduleDeliveryDays) => p.day
-            ),
-            comment: comment,
+            dayDelivery: row.deliveryDays.map((p: IScheduleDeliveryDays) => p.day),
+            comment,
             deliveryDays: row.deliveryDays,
+            productOrderDays: row.productOrderDays,
             dateFrom: row.dateFrom,
             dateTo: row.dateTo,
             temporarySchedule: row.isTemporarySchedule,
-        } as IScheduleInitialModalContent
-    }
+        } as IScheduleInitialModalContent;
+    };
 
     const refreshTableScheduleApplications = useCallback(() => {
-        setSpinDate(false)
-        setSpinStatus(false)
-        setSpinFrom(false)
-        if (
-            user.currentSupplier.id !== "" &&
-            stateCommon.checkStores.length > 0
-        ) {
+        setSpinDate(false);
+        setSpinStatus(false);
+        setSpinFrom(false);
+        if (user.currentSupplier.id !== '' && stateCommon.checkStores.length > 0) {
             //   setLoading(true);
             scheduleApplicationsPerformFetch({
                 supplierCode: user.currentSupplier.id,
@@ -254,15 +228,12 @@ export const ScheduleApplicationContainer: React.FC<
                 dateFrom: newStartDate.dayjs.format(DateFormat.toStringDDDot),
                 dateTo: newEndDate.dayjs.format(DateFormat.toStringDDDot),
                 stores:
-                    stateCommon.checkStores.length !==
-                    stateCommon.availableStores.length
-                        ? stateCommon.checkStores
-                              .map((param: IValue) => param.id)
-                              .join(",")
-                        : "None",
+                    stateCommon.checkStores.length !== stateCommon.availableStores.length
+                        ? stateCommon.checkStores.map((param: IValue) => param.id).join(',')
+                        : 'None',
                 status: statusParamsValue,
                 from: fromParamsValue,
-            })
+            });
         }
     }, [
         fromParamsValue,
@@ -274,28 +245,28 @@ export const ScheduleApplicationContainer: React.FC<
         statusParamsValue,
         user.currentSupplier.id,
         user.uuid,
-    ])
+    ]);
 
     const datePickerOnChangeHandler = (date: any, dateString: string[]) => {
         if (date === null) {
-            setNewStartDate(initialDate.start)
-            setNewEndDate(initialDate.end)
+            setNewStartDate(initialDate.start);
+            setNewEndDate(initialDate.end);
         } else {
-            setNewStartDate({ dayjs: date[0], dateString: dateString[0] })
-            setNewEndDate({ dayjs: date[1], dateString: dateString[1] })
+            setNewStartDate({ dayjs: date[0], dateString: dateString[0] });
+            setNewEndDate({ dayjs: date[1], dateString: dateString[1] });
         }
-        setSpinDate(true)
-    }
+        setSpinDate(true);
+    };
 
     const statusOnChange = (value: string) => {
-        setStatusParamsValue(value)
-        setSpinStatus(true)
-    }
+        setStatusParamsValue(value);
+        setSpinStatus(true);
+    };
 
     const fromOnChange = (value: string) => {
-        setFromParamsValue(value)
-        setSpinFrom(true)
-    }
+        setFromParamsValue(value);
+        setSpinFrom(true);
+    };
 
     const deleteSheduleApplication = async (sdApplicationId: string) => {
         try {
@@ -305,25 +276,20 @@ export const ScheduleApplicationContainer: React.FC<
                 queryApplications: {
                     supplierCode: user.currentSupplier.id,
                     userUuid: user.uuid,
-                    dateFrom: newStartDate.dayjs.format(
-                        DateFormat.toStringDDDot
-                    ),
+                    dateFrom: newStartDate.dayjs.format(DateFormat.toStringDDDot),
                     dateTo: newEndDate.dayjs.format(DateFormat.toStringDDDot),
                     stores:
-                        stateCommon.checkStores.length !==
-                        stateCommon.availableStores.length
-                            ? stateCommon.checkStores
-                                  .map((param: IValue) => param.id)
-                                  .join(",")
-                            : "None",
+                        stateCommon.checkStores.length !== stateCommon.availableStores.length
+                            ? stateCommon.checkStores.map((param: IValue) => param.id).join(',')
+                            : 'None',
                     status: statusParamsValue,
                     from: fromParamsValue,
                 },
-            }).unwrap()
-            openNotification("success", "Готово", "Заявка удалена!")
+            }).unwrap();
+            openNotification('success', 'Готово', 'Заявка удалена!');
         } finally {
         }
-    }
+    };
 
     return (
         <>
@@ -359,5 +325,5 @@ export const ScheduleApplicationContainer: React.FC<
                 setVisible={setVisibleModalInfo}
             />
         </>
-    )
-}
+    );
+};

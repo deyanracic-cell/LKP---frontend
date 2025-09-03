@@ -5,90 +5,86 @@ import {
     FetchArgs,
     fetchBaseQuery,
     FetchBaseQueryError,
-} from "@reduxjs/toolkit/query/react"
-import { mutex } from "api/apiSlice"
-import { BASE_URL } from "modules/api"
-import { AUTH_REFRESH_TOKEN } from "modules/endpoints"
-import { API_VERSION } from "modules/endpoints/base"
-import {
-    lsAccessToken,
-    lsRefreshToken,
-    lsSaveToken,
-} from "modules/local_storage/token"
-import { IToken } from "types"
+} from '@reduxjs/toolkit/query/react';
+import { mutex } from 'api/apiSlice';
+import { BASE_URL } from 'modules/api';
+import { AUTH_REFRESH_TOKEN } from 'modules/endpoints';
+import { API_VERSION } from 'modules/endpoints/base';
+import { lsAccessToken, lsRefreshToken, lsSaveToken } from 'modules/local_storage/token';
+import { IToken } from 'types';
 
 export const baseQueryWithoutAuth = fetchBaseQuery({
     baseUrl: `${BASE_URL}`,
-})
+});
 
 export const baseQuery = fetchBaseQuery({
     baseUrl: `${BASE_URL}${API_VERSION}`,
     // eslint-disable-next-line
     prepareHeaders: (headers, { getState, endpoint }) => {
-        const token = lsAccessToken()
+        const token = lsAccessToken();
 
-        const UPLOAD_ENDPOINTS = ["postFile"]
+        const UPLOAD_ENDPOINTS = ['postFile'];
 
         if (!UPLOAD_ENDPOINTS.includes(endpoint)) {
-            headers.set("content-type", "application/json")
+            headers.set('content-type', 'application/json');
         }
         // headers.set("Content-Type", "application/json");
-        headers.set("Allowed-Origins", "*")
-        headers.set("Access-Control-Allow-Origin", "*")
+        headers.set('Allowed-Origins', '*');
+        headers.set('Access-Control-Allow-Origin', '*');
         if (token) {
-            headers.set("authorization", `JWT ${token}`)
+            headers.set('authorization', `JWT ${token}`);
         }
-        return headers
+        return headers;
     },
-})
+});
 
 export const baseQueryWithReauth: BaseQueryFn<
     string | FetchArgs,
     unknown,
     FetchBaseQueryError
 > = async (args, api, extraOptions) => {
-    await mutex.waitForUnlock()
-    let result = await baseQuery(args, api, extraOptions)
+    await mutex.waitForUnlock();
+    let result = await baseQuery(args, api, extraOptions);
 
     if (result.error && result.error.status === 401) {
         if (!mutex.isLocked()) {
-            const release = await mutex.acquire()
+            const release = await mutex.acquire();
             try {
                 // try to get a new token
-                const refresh = lsRefreshToken()
+                const refresh = lsRefreshToken();
                 const refreshResult = await baseQueryWithoutAuth(
                     {
                         url: AUTH_REFRESH_TOKEN,
-                        method: "POST",
+                        method: 'POST',
                         body: { refreshToken: refresh },
                     },
                     api,
-                    extraOptions
-                )
+                    extraOptions,
+                );
                 if (refreshResult.data) {
-                    lsSaveToken(refreshResult.data as IToken)
+                    lsSaveToken(refreshResult.data as IToken);
                     // store the new token
                     // retry the initial query
-                    result = await baseQuery(args, api, extraOptions)
+                    result = await baseQuery(args, api, extraOptions);
                 } else {
-                    window.location.href = "/"
+                    window.location.href = '/';
                 }
             } finally {
-                release()
+                release();
             }
         } else {
-            await mutex.waitForUnlock()
-            result = await baseQuery(args, api, extraOptions)
+            await mutex.waitForUnlock();
+            result = await baseQuery(args, api, extraOptions);
         }
     } else if (
         // чтобы запросы, которые с ошибкой нашей, отваливались в ошибку
         result.data &&
-        typeof result.data === "object" &&
-        "resultCode" in result.data &&
+        typeof result.data === 'object' &&
+        'resultCode' in result.data &&
         (result.data as { resultCode: number }).resultCode === 1
     ) {
         // @ts-ignore
-        result.error = { status: "FETCH_ERROR", data: result.data }
+        result.error = { status: 'FETCH_ERROR', data: result.data };
     }
     // else if (
     // чтобы запросы, которые с ошибкой нашей, отваливались в ошибку
@@ -99,5 +95,5 @@ export const baseQueryWithReauth: BaseQueryFn<
     //     // @ts-ignore
     //     result.error = { status: "FETCH_ERROR", data: result.data }
     // }
-    return result
-}
+    return result;
+};

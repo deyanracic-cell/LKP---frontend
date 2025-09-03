@@ -1,40 +1,43 @@
-import React, { useState } from "react"
-import { IRootState } from "redux/reducers/state"
-import { useSelector } from "react-redux"
-import { outsourcingActions } from "redux/actions"
-import { useAppDispatch } from "redux/store"
-import { ModalParamsShopsContainer } from "containers/main/modalParamsShop"
-import { IPeriodString } from "types"
-import { TAB_KEYS_OUTSORSING } from "const/constants"
-import { PageHeaderOutsourcingContainer } from "./header"
-import { OutsourcingApplicationLegendComponent } from "../../../components/services/outsourcing/body/applications/legend/legend"
-import OutsourcingApplicationsCompletingContainer from "./body/completingApplication"
-import { OutsourcingApplicationsContainer } from "./body/applications"
-import { OutsourcingEmployeesContainer } from "./body/employees"
-import { OutsourcingEmployeeAddContainer } from "./body/employees/add"
+import React, { useState } from 'react';
+import { useSelector } from 'react-redux';
+
+import { TAB_KEYS_OUTSORSING } from 'const/constants';
+import { outsourcingActions } from 'redux/actions';
+import { IRootState } from 'redux/reducers/state';
+import { useAppDispatch } from 'redux/store';
+import { IPeriodString } from 'types';
+
+import { ModalParamsShopsContainer } from 'containers/main/modalParamsShop';
+
+import { OutsourcingApplicationLegendComponent } from '../../../components/services/outsourcing/body/applications/legend/legend';
+import { OutsourcingApplicationsContainer } from './body/applications';
+import OutsourcingApplicationsCompletingContainer from './body/completingApplication';
+import { OutsourcingEmployeesContainer } from './body/employees';
+import { OutsourcingEmployeeAddContainer } from './body/employees/add';
+import { PageHeaderOutsourcingContainer } from './header';
 
 export const OutsourcingContainer: React.FC = () => {
-    const dispatch = useAppDispatch()
-    const [parametersVisible, setParametersVisible] = useState(false)
+    const dispatch = useAppDispatch();
+    const [parametersVisible, setParametersVisible] = useState(false);
     const stateOutsourcingPeriod = useSelector((state: IRootState) => {
-        return state.outsourcing.period
-    })
+        return state.outsourcing.period;
+    });
     const stateCommon = useSelector((state: IRootState) => {
-        return state.common
-    })
+        return state.common;
+    });
 
     const [formatsParamsValue, setFormatsParamsValue] = useState(
         stateCommon.availableFormats.map((param) => {
-            return param.id
-        })
-    )
-    const [citiesParamsValue, setCitiesParamsValue] = useState<string[]>([])
-    const [activeTab, setActiveTab] = useState(TAB_KEYS_OUTSORSING.APPLICATIONS)
+            return param.id;
+        }),
+    );
+    const [citiesParamsValue, setCitiesParamsValue] = useState<string[]>([]);
+    const [activeTab, setActiveTab] = useState(TAB_KEYS_OUTSORSING.APPLICATIONS);
 
     const applyParameters = (period: IPeriodString) => {
-        dispatch(outsourcingActions.setPeriod(period))
-        dispatch(outsourcingActions.setReloadAllTables(true))
-    }
+        dispatch(outsourcingActions.setPeriod(period));
+        dispatch(outsourcingActions.setReloadAllTables(true));
+    };
 
     return (
         <div id="div-common" className="div-table">
@@ -83,5 +86,5 @@ export const OutsourcingContainer: React.FC = () => {
                 {/* )} */}
             </div>
         </div>
-    )
-}
+    );
+};

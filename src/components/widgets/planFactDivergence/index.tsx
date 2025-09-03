@@ -1,56 +1,49 @@
-import React, { useEffect, useState } from "react"
-import { useSelector } from "react-redux"
-import { Select, Spin } from "antd"
-import { Line, LineChart, Tooltip, XAxis, YAxis } from "recharts"
-import dayjs from "dayjs"
+import React, { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
 
-import { widgetsApi } from "api/widgets/api"
-import { outsourcingApi } from "api/outsourcing/api"
-import { authorizedServices, Services } from "base/router"
-import { IRootState } from "redux/reducers/state"
-import { IPlanFactPostRequest } from "api/widgets/types"
-import { DateFormat } from "types"
+import { Select, Spin } from 'antd';
+import { outsourcingApi } from 'api/outsourcing/api';
+import { widgetsApi } from 'api/widgets/api';
+import { IPlanFactPostRequest } from 'api/widgets/types';
+import { authorizedServices, Services } from 'base/router';
+import dayjs from 'dayjs';
+import { Line, LineChart, Tooltip, XAxis, YAxis } from 'recharts';
+import { IRootState } from 'redux/reducers/state';
+import { DateFormat } from 'types';
 
-import { createDatesArr, createMonthsArr, flatAllDaysOfStores } from "./helpers"
-import { CustomTooltip } from "./customTooltip"
-import "./styles.css"
+import { CustomTooltip } from './customTooltip';
+import { createDatesArr, createMonthsArr, flatAllDaysOfStores } from './helpers';
+
+import './styles.css';
 
 export const PlanFactDivergenceComponent = () => {
     const userRoles = useSelector((state: IRootState) => {
-        return state.user.roles
-    })
-    const currentSupplier = useSelector(
-        (state: IRootState) => state.user.currentSupplier
-    )
+        return state.user.roles;
+    });
+    const currentSupplier = useSelector((state: IRootState) => state.user.currentSupplier);
     const stateCommon = useSelector((state: IRootState) => {
-        return state.common
-    })
-    const authServices = authorizedServices(userRoles)
+        return state.common;
+    });
+    const authServices = authorizedServices(userRoles);
     const {
         data: workTypesData,
         isLoading: isLoadingTypes,
         isFetching: isFetchingTypes,
     } = outsourcingApi.endpoints.getWorkTypes.useQuery(undefined, {
         skip: !authServices.has(Services.outsourcing),
-    })
+    });
     const workTypesModified = (workTypesData || []).map((el) => ({
         typeWork: el.guid,
-    }))
+    }));
     const [filterData, setFilterData] = useState<IPlanFactPostRequest>({
         cities: [],
-        dateFrom: dayjs()
-            .startOf("month")
-            .locale("ru")
-            .format(DateFormat.toServerString),
-        dateTo: dayjs()
-            .endOf("month")
-            .locale("ru")
-            .format(DateFormat.toServerString),
+        dateFrom: dayjs().startOf('month').locale('ru').format(DateFormat.toServerString),
+        dateTo: dayjs().endOf('month').locale('ru').format(DateFormat.toServerString),
         directions: [],
         stores: [],
         supplierId: currentSupplier?.id,
         typeWorks: [],
-    })
+    });
 
     const {
         data: respDays,
@@ -58,51 +51,48 @@ export const PlanFactDivergenceComponent = () => {
         isFetching,
     } = widgetsApi.endpoints.postPlanFactDivergence.useQuery(filterData, {
         skip: !filterData.typeWorks?.length,
-    })
+    });
 
-    const isSpinning =
-        isLoading || isFetching || isLoadingTypes || isFetchingTypes
+    const isSpinning = isLoading || isFetching || isLoadingTypes || isFetchingTypes;
 
     useEffect(() => {
         if (!filterData.typeWorks.length && workTypesModified.length > 0) {
             setFilterData({
                 ...filterData,
                 typeWorks: workTypesModified,
-            })
+            });
         }
-    }, [workTypesModified])
+    }, [workTypesModified]);
 
     const onChangeMonth = (value: string) => {
         setFilterData({
             ...filterData,
             dateFrom: value,
-            dateTo: dayjs(value)
-                .endOf("month")
-                .format(DateFormat.toServerString),
-        })
-    }
+            dateTo: dayjs(value).endOf('month').format(DateFormat.toServerString),
+        });
+    };
 
     const onChangeStores = (value: string[]) => {
-        let v = value
+        let v = value;
 
-        if (value.includes("all")) {
-            v = stateCommon.availableStores.map((param) => param.id)
+        if (value.includes('all')) {
+            v = stateCommon.availableStores.map((param) => param.id);
         }
 
         setFilterData({
             ...filterData,
             stores: v?.map((el: string) => ({ store: el })),
-        })
-    }
+        });
+    };
 
-    const allDaysOfStores = flatAllDaysOfStores(respDays?.data?.rows || [])
-    const months = createMonthsArr()
+    const allDaysOfStores = flatAllDaysOfStores(respDays?.data?.rows || []);
+    const months = createMonthsArr();
     const { arrOfDates, diffHours, provisionData } = createDatesArr(
         filterData.dateFrom,
-        allDaysOfStores
-    )
+        allDaysOfStores,
+    );
 
-    if (!authServices.has(Services.outsourcing)) return null
+    if (!authServices.has(Services.outsourcing)) return null;
 
     return (
         <div className="PlanFactDivergence">
@@ -134,11 +124,8 @@ export const PlanFactDivergenceComponent = () => {
                         onChange={onChangeMonth}
                     >
                         {months.map((month) => (
-                            <Select.Option
-                                key={String(month)}
-                                value={String(month)}
-                            >
-                                {dayjs(month).locale("ru").format("MMM YYYY")}
+                            <Select.Option key={String(month)} value={String(month)}>
+                                {dayjs(month).locale('ru').format('MMM YYYY')}
                             </Select.Option>
                         ))}
                     </Select>
@@ -151,21 +138,11 @@ export const PlanFactDivergenceComponent = () => {
             </div>
             <Spin spinning={isSpinning}>
                 <div className="PlanFactDivergence__chartContainer">
-                    <LineChart
-                        width={460}
-                        height={208}
-                        data={arrOfDates}
-                        margin={{ left: -30 }}
-                    >
+                    <LineChart width={460} height={208} data={arrOfDates} margin={{ left: -30 }}>
                         <XAxis dataKey="date" tickLine={false} />
                         <YAxis tickLine={false} />
                         <Tooltip content={CustomTooltip} />
-                        <Line
-                            type="monotone"
-                            dataKey="hoursPlan"
-                            stroke="#fe8126"
-                            name="План ч"
-                        />
+                        <Line type="monotone" dataKey="hoursPlan" stroke="#fe8126" name="План ч" />
                         <Line
                             type="monotone"
                             dataKey="hoursFact"
@@ -177,5 +154,5 @@ export const PlanFactDivergenceComponent = () => {
                 </div>
             </Spin>
         </div>
-    )
-}
+    );
+};

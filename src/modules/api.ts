@@ -1,38 +1,29 @@
 /* eslint-disable */
 
-import { AUTH_REFRESH_TOKEN, ENDPOINTS } from "modules/endpoints"
-import { IEndpoints, OnUnauthorized } from "types"
-import {
-    lsAccessToken,
-    lsDeleteToken,
-    lsRefreshToken,
-    lsSaveToken,
-} from "./local_storage/token"
-import api from "modules/api"
-import { mutex } from "api/apiSlice"
-import CONFIGS from "config/env/environment"
+import { AUTH_REFRESH_TOKEN, ENDPOINTS } from 'modules/endpoints';
+import { IEndpoints, OnUnauthorized } from 'types';
+import { lsAccessToken, lsDeleteToken, lsRefreshToken, lsSaveToken } from './local_storage/token';
+import api from 'modules/api';
+import { mutex } from 'api/apiSlice';
+import CONFIGS from 'config/env/environment';
 
-export const SERVER = CONFIGS.BASE_URL
-export const BASE_URL = CONFIGS.BASE_URL
-// export const BASE_URL = '' //тест!
-// export const BASE_URL = "http://127.0.0.1:8080";
+export const SERVER = CONFIGS.BASE_URL;
+export const BASE_URL = CONFIGS.BASE_URL;
 
 function objToQueryString(obj: any) {
-    const keyValuePairs = []
+    const keyValuePairs = [];
     for (const key in obj) {
-        keyValuePairs.push(
-            encodeURIComponent(key) + "=" + encodeURIComponent(obj[key])
-        )
+        keyValuePairs.push(encodeURIComponent(key) + '=' + encodeURIComponent(obj[key]));
     }
-    return keyValuePairs.join("&")
+    return keyValuePairs.join('&');
 }
 
 const refreshToken = async () => {
-    const refresh = lsRefreshToken()
+    const refresh = lsRefreshToken();
 
-    if (!refresh) return
+    if (!refresh) return;
 
-    let data
+    let data;
     try {
         data = (
             await api.fetchWithoutAuth(
@@ -40,54 +31,50 @@ const refreshToken = async () => {
                 {},
                 {
                     refreshToken: refresh,
-                }
+                },
             )
-        ).data
+        ).data;
     } catch (e) {
-        window.location.href = "/"
+        window.location.href = '/';
     }
 
     if (data) {
-        lsSaveToken({ data })
+        lsSaveToken({ data });
     }
-}
+};
 
 async function jwtToken() {
-    return lsAccessToken()
+    return lsAccessToken();
 }
 
 const onUnauthorized = () => {
-    lsDeleteToken()
-    window.location.href = "/"
-}
+    lsDeleteToken();
+    window.location.href = '/';
+};
 
-const rawErrorEndpoints = ["/api/v1.0/auth/login"]
+const rawErrorEndpoints = ['/api/v1.0/auth/login'];
 
 class Api {
-    baseUrl: string
-    endpoints: IEndpoints
-    readonly onUnauthorized?: OnUnauthorized
+    baseUrl: string;
+    endpoints: IEndpoints;
+    readonly onUnauthorized?: OnUnauthorized;
 
-    constructor(
-        baseUrl: string,
-        endpoints: IEndpoints,
-        onUnauthorized?: OnUnauthorized
-    ) {
-        this.baseUrl = baseUrl
-        this.endpoints = endpoints
-        this.onUnauthorized = onUnauthorized
+    constructor(baseUrl: string, endpoints: IEndpoints, onUnauthorized?: OnUnauthorized) {
+        this.baseUrl = baseUrl;
+        this.endpoints = endpoints;
+        this.onUnauthorized = onUnauthorized;
     }
 
     _header(accessToken: string | null, contentType?: string) {
         const headers: Record<string, string> = {
-            "Content-Type": contentType ?? "application/json",
-        }
+            'Content-Type': contentType ?? 'application/json',
+        };
 
         if (accessToken) {
-            headers.Authorization = `JWT ${accessToken}`
+            headers.Authorization = `JWT ${accessToken}`;
         }
 
-        return headers
+        return headers;
     }
 
     async _fetch(
@@ -95,46 +82,37 @@ class Api {
         params: Record<string, string> = {},
         data?: any,
         queryParams: Record<string, string | string[]> = {},
-        contentType?: string
+        contentType?: string,
     ) {
-        const accessToken = await jwtToken()
-        const { method, uri, parameters } = this.endpoints[endpoint]
-        const headers = this._header(accessToken, contentType)
-        const uriParams = parameters.map((key: string) =>
-            key in params ? params[key] : ""
-        )
-        const uriQueryParams = objToQueryString(queryParams)
+        const accessToken = await jwtToken();
+        const { method, uri, parameters } = this.endpoints[endpoint];
+        const headers = this._header(accessToken, contentType);
+        const uriParams = parameters.map((key: string) => (key in params ? params[key] : ''));
+        const uriQueryParams = objToQueryString(queryParams);
 
         return await fetch(
-            `${this.baseUrl}${uri}${
-                uriParams.length > 0 ? "/" : ""
-            }${uriParams.join("/")}${
-                uriQueryParams !== "" ? "?" : ""
+            `${this.baseUrl}${uri}${uriParams.length > 0 ? '/' : ''}${uriParams.join('/')}${
+                uriQueryParams !== '' ? '?' : ''
             }${uriQueryParams}`,
             {
                 method,
                 body: JSON.stringify(data),
                 headers,
-            }
-        )
+            },
+        );
     }
 
     async fetchWithoutAuth(
         endpoint: string,
         parameters: Record<string, string> = {},
-        data: any = undefined
+        data: any = undefined,
     ) {
-        const response = await this._fetch(endpoint, parameters, data)
-        const result = await response.json()
+        const response = await this._fetch(endpoint, parameters, data);
+        const result = await response.json();
         if (!response.ok)
-            throw (
-                result.message ||
-                result.detail ||
-                result.messages[0] ||
-                "неизвестная ошибка"
-            )
+            throw result.message || result.detail || result.messages[0] || 'неизвестная ошибка';
 
-        return result
+        return result;
     }
 
     async fetch(
@@ -142,72 +120,56 @@ class Api {
         parameters: { [key: string]: string } = {},
         data: any = undefined,
         query: { [key: string]: string | string[] } = {},
-        contentType?: string
+        contentType?: string,
     ) {
         try {
-            await mutex.waitForUnlock()
-            let response = await this._fetch(
-                endpoint,
-                parameters,
-                data,
-                query,
-                contentType
-            )
+            await mutex.waitForUnlock();
+            let response = await this._fetch(endpoint, parameters, data, query, contentType);
 
             if (response.status === 401) {
                 if (!mutex.isLocked()) {
-                    const release = await mutex.acquire()
+                    const release = await mutex.acquire();
                     try {
-                        await refreshToken()
-                        response = await this._fetch(
-                            endpoint,
-                            parameters,
-                            data,
-                            query
-                        )
+                        await refreshToken();
+                        response = await this._fetch(endpoint, parameters, data, query);
                     } finally {
-                        release()
+                        release();
                     }
                 } else {
-                    await mutex.waitForUnlock()
-                    response = await this._fetch(
-                        endpoint,
-                        parameters,
-                        data,
-                        query
-                    )
+                    await mutex.waitForUnlock();
+                    response = await this._fetch(endpoint, parameters, data, query);
                 }
             }
 
             if (response.status === 401) {
-                this.onUnauthorized?.()
+                this.onUnauthorized?.();
             }
 
-            if (response.headers.get("Content-type")?.includes("json")) {
-                const result = await response.json()
-                const isRawErrorEndpoint = rawErrorEndpoints.includes(endpoint)
+            if (response.headers.get('Content-type')?.includes('json')) {
+                const result = await response.json();
+                const isRawErrorEndpoint = rawErrorEndpoints.includes(endpoint);
 
                 if (!response.ok) {
                     if (isRawErrorEndpoint) {
-                        throw result
+                        throw result;
                     } else {
                         throw (
                             result.message ||
                             result.detail ||
                             result.messages[0] ||
-                            "неизвестная ошибка"
-                        )
+                            'неизвестная ошибка'
+                        );
                     }
                 }
 
-                return result
+                return result;
             } else {
-                return await response.blob()
+                return await response.blob();
             }
         } catch (e) {
-            throw e
+            throw e;
         }
     }
 }
 
-export default new Api(BASE_URL, ENDPOINTS, onUnauthorized)
+export default new Api(BASE_URL, ENDPOINTS, onUnauthorized);

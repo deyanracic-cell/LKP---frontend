@@ -1,58 +1,43 @@
 // /* eslint-disable */
 
-import React, { useMemo } from "react"
-import {
-    Button,
-    Col,
-    Form,
-    InputNumber,
-    Row,
-    Select,
-    Space,
-    Spin,
-    Table,
-} from "antd"
-import { IGroupProps, IValue, IGroupData } from "types"
-// eslint-disable-next-line import/no-extraneous-dependencies
-import { CopyOutlined, EditOutlined } from "@ant-design/icons"
-import "./styles.css"
-import { ModalDraggable } from "containers/main/draggableModal"
-import { COLOR_GREEN_BUTTON } from "const/constants"
-import { VList } from "virtuallist-antd"
-import { ReactComponent as ModalCloseIcon } from "icons/cancel.svg"
-import { TitleModal } from "components/ui/titleModal/titleModal"
-import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
-import { BaseButton } from "components/ui/BaseButton/BaseButton"
+import React, { useMemo } from 'react';
 
-const { Option } = Select
+// eslint-disable-next-line import/no-extraneous-dependencies
+import { CopyOutlined, EditOutlined } from '@ant-design/icons';
+import { Button, Col, Form, InputNumber, Row, Select, Space, Spin, Table } from 'antd';
+import { BaseButton } from 'components/ui/BaseButton/BaseButton';
+import { ButtonDashed } from 'components/ui/buttonDashed/buttonDashed';
+import { TitleModal } from 'components/ui/titleModal/titleModal';
+import { COLOR_GREEN_BUTTON } from 'const/constants';
+import { ReactComponent as ModalCloseIcon } from 'icons/cancel.svg';
+import { IGroupData, IGroupProps, IValue } from 'types';
+import { VList } from 'virtuallist-antd';
+
+import { ModalDraggable } from 'containers/main/draggableModal';
+
+import './styles.css';
+
+const { Option } = Select;
 export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
     function getColumns() {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const commonColumns: any = [
             {
-                title: (
-                    <p className="GroupComponent__headerTitle">Номенклатура</p>
-                ),
-                dataIndex: "name",
-                align: "left",
+                title: <p className="GroupComponent__headerTitle">Номенклатура</p>,
+                dataIndex: 'name',
+                align: 'left',
                 width: 400,
                 ellipsis: true,
             },
-        ]
-        if (props.fieldValue.includes("price")) {
+        ];
+        if (props.fieldValue.includes('price')) {
             commonColumns.push({
-                title: (
-                    <p className="GroupComponent__headerTitle">Новая цена</p>
-                ),
+                title: <p className="GroupComponent__headerTitle">Новая цена</p>,
                 // dataIndex: "name",
-                align: "right",
+                align: 'right',
                 width: 120,
                 ellipsis: true,
-                render: (
-                    column: IGroupData,
-                    record: IGroupData,
-                    index: number
-                ) => {
+                render: (column: IGroupData, record: IGroupData, index: number) => {
                     return (
                         <Space size={1}>
                             <Form.Item
@@ -62,14 +47,14 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
                                 <InputNumber
                                     type="number"
                                     min="0"
-                                    style={{ width: "100%" }}
+                                    style={{ width: '100%' }}
                                     onChange={(value: string | null) => {
-                                        props.onInputChange("price", [
+                                        props.onInputChange('price', [
                                             {
                                                 index,
-                                                value: value || "",
+                                                value: value || '',
                                             },
-                                        ])
+                                        ]);
                                     }}
                                 />
                             </Form.Item>
@@ -78,30 +63,24 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
                                 type="link"
                                 size="small"
                                 onClick={() => {
-                                    props.copyPriceClick(record.id)
+                                    props.copyPriceClick(record.id);
                                 }}
                                 icon={<CopyOutlined rev={undefined} />}
                             />
                         </Space>
-                    )
+                    );
                 },
-            })
+            });
         }
-        if (props.fieldValue.includes("comment")) {
+        if (props.fieldValue.includes('comment')) {
             commonColumns.push({
-                title: (
-                    <p className="GroupComponent__headerTitle">Комментарий</p>
-                ),
-                dataIndex: "comment",
-                className: "comment min-width",
-                align: "right",
+                title: <p className="GroupComponent__headerTitle">Комментарий</p>,
+                dataIndex: 'comment',
+                className: 'comment min-width',
+                align: 'right',
                 ellipsis: true,
                 width: 120,
-                render: (
-                    comment: string,
-                    record: IGroupData,
-                    index: number
-                ) => {
+                render: (comment: string, record: IGroupData, index: number) => {
                     return (
                         <Space size={1}>
                             <span data-comment>{comment}</span>
@@ -110,7 +89,7 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
                                 type="link"
                                 size="small"
                                 onClick={() => {
-                                    props.copyCommentClick(record.id, comment)
+                                    props.copyCommentClick(record.id, comment);
                                 }}
                                 icon={<CopyOutlined rev={undefined} />}
                             />
@@ -123,26 +102,26 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
                                 type="link"
                                 size="small"
                                 onClick={() => {
-                                    props.openCommentModal(index, comment)
+                                    props.openCommentModal(index, comment);
                                 }}
                             />
                         </Space>
-                    )
+                    );
                 },
-            })
+            });
         }
 
-        return commonColumns
+        return commonColumns;
     }
 
-    const columns = getColumns()
+    const columns = getColumns();
 
     const vc1 = useMemo(() => {
         return VList({
-            height: "calc(50vh)",
-            vid: "virtual-group-table",
-        })
-    }, [])
+            height: 'calc(50vh)',
+            vid: 'virtual-group-table',
+        });
+    }, []);
 
     return (
         <ModalDraggable
@@ -158,17 +137,13 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
             closeIcon={<ModalCloseIcon />}
             footer={
                 <Space>
-                    <ButtonDashed
-                        onClick={props.closeModal}
-                        key="cancel"
-                        text="Отмена"
-                    />
+                    <ButtonDashed onClick={props.closeModal} key="cancel" text="Отмена" />
                     <BaseButton
                         key="save"
                         type="button"
                         text="Заполнить"
                         onClick={() => {
-                            props.applyParameters()
+                            props.applyParameters();
                         }}
                     />
                 </Space>
@@ -180,15 +155,15 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
                     layout="inline"
                     size="small"
                     initialValues={{
-                        field: ["price", "comment"],
+                        field: ['price', 'comment'],
                     }}
                 >
-                    <Row style={{ width: "100%" }}>
+                    <Row style={{ width: '100%' }}>
                         <Col flex={1}>
                             <Form.Item
                                 name="field"
                                 label="Поле"
-                                rules={[{ required: true, message: "" }]}
+                                rules={[{ required: true, message: '' }]}
                             >
                                 <Select
                                     mode="multiple"
@@ -197,7 +172,7 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
                                     optionFilterProp="children"
                                     allowClear
                                     onChange={(value: string[]) => {
-                                        props.onSelectFieldChange(value)
+                                        props.onSelectFieldChange(value);
                                     }}
                                 >
                                     <Option value="price">Новая цена</Option>
@@ -211,7 +186,7 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
                                 labelCol={{ span: 5 }}
                                 style={{ marginRight: 0 }}
                                 label="Регион"
-                                rules={[{ required: true, message: "" }]}
+                                rules={[{ required: true, message: '' }]}
                             >
                                 <Select
                                     mode="multiple"
@@ -221,39 +196,32 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
                                     allowClear
                                     filterOption={(
                                         input: string,
-                                        option: { children: string } | undefined
+                                        option: { children: string } | undefined,
                                     ) => {
                                         return option
                                             ? option.children
                                                   .toLowerCase()
-                                                  .indexOf(
-                                                      input.toLowerCase()
-                                                  ) >= 0
-                                            : false
+                                                  .indexOf(input.toLowerCase()) >= 0
+                                            : false;
                                     }}
                                     onChange={(value: string | string[]) => {
                                         // @ts-ignore
-                                        if (value.includes("all")) {
+                                        if (value.includes('all')) {
                                             props.form.setFieldsValue({
-                                                region: props.regions.map(
-                                                    (param: IValue) => {
-                                                        return param.id
-                                                    }
-                                                ),
-                                            })
+                                                region: props.regions.map((param: IValue) => {
+                                                    return param.id;
+                                                }),
+                                            });
                                         }
                                     }}
                                 >
                                     <Option value="all">Выбрать всё</Option>
                                     {props.regions.map((param: IValue) => {
                                         return (
-                                            <Option
-                                                key={param.id}
-                                                value={param.id}
-                                            >
+                                            <Option key={param.id} value={param.id}>
                                                 {param.value}
                                             </Option>
-                                        )
+                                        );
                                     })}
                                 </Select>
                             </Form.Item>
@@ -262,7 +230,7 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
 
                     <Table
                         id="group-table"
-                        style={{ width: "100%" }}
+                        style={{ width: '100%' }}
                         // loading={props.loading}
                         // @ts-ignore
                         columns={columns}
@@ -272,19 +240,19 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
                         size="small"
                         pagination={false}
                         rowClassName="GroupComponent__row"
-                        scroll={{ x: "max-content", y: "calc(50vh)" }}
+                        scroll={{ x: 'max-content', y: 'calc(50vh)' }}
                         components={vc1}
                         rowSelection={{
-                            type: "checkbox",
+                            type: 'checkbox',
                             selectedRowKeys: props.selectedRowKeys,
                             // eslint-disable-next-line @typescript-eslint/no-unused-vars
                             onChange: (selectedRowKeys, selectedRows) => {
-                                props.setSelectedRowKeys(selectedRowKeys)
+                                props.setSelectedRowKeys(selectedRowKeys);
                             },
                             getCheckboxProps: (record) => {
                                 return {
                                     name: record.name,
-                                }
+                                };
                             },
                         }}
                         onRow={(record, rowIndex) => {
@@ -292,26 +260,22 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
                                 // eslint-disable-next-line consistent-return
                                 onDoubleClick: (event) => {
                                     // @ts-ignore
-                                    const td = event.target.closest("td")
+                                    const td = event.target.closest('td');
                                     if (
                                         // @ts-ignore
-                                        !td.classList.contains("comment") ||
+                                        !td.classList.contains('comment') ||
                                         rowIndex === undefined
                                     )
-                                        return false
+                                        return false;
                                     // @ts-ignore
-                                    const text =
-                                        td.querySelector("[data-comment]")
-                                    props.openCommentModal(
-                                        rowIndex,
-                                        text.innerText
-                                    )
+                                    const text = td.querySelector('[data-comment]');
+                                    props.openCommentModal(rowIndex, text.innerText);
                                 },
-                            }
+                            };
                         }}
                     />
                 </Form>
             </Spin>
         </ModalDraggable>
-    )
-}
+    );
+};

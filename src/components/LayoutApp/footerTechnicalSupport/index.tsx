@@ -1,16 +1,16 @@
-import React from "react"
-import { ReactComponent as TechnicalIcon } from "icons/technical-support.svg"
-import "./styles.css"
+import React from 'react';
+
+import { ReactComponent as TechnicalIcon } from 'icons/technical-support.svg';
+
+import './styles.css';
 
 interface FooterTechnicalSupportProps {
-    menuFold: boolean
+    menuFold: boolean;
 }
-export const FooterTechnicalSupport: React.FC<FooterTechnicalSupportProps> = (
-    props
-) => {
+export const FooterTechnicalSupport: React.FC<FooterTechnicalSupportProps> = (props) => {
     return (
         <div
-            className={`FooterTechnicalSupport ${props.menuFold ? "FooterTechnicalSupport_menuFold" : ""}`}
+            className={`FooterTechnicalSupport ${props.menuFold ? 'FooterTechnicalSupport_menuFold' : ''}`}
         >
             <a
                 className="FooterTechnicalSupport__link"
@@ -26,12 +26,10 @@ export const FooterTechnicalSupport: React.FC<FooterTechnicalSupportProps> = (
                         <p className="FooterTechnicalSupport__title">
                             Техподдержка для поставщиков
                         </p>
-                        <p className="FooterTechnicalSupport__text">
-                            @Nevada_LKP_bot
-                        </p>
+                        <p className="FooterTechnicalSupport__text">@Nevada_LKP_bot</p>
                     </div>
                 ) : null}
             </a>
         </div>
-    )
-}
+    );
+};

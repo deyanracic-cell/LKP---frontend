@@ -1,24 +1,22 @@
-import { Spin } from "antd"
-import { FormSupplierContainer } from "containers/services/formSupplier"
-import ServiceAvailability from "components/serviceAvailability/serviceAvailability"
-import { authApi } from "api/auth/api"
+import { Spin } from 'antd';
+import { authApi } from 'api/auth/api';
+import ServiceAvailability from 'components/serviceAvailability/serviceAvailability';
+
+import { FormSupplierContainer } from 'containers/services/formSupplier';
 
 const FormSupplierPage = () => {
-    const { data, isFetching, isSuccess, isError } =
-        authApi.endpoints.checkBitrixPortal.useQuery()
-    const isBitrixAvailable = isSuccess && data?.resultCode === 0
+    const { data, isFetching, isSuccess, isError } = authApi.endpoints.checkBitrixPortal.useQuery();
+    const isBitrixAvailable = isSuccess && data?.resultCode === 0;
 
     if (isFetching) {
-        return <Spin spinning style={{ width: "100%" }} />
+        return <Spin spinning style={{ width: '100%' }} />;
     }
 
     if (isError || !isBitrixAvailable) {
-        return (
-            <ServiceAvailability title="Извините, сервис Битрикс недоступен" />
-        )
+        return <ServiceAvailability title="Извините, сервис Битрикс недоступен" />;
     }
 
-    return <FormSupplierContainer />
-}
+    return <FormSupplierContainer />;
+};
 
-export default FormSupplierPage
+export default FormSupplierPage;

@@ -1,58 +1,60 @@
 /* eslint-disable */
 
-import React from "react"
-import "./styles.css"
-import { Tooltip } from "antd/lib"
-import { IInvoiceProps } from "types/invoice"
-import { Spin, Table } from "antd"
-import { invoiceApi } from "api/invoice/api"
-import { ReactComponent as PrintIcon } from "icons/print.svg"
-import { ReactComponent as CloseIcon } from "icons/modal-close.svg"
+import React from 'react';
+import './styles.css';
+import { Tooltip } from 'antd/lib';
+import { IInvoiceProps } from 'types/invoice';
+import { Spin, Table } from 'antd';
+import { invoiceApi } from 'api/invoice/api';
+import { ReactComponent as PrintIcon } from 'icons/print.svg';
+import { ReactComponent as CloseIcon } from 'icons/modal-close.svg';
 
 export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
     const columns = [
         {
             title: <p className="Invoice__tableTitle">№</p>,
-            dataIndex: "line",
+            dataIndex: 'line',
             width: 25,
-            align: "center",
+            align: 'center',
         },
         {
             width: 104,
             title: <p className="Invoice__tableTitle">Номенклатура</p>,
-            dataIndex: "productName",
-            align: "center",
+            dataIndex: 'productName',
+            align: 'center',
             ellipsis: true,
         },
         {
             title: <p className="Invoice__tableTitle">Кол-во</p>,
-            dataIndex: "amount",
+            dataIndex: 'amount',
             width: 50,
-            align: "center",
+            align: 'center',
         },
         {
             title: <p className="Invoice__tableTitle">ЕИ</p>,
-            dataIndex: "unit",
-            align: "center",
+            dataIndex: 'unit',
+            align: 'center',
             width: 33,
         },
         {
             title: <p className="Invoice__tableTitle">Цена</p>,
-            dataIndex: "price",
-            align: "center",
+            dataIndex: 'price',
+            align: 'center',
             width: 60,
         },
         {
             title: <p className="Invoice__tableTitle">Сумма</p>,
-            dataIndex: "sum",
+            dataIndex: 'sum',
             width: 70,
-            align: "center",
+            align: 'center',
         },
-    ]
-    const { data: invoice, isFetching: loading } =
-        invoiceApi.endpoints.getInvoice.useQuery(props.invoiceId, {
-            skip: !props.visible || props.invoiceId === "",
-        })
+    ];
+    const { data: invoice, isFetching: loading } = invoiceApi.endpoints.getInvoice.useQuery(
+        props.invoiceId,
+        {
+            skip: !props.visible || props.invoiceId === '',
+        },
+    );
 
     return (
         <div id={props.divId} className="invoice-data Invoice">
@@ -60,9 +62,7 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
                 <div className="div-before">
                     <div className="Invoice__header">
                         <div className="Invoice__containerTitle">
-                            <h4 className="Invoice__headerTitle">
-                                Товарная накладная
-                            </h4>
+                            <h4 className="Invoice__headerTitle">Товарная накладная</h4>
                             {invoice && (
                                 <Tooltip title="Счет Фактура">
                                     <button
@@ -71,8 +71,8 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
                                         onClick={() => {
                                             return props.excelInvoice(
                                                 invoice.id,
-                                                invoice.supplierInvoiceNumber
-                                            )
+                                                invoice.supplierInvoiceNumber,
+                                            );
                                         }}
                                     >
                                         <PrintIcon />
@@ -84,7 +84,7 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
                             type="button"
                             className="Invoice__headerClose"
                             onClick={() => {
-                                return props.closeInvoiceData()
+                                return props.closeInvoiceData();
                             }}
                         >
                             <CloseIcon />
@@ -125,23 +125,17 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
                     <div className="Invoice__main">
                         <div className="Invoice__line">
                             <p className="Invoice__subtitleText">Номер</p>
-                            <p className="Invoice__valueText">
-                                {invoice?.supplierInvoiceNumber}
-                            </p>
+                            <p className="Invoice__valueText">{invoice?.supplierInvoiceNumber}</p>
                         </div>
                         <div className="Invoice__lineHr" />
                         <div className="Invoice__line">
                             <p className="Invoice__subtitleText">Дата</p>
-                            <p className="Invoice__valueText">
-                                {invoice?.supplierInvoiceDate}
-                            </p>
+                            <p className="Invoice__valueText">{invoice?.supplierInvoiceDate}</p>
                         </div>
                         <div className="Invoice__lineHr" />
                         <div className="Invoice__line">
                             <p className="Invoice__subtitleText">Сумма</p>
-                            <p className="Invoice__valueText">
-                                {invoice?.supplierInvoiceSum}
-                            </p>
+                            <p className="Invoice__valueText">{invoice?.supplierInvoiceSum}</p>
                         </div>
                         <div className="Invoice__lineHr" />
                         <div className="Invoice__line">
@@ -153,22 +147,16 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
                         <div className="Invoice__lineHr" />
                         <div className="Invoice__line">
                             <p className="Invoice__subtitleText">Организация</p>
-                            <p className="Invoice__valueText">
-                                {invoice?.firm}
-                            </p>
+                            <p className="Invoice__valueText">{invoice?.firm}</p>
                         </div>
                         <div className="Invoice__lineHr" />
                         <div className="Invoice__line">
                             <p className="Invoice__subtitleText">Склад</p>
-                            <p className="Invoice__valueText">
-                                {invoice?.storage}
-                            </p>
+                            <p className="Invoice__valueText">{invoice?.storage}</p>
                         </div>
                         <div className="Invoice__lineHr" />
                         <div className="Invoice__line">
-                            <p className="Invoice__subtitleText">
-                                Категория ошибки
-                            </p>
+                            <p className="Invoice__subtitleText">Категория ошибки</p>
                             <p className="Invoice__valueText Invoice__valueText__error">
                                 {invoice?.errors}
                             </p>
@@ -252,15 +240,11 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
                 <div className="Invoice__footer">
                     <div className="Invoice__line">
                         <p className="Invoice__subtitleText">Сумма документа</p>
-                        <p className="Invoice__valueText Invoice__valueText_bold">
-                            {invoice?.sum}
-                        </p>
+                        <p className="Invoice__valueText Invoice__valueText_bold">{invoice?.sum}</p>
                     </div>
                     <div className="Invoice__lineHr" />
                     <div className="Invoice__line">
-                        <p className="Invoice__subtitleText">
-                            Сумма НДС документа
-                        </p>
+                        <p className="Invoice__subtitleText">Сумма НДС документа</p>
                         <p className="Invoice__valueText Invoice__valueText_bold">
                             {invoice?.vatAmount}
                         </p>
@@ -278,5 +262,5 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
                 </Row> */}
             </Spin>
         </div>
-    )
-}
+    );
+};

@@ -1,23 +1,23 @@
-import { FC } from "react"
-import { Popconfirm, Space, Table } from "antd"
-import { filterList, filterSearch, getColumnSearchProps } from "modules/utils"
-import { IOutsourcingEmployeesTableRow } from "api/outsourcing/types"
-import { OutsourcingEmployeeEditContainer } from "containers/services/outsourcing/body/employees/edit"
-import { ButtonActionIcon } from "components/ui/buttonActionIcon/buttonActionIcon"
-import { ReactComponent as EditIcon } from "icons/edit.svg"
-import { ReactComponent as CancelIcon } from "icons/cancel.svg"
+import { FC } from 'react';
+
+import { Popconfirm, Space, Table } from 'antd';
+import { IOutsourcingEmployeesTableRow } from 'api/outsourcing/types';
+import { ButtonActionIcon } from 'components/ui/buttonActionIcon/buttonActionIcon';
+import { ReactComponent as CancelIcon } from 'icons/cancel.svg';
+import { ReactComponent as EditIcon } from 'icons/edit.svg';
+import { filterList, filterSearch, getColumnSearchProps } from 'modules/utils';
+
+import { OutsourcingEmployeeEditContainer } from 'containers/services/outsourcing/body/employees/edit';
 
 interface IOutsourcingEmployeesComponentProps {
-    tableContent: IOutsourcingEmployeesTableRow[]
-    loading: boolean
-    filterListCity: string[]
-    deleteEmployee: (record: IOutsourcingEmployeesTableRow) => void
-    editEmployee: (employeeGuid: string) => void
+    tableContent: IOutsourcingEmployeesTableRow[];
+    loading: boolean;
+    filterListCity: string[];
+    deleteEmployee: (record: IOutsourcingEmployeesTableRow) => void;
+    editEmployee: (employeeGuid: string) => void;
 }
 
-export const OutsourcingEmployeesComponent: FC<
-    IOutsourcingEmployeesComponentProps
-> = ({
+export const OutsourcingEmployeesComponent: FC<IOutsourcingEmployeesComponentProps> = ({
     tableContent,
     loading,
     filterListCity,
@@ -26,139 +26,85 @@ export const OutsourcingEmployeesComponent: FC<
 }) => {
     const columns = [
         {
-            title: (
-                <p className="OutsourcingEmployeesComponent__tableHeadTitle">
-                    Сотрудник
-                </p>
-            ),
-            dataIndex: "employee",
-            align: "left",
-            fixed: "left",
-            sorter: (
-                a: IOutsourcingEmployeesTableRow,
-                b: IOutsourcingEmployeesTableRow
-            ) => a.employee.localeCompare(b.employee),
-            ...getColumnSearchProps("employee", "сотрудника"),
+            title: <p className="OutsourcingEmployeesComponent__tableHeadTitle">Сотрудник</p>,
+            dataIndex: 'employee',
+            align: 'left',
+            fixed: 'left',
+            sorter: (a: IOutsourcingEmployeesTableRow, b: IOutsourcingEmployeesTableRow) =>
+                a.employee.localeCompare(b.employee),
+            ...getColumnSearchProps('employee', 'сотрудника'),
         },
         {
-            title: (
-                <p className="OutsourcingEmployeesComponent__tableHeadTitle">
-                    Город
-                </p>
-            ),
-            dataIndex: "city",
-            align: "left",
-            fixed: "left",
-            sorter: (
-                a: IOutsourcingEmployeesTableRow,
-                b: IOutsourcingEmployeesTableRow
-            ) => a.city.localeCompare(b.city),
+            title: <p className="OutsourcingEmployeesComponent__tableHeadTitle">Город</p>,
+            dataIndex: 'city',
+            align: 'left',
+            fixed: 'left',
+            sorter: (a: IOutsourcingEmployeesTableRow, b: IOutsourcingEmployeesTableRow) =>
+                a.city.localeCompare(b.city),
             filters: filterList(filterListCity),
-            filterSearch: (
-                input: string,
-                record: { text: string; value: string }
-            ) => filterSearch(input, record),
+            filterSearch: (input: string, record: { text: string; value: string }) =>
+                filterSearch(input, record),
             onFilter: (value: string, record: IOutsourcingEmployeesTableRow) =>
                 record.city === value,
         },
         {
-            title: (
-                <p className="OutsourcingEmployeesComponent__tableHeadTitle">
-                    Дата рождения
-                </p>
-            ),
-            dataIndex: "birthdate",
-            align: "left",
-            fixed: "left",
-            sorter: (
-                a: IOutsourcingEmployeesTableRow,
-                b: IOutsourcingEmployeesTableRow
-            ) => a.date.localeCompare(b.date),
+            title: <p className="OutsourcingEmployeesComponent__tableHeadTitle">Дата рождения</p>,
+            dataIndex: 'birthdate',
+            align: 'left',
+            fixed: 'left',
+            sorter: (a: IOutsourcingEmployeesTableRow, b: IOutsourcingEmployeesTableRow) =>
+                a.date.localeCompare(b.date),
         },
         {
-            title: (
-                <p className="OutsourcingEmployeesComponent__tableHeadTitle">
-                    Паспорт
-                </p>
-            ),
-            dataIndex: "passport",
-            align: "left",
-            fixed: "left",
-            sorter: (
-                a: IOutsourcingEmployeesTableRow,
-                b: IOutsourcingEmployeesTableRow
-            ) => a.passport.localeCompare(b.passport),
-            ...getColumnSearchProps("passport", "по паспорту"),
+            title: <p className="OutsourcingEmployeesComponent__tableHeadTitle">Паспорт</p>,
+            dataIndex: 'passport',
+            align: 'left',
+            fixed: 'left',
+            sorter: (a: IOutsourcingEmployeesTableRow, b: IOutsourcingEmployeesTableRow) =>
+                a.passport.localeCompare(b.passport),
+            ...getColumnSearchProps('passport', 'по паспорту'),
         },
         {
-            title: (
-                <p className="OutsourcingEmployeesComponent__tableHeadTitle">
-                    ИНН
-                </p>
-            ),
-            dataIndex: "inn",
-            align: "left",
-            fixed: "left",
-            ...getColumnSearchProps("inn", "по ИНН"),
+            title: <p className="OutsourcingEmployeesComponent__tableHeadTitle">ИНН</p>,
+            dataIndex: 'inn',
+            align: 'left',
+            fixed: 'left',
+            ...getColumnSearchProps('inn', 'по ИНН'),
         },
         {
-            title: (
-                <p className="OutsourcingEmployeesComponent__tableHeadTitle">
-                    Телефон
-                </p>
-            ),
-            dataIndex: "phone",
-            align: "left",
-            fixed: "left",
-            ...getColumnSearchProps("phone", "по телефону"),
+            title: <p className="OutsourcingEmployeesComponent__tableHeadTitle">Телефон</p>,
+            dataIndex: 'phone',
+            align: 'left',
+            fixed: 'left',
+            ...getColumnSearchProps('phone', 'по телефону'),
         },
         {
-            title: (
-                <p className="OutsourcingEmployeesComponent__tableHeadTitle">
-                    Работает с
-                </p>
-            ),
-            dataIndex: "date",
-            align: "left",
-            fixed: "left",
-            sorter: (
-                a: IOutsourcingEmployeesTableRow,
-                b: IOutsourcingEmployeesTableRow
-            ) => a.date.localeCompare(b.date),
+            title: <p className="OutsourcingEmployeesComponent__tableHeadTitle">Работает с</p>,
+            dataIndex: 'date',
+            align: 'left',
+            fixed: 'left',
+            sorter: (a: IOutsourcingEmployeesTableRow, b: IOutsourcingEmployeesTableRow) =>
+                a.date.localeCompare(b.date),
         },
         {
-            title: (
-                <p className="OutsourcingEmployeesComponent__tableHeadTitle">
-                    Статус СБ
-                </p>
-            ),
-            dataIndex: "status",
-            align: "left",
-            fixed: "left",
-            sorter: (
-                a: IOutsourcingEmployeesTableRow,
-                b: IOutsourcingEmployeesTableRow
-            ) => a.employee.localeCompare(b.status),
-            ...getColumnSearchProps("status", "статуса СБ"),
+            title: <p className="OutsourcingEmployeesComponent__tableHeadTitle">Статус СБ</p>,
+            dataIndex: 'status',
+            align: 'left',
+            fixed: 'left',
+            sorter: (a: IOutsourcingEmployeesTableRow, b: IOutsourcingEmployeesTableRow) =>
+                a.employee.localeCompare(b.status),
+            ...getColumnSearchProps('status', 'статуса СБ'),
         },
         {
-            title: (
-                <p className="OutsourcingEmployeesComponent__tableHeadTitle">
-                    Комментарий СБ
-                </p>
-            ),
-            dataIndex: "reasonForRevision",
-            align: "left",
-            fixed: "left",
+            title: <p className="OutsourcingEmployeesComponent__tableHeadTitle">Комментарий СБ</p>,
+            dataIndex: 'reasonForRevision',
+            align: 'left',
+            fixed: 'left',
         },
         {
-            title: (
-                <p className="OutsourcingEmployeesComponent__tableHeadTitle">
-                    Ред./Удалить
-                </p>
-            ),
-            dataIndex: "employeeGuid",
-            align: "center",
+            title: <p className="OutsourcingEmployeesComponent__tableHeadTitle">Ред./Удалить</p>,
+            dataIndex: 'employeeGuid',
+            align: 'center',
             width: 100,
             render: (_: string, record: IOutsourcingEmployeesTableRow) => {
                 return (
@@ -167,9 +113,7 @@ export const OutsourcingEmployeesComponent: FC<
                             title="Редактировать сотрудника"
                             key="edit"
                             className={
-                                record.statusName === "REVISION"
-                                    ? "action-error"
-                                    : "action-accept"
+                                record.statusName === 'REVISION' ? 'action-error' : 'action-accept'
                             }
                             icon={<EditIcon />}
                             onClick={() => editEmployee(record.employeeGuid)}
@@ -191,10 +135,10 @@ export const OutsourcingEmployeesComponent: FC<
                             />
                         </Popconfirm>
                     </Space>
-                )
+                );
             },
         },
-    ]
+    ];
 
     return (
         <>
@@ -212,5 +156,5 @@ export const OutsourcingEmployeesComponent: FC<
             />
             <OutsourcingEmployeeEditContainer />
         </>
-    )
-}
+    );
+};

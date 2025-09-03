@@ -1,4 +1,4 @@
-@import "/src/const/styles.css";
+@import '/src/const/styles.css';
 
 .TabsScheduleDeliveryContainer__tableContent::-webkit-scrollbar-thumb {
     background-color: var(--COLOR_SELECTED_ITEMS_FIRST);

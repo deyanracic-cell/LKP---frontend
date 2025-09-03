@@ -1,9 +1,9 @@
 /* eslint-disable */
 
-import { InferActionsTypes } from "redux/store"
+import { InferActionsTypes } from 'redux/store';
 
 export enum MAIN_ACTIONS {
-    INITIALIZE = "LKP/MAIN/INITIALIZE",
+    INITIALIZE = 'LKP/MAIN/INITIALIZE',
 }
 
 export const mainActions = {
@@ -12,6 +12,6 @@ export const mainActions = {
             type: MAIN_ACTIONS.INITIALIZE,
             payload,
         }) as const,
-}
+};
 
-export type MainActionsType = InferActionsTypes<typeof mainActions>
+export type MainActionsType = InferActionsTypes<typeof mainActions>;

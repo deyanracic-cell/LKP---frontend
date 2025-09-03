@@ -1,32 +1,32 @@
 /* eslint-disable */
 
-import React from "react"
-import "./style.css"
-import { Dropdown, Upload } from "antd"
-import { PageHeader } from "@ant-design/pro-layout"
-import { ReactComponent as FilterIcon } from "icons/btn-filter.svg"
-import { ReactComponent as ExcelIcon } from "icons/btn-excel.svg"
-import { ReactComponent as RefreshIcon } from "icons/btn-refresh.svg"
-import { ReactComponent as ManualIcon } from "icons/btn-instruction.svg"
-import { authorizedServices, Services } from "base/router"
-import { PageHeaderTableSupplierFormPropsType } from "types"
-import { DownloadOutlined, UploadOutlined } from "@ant-design/icons"
-import type { MenuProps } from "antd"
-import { TitlePage } from "components/ui/titlePage/titlePage"
-import { ButtonIcon } from "components/ui/buttonIcon/buttonIcon"
-import { BaseButton } from "components/ui/BaseButton/BaseButton"
+import React from 'react';
+import './style.css';
+import { Dropdown, Upload } from 'antd';
+import { PageHeader } from '@ant-design/pro-layout';
+import { ReactComponent as FilterIcon } from 'icons/btn-filter.svg';
+import { ReactComponent as ExcelIcon } from 'icons/btn-excel.svg';
+import { ReactComponent as RefreshIcon } from 'icons/btn-refresh.svg';
+import { ReactComponent as ManualIcon } from 'icons/btn-instruction.svg';
+import { authorizedServices, Services } from 'base/router';
+import { PageHeaderTableSupplierFormPropsType } from 'types';
+import { DownloadOutlined, UploadOutlined } from '@ant-design/icons';
+import type { MenuProps } from 'antd';
+import { TitlePage } from 'components/ui/titlePage/titlePage';
+import { ButtonIcon } from 'components/ui/buttonIcon/buttonIcon';
+import { BaseButton } from 'components/ui/BaseButton/BaseButton';
 
-export const PageHeaderTableSupplierForm: React.FC<
-    PageHeaderTableSupplierFormPropsType
-> = (props) => {
-    const onClick: MenuProps["onClick"] = (e: any) => {
-        props.handleClickExcel(e)
-    }
+export const PageHeaderTableSupplierForm: React.FC<PageHeaderTableSupplierFormPropsType> = (
+    props,
+) => {
+    const onClick: MenuProps['onClick'] = (e: any) => {
+        props.handleClickExcel(e);
+    };
 
-    const items: MenuProps["items"] = [
+    const items: MenuProps['items'] = [
         {
-            label: "Выгрузить",
-            key: "excelDownload",
+            label: 'Выгрузить',
+            key: 'excelDownload',
             icon: <DownloadOutlined rev={undefined} />,
         },
         {
@@ -41,12 +41,12 @@ export const PageHeaderTableSupplierForm: React.FC<
                     Загрузить
                 </Upload>
             ),
-            key: "excelUpload",
+            key: 'excelUpload',
             icon: <UploadOutlined rev={undefined} />,
         },
-    ]
+    ];
 
-    let authServices = authorizedServices(props.user.roles)
+    let authServices = authorizedServices(props.user.roles);
 
     return (
         <PageHeader
@@ -64,10 +64,10 @@ export const PageHeaderTableSupplierForm: React.FC<
                             className="button-filter"
                             icon={<FilterIcon />}
                             onClick={() => {
-                                props.setParametersVisible(true)
+                                props.setParametersVisible(true);
                             }}
                         />
-                        <Dropdown menu={{ items, onClick }} trigger={["click"]}>
+                        <Dropdown menu={{ items, onClick }} trigger={['click']}>
                             <ButtonIcon
                                 title="Excel"
                                 className="button-excel"
@@ -79,7 +79,7 @@ export const PageHeaderTableSupplierForm: React.FC<
                             className="button-refresh"
                             icon={<RefreshIcon />}
                             onClick={() => {
-                                props.refreshTableContent()
+                                props.refreshTableContent();
                             }}
                         />
                         {props.instruction ? (
@@ -108,28 +108,18 @@ export const PageHeaderTableSupplierForm: React.FC<
                                 key="penalty-info-href"
                                 className="undersupply-penalty-info-href"
                                 type="link"
-                                to={
-                                    authServices.get(Services.penaltyregistry)
-                                        .path
-                                }
-                                text={
-                                    authServices.get(Services.penaltyregistry)
-                                        ?.title
-                                }
+                                to={authServices.get(Services.penaltyregistry).path}
+                                text={authServices.get(Services.penaltyregistry)?.title}
                             />
                             <BaseButton
                                 width={133}
                                 key="undersupply-report-href"
                                 className="undersupply-penalty-info-href"
                                 type="link"
-                                to={
-                                    authServices.get(Services.undersupplyReport)
-                                        .path
-                                }
+                                to={authServices.get(Services.undersupplyReport).path}
                                 text={
-                                    authServices.get(
-                                        Services.outsourcingSheetCompletedReport
-                                    )?.title
+                                    authServices.get(Services.outsourcingSheetCompletedReport)
+                                        ?.title
                                 }
                             />
                         </div>
@@ -137,5 +127,5 @@ export const PageHeaderTableSupplierForm: React.FC<
                 </div>
             }
         />
-    )
-}
+    );
+};

@@ -1,9 +1,9 @@
 /* eslint-disable */
 
-import { apiSlice } from "api/apiSlice"
-import { ICommonResponse, IExcelResponse } from "api/types"
-import { downloadBlobFile } from "containers/main/excel"
-import { invoicesActions } from "redux/actions/invoices"
+import { apiSlice } from 'api/apiSlice';
+import { ICommonResponse, IExcelResponse } from 'api/types';
+import { downloadBlobFile } from 'containers/main/excel';
+import { invoicesActions } from 'redux/actions/invoices';
 import {
     ICheckInvoicesRequest,
     IExcelInvoiceRequest,
@@ -24,14 +24,14 @@ import {
     IRegistersRequest,
     IRegistersResponse,
     IRegistersTable,
-} from "./types"
+} from './types';
 import {
     getInvoicesTable,
     getInvoiceTable,
     getRegistersRowData,
     getRegistersTable,
     getTableRegisterContent,
-} from "./util"
+} from './util';
 
 // export const INVOICE_API_REDUCER_KEY = "invoiceApi";
 export const invoiceApi = apiSlice.injectEndpoints({
@@ -46,9 +46,9 @@ export const invoiceApi = apiSlice.injectEndpoints({
             query: (params) => {
                 return {
                     url: `/invoices/documents/invoices/excel`,
-                    method: "GET",
+                    method: 'GET',
                     params: params,
-                }
+                };
             },
         }),
         // getExcelInvoice: builder.query<IExcelResponse, string>({
@@ -59,43 +59,37 @@ export const invoiceApi = apiSlice.injectEndpoints({
                 return {
                     url: `/invoices/documents/invoice/excel/${params.invoiceId}`,
                     responseHandler: async (response: any) =>
-                        downloadBlobFile(
-                            await response.blob(),
-                            `Счет-фактура${params.title}.xlsx`
-                        ),
-                    cache: "no-cache",
-                    method: "GET",
-                }
+                        downloadBlobFile(await response.blob(), `Счет-фактура${params.title}.xlsx`),
+                    cache: 'no-cache',
+                    method: 'GET',
+                };
             },
         }),
         getInvoices: builder.query<IInvoicesFullResponse, IInvoicesRequest>({
             query: (params) => {
                 return {
                     url: `/invoices/documents/invoices`,
-                    method: "GET",
+                    method: 'GET',
                     params: params,
-                }
+                };
             },
-            providesTags: ["Invoices"],
+            providesTags: ['Invoices'],
             transformResponse: (response: { data: IInvoicesApi }) => {
                 return {
                     tableContent: getInvoicesTable(response.data),
                     totalPages: response.data.totalCount,
-                }
+                };
             },
         }),
-        getInvoicesFilters: builder.query<
-            IInvoicesFiltersResponse,
-            IInvoicesFiltersRequest
-        >({
+        getInvoicesFilters: builder.query<IInvoicesFiltersResponse, IInvoicesFiltersRequest>({
             query: (params) => {
                 return {
                     url: `/invoices/filters`,
-                    method: "GET",
+                    method: 'GET',
                     params: params,
-                }
+                };
             },
-            providesTags: ["InvoicesFilters"],
+            providesTags: ['InvoicesFilters'],
             // transformResponse: (response: { data: IInvoicesApi }) => {
             //   return {tableContent: getInvoicesTable(response.data), totalPages: response.data.totalCount};
             // },
@@ -103,31 +97,29 @@ export const invoiceApi = apiSlice.injectEndpoints({
         getInvoice: builder.query<IInvoicesResponse, string>({
             query: (id) => `/invoices/documents/invoices/${id}`,
             transformResponse: (response: { data: IInvoiceApi }) => {
-                return getInvoiceTable(response.data)
+                return getInvoiceTable(response.data);
             },
         }),
         getRegisters: builder.query<IRegistersResponse, IRegistersRequest>({
             query: (params) => {
                 return {
                     url: `/invoices/documents/registers`,
-                    method: "GET",
+                    method: 'GET',
                     params: params,
-                }
+                };
             },
             // providesTags: ["Invoices"],
             transformResponse: (response: { data: IRegisterHeaderApi[] }) => {
-                return getRegistersTable(response.data)
+                return getRegistersTable(response.data);
             },
         }),
 
         getRegister: builder.query<IRegisterResponse, string>({
             query: (id) => `/invoices/documents/registers/${id}`,
             // providesTags: ["Register"],
-            providesTags: (result, error, arg) => [
-                { type: "Register", id: arg },
-            ],
+            providesTags: (result, error, arg) => [{ type: 'Register', id: arg }],
             transformResponse: (response: { data: IRegisterDataApi }) => {
-                return getTableRegisterContent(response.data)
+                return getTableRegisterContent(response.data);
             },
             // async onQueryStarted(params, { dispatch, queryFulfilled }) {
             //   // `updateQueryData` requires the endpoint name and cache key arguments,
@@ -147,76 +139,64 @@ export const invoiceApi = apiSlice.injectEndpoints({
         saveRegister: builder.mutation<IRegistersTable, IRegisterSaveRequest>({
             query: (body) => {
                 return {
-                    url: "/invoices/documents/registers",
-                    method: "POST",
+                    url: '/invoices/documents/registers',
+                    method: 'POST',
                     body: body,
-                }
+                };
             },
             invalidatesTags: (result, error, arg) => [
-                "Invoices",
-                "InvoicesFilters",
-                { type: "Register", id: result?.id },
+                'Invoices',
+                'InvoicesFilters',
+                { type: 'Register', id: result?.id },
             ],
             // invalidatesTags: (result, error, arg) => [{ type: 'Post', id: arg. }],
             transformResponse: (response: { data: IRegisterHeaderApi }) => {
-                return getRegistersRowData(response.data)
+                return getRegistersRowData(response.data);
             },
         }),
-        changeRegister: builder.mutation<
-            IRegistersTable,
-            IRegisterChangeRequest
-        >({
+        changeRegister: builder.mutation<IRegistersTable, IRegisterChangeRequest>({
             query: (params) => {
                 return {
                     url: `/invoices/documents/registers/${params.id}`,
-                    method: "PUT",
+                    method: 'PUT',
                     body: params.body,
-                }
+                };
             },
             invalidatesTags: (result, error, arg) => [
-                "Invoices",
-                "InvoicesFilters",
-                { type: "Register", id: result?.id },
+                'Invoices',
+                'InvoicesFilters',
+                { type: 'Register', id: result?.id },
             ],
             transformResponse: (response: { data: IRegisterHeaderApi }) => {
-                return getRegistersRowData(response.data)
+                return getRegistersRowData(response.data);
             },
         }),
-        addNewRegisterData: builder.mutation<
-            ICommonResponse,
-            ICheckInvoicesRequest
-        >({
+        addNewRegisterData: builder.mutation<ICommonResponse, ICheckInvoicesRequest>({
             query: (params) => {
                 return {
                     url: `/invoices/documents/check/${params.registerId}`,
-                    method: "POST",
+                    method: 'POST',
                     body: params.body,
-                }
+                };
             },
             async onQueryStarted(params, { dispatch, queryFulfilled }) {
                 // `updateQueryData` requires the endpoint name and cache key arguments,
                 // so it knows which piece of cache state to update
                 try {
-                    await queryFulfilled
+                    await queryFulfilled;
 
-                    dispatch(invoicesActions.addRegisterItem(params.newData))
+                    dispatch(invoicesActions.addRegisterItem(params.newData));
                     dispatch(
                         invoicesActions.setSelectedRowKeyRegisterItems(
-                            params.newData[params.newData.length - 1].invoiceId
-                        )
-                    )
-                    dispatch(
-                        invoicesActions.setSelectedRowInvoiceRegisterItem([])
-                    )
-                    dispatch(
-                        invoicesActions.setSelectedRowKeyInvoicesForRegisterData(
-                            []
-                        )
-                    )
+                            params.newData[params.newData.length - 1].invoiceId,
+                        ),
+                    );
+                    dispatch(invoicesActions.setSelectedRowInvoiceRegisterItem([]));
+                    dispatch(invoicesActions.setSelectedRowKeyInvoicesForRegisterData([]));
                 } catch {
                     //   patchResult.undo()
                 }
             },
         }),
     }),
-})
+});

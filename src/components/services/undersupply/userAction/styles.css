@@ -1,4 +1,4 @@
-@import "/src/const/styles.css";
+@import '/src/const/styles.css';
 .Action .ant-modal-footer {
     margin-top: 20px;
 }
@@ -107,8 +107,7 @@
 .select-reason__option .ant-select-item-option-content:hover {
     color: var(--COLOR-ACTIVE_ITEMS);
 }
-.select-reason__option.ant-select-item-option-selected
-    .ant-select-item-option-content {
+.select-reason__option.ant-select-item-option-selected .ant-select-item-option-content {
     color: var(--COLOR_TEXT_SECOND);
 }
 
@@ -126,7 +125,6 @@
 .select-batchParameters__option .ant-select-item-option-content:hover {
     color: var(--COLOR-ACTIVE_ITEMS);
 }
-.select-batchParameters__option.ant-select-item-option-selected
-    .ant-select-item-option-content {
+.select-batchParameters__option.ant-select-item-option-selected .ant-select-item-option-content {
     color: var(--COLOR_TEXT_SECOND);
 }

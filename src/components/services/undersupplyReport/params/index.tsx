@@ -1,18 +1,16 @@
 /* eslint-disable */
 
-import { Modal, Tooltip, Select, Form } from "antd"
-import { IOptions, IParamsUndersupplyReportFormProps } from "types"
-import { inputContainOption } from "modules/antd/utils"
-import { BaseButton } from "components/ui/BaseButton/BaseButton"
-import { TitleModal } from "components/ui/titleModal/titleModal"
-import "./styles.css"
-import { ReactComponent as CloseIcon } from "icons/cancel.svg"
+import { Modal, Tooltip, Select, Form } from 'antd';
+import { IOptions, IParamsUndersupplyReportFormProps } from 'types';
+import { inputContainOption } from 'modules/antd/utils';
+import { BaseButton } from 'components/ui/BaseButton/BaseButton';
+import { TitleModal } from 'components/ui/titleModal/titleModal';
+import './styles.css';
+import { ReactComponent as CloseIcon } from 'icons/cancel.svg';
 
-const { Option } = Select
+const { Option } = Select;
 
-export const ParamsUndersupplyReportForm: React.FC<
-    IParamsUndersupplyReportFormProps
-> = (props) => {
+export const ParamsUndersupplyReportForm: React.FC<IParamsUndersupplyReportFormProps> = (props) => {
     return (
         <Modal
             forceRender
@@ -20,8 +18,8 @@ export const ParamsUndersupplyReportForm: React.FC<
             title={<TitleModal text="Фильтры" />}
             open={props.parametersVisible}
             onCancel={() => {
-                props.setParametersVisible(false)
-                props.setDefaultParameters()
+                props.setParametersVisible(false);
+                props.setDefaultParameters();
             }}
             closeIcon={<CloseIcon />}
             footer={
@@ -30,8 +28,8 @@ export const ParamsUndersupplyReportForm: React.FC<
                         text="Применить фильтры"
                         type="button"
                         onClick={() => {
-                            props.refreshTableContent()
-                            props.setParametersVisible(false)
+                            props.refreshTableContent();
+                            props.setParametersVisible(false);
                         }}
                     />
                 </Tooltip>
@@ -51,14 +49,10 @@ export const ParamsUndersupplyReportForm: React.FC<
                     // ],
                     formats: props.formatsParamsValue
                         ? props.formatsParamsValue
-                        : props.stateCommon.availableFormats.map(
-                              (param) => param.id
-                          ),
+                        : props.stateCommon.availableFormats.map((param) => param.id),
                     cities: props.citiesParamsValue
                         ? props.citiesParamsValue
-                        : props.stateCommon.availableCities.map(
-                              (param) => param.id
-                          ),
+                        : props.stateCommon.availableCities.map((param) => param.id),
                 }}
             >
                 {/* <Form.Item name="period" label="Период">
@@ -74,7 +68,7 @@ export const ParamsUndersupplyReportForm: React.FC<
                             Форматы <span className="required_orange">*</span>
                         </p>
                     }
-                    rules={[{ required: true, message: "" }]}
+                    rules={[{ required: true, message: '' }]}
                 >
                     <Select
                         mode="multiple"
@@ -85,13 +79,13 @@ export const ParamsUndersupplyReportForm: React.FC<
                             inputContainOption(input, option)
                         }
                         onChange={(value: any) => {
-                            props.setFormatsParamsValue(value)
+                            props.setFormatsParamsValue(value);
                         }}
                         allowClear={true}
                     >
                         {props.stateCommon.availableFormats.map((param) => (
                             <Option key={param.id} value={param.id}>
-                                {param.id ? param.value : "Формат не настроен"}
+                                {param.id ? param.value : 'Формат не настроен'}
                             </Option>
                         ))}
                     </Select>
@@ -103,7 +97,7 @@ export const ParamsUndersupplyReportForm: React.FC<
                             Города <span className="required_orange">*</span>
                         </p>
                     }
-                    rules={[{ required: true, message: "" }]}
+                    rules={[{ required: true, message: '' }]}
                 >
                     <Select
                         mode="multiple"
@@ -114,24 +108,20 @@ export const ParamsUndersupplyReportForm: React.FC<
                             inputContainOption(input, option)
                         }
                         onChange={(value: any) => {
-                            props.setCitiesParamsValue(value)
+                            props.setCitiesParamsValue(value);
                         }}
                         allowClear={true}
                     >
                         {props.stateCommon.availableCities.map((param) => (
                             <Option key={param.id} value={param.id}>
-                                {param.id ? param.value : "Город неопределен"}
+                                {param.id ? param.value : 'Город неопределен'}
                             </Option>
                         ))}
                     </Select>
                 </Form.Item>
                 <Form.Item
                     name="stores"
-                    label={
-                        <p className="ParametersTableSupplierForm__subtitle">
-                            Магазины
-                        </p>
-                    }
+                    label={<p className="ParametersTableSupplierForm__subtitle">Магазины</p>}
                 >
                     <Select
                         mode="multiple"
@@ -143,14 +133,12 @@ export const ParamsUndersupplyReportForm: React.FC<
                             inputContainOption(input, option)
                         }
                         onChange={(value: string | string[]) => {
-                            if (value.includes("all")) {
-                                let fr = props.stateCommon.filterStores.map(
-                                    (param) => param.id
-                                )
+                            if (value.includes('all')) {
+                                let fr = props.stateCommon.filterStores.map((param) => param.id);
                                 // props.setCheckStoresValue(fr)
                                 props.form.setFieldsValue({
                                     stores: fr,
-                                })
+                                });
                             }
                             // else{
                             //     props.setCheckStoresValue(value)
@@ -169,11 +157,7 @@ export const ParamsUndersupplyReportForm: React.FC<
                 </Form.Item>
                 <Form.Item
                     name="producers"
-                    label={
-                        <p className="ParametersTableSupplierForm__subtitle">
-                            Производители
-                        </p>
-                    }
+                    label={<p className="ParametersTableSupplierForm__subtitle">Производители</p>}
                 >
                     <Select
                         mode="multiple"
@@ -188,22 +172,16 @@ export const ParamsUndersupplyReportForm: React.FC<
                         }}
                         allowClear={true}
                     >
-                        {props.stateCommon.availableProducers.map(
-                            (param: IOptions) => (
-                                <Option key={param.id} value={param.id}>
-                                    {param.value}
-                                </Option>
-                            )
-                        )}
+                        {props.stateCommon.availableProducers.map((param: IOptions) => (
+                            <Option key={param.id} value={param.id}>
+                                {param.value}
+                            </Option>
+                        ))}
                     </Select>
                 </Form.Item>
                 <Form.Item
                     name="segments"
-                    label={
-                        <p className="ParametersTableSupplierForm__subtitle">
-                            Сегменты
-                        </p>
-                    }
+                    label={<p className="ParametersTableSupplierForm__subtitle">Сегменты</p>}
                 >
                     <Select
                         mode="multiple"
@@ -227,5 +205,5 @@ export const ParamsUndersupplyReportForm: React.FC<
                 </Form.Item>
             </Form>
         </Modal>
-    )
-}
+    );
+};
