@@ -1,7 +1,9 @@
 @import '/src/const/styles.css';
+
 .OutsourcingPlanFactReportHeader .ant-page-header-heading {
     padding: 0 0 var(--CONTENT_HEADER_PADDING_BOTTOM) 0;
 }
+
 .OutsourcingPlanFactReportHeader__itemTitle {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
@@ -11,12 +13,15 @@
     line-height: 100%;
     margin: 0;
 }
+
 .OutsourcingPlanFactReportHeader__header {
     padding: 0;
 }
+
 .OutsourcingPlanFactReportHeader__rangePicker {
     width: 100%;
 }
+
 .OutsourcingPlanFactReportHeader__rangePicker .ant-picker-input input {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
@@ -26,6 +31,7 @@
     line-height: 100%;
     height: 24px;
 }
+
 .OutsourcingPlanFactReportBody__notInfo {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
@@ -36,13 +42,46 @@
     text-align: center;
     margin: 30px auto;
 }
+
 .OutsourcingPlanFactReportHeader__row {
     gap: 10px;
     justify-content: center;
 }
+
 .OutsourcingPlanFactReportHeader__row .ant-form-item {
     margin-bottom: 0;
 }
+
 .OutsourcingPlanFactReportHeader label::after {
     top: -5%;
+}
+
+.PlanFactTemplate__wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.PlanFactTemplate__wrapper::-webkit-scrollbar {
+    background-color: #fff;
+}
+
+.PlanFactTemplate__wrapper::-webkit-scrollbar-thumb {
+    background-color: var(--COLOR_SELECTED_ITEMS_FIRST);
+    border-radius: 25px;
+}
+
+.PlanFactTemplate__wrapper::-webkit-scrollbar-track {
+    background-color: #fff;
+}
+
+.PlanFactTemplate__table {
+    border-collapse: collapse;
+    min-width: max-content;
+}
+
+table {
+    font-size: 12px;
+    border-collapse: separate;
+    border-spacing: 0;
+    width: max-content;
 }
