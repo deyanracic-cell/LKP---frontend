@@ -1,43 +1,50 @@
-/* eslint-disable */
-
-import { Checkbox, Col, DatePicker, Form, Row, Select } from 'antd';
-import { IOutsourcingSheetCompletedReportProps } from 'types';
-import { inputContainOption } from 'modules/antd/utils';
-import locale from 'antd/es/date-picker/locale/ru_RU';
-import { PageHeader } from '@ant-design/pro-layout';
-import { TitlePage } from 'components/ui/titlePage/titlePage';
-import { BaseButton } from 'components/ui/BaseButton/BaseButton';
-import './styles.css';
+import { FC } from 'react';
 import { useNavigate } from 'react-router-dom';
+
+import { PageHeader } from '@ant-design/pro-layout';
+import { Checkbox, Col, DatePicker, Form, FormInstance, Row, Select } from 'antd';
+import locale from 'antd/es/date-picker/locale/ru_RU';
+import { DefaultOptionType } from 'antd/lib/select';
+import { BaseButton } from 'components/ui/BaseButton/BaseButton';
+import { TitlePage } from 'components/ui/titlePage/titlePage';
+import { inputContainOption } from 'modules/antd/utils';
+import { ICommon, IOutsourcingTypeWorks } from 'types';
+
+import './styles.css';
+
 const { Option } = Select;
 
-export const OutsourcingSheetCompletedReportHeader: React.FC<
-    IOutsourcingSheetCompletedReportProps
-> = (props: IOutsourcingSheetCompletedReportProps) => {
+interface IOutsourcingSheetCompletedReportHeaderProps {
+    loading: boolean;
+    generateReport: () => void;
+    form: FormInstance;
+    workTypes: IOutsourcingTypeWorks[];
+    stateCommon: ICommon;
+}
+
+export const OutsourcingSheetCompletedReportHeader: FC<
+    IOutsourcingSheetCompletedReportHeaderProps
+> = ({ loading, generateReport, form, workTypes, stateCommon }) => {
     const navigate = useNavigate();
     return (
         <div className="OutsourcingSheetCompletedReportHeader">
             <PageHeader
                 className="outsourcing-page-header"
-                backIcon={false}
                 title={<TitlePage title="Лист учета оказанных услуг" />}
-                subTitle={null}
                 extra={[
                     <BaseButton
                         type="button"
                         text="Сформировать"
-                        disabled={props.loading}
+                        disabled={loading}
                         key="generateReport"
-                        onClick={() => props.generateReport()}
+                        onClick={generateReport}
                     />,
                     <BaseButton
                         type="button"
                         text="Назад"
-                        disabled={props.loading}
+                        disabled={loading}
                         key="linkReport"
-                        onClick={() => {
-                            return navigate(-1);
-                        }}
+                        onClick={() => navigate(-1)}
                     />,
                 ]}
             />
@@ -71,11 +78,7 @@ export const OutsourcingSheetCompletedReportHeader: React.FC<
                             }
                             valuePropName="checked"
                         >
-                            <Checkbox
-                                onChange={(value) => {
-                                    props.form.setFieldsValue(value);
-                                }}
-                            ></Checkbox>
+                            <Checkbox onChange={(value) => form.setFieldsValue(value)} />
                         </Form.Item>
                     </Col>
                 </Row>
@@ -89,21 +92,21 @@ export const OutsourcingSheetCompletedReportHeader: React.FC<
                                     Виды работ
                                 </p>
                             }
-                            // rules={[{e required: true, message: '' }]}
                         >
                             <Select
                                 mode="multiple"
                                 maxTagCount="responsive"
                                 placeholder="Укажите типы работ"
                                 optionFilterProp="children"
-                                filterOption={(input: string, option: any) =>
-                                    inputContainOption(input, option)
-                                }
-                                allowClear={true}
+                                filterOption={(
+                                    input: string,
+                                    option: DefaultOptionType | undefined,
+                                ) => inputContainOption(input, option)}
+                                allowClear
                             >
-                                {props.workTypes?.map((param) => (
+                                {workTypes?.map((param) => (
                                     <Option key={param.guid} value={param.guid}>
-                                        {param.guid ? param.name : 'Типы работ отстутствуют'}
+                                        {param.guid ? param.name : 'Типы работ отсутствуют'}
                                     </Option>
                                 ))}
                             </Select>
@@ -123,26 +126,27 @@ export const OutsourcingSheetCompletedReportHeader: React.FC<
                                 maxTagCount="responsive"
                                 placeholder="Укажите магазины"
                                 optionFilterProp="children"
-                                allowClear={true}
-                                filterOption={(input: string, option: any) =>
-                                    inputContainOption(input, option)
-                                }
+                                allowClear
+                                filterOption={(
+                                    input: string,
+                                    option: DefaultOptionType | undefined,
+                                ) => inputContainOption(input, option)}
                                 onChange={(value: string | string[]) => {
                                     if (value.includes('all')) {
-                                        const fr = props.stateCommon.filterStores.map(
+                                        const fr = stateCommon.filterStores.map(
                                             (param) => param.id,
                                         );
-                                        props.form.setFieldsValue({
+                                        form.setFieldsValue({
                                             stores: fr,
                                         });
                                     } else {
-                                        props.form.setFieldsValue({
+                                        form.setFieldsValue({
                                             stores: value,
                                         });
                                     }
                                 }}
                             >
-                                {props.stateCommon.filterStores.map((param) => (
+                                {stateCommon.filterStores.map((param) => (
                                     <Option key={param.id} value={param.id}>
                                         {param.value}
                                     </Option>

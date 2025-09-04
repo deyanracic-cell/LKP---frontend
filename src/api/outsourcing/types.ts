@@ -97,18 +97,6 @@ export interface IOutsourcingApplicationAddDayRequest extends IOutsourcingApplic
     employees: IOutsourcingAddDayEmployeeTableRow[];
 }
 
-export interface IOutsourcingApplicationsApi {
-    date: string;
-    // scheduleData: IScheduleDeliveryPropsData[];
-    // temporaryScheduleData: IScheduleDeliveryPropsData[];
-}
-// export interface IScheduleDeliveryComm {
-//   date: string;
-//   // isTemporarySchedule: boolean
-//   scheduleData: IScheduleDeliveryPropsData[];
-//   temporaryScheduleData: IScheduleDeliveryPropsData[];
-// }
-
 export interface IOutsourcingApplications {
     date: string;
     timeStart: string;
@@ -228,7 +216,6 @@ export interface IOutsourcingEmployeeUpdateRequest extends IOutsourcingEmployeeA
 
 export interface IExcelUploadOutsourcingEmployeesRequest extends IOutsourcingEmployeesRequest {
     data: string;
-    // extension: string
 }
 
 export interface IOutsourcingEmployeeDeleteRequest extends IOutsourcingEmployeesRequest {
@@ -406,7 +393,6 @@ export interface IOutsourcingApplicationDayEmployeesRequest {
     store: string;
     direction: string;
     typeWork: string;
-    // date: string
     timeStart: string;
     timeEnd: string;
     gender: string;
@@ -457,9 +443,10 @@ export interface IOutsourcingSheetWorkRaitingRequest {
 }
 
 export interface OutsourcingSheetCompletedReportDay {
-    dayNum: Number;
-    day: Number;
-    night: Number;
+    dayNum: number;
+    day: number;
+    night: number;
+    attendance: boolean;
 }
 
 export interface OutsourcingSheetWorkRaitingReportDay {
