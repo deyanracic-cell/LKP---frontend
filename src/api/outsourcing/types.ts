@@ -477,6 +477,7 @@ export interface IOutsourcingSheetWorkRaitingReportRow {
 }
 
 export interface IOutsourcingSheetCompletedReport {
+    id?: string;
     reportHeader: {
         hourDay: Number;
         hourNight: Number;

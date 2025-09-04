@@ -3,7 +3,6 @@ import { FC, Fragment } from 'react';
 import { Flex } from 'antd/lib';
 import { IOutsourcingSheetCompletedData } from 'api/outsourcing/types';
 import { ButtonDashed } from 'components/ui/buttonDashed/buttonDashed';
-import { uuidv4 } from 'modules/undersupply';
 import { IOutsourcingSheetCompletedTemplProps } from 'types';
 
 import { downloadExcel } from './exportToExcel';
@@ -32,9 +31,8 @@ export const OutsourcingSheetCompletedReportBody: FC<IOutsourcingSheetCompletedR
 
     return (
         <>
-            {(reportResult?.reports || []).map((report, idx) => {
+            {(reportResult?.reports || []).map((report) => {
                 const templateProps = {
-                    key: idx,
                     dateFrom,
                     dateTo,
                     supplier,
@@ -42,7 +40,7 @@ export const OutsourcingSheetCompletedReportBody: FC<IOutsourcingSheetCompletedR
                 };
 
                 return (
-                    <Fragment key={`sheet-completed-body-${uuidv4()}`}>
+                    <Fragment key={`sheet-completed-body-${report.id}`}>
                         <Flex style={{ padding: '20px 10px 10px 10px' }} justify="center" gap={8}>
                             <ButtonDashed
                                 onClick={() => handleDownload(templateProps)}

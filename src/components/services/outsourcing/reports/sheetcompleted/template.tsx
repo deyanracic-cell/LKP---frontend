@@ -28,7 +28,11 @@ export const SheetCompletedTemplate: FC<IOutsourcingSheetCompletedTemplProps> = 
         const day2 = Number(localDay2);
 
         while (day1 <= day2) {
-            result.push(<th style={{ width: '30px' }}>{day1.toString()}</th>);
+            result.push(
+                <th key={day1} style={{ width: '30px' }}>
+                    {day1.toString()}
+                </th>,
+            );
             day1++;
         }
 
@@ -87,9 +91,10 @@ export const SheetCompletedTemplate: FC<IOutsourcingSheetCompletedTemplProps> = 
                     </tr>
                 </thead>
                 <tbody>
-                    {data.rows?.map((r: IOutsourcingSheetCompletedReportRow) => {
+                    {data.rows?.map((r: IOutsourcingSheetCompletedReportRow, idx) => {
                         return (
-                            <tr>
+                            // eslint-disable-next-line react/no-array-index-key
+                            <tr key={`${r.typeWork}-${r.employee}-${idx}`}>
                                 <td>{r.division}</td>
                                 <td>{r.direction}</td>
                                 <td>{r.employeeName}</td>
@@ -100,11 +105,19 @@ export const SheetCompletedTemplate: FC<IOutsourcingSheetCompletedTemplProps> = 
                                     const total = (d?.day ?? 0) + (d?.night ?? 0);
 
                                     return d ? (
-                                        <td className="td_center  td_minwidth">
+                                        <td
+                                            // eslint-disable-next-line react/no-array-index-key
+                                            key={`sheet-completed-value-in-day-${total}-${i}`}
+                                            className="td_center  td_minwidth"
+                                        >
                                             {!total && !d.attendance ? 'НН' : total}
                                         </td>
                                     ) : (
-                                        <td className="td_minwidth" />
+                                        <td
+                                            // eslint-disable-next-line react/no-array-index-key
+                                            key={`sheet-completed-value-in-day-${total}-${i}`}
+                                            className="td_minwidth"
+                                        />
                                     );
                                 })}
                                 <td className="td_center">{r.totalDay + r.totalNight}</td>

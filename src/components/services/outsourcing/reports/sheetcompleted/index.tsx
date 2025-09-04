@@ -10,6 +10,7 @@ import {
 import dayjs from 'dayjs';
 import { openNotification } from 'modules/common';
 import { printPage } from 'modules/print/utils';
+import { uuidv4 } from 'modules/undersupply';
 import { IRootState } from 'redux/reducers/state';
 import { DateFormat } from 'types';
 
@@ -71,7 +72,11 @@ export const OutsourcingSheetCompletedReportForm = () => {
             };
             try {
                 const res = await sheetCompletedReportPerformFetch(requestData).unwrap();
-                setReportResult(res.data);
+                const reportsWithID = (res?.data?.reports || [])?.map((r) => ({
+                    ...r,
+                    id: uuidv4(),
+                }));
+                setReportResult({ ...res.data, reports: reportsWithID });
                 openNotification('success', 'Готово', 'Отчёт сформирован');
             } catch {
                 /* empty */
