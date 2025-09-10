@@ -170,3 +170,8 @@ export interface IFilterParamsForApplications {
     number: string;
     date: Dayjs | null;
 }
+
+export interface IInfoAboutPrice {
+    show: boolean;
+    isIncrease: boolean;
+}

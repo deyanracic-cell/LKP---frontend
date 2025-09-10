@@ -11,6 +11,7 @@ import {
     DateFormat,
     IChangeData,
     IChangePriceData,
+    IInfoAboutPrice,
     IValue,
     IWaresLists,
     StatusApplication,
@@ -40,15 +41,20 @@ import {
 import { getTableWaresListContent } from 'api/priceChange/util';
 import _ from 'lodash';
 import { useAppDispatch } from 'redux/store';
-import { COLOR_GREEN_BUTTON } from 'const/constants';
+import { COLOR_GREEN_BUTTON, INITIAL_INFO_ABOUT_PRICE } from 'const/constants';
 import { useNavigate } from 'react-router-dom';
 import './styles.css';
+import { showInfoAboutPrice } from './utils';
 
 interface IApplicationContainerProps {
     applicationId: string;
+    applicationsCount: number;
 }
 
-export const ApplicationContainer: FC<IApplicationContainerProps> = ({ applicationId }) => {
+export const ApplicationContainer: FC<IApplicationContainerProps> = ({
+    applicationId,
+    applicationsCount,
+}) => {
     const navigate = useNavigate();
     const dispatch = useAppDispatch();
 
@@ -79,6 +85,7 @@ export const ApplicationContainer: FC<IApplicationContainerProps> = ({ applicati
 
     const [visibleGroup, setVisibleGroup] = useState(false);
     const [searchedColumn, setSearchedColumn] = useState('');
+    const [infoAboutPrice, setInfoAboutPrice] = useState<IInfoAboutPrice>(INITIAL_INFO_ABOUT_PRICE);
 
     const {
         data: { data: waresRulesPriceChange } = {},
@@ -124,7 +131,6 @@ export const ApplicationContainer: FC<IApplicationContainerProps> = ({ applicati
                 warning = false;
             for (let i in record.regionsPrice) {
                 const region = record.regionsPrice[i];
-                // if (warningInflation) {
                 if (warningInflation && warningDay) {
                     break;
                 }
@@ -218,6 +224,11 @@ export const ApplicationContainer: FC<IApplicationContainerProps> = ({ applicati
                 ' на изменение цен прайса ' +
                 responseApplication.data.priceList.value,
         );
+
+        if (applicationsCount > 1) {
+            setInfoAboutPrice(showInfoAboutPrice(responseApplication?.data));
+        }
+
         setBaseDocument(responseApplication.data.base);
         setEditWaresGroup(responseApplication.data.priceList.id);
         setStatusApplication(responseApplication.data.status);
@@ -750,6 +761,7 @@ export const ApplicationContainer: FC<IApplicationContainerProps> = ({ applicati
                         ]),
                     );
                 }
+            } catch {
             } finally {
                 dispatch(priceChangeActions.loadingApplicationModal(false));
             }
@@ -1156,6 +1168,7 @@ export const ApplicationContainer: FC<IApplicationContainerProps> = ({ applicati
                 confirmSearch={confirmSearch}
                 activeKey={activeKey}
                 setActiveKey={setActiveKey}
+                infoAboutPrice={infoAboutPrice}
             />
             <CommentComponent
                 form={formComment}

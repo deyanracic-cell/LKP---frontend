@@ -21,7 +21,14 @@ import {
     FormInstance,
 } from 'antd';
 import { getColumnSearchProps } from 'modules/utils';
-import { actionStatus, DateFormat, IValue, IWaresLists, StatusApplication } from 'types';
+import {
+    actionStatus,
+    DateFormat,
+    IInfoAboutPrice,
+    IValue,
+    IWaresLists,
+    StatusApplication,
+} from 'types';
 import { ReactComponent as ExcelIcon } from 'icons/btn-excel.svg';
 import { ReactComponent as ButtonDeleteIcon } from 'icons/delete.svg';
 import locale from 'antd/es/date-picker/locale/ru_RU';
@@ -78,6 +85,7 @@ interface IApplicationComponentProps {
     confirmSearch: (value: string, field: string) => void;
     activeKey: string;
     setActiveKey: (activeKey: string) => void;
+    infoAboutPrice: IInfoAboutPrice;
 }
 
 export const ApplicationComponent: FC<IApplicationComponentProps> = (props) => {
@@ -458,6 +466,17 @@ export const ApplicationComponent: FC<IApplicationComponentProps> = (props) => {
                             />
                         )}
                     </div>
+                    {props.infoAboutPrice.show && (
+                        <p
+                            className={
+                                props.infoAboutPrice.isIncrease
+                                    ? 'ApplicationComponent__increaseText'
+                                    : 'ApplicationComponent__decreaseText'
+                            }
+                        >
+                            {props.infoAboutPrice.isIncrease ? '- повышение' : '- понижение'}
+                        </p>
+                    )}
                 </div>
             }
             footer={
@@ -503,34 +522,43 @@ export const ApplicationComponent: FC<IApplicationComponentProps> = (props) => {
                                             if (!applicationList || applicationList.length === 0) {
                                                 return;
                                             }
+                                            const text =
+                                                applicationList.length > 1
+                                                    ? 'Уведомление о формировании заявок на повышение и понижение'
+                                                    : 'Уведомление о формировании заявки';
 
                                             Modal.confirm({
                                                 title: (
                                                     <div>
-                                                        {applicationList.map(
-                                                            (el: IApplicationsApi) => (
-                                                                <p
-                                                                    key={el.id}
-                                                                    style={{
-                                                                        fontWeight: 500,
-                                                                    }}
-                                                                >
-                                                                    Создана заявка {el.name}. <br />
-                                                                    Номер заявки: {
-                                                                        el.number
-                                                                    } от{' '}
-                                                                    {dayjs(
-                                                                        el.date,
-                                                                        DateFormat.toStringYYY,
-                                                                    ).format('DD.MM.YYYY')}
-                                                                    . <br />
-                                                                    Статус:{' '}
-                                                                    {el?.status?.value || ''}
-                                                                </p>
-                                                            ),
-                                                        )}
+                                                        <TitleModal text={text} />
+                                                        <div>
+                                                            {applicationList.map(
+                                                                (el: IApplicationsApi) => (
+                                                                    <p
+                                                                        key={el.id}
+                                                                        style={{
+                                                                            fontWeight: 500,
+                                                                        }}
+                                                                    >
+                                                                        Создана заявка {el.name}.{' '}
+                                                                        <br />
+                                                                        Номер заявки: {
+                                                                            el.number
+                                                                        } от{' '}
+                                                                        {dayjs(
+                                                                            el.date,
+                                                                            DateFormat.toStringYYY,
+                                                                        ).format('DD.MM.YYYY')}
+                                                                        . <br />
+                                                                        Статус:{' '}
+                                                                        {el?.status?.value || ''}
+                                                                    </p>
+                                                                ),
+                                                            )}
+                                                        </div>
                                                     </div>
                                                 ),
+                                                width: 550,
                                                 className: 'ModalShowCreatingApplication',
                                                 icon: null,
                                                 okText: 'ОК',
