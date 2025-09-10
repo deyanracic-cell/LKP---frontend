@@ -96,7 +96,10 @@ export const downloadExcel = async ({
             r.unit,
             ...dateColumns.map((dayNum) => {
                 const d = r.days.find((v) => v.dayNum === dayNum);
-                return d ? Number(d.day) + Number(d.night) : '';
+                const total = (d?.day ?? 0) + (d?.night ?? 0);
+                const result = !total && !d?.attendance ? 'НН' : total;
+
+                return d ? result : '';
             }),
             r.totalDay + r.totalNight,
         ];
