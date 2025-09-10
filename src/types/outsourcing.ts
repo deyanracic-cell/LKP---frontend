@@ -1,5 +1,6 @@
-/* eslint-disable */
-import { ICommon, IPeriodString, IValue } from './common';
+import { Dispatch, SetStateAction } from 'react';
+
+import { FormInstance } from 'antd';
 import {
     IOutsourcingApplicationsByDate,
     IOutsourcingEmployeesTableRow,
@@ -8,12 +9,12 @@ import {
     IOutsourcingPretensionInfoDataResponse,
     IOutsourcingPretensionsTableRow,
     IOutsourcingSelectionEmployeesResponse,
-    IOutsourcingSheetCompletedData,
     IOutsourcingSheetCompletedReport,
     IOutsourcingWorkRaitingData,
 } from 'api/outsourcing/types';
-import { FormInstance } from 'antd';
 import { Dayjs } from 'dayjs';
+
+import { ICommon, IPeriodString, IValue } from './common';
 
 export interface IApplicationEmployeeInfo {
     employee: string;
@@ -62,14 +63,14 @@ export interface IFormItemRevision {
 
 export interface IOutsourcingEmployeeAddOtherItemsProps {
     formItemRevision?: IFormItemRevision;
-    form: FormInstance<any>;
+    form: FormInstance;
     listCities: IValue[];
 }
 
 export interface IUploadPhotoProps {
     isEdit: boolean;
     visible: boolean;
-    setEmployeePhoto: React.Dispatch<React.SetStateAction<string | null>>;
+    setEmployeePhoto: Dispatch<SetStateAction<string | null>>;
     employeePhoto: string | null;
     disabled: boolean;
 }
@@ -89,7 +90,7 @@ export interface IOutsourcingPretensionAddComponentProps {
     close: () => void;
     applyParameters: (needSendToApprove?: boolean, funcAfter?: () => void) => void;
     selectionEmployeeClick: () => void;
-    form: FormInstance<any>;
+    form: FormInstance;
     listStores: IValue[];
     dataEmployees: IOutsourcingSelectionEmployeesResponse | undefined;
     onInputChangeHours: (
@@ -110,17 +111,13 @@ export interface IOutsourcingTypeWorks {
 }
 
 export interface IOutsourcingBaseReportProps {
-    form: FormInstance<any>;
+    form: FormInstance;
     generateReport: () => void;
     loading: boolean;
     stateCommon: ICommon;
     workTypes?: IOutsourcingTypeWorks[];
     supplier: string;
     printTemplate: (template: JSX.Element) => void;
-}
-
-export interface IOutsourcingSheetCompletedReportProps extends IOutsourcingBaseReportProps {
-    reportResult?: IOutsourcingSheetCompletedData;
 }
 
 export interface IOutsourcingWorkRatingCompletedReportProps extends IOutsourcingBaseReportProps {

@@ -1,39 +1,46 @@
 import { FC, Fragment } from 'react';
 
 import { Flex } from 'antd/lib';
+import { IOutsourcingSheetCompletedData } from 'api/outsourcing/types';
 import { ButtonDashed } from 'components/ui/buttonDashed/buttonDashed';
-import { IOutsourcingSheetCompletedReportProps, IOutsourcingSheetCompletedTemplProps } from 'types';
+import { IOutsourcingSheetCompletedTemplProps } from 'types';
 
 import { downloadExcel } from './exportToExcel';
 import { SheetCompletedTemplate } from './template';
 
-export const OutsourcingSheetCompletedReportBody: FC<IOutsourcingSheetCompletedReportProps> = (
-    props,
-) => {
-    if (!props.reportResult || props.reportResult.reports.length === 0) {
+interface IOutsourcingSheetCompletedReportBodyProps {
+    reportResult: IOutsourcingSheetCompletedData;
+    supplier: string;
+    printTemplate: (template: JSX.Element) => void;
+}
+
+export const OutsourcingSheetCompletedReportBody: FC<IOutsourcingSheetCompletedReportBodyProps> = ({
+    reportResult,
+    supplier,
+    printTemplate,
+}) => {
+    if (!reportResult || reportResult.reports.length === 0) {
         return <p className="OutsourcingSheetCompletedReportBody__notInfo">Нет данных</p>;
     }
 
-    const { dateFrom = new Date(), dateTo = new Date() } = props.reportResult;
+    const { dateFrom = new Date(), dateTo = new Date() } = reportResult;
 
-    const handleDownload = (templateProps: IOutsourcingSheetCompletedTemplProps) => {
-        downloadExcel(templateProps);
+    const handleDownload = async (templateProps: IOutsourcingSheetCompletedTemplProps) => {
+        await downloadExcel(templateProps);
     };
 
     return (
         <>
-            {(props.reportResult?.reports || []).map((report, idx) => {
+            {(reportResult?.reports || []).map((report) => {
                 const templateProps = {
-                    key: idx,
                     dateFrom,
                     dateTo,
-                    supplier: props.supplier,
+                    supplier,
                     data: report,
                 };
 
                 return (
-                    // eslint-disable-next-line react/no-array-index-key
-                    <Fragment key={`sheet-completed-body-${idx}`}>
+                    <Fragment key={`sheet-completed-body-${report.id}`}>
                         <Flex style={{ padding: '20px 10px 10px 10px' }} justify="center" gap={8}>
                             <ButtonDashed
                                 onClick={() => handleDownload(templateProps)}
@@ -41,11 +48,9 @@ export const OutsourcingSheetCompletedReportBody: FC<IOutsourcingSheetCompletedR
                                 text="Скачать отчет"
                             />
                             <ButtonDashed
-                                onClick={() => {
-                                    props.printTemplate(
-                                        <SheetCompletedTemplate {...templateProps} />,
-                                    );
-                                }}
+                                onClick={() =>
+                                    printTemplate(<SheetCompletedTemplate {...templateProps} />)
+                                }
                                 width={200}
                                 text="Печатать"
                             />
