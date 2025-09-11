@@ -56,32 +56,42 @@
     top: -5%;
 }
 
-.PlanFactTemplate__wrapper {
-    width: 100%;
-    overflow-x: auto;
-}
-
-.PlanFactTemplate__wrapper::-webkit-scrollbar {
-    background-color: #fff;
-}
-
-.PlanFactTemplate__wrapper::-webkit-scrollbar-thumb {
-    background-color: var(--COLOR_SELECTED_ITEMS_FIRST);
-    border-radius: 25px;
-}
-
-.PlanFactTemplate__wrapper::-webkit-scrollbar-track {
-    background-color: #fff;
-}
-
-.PlanFactTemplate__table {
-    border-collapse: collapse;
-    min-width: max-content;
-}
-
 table {
     font-size: 12px;
     border-collapse: separate;
     border-spacing: 0;
     width: max-content;
+}
+
+.PlanFactTemplate__table .ant-table,
+.PlanFactTemplate__table .ant-table-container {
+    border: none;
+}
+
+.PlanFactTemplate__tableRow,
+.PlanFactTemplate__tableRowBold {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    line-height: 100%;
+}
+
+.PlanFactTemplate__tableRowBold {
+    font-weight: 600;
+}
+
+.PlanFactTemplate__parentWithBorderTotal,
+.PlanFactTemplate__parentWithBorder {
+    border-bottom: 1px solid #d9d9d9 !important;
+}
+
+.PlanFactTemplate__firstParentWithBorder,
+.PlanFactTemplate__firstWithBorder {
+    border-left: 1px solid #d9d9d9 !important;
+}
+
+.PlanFactTemplate__parentWithBorder,
+.PlanFactTemplate__withBorder {
+    border-right: 1px solid #d9d9d9 !important;
 }

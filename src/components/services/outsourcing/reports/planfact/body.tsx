@@ -47,13 +47,13 @@ export const OutsourcingPlanFactReportBody: FC<IOutsourcingPlanFactReportBodyPro
                 {/* /> */}
                 <ButtonDashed
                     onClick={() =>
-                        printTemplate(<PlanFactTemplate {...templateProps} key="pf_1" />)
+                        printTemplate(<PlanFactTemplate {...templateProps} isPrint key="pf_1" />)
                     }
                     width={200}
                     text="Печатать"
                 />
             </Flex>
-            <PlanFactTemplate {...templateProps} key="pf_2" />
+            <PlanFactTemplate {...templateProps} isPrint={false} key="pf_2" />
         </>
     ) : (
         <p className="OutsourcingPlanFactReportBody__notInfo">Нет данных</p>
