@@ -164,7 +164,7 @@ export const FormSupplierContainer = () => {
             setStatusName(statusName ?? '');
             setCompanyType(formData?.firstStep?.type || '');
 
-            if (corportalData) {
+            if (corportalData && !userState.isSupplier) {
                 modal.info({
                     title: corportalData.status,
                     content: corportalData.errorDetails ? (

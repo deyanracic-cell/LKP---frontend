@@ -69,9 +69,7 @@ export interface IFormSupplierComponentProps {
 export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo((props) => {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const [modal, contextHolder] = Modal.useModal();
-    const userState = useSelector((state: IRootState) => {
-        return state.user;
-    });
+    const userState = useSelector((state: IRootState) => state.user);
     const [hasINN, setHasINN] = useState(false);
 
     const [infoByNamePerformFetch, { data: infoByName, isFetching: loadingInfoByName }] =

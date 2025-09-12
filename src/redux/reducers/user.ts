@@ -10,7 +10,6 @@ const initialState: IUser = {
     avatar: null as string | null,
     name: null as string | null,
     roles: [] as string[],
-    // notUsePhone: null as boolean | null,
     phone: null as string | null,
     suppliers: [],
     currentSupplier: {
@@ -34,6 +33,7 @@ const initialState: IUser = {
     inn: '',
     type: '',
     isAvailable1C: true,
+    isSupplier: false,
 };
 
 export interface IMainRouterProps {
