@@ -1,10 +1,10 @@
-import React, { memo } from 'react';
+import { FC, memo } from 'react';
 
 import { FileExcelOutlined } from '@ant-design/icons';
 import { ProCard, ProFormItem, ProFormUploadButton, StepsForm } from '@ant-design/pro-components';
 import { Upload } from 'antd';
 import { Button } from 'antd/lib';
-import { IFilePostData } from 'api/formSupplier/types';
+import { IFileList } from 'api/formSupplier/types';
 import { openNotification } from 'modules/common';
 import type { UploadRequestOption } from 'rc-upload/lib/interface';
 import { IFormSupplierStepFourProps } from 'types';
@@ -17,7 +17,7 @@ const FORBIDDEN_EXT = ['pptx', 'exe'];
 
 const handleBeforeUploadFile = async (
     file: File,
-    fileUploadList: IFilePostData[],
+    fileUploadList: IFileList[],
     onInvalid?: () => void,
 ) => {
     if (!file) {
@@ -52,7 +52,7 @@ const handleBeforeUploadFile = async (
     return true;
 };
 
-export const FormSupplierStepFour: React.FC<IFormSupplierStepFourProps> = memo((props) => {
+export const FormSupplierStepFour: FC<IFormSupplierStepFourProps> = memo((props) => {
     return (
         <StepsForm.StepForm
             className="FormSupplierComponent__step"

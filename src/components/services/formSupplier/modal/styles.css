@@ -1,0 +1,76 @@
+.FormSupplierModal__wrapper {
+    text-align: center;
+}
+
+.FormSupplierModal__title {
+    font-size: 16px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.FormSupplierModal__text2 {
+    display: block;
+    margin-bottom: 24px;
+}
+
+.FormSupplierModal__space_buttons {
+    display: flex;
+    justify-content: center;
+}
+
+.FormSupplierModal__button_primary {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 150px;
+    height: 50px;
+    border: 2px solid var(--COLOR_BASE_BTN);
+    padding: 16px;
+    border-radius: 30px;
+    background: var(--COLOR_BASE_BTN);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.FormSupplierModal__button_primary:hover {
+    background: var(--COLOR_BASE_BTN) !important;
+    opacity: 0.8;
+}
+
+.FormSupplierModal__button_default {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 150px;
+    height: 50px;
+    border: 2px solid var(--COLOR_BASE_BTN);
+    padding: 16px;
+    border-radius: 30px;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.FormSupplierModal__button_default:hover {
+    border-color: var(--COLOR_BASE_BTN) !important;
+}
+
+.FormSupplierModal__button_default:hover span {
+    color: var(--COLOR_HOVER_FIRST);
+}
+
+.FormSupplierModal__button_primary span,
+.FormSupplierModal__button_default span {
+    color: var(--COLOR_TEXT_SECOND);
+    font-family: var(--BASE_FONT);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    margin: 0;
+    text-align: center;
+}
+
+.FormSupplierModal__button_default span {
+    color: var(--COLOR_TEXT_FIRST);
+}
