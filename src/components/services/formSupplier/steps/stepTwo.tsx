@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { memo } from 'react';
+import { FC, memo } from 'react';
 
 import {
     ProCard,
@@ -13,7 +13,7 @@ import {
     StepsForm,
 } from '@ant-design/pro-components';
 import { Typography } from 'antd';
-import { ISaveFormPostSecondStep } from 'api/formSupplier/types';
+import { ISecondStepFormData } from 'api/formSupplier/types';
 import { REQUIRED_FIELDS_USER, YesNoValuesTypical } from 'const/constants';
 import { IFormSupplierStepTwoProps } from 'types';
 import {
@@ -27,7 +27,7 @@ import '../styles.css';
 
 const { Link } = Typography;
 
-export const FormSupplierStepTwo: React.FC<IFormSupplierStepTwoProps> = memo((props) => {
+export const FormSupplierStepTwo: FC<IFormSupplierStepTwoProps> = memo((props) => {
     return (
         <StepsForm.StepForm
             className="FormSupplierComponent__step"
@@ -49,7 +49,7 @@ export const FormSupplierStepTwo: React.FC<IFormSupplierStepTwoProps> = memo((pr
                 return success;
                 // return props.submitStepRegistration(1, false)
             }}
-            onValuesChange={(_, allValues: Partial<ISaveFormPostSecondStep>) => {
+            onValuesChange={(_, allValues: Partial<ISecondStepFormData>) => {
                 props.handleChangeCitiesTransportSchemes(allValues);
             }}
         >
