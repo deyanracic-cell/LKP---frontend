@@ -15,6 +15,7 @@ import {
 import { Typography } from 'antd';
 import { ISecondStepFormData } from 'api/formSupplier/types';
 import { REQUIRED_FIELDS_USER, YesNoValuesTypical } from 'const/constants';
+import { openNotification } from 'modules/common';
 import { IFormSupplierStepTwoProps } from 'types';
 import {
     validateDays,
@@ -533,6 +534,15 @@ export const FormSupplierStepTwo: FC<IFormSupplierStepTwoProps> = memo((props) =
                                     getFieldValue('pallet'),
                                     YesNoValuesTypical(true),
                                 )}
+                                fieldProps={{
+                                    onChange: () => {
+                                        const notificationText =
+                                            signing === 0
+                                                ? 'Наличие поддонов необязательно для поставщиков с нетиповым договором'
+                                                : 'Наличие поддонов обязательно для поставщиков с типовым договором';
+                                        openNotification('info', '', notificationText);
+                                    },
+                                }}
                                 options={props.optionsDisabled(YesNoValuesTypical(true))}
                                 rules={[validationRules.required, ...extraRules]}
                                 validateStatus={showHardError ? 'error' : undefined}
@@ -610,6 +620,19 @@ export const FormSupplierStepTwo: FC<IFormSupplierStepTwoProps> = memo((props) =
                                                     getFieldValue('palletsReturn'),
                                                     YesNoValuesTypical(false),
                                                 )}
+                                                fieldProps={{
+                                                    onChange: () => {
+                                                        const notificationText =
+                                                            signing === 0
+                                                                ? 'Возврат поддонов осуществляется для поставщиков с нетиповым договором'
+                                                                : 'Возврат поддонов не осуществляется для поставщиков с типовым договором';
+                                                        openNotification(
+                                                            'info',
+                                                            '',
+                                                            notificationText,
+                                                        );
+                                                    },
+                                                }}
                                                 options={options}
                                                 rules={[validationRules.required, ...extraRules]}
                                                 validateStatus={showHardError ? 'error' : undefined}
