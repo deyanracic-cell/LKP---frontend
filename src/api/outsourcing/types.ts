@@ -171,6 +171,7 @@ export interface IOutsourcingEmployeesTableRow {
     oldSurname: string;
     passportIssueDate: string;
     checkID: string;
+    documentType: string;
 }
 
 export interface IOutsourcingEmployeesResponse extends ICommonResponse {

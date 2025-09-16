@@ -19,6 +19,7 @@ const formItemRevisionInitValue: IFormItemRevision = {
     firstname: false,
     patronymic: false,
     birthdate: false,
+    documentType: false,
     passportSeries: false,
     passportNumber: false,
     passportIssueDate: false,
@@ -38,6 +39,7 @@ const changeFormItemRevisionValues = (statusName: string) => {
             firstname: true,
             patronymic: true,
             birthdate: true,
+            documentType: true,
             passportSeries: true,
             passportNumber: true,
             passportIssueDate: true,
@@ -72,15 +74,11 @@ const changeEditMoreColumns = (statusName: string): boolean => {
 export const OutsourcingEmployeeEditContainer = () => {
     const dispatch = useAppDispatch();
     const [form] = Form.useForm();
-    const { currentEmployeeUpdateGuid, viewEditEmployee } = useSelector((state: IRootState) => {
-        return state.outsourcing;
-    });
-    const stateCommon = useSelector((state: IRootState) => {
-        return state.common;
-    });
-    const currentSupplier = useSelector((state: IRootState) => {
-        return state.user.currentSupplier;
-    });
+    const { currentEmployeeUpdateGuid, viewEditEmployee } = useSelector(
+        (state: IRootState) => state.outsourcing,
+    );
+    const stateCommon = useSelector((state: IRootState) => state.common);
+    const currentSupplier = useSelector((state: IRootState) => state.user.currentSupplier);
 
     const {
         data: getCurrentEmployee,
@@ -104,7 +102,7 @@ export const OutsourcingEmployeeEditContainer = () => {
         if (viewEditEmployee) {
             refreshCurrentEmployee();
         }
-    }, [viewEditEmployee]);
+    }, [viewEditEmployee, refreshCurrentEmployee]);
 
     const [employeeUpdatePerformFetch, { isLoading: loading }] =
         outsourcingApi.endpoints.updateOtsourcingEmployee.useMutation();
@@ -152,13 +150,20 @@ export const OutsourcingEmployeeEditContainer = () => {
             setFormItemRevision(changeFormItemRevisionValues(employeeData.statusName));
             setEmployeePhoto(employeeData.fileData);
         }
-    }, [form, setEmployeePhoto, getCurrentEmployee, viewEditEmployee, currentEmployeeUpdateGuid]);
+    }, [
+        form,
+        setEmployeePhoto,
+        getCurrentEmployee,
+        viewEditEmployee,
+        currentEmployeeUpdateGuid,
+        formatPhoneForMaskedInput,
+    ]);
 
     const close = useCallback(() => {
         form.resetFields();
         dispatch(outsourcingActions.setViewEditEmployee(false));
         setEmployeePhoto(null);
-    }, [form, setEmployeePhoto]);
+    }, [dispatch, form]);
 
     const applyParameters = useCallback(async () => {
         await form.validateFields();
@@ -212,14 +217,17 @@ export const OutsourcingEmployeeEditContainer = () => {
             /* empty */
         }
     }, [
-        refreshCurrentEmployee,
-        close,
-        employeeUpdatePerformFetch,
         form,
-        stateCommon,
+        employeePhoto,
+        stateCommon.availableCities,
+        stateCommon.checkStores,
+        stateCommon.availableStores.length,
+        getCurrentEmployee?.data?.tableContent,
         currentEmployeeUpdateGuid,
         currentSupplier.id,
-        employeePhoto,
+        employeeUpdatePerformFetch,
+        refreshCurrentEmployee,
+        close,
     ]);
 
     return (
