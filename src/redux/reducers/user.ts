@@ -1,7 +1,7 @@
 /* eslint-disable */
 
+import { USER_ACTIONS, UserActionsType } from 'redux/actions';
 import { IUser } from 'types';
-import { UserActionsType, USER_ACTIONS } from 'redux/actions';
 
 const initialState: IUser = {
     login: null as string | null,
@@ -10,7 +10,6 @@ const initialState: IUser = {
     avatar: null as string | null,
     name: null as string | null,
     roles: [] as string[],
-    // notUsePhone: null as boolean | null,
     phone: null as string | null,
     suppliers: [],
     currentSupplier: {
@@ -34,6 +33,7 @@ const initialState: IUser = {
     inn: '',
     type: '',
     isAvailable1C: true,
+    isSupplier: false,
 };
 
 export interface IMainRouterProps {
@@ -107,6 +107,11 @@ export const userReducer = (state = initialState, action: UserActionsType): Init
             return {
                 ...state,
                 isAvailable1C: action.payload,
+            };
+        case USER_ACTIONS.CHANGE_QUESTIONNAIRE_CAN_EDIT:
+            return {
+                ...state,
+                questionnaireCanEdit: action.payload,
             };
         default:
             return state;

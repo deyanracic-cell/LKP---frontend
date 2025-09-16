@@ -19,9 +19,9 @@ import { ValidateStatus } from 'antd/lib/form/FormItem';
 import { debounce } from 'lodash';
 import {
     CustomValidateErrorEntity,
-    IDiadocCounteragent,
-    IFilePostData,
-    ISaveFormPostSecondStep,
+    IDiadocCounteragents,
+    IFileList,
+    ISecondStepFormData,
     IValueLabelTypical,
 } from 'api/formSupplier/types';
 import { ISupplierWaresGroup } from 'types';
@@ -45,33 +45,31 @@ import './styles.css';
 
 export interface IFormSupplierComponentProps {
     submitStepRegistration: (steps: number, needSuccessMess: boolean) => Promise<boolean>;
-    formId: string;
     formMapRef: React.MutableRefObject<MutableRefObject<ProFormInstance>[]>;
     loading: boolean;
     setLoading: Dispatch<SetStateAction<boolean>>;
     uploadFile: (options: UploadRequestOption, codeFile: string) => Promise<void>;
-    deleteFile: (file: UploadFile<File>) => Promise<boolean>;
-    fileUploadList: IFilePostData[];
+    deleteFile: (file: UploadFile<File & { modelId: string }>) => Promise<boolean | void>;
+    fileUploadList: IFileList[];
     returnFileList: (codeFile: string) => UploadFile[];
     validateAndsubmitFirstStepRegistration: (step: number) => Promise<void>;
     submitForm: (values: any) => Promise<boolean>;
     disabledForm: boolean;
     statusName: string;
-    diadocCounteragentsResponse: IDiadocCounteragent[];
+    diadocCounteragentsResponse: IDiadocCounteragents[];
     diadocCounteragentsFetch: (inn: string) => void;
     isLoadingDiadocCounteragents: boolean;
-    requiredPriority: boolean;
-    handlePriorityChangeRequired: (waresGroups: ISupplierWaresGroup[]) => void;
+    mustFillInRequiredPriority: boolean;
+    updateMustFillInRequiredPriority: (waresGroups: ISupplierWaresGroup[]) => void;
     companyType: string;
     setCompanyType: Dispatch<SetStateAction<string>>;
+    disabledInfoAboutSupplier: boolean;
 }
 
 export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo((props) => {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const [modal, contextHolder] = Modal.useModal();
-    const userState = useSelector((state: IRootState) => {
-        return state.user;
-    });
+    const userState = useSelector((state: IRootState) => state.user);
     const [hasINN, setHasINN] = useState(false);
 
     const [infoByNamePerformFetch, { data: infoByName, isFetching: loadingInfoByName }] =
@@ -313,7 +311,7 @@ export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo((prop
                 };
             },
         );
-        props.handlePriorityChangeRequired(updatedValues);
+        props.updateMustFillInRequiredPriority(updatedValues);
 
         // устанавливаем обновлённые значения в форму
         props.formMapRef.current[0]?.current?.setFieldsValue({
@@ -440,7 +438,7 @@ export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo((prop
     };
 
     const handleChangeCitiesTransportSchemes = useCallback(
-        (allValues: Partial<ISaveFormPostSecondStep>) => {
+        (allValues: Partial<ISecondStepFormData>) => {
             // получаю выбранные города, иначе пустой массив
             const updateSchemeTable = allValues.schemeTable || [];
 
@@ -607,10 +605,6 @@ export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo((prop
                                                     child.key,
                                                     child.props.children,
                                                 ),
-                                                // закоммитил, чтобы не блокировались переходы в режиме просмотра анкеты
-                                                // disabled:
-                                                //     props.disabledForm ||
-                                                //     blockingFiled,
                                                 onClick: async () => {
                                                     try {
                                                         await props.formMapRef.current[
@@ -654,7 +648,7 @@ export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo((prop
                         handleWaresGroupChange={handleWaresGroupChange}
                         handleWaresFoodChange={handleWaresFoodChange}
                         handleSegmentsChange={handleSegmentsChange}
-                        requiredPriority={props.requiredPriority}
+                        mustFillInRequiredPriority={props.mustFillInRequiredPriority}
                         handlePriorityChange={handlePriorityChange}
                         taxSystemsResponse={taxSystemsResponse}
                         organizationTypesResponse={organizationTypesResponse}
@@ -676,6 +670,7 @@ export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo((prop
                         handleAdditionalBikDataFetch={handleAdditionalBikDataFetch}
                         loadingAdditionalInfoBankData={loadingAdditionalInfoBankData}
                         setCompanyType={props.setCompanyType}
+                        disabledInfoAboutSupplier={props.disabledInfoAboutSupplier}
                     />
                     <FormSupplierStepTwo
                         disabledForm={props.disabledForm}

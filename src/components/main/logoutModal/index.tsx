@@ -1,15 +1,16 @@
-/* eslint-disable */
-
-import { Button, Flex, Modal, Row, Space, Typography } from 'antd';
+import { FC } from 'react';
 
 import { LogoutOutlined } from '@ant-design/icons';
+import { Button, Flex, Modal, Space, Typography } from 'antd';
+
 interface ModalUserNoUuidProps {
+    show: boolean;
+    closeModal: () => void;
+    text: string;
     logout: () => void;
-    isActiveModalUserNoUuid: boolean;
-    setIsActiveModalUserNoUuid: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-export const ModalUserNoUuid: React.FC<ModalUserNoUuidProps> = (props) => {
+const LogoutModal: FC<ModalUserNoUuidProps> = ({ show, closeModal, text, logout }) => {
     return (
         <Modal
             title={
@@ -17,23 +18,21 @@ export const ModalUserNoUuid: React.FC<ModalUserNoUuidProps> = (props) => {
                     Внимание!
                 </Typography.Title>
             }
-            open={props.isActiveModalUserNoUuid}
+            open={show}
             centered
             closeIcon
             footer={null}
-            onCancel={() => props.setIsActiveModalUserNoUuid(false)}
+            onCancel={closeModal}
         >
             <Flex vertical gap="middle" justify="center" align="center">
-                <Typography.Text>
-                    Пользователь ещё не согласован, попробуйте позднее
-                </Typography.Text>
+                <Typography.Text style={{ textAlign: 'center' }}>{text}</Typography.Text>
                 <Button
                     className="primary"
                     key="exit"
                     size="middle"
                     htmlType="button"
                     style={{ marginLeft: '3px' }}
-                    onClick={props.logout}
+                    onClick={logout}
                 >
                     <Space>
                         <LogoutOutlined />
@@ -44,3 +43,5 @@ export const ModalUserNoUuid: React.FC<ModalUserNoUuidProps> = (props) => {
         </Modal>
     );
 };
+
+export default LogoutModal;
