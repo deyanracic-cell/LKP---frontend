@@ -103,7 +103,7 @@ export const priceChangeApi = apiSlice.injectEndpoints({
         getAttachmentsInPriceChange: builder.query<IAttachmentsResponse, string>({
             query: (applicationId) => `/price_change/application/attachments/${applicationId}`,
         }),
-        delAttachment: builder.mutation<IIdResponse, IApplicationsDeleteRequest>({
+        delAttachmentInPriceChange: builder.mutation<IIdResponse, IApplicationsDeleteRequest>({
             query: (params) => {
                 return {
                     url: `/price_change/application/attachments/${params.applicationId}`,
@@ -129,7 +129,10 @@ export const priceChangeApi = apiSlice.injectEndpoints({
                 } catch {}
             },
         }),
-        postAttachment: builder.mutation<IAttachmentsResponse, IApplicationsPostRequest>({
+        postAttachmentInPriceChange: builder.mutation<
+            IAttachmentsResponse,
+            IApplicationsPostRequest
+        >({
             query: (params) => {
                 return {
                     url: `/price_change/application/attachments/${params.applicationId}`,
