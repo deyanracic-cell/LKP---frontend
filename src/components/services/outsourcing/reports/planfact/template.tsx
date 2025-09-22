@@ -1,42 +1,31 @@
-/* eslint-disable */
+import { FC } from 'react';
 
-import { FC, Fragment, useMemo } from 'react';
-import { IOutsourcingPlanFactReportRow } from 'api/outsourcing/types';
-import { dateToISO } from 'modules/utils';
+import { Table } from 'antd';
 import { IOutsourcingPlanFactTemplProps } from 'types';
-import PlanFactDayBlock from './dayblock';
 
-interface PfTitleDay {
-    key: string;
-    title: string;
-}
+import { buildColumns, generateDays, updateDataSource } from './utils';
 
-export const PlanFactTemplate: FC<IOutsourcingPlanFactTemplProps> = (
-    props: IOutsourcingPlanFactTemplProps,
-) => {
-    const columns = useMemo(() => {
-        const columns = [];
+import './styles.css';
 
-        let day1 = new Date(props.dateFrom);
-
-        while (day1 <= props.dateTo) {
-            columns.push({
-                key: `pf_${dateToISO(day1)}`,
-                title: day1.toLocaleDateString(),
-            } as PfTitleDay);
-            day1.setDate(day1.getDate() + 1);
-        }
-        return columns;
-    }, [props.dateFrom, props.dateTo]);
+export const PlanFactTemplate: FC<IOutsourcingPlanFactTemplProps> = ({
+    dateFrom,
+    dateTo,
+    supplier,
+    data,
+    isPrint,
+}) => {
+    const days = generateDays(dateFrom, dateTo);
+    const columns = buildColumns(days, isPrint);
+    const updatedDataSource = updateDataSource(data, days);
 
     return (
-        <div className="print-tamplate">
+        <div>
             <h2>Расхождение план-факт</h2>
             <div>
                 <span>
                     <span className="print-title">Отчётный период:</span>
                     &nbsp; c &nbsp;
-                    {props.dateFrom.toLocaleDateString()} по {props.dateTo.toLocaleDateString()}
+                    {dateFrom.toLocaleDateString()} по {dateTo.toLocaleDateString()}
                 </span>
             </div>
 
@@ -44,98 +33,24 @@ export const PlanFactTemplate: FC<IOutsourcingPlanFactTemplProps> = (
                 <span>
                     <span className="print-title">Контрагент:</span>
                     &nbsp;
-                    {props.supplier}
+                    {supplier}
                 </span>
             </div>
 
             <p style={{ marginBottom: '25px' }} />
 
-            <table>
-                <thead>
-                    <tr>
-                        <th rowSpan={2} style={{ minWidth: '250px' }}>
-                            ГМ
-                        </th>
-                        {columns.map((d: PfTitleDay) => {
-                            return (
-                                <th key={`t1_${d.key}`} colSpan={5}>
-                                    {d.title}
-                                </th>
-                            );
-                        })}
-                        <th colSpan={5}>ИТОГО</th>
-                    </tr>
-                    <tr>
-                        {columns.map((d: PfTitleDay) => {
-                            return <PlanFactDayBlock key={`t2_${d.key}`} isHead={true} />;
-                        })}
-
-                        <PlanFactDayBlock isHead={true} />
-                    </tr>
-                </thead>
-                <tbody>
-                    {props.data.rows?.map((r: IOutsourcingPlanFactReportRow, index) => {
-                        let i = 0;
-                        return (
-                            <tr key={`t_${index.toString()}`}>
-                                <td>{r.store}</td>
-
-                                {columns.map((day: PfTitleDay) => {
-                                    i++;
-                                    const d = r.days.find(
-                                        (v) => `pf_${v.date}` === String(day.key),
-                                    );
-                                    return d ? (
-                                        <PlanFactDayBlock
-                                            key={`d_${i.toString()}`}
-                                            isHead={false}
-                                            employeePlan={d?.employeePlan}
-                                            employeeFact={d?.employeeFact}
-                                            hoursPlan={d?.hoursPlan}
-                                            hoursFact={d?.hoursFact}
-                                        />
-                                    ) : (
-                                        <PlanFactDayBlock
-                                            key={`d_${i.toString()}`}
-                                            isHead={false}
-                                        />
-                                    );
-                                })}
-
-                                <PlanFactDayBlock
-                                    isHead={false}
-                                    employeePlan={r.storeEmpPlan}
-                                    employeeFact={r.storeEmpFact}
-                                    hoursPlan={r.storeHoursPlan}
-                                    hoursFact={r.storeHoursFact}
-                                />
-                            </tr>
-                        );
-                    })}
-                </tbody>
-                <tfoot style={{ fontWeight: 'bold' }}>
-                    <tr>
-                        <td>ИТОГО</td>
-                        {columns.map((day: PfTitleDay) => {
-                            const total_day = props.data.reportHeader.totalDays?.find(
-                                (v) => `pf_${v.date}` === String(day.key),
-                            );
-
-                            return (
-                                <Fragment key={`total_${day.key}`}>
-                                    <PlanFactDayBlock
-                                        isHead={false}
-                                        employeePlan={total_day?.employeePlan}
-                                        employeeFact={total_day?.employeeFact}
-                                        hoursPlan={total_day?.hoursPlan}
-                                        hoursFact={total_day?.hoursFact}
-                                    />
-                                </Fragment>
-                            );
-                        })}
-                    </tr>
-                </tfoot>
-            </table>
+            <Table
+                columns={columns}
+                dataSource={updatedDataSource}
+                pagination={false}
+                scroll={{ x: 'max-content' }}
+                className="PlanFactTemplate__table"
+                rowClassName={(_, index) =>
+                    index === updatedDataSource.length - 1
+                        ? 'PlanFactTemplate__tableRowBold'
+                        : 'PlanFactTemplate__tableRow'
+                }
+            />
         </div>
     );
 };

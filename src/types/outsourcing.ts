@@ -132,15 +132,12 @@ export interface IOutsourcingSheetCompletedTemplProps {
     data: IOutsourcingSheetCompletedReport;
 }
 
-export interface IOutsourcingPlanFactReportProps extends IOutsourcingBaseReportProps {
-    reportResult?: IOutsourcingPlanFactData;
-}
-
 export interface IOutsourcingPlanFactTemplProps {
     dateFrom: Date;
     dateTo: Date;
     supplier: string;
     data: IOutsourcingPlanFactData;
+    isPrint: boolean;
 }
 
 export interface IOutsourcingApplicationReportForm {
