@@ -88,7 +88,7 @@ export const priceChangeApi = apiSlice.injectEndpoints({
                 return getTableWaresListContent(response.data);
             },
         }),
-        getWaresGroups: builder.query<IWaresGroupsResponse[], IWaresGroupsRequest>({
+        getWaresGroupsInPriceChange: builder.query<IWaresGroupsResponse[], IWaresGroupsRequest>({
             query: (params) => {
                 return {
                     url: `/price_change/wares_groups/${params.supplierId}`,
