@@ -137,6 +137,7 @@ export interface IOutsourcingPlanFactTemplProps {
     dateTo: Date;
     supplier: string;
     data: IOutsourcingPlanFactData;
+    isPrint: boolean;
 }
 
 export interface IOutsourcingApplicationReportForm {
