@@ -20,12 +20,15 @@ import {
     IFreeDeliveryResponse,
     IOrganizationTypesResponse,
     IProviderEdoResponse,
-    ISaveFormPostRequest,
+    IFormDataSupplier,
     IStandardFormsSystemsResponse,
     ISupplierDataByNameResponse,
     ITaxSystemsResponse,
     ITempModesResponse,
     IValueLabelTypicalResponse,
+    IFormSupplierEditRequest,
+    IFormSupplierEditResponse,
+    IFormSupplierRequest,
 } from './types';
 import { ICommonResponse, IValueResponse } from 'api/types';
 
@@ -114,11 +117,10 @@ export const formSupplierApi = apiSlice.injectEndpoints({
                 return {
                     url: `/form_supplier/files/${params.formId}/${params.id}`,
                     method: 'DELETE',
-                    // body: params.formData,
                 };
             },
         }),
-        saveFormSteps: builder.mutation<IFormSupplierResponse, ISaveFormPostRequest>({
+        saveFormSteps: builder.mutation<IFormSupplierResponse, IFormSupplierRequest>({
             query: (body) => {
                 return {
                     url: `/form_supplier/steps`,
@@ -127,7 +129,7 @@ export const formSupplierApi = apiSlice.injectEndpoints({
                 };
             },
         }),
-        saveForm: builder.mutation<IFormSupplierResponse, ISaveFormPostRequest>({
+        saveForm: builder.mutation<IFormSupplierResponse, IFormSupplierRequest>({
             query: (body) => {
                 return {
                     url: `/form_supplier/`,
@@ -145,6 +147,16 @@ export const formSupplierApi = apiSlice.injectEndpoints({
             query: (bik) => {
                 return `/registration/info/bank?bic=${bik}`;
             },
+        }),
+        changeQuestionnaireCanEdit: builder.mutation<
+            IFormSupplierEditResponse,
+            IFormSupplierEditRequest
+        >({
+            query: (body) => ({
+                url: 'form_supplier/edit',
+                method: 'POST',
+                body,
+            }),
         }),
     }),
 });

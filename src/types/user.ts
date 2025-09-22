@@ -21,7 +21,6 @@ export interface IUser {
     roles: string[];
     suppliers: ISupplier[];
     currentSupplier: ISupplier;
-    // notUsePhone: boolean | null
     phone: string | null;
     smsWasSend: boolean | null;
     unauth: IUnAuthUser;
@@ -33,6 +32,7 @@ export interface IUser {
     inn: string;
     type: string;
     isAvailable1C: boolean;
+    isSupplier: boolean;
 }
 
 export type SetUserCurrentSupplierActionType = {

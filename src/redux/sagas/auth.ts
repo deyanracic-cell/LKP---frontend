@@ -121,18 +121,15 @@ function* signInWorker(action: AuthActionsType) {
 
             // проверяем состояние пользователя для перенаправления
             const userState: IUser = yield select(selectUserState);
-            if (
-                (userState.type !== 'outsourcing' &&
-                    userState.questionnaireRequired &&
-                    userState.questionnaireCanEdit) ||
-                (userState.type !== 'outsourcing' &&
-                    userState.questionnaireRequired &&
-                    userState.questionnaireCanEdit === null)
-            ) {
-                action.payload.navigate('/questionnaire', { replace: true });
-            } else {
-                action.payload.navigate('/', { replace: true });
-            }
+            const shouldGoToQuestionnaire =
+                userState.type !== 'outsourcing' &&
+                userState.questionnaireRequired &&
+                !userState.isSupplier &&
+                (userState.questionnaireCanEdit || userState.questionnaireCanEdit === null);
+
+            action.payload.navigate(shouldGoToQuestionnaire ? '/questionnaire' : '/', {
+                replace: true,
+            });
         } else {
             // открываем страницу с вводом телефона
             yield put(userActions.showPhone(true));
@@ -214,27 +211,21 @@ function* confirmSmsWorker(action: AuthActionsType) {
         }
         yield put(userActions.smsWasSend(false));
 
-        yield lsSaveToken({ data: data });
+        yield lsSaveToken({ data });
         yield put(authActions.setAuthInfo(_.pick(data, authInfo) as IAuth));
         yield call(authMe as any);
-        // yield put(push('/'))
 
         // проверяем состояние пользователя для перенаправления
         const userState: IUser = yield select(selectUserState);
-        if (
-            (userState.type !== 'outsourcing' &&
-                userState.questionnaireRequired &&
-                userState.questionnaireCanEdit) ||
-            (userState.type !== 'outsourcing' &&
-                userState.questionnaireRequired &&
-                userState.questionnaireCanEdit === null)
-        ) {
-            action.payload.navigate('/questionnaire', {
-                replace: true,
-            });
-        } else {
-            action.payload.navigate('/', { replace: true });
-        }
+        const shouldGoToQuestionnaire =
+            userState.type !== 'outsourcing' &&
+            userState.questionnaireRequired &&
+            !userState.isSupplier &&
+            (userState.questionnaireCanEdit || userState.questionnaireCanEdit === null);
+
+        action.payload.navigate(shouldGoToQuestionnaire ? '/questionnaire' : '/', {
+            replace: true,
+        });
     } catch (error) {
         openNotification('error', 'Ошибка при подтверждении кода ', '' + error);
     }

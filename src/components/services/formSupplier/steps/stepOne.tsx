@@ -87,7 +87,7 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo((props) =
                 rules={[validationRules.required]}
             >
                 <AutoComplete
-                    disabled={props.blockingFiled}
+                    disabled={props.blockingFiled || props.disabledInfoAboutSupplier}
                     placeholder="Организационно-правовая форма, Название"
                     options={props.infoByName?.options}
                     onSelect={(value) => {
@@ -116,7 +116,7 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo((props) =
                 />
             </ProFormItem>
             <ProFormText
-                disabled={props.blockingFiled}
+                disabled={props.blockingFiled || props.disabledInfoAboutSupplier}
                 label={<p className="FormSupplierComponent__subtitle">Сокращенное наименование</p>}
                 placeholder="Название, организационно-правовая форма"
                 name="shortName"
@@ -152,7 +152,7 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo((props) =
                 name="previousName"
             />
             <ProFormText
-                disabled={props.blockingFiled}
+                disabled={props.blockingFiled || props.disabledInfoAboutSupplier}
                 label={<p className="FormSupplierComponent__subtitle">ИНН</p>}
                 colProps={{ md: 18, xl: 12 }}
                 name="inn"
@@ -1429,7 +1429,7 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo((props) =
                                     name={['priority']}
                                     rules={[
                                         {
-                                            required: props.requiredPriority,
+                                            required: props.mustFillInRequiredPriority,
                                             message:
                                                 'Необходимо выбрать одну группу товаров как приоритетную',
                                         },
