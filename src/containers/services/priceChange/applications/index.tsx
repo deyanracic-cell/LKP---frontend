@@ -37,7 +37,7 @@ export const ApplicationsContainer = () => {
             refetchApplicationsForPriceChange();
             dispatch(priceChangeActions.reLoadApplications(false));
         }
-    }, [priceChangeState.reLoadApplications]);
+    }, [dispatch, priceChangeState.reLoadApplications, refetchApplicationsForPriceChange]);
 
     useEffect(() => {
         setApplicationsState(applicationsForPriceChange?.tableContent ?? []);
