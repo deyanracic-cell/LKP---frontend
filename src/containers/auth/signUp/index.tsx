@@ -77,7 +77,7 @@ export const SignUpContainer = () => {
             setLoading(true);
             try {
                 const response = await registerPartnerFetch(data).unwrap();
-                const description = response.data.messages.join('. ');
+                const description = response.data?.body?.messages?.join('. ');
                 openNotification(
                     'success',
                     'Выполнено',
@@ -93,7 +93,7 @@ export const SignUpContainer = () => {
                     }),
                 );
 
-                if (values.type !== 'outsourcing' && response.data.questionnaire) {
+                if (values.type !== 'outsourcing' && response.data?.body?.questionnaire) {
                     navigate('/questionnaire', { replace: true });
                 } else {
                     navigate('/', { replace: true });

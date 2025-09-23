@@ -28,8 +28,7 @@ export interface IAttachmentsResponse extends ICommonResponse {
 export interface IRegisterPartnerResponse extends ICommonResponse {
     data: {
         error: boolean;
-        questionnaire: boolean;
-        messages: string[];
+        body: { error: boolean; questionnaire: boolean; messages: string[] };
     };
     tokens: {
         accessToken: string;
