@@ -1,15 +1,15 @@
-/* eslint-disable */
-
-import React from 'react';
-import { Dropdown } from 'antd';
-import { ReactComponent as NotificationIcon } from 'icons/notification.svg';
+import { FC, ReactNode } from 'react';
 import InfinityScroll from 'react-infinite-scroll-component';
-import './styles.css';
-import { Divider, Skeleton } from 'antd/lib';
 
-interface NotificationComponentProps {
+import { Dropdown } from 'antd';
+import { Divider, Skeleton } from 'antd/lib';
+import { ReactComponent as NotificationIcon } from 'icons/notification.svg';
+
+import './styles.css';
+
+interface INotificationComponentProps {
     menuFold: boolean;
-    content: any;
+    content: ReactNode;
     editCollapsed: () => void;
     count: number;
     notificationListLength: number;
@@ -17,7 +17,8 @@ interface NotificationComponentProps {
     isLoadingNotification: boolean;
     setIsDropdownOpen: (isOpen: boolean) => void;
 }
-export const NotificationComponent: React.FC<NotificationComponentProps> = (props) => {
+
+export const NotificationComponent: FC<INotificationComponentProps> = (props) => {
     return (
         <div className="Notification">
             <Dropdown
@@ -49,9 +50,9 @@ export const NotificationComponent: React.FC<NotificationComponentProps> = (prop
                 }
                 trigger={['click']}
                 onOpenChange={(open) => props.setIsDropdownOpen(open)}
-                // overlayClassName="Notification__overlay"
             >
                 <button
+                    type="button"
                     className="Notifications__btn"
                     onClick={() => {
                         if (props.menuFold) {

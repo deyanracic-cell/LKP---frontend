@@ -1,15 +1,16 @@
-/* eslint-disable */
+import { FC, useCallback, useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+
+import { Button, List } from 'antd';
+import { notificationApi } from 'api/notification/api';
+import { INotification } from 'api/notification/types';
+import { NotificationComponent } from 'components/notification';
+import { NotificationContentItem } from 'components/notification/content/contentItem';
+import dayjs from 'dayjs';
 
 import './styles.css';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import dayjs from 'dayjs';
-import { Button, List } from 'antd';
-import { NotificationComponent } from 'components/notification';
-import { notificationApi } from 'api/notification/api';
-import { useNavigate } from 'react-router-dom';
-import { INotification } from 'api/notification/types';
-import { NotificationContentItem } from 'components/notification/content/contentItem';
-interface NotificationContainerProps {
+
+interface INotificationContainerProps {
     menuFold: boolean;
     editCollapsed: () => void;
 }
@@ -17,7 +18,7 @@ interface NotificationContainerProps {
 const PAGE_SIZE = 20;
 const NOTIFICATION_UPDATE_INTERVAL = 30_000;
 
-export const NotificationContainer: React.FC<NotificationContainerProps> = (props) => {
+export const NotificationContainer: FC<INotificationContainerProps> = (props) => {
     const navigate = useNavigate();
     const [loadMoreNotificationsPageNumber, setLoadMoreNotificationsPageNumber] = useState(2);
     const [notificationList, setNotificationList] = useState<INotification[]>([]);
