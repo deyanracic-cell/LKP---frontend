@@ -1,15 +1,15 @@
 /* eslint-disable */
-import React from 'react';
 
-import { TeamOutlined } from '@ant-design/icons';
+import React from 'react';
+import { IRoute } from 'types/route';
+import { ReactComponent as UndersupplyIcon } from 'icons/undersupply.svg';
 import { ReactComponent as DocumentManagerIcon } from 'icons/document-manager.svg';
-import { ReactComponent as DocumentManagerMiniIcon } from 'icons/document-manager-mini.svg';
-import { ReactComponent as OutsorsIcon } from 'icons/outsors.svg';
-import { ReactComponent as RevaluationIcon } from 'icons/revaluation.svg';
 import { ReactComponent as ShortagesIcon } from 'icons/shortages.svg';
 import { ReactComponent as SupplyIcon } from 'icons/supply.svg';
-import { ReactComponent as UndersupplyIcon } from 'icons/undersupply.svg';
-import { IRoute } from 'types/route';
+import { ReactComponent as DocumentManagerMiniIcon } from 'icons/document-manager-mini.svg';
+import { ReactComponent as RevaluationIcon } from 'icons/revaluation.svg';
+import { TeamOutlined } from '@ant-design/icons';
+import { ReactComponent as OutsorsIcon } from 'icons/outsors.svg';
 
 const UndersupplyPage = React.lazy(() => import('pages/undersupply'));
 const PenaltyRegistry = React.lazy(() => import('pages/penaltyRegistry'));
@@ -19,6 +19,7 @@ const Invoice = React.lazy(() => import('pages/invoice'));
 const PriceChange = React.lazy(() => import('pages/priceChange'));
 const PriceChangeApplication = React.lazy(() => import('pages/priceChangeApplication'));
 
+// const FormPage = React.lazy(() => import("pages/formSupplier"));
 const Outsourcing = React.lazy(() => import('pages/outsourcing'));
 const OutsourcingSheetCompletedReport = React.lazy(
     () => import('containers/services/outsourcing/reports/sheetcompleted'),
@@ -50,8 +51,18 @@ export enum Services {
 }
 
 export const authorizedServices = (roles: string[]) => {
-    const arr = new Map();
-
+    var arr = new Map();
+    // if (roles.length) {
+    //   arr.set(Services.form, {
+    //     exact: true,
+    //     path: "/services/form",
+    //     component: FormPage,
+    //     title: "Анкета",
+    //     icon: UndersupplyIcon,
+    //     icon_mini: UndersupplyIconMini,
+    //     itAntIcon: false,
+    //   });
+    // }
     if (roles.indexOf('supplier-undersupply') > -1) {
         arr.set(Services.supplierUndersupply, {
             exact: true,
@@ -171,9 +182,9 @@ export const authorizedServices = (roles: string[]) => {
 
 export const authorizedServicesIroute = (roles: string[]): IRoute[] => {
     const services: IRoute[] = [];
-    const arr = authorizedServices(roles);
+    var arr = authorizedServices(roles);
     let i = 0;
-    arr.forEach((value) => {
+    arr.forEach(function (value, key) {
         i++;
         services.push({
             key: i,

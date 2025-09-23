@@ -1,12 +1,12 @@
-import { FC } from 'react';
+/* eslint-disable */
+
 import { NavLink } from 'react-router-dom';
-
-import { ReactComponent as BtnLinkArrowOrangeIcon } from 'icons/arrow-link-orange.svg';
-import { ReactComponent as BtnLinkArrowIcon } from 'icons/btn-link-arrow.svg';
-
+import React from 'react';
 import './styles.css';
+import { ReactComponent as BtnLinkArrowIcon } from 'icons/btn-link-arrow.svg';
+import { ReactComponent as BtnLinkArrowOrangeIcon } from 'icons/arrow-link-orange.svg';
 
-interface IServiceComponentProps {
+interface ServiceComponentProps {
     title: string;
     path: string;
     headerText: string;
@@ -17,7 +17,7 @@ interface IServiceComponentProps {
     mainTextTwoRes: string | number;
 }
 
-export const ServiceComponent: FC<IServiceComponentProps> = (props) => {
+export const ServiceComponent: React.FC<ServiceComponentProps> = (props) => {
     return (
         <article className="ServiceComponent">
             <h3 className="ServiceComponent__title">{props.title}</h3>
