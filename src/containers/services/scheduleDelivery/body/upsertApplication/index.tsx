@@ -4,7 +4,6 @@ import { ChangeEvent, FC, useCallback, useEffect, useState } from 'react';
 import { Form } from 'antd';
 import {
     IAvailableStores,
-    IModalChangeApplicationContainerProps,
     NotCompareWithInitial,
     IScheduleInitialModalContent,
     IScheduleDeliveryDays,
@@ -44,8 +43,16 @@ export interface IDeliveryTimeList {
     orderDays: number;
 }
 
-export interface IItemsOrderDays {
-    [key: string]: string;
+export interface IModalChangeApplicationContainerProps {
+    visible: boolean;
+    setVisible: (visible: boolean) => void;
+    title: string;
+    sendSheduleApplication: (sdApplicationId: string) => void;
+    sdApplicationId: string;
+    needSetDefaultParams: boolean;
+    setNeedSetDefaultParams: (needSetDefaultParams: boolean) => void;
+    modalEdit: boolean;
+    previewClick: (requestData: IApplicationAddRequest) => void;
 }
 
 export const ModalChangeApplicationContainer: FC<IModalChangeApplicationContainerProps> = (
@@ -83,10 +90,7 @@ export const ModalChangeApplicationContainer: FC<IModalChangeApplicationContaine
     );
 
     const { data: possibleOptions, isFetching: loadingPossibleOptions } =
-        scheduleDeliveryApi.endpoints.getPossibleOptions.useQuery(
-            currentUser.currentSupplier.id,
-            // { skip: !props.visible }
-        );
+        scheduleDeliveryApi.endpoints.getPossibleOptions.useQuery(currentUser.currentSupplier.id);
 
     const [addScheduleApplicationPerformFetch, { isLoading: upsertLoad }] =
         scheduleDeliveryApi.endpoints.addApplication.useMutation();
@@ -449,17 +453,14 @@ export const ModalChangeApplicationContainer: FC<IModalChangeApplicationContaine
                             values,
                             needSend,
                         );
+                        requestData.email = currentUser.email || '';
+                        requestData.phone = currentUser.phone || '';
 
                         const response =
                             await addScheduleApplicationPerformFetch(requestData).unwrap();
 
-                        // if (needSend) {
-                        //   props.sendSheduleApplication(response.data.id);
-                        // }
                         props.setVisible(false);
                         setDefaultParameters();
-                        //инициируем обновление записи в таблице заявок
-                        // props.setSdApplicationIdUpdateTbl(checkResult.data.id);
                         dispatch(
                             scheduleDeliveryActions.setSdApplicationIdUpdateTbl(response.data.id),
                         );
