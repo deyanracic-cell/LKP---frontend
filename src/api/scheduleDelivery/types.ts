@@ -5,12 +5,11 @@ import { IAvailableStores, IValue } from 'types';
 
 export interface IApplicationsInfoResponse extends ICommonResponse {
     data: {
-        // reportingDate: string
-        creating: string;
-        toBeAgreed: string;
-        toBeAgreedSupplier: string;
-        toBeAgreedManager: string;
-        overdue: string;
+        creating: number;
+        toBeAgreed: number;
+        toBeAgreedSupplier: number;
+        toBeAgreedManager: number;
+        overdue: number;
     };
 }
 
