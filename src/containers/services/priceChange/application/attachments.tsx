@@ -25,9 +25,11 @@ export const AttachmentsContainer: React.FC<IAttachmentsContainerProps> = ({ app
             skip: !priceChangeState.viewApplicationAdd,
         });
 
-    const [attachmentsDelPerformFetch] = priceChangeApi.endpoints.delAttachment.useMutation();
+    const [attachmentsDelPerformFetch] =
+        priceChangeApi.endpoints.delAttachmentInPriceChange.useMutation();
 
-    const [attachmentsPostPerformFetch] = priceChangeApi.endpoints.postAttachment.useMutation();
+    const [attachmentsPostPerformFetch] =
+        priceChangeApi.endpoints.postAttachmentInPriceChange.useMutation();
 
     const uploadFile = async (options: UploadCustomRequestType) => {
         const { file } = options;

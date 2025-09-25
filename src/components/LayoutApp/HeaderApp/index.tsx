@@ -1,26 +1,28 @@
-import { memo } from 'react';
+import { ChangeEvent, FC, memo } from 'react';
 
 import { Input, Layout } from 'antd';
 import { ReactComponent as SearchIcon } from 'icons/search.svg';
-import { ISupplierInfo } from 'types';
 
 import './styles.css';
 
 const { Header } = Layout;
 
-export const HeaderApp: React.FC<ISupplierInfo> = memo((props: ISupplierInfo) => {
+interface IHeaderAppProps {
+    searchText: string;
+    handleSearch: (event: ChangeEvent<HTMLInputElement>) => void;
+}
+
+export const HeaderApp: FC<IHeaderAppProps> = memo(({ searchText, handleSearch }) => {
     return (
         <Header className="HeaderApp">
             <div className="HeaderApp__content">
                 <Input
-                    value={props.searchText}
+                    value={searchText}
                     className="HeaderApp__input"
                     size="large"
                     placeholder="Поиск"
                     prefix={<SearchIcon className="HeaderApp__search-icon" />}
-                    onChange={(e) => {
-                        props.handleSearch(e);
-                    }}
+                    onChange={(e) => handleSearch(e)}
                     allowClear
                 />
                 <div className="HeaderApp__containerLogo">

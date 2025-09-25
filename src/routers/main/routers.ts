@@ -29,6 +29,12 @@ export const unauthorizedZone = (): IRoute[] => {
             path: '/commercialSecret',
             Component: CommercialSecretPage,
         },
+        {
+            key: 4,
+            exact: true,
+            path: '/documentsSupplier',
+            Component: DocumentsSupplierPage,
+        },
     ];
 };
 

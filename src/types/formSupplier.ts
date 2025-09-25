@@ -8,12 +8,12 @@ import {
     ICitiesTransportSchemeResponse,
     ICommercialRulesResponse,
     IContactsResponse,
-    IDiadocCounteragent,
+    IDiadocCounteragents,
     IFileData,
-    IFilePostData,
+    IFileList,
     IFreeDeliveryResponse,
     IOrganizationTypesResponse,
-    ISaveFormPostSecondStep,
+    ISecondStepFormData,
     ISupplierDataByNameResponse,
     ITaxSystemsResponse,
     ITempModesResponse,
@@ -31,7 +31,7 @@ import { IValueLabel } from './common';
 export interface IFormSupplierStepOneProps {
     disabledForm: boolean;
     blockingFiled: boolean | undefined;
-    requiredPriority: boolean;
+    mustFillInRequiredPriority: boolean;
     formMapRef: MutableRefObject<MutableRefObject<any>[]>;
     debouncedFetch: DebouncedFunc<(text: string) => void>;
     submitStepRegistration(steps: number, needSuccessMess: boolean): Promise<boolean | void>;
@@ -42,7 +42,7 @@ export interface IFormSupplierStepOneProps {
     handlePriorityChange: (e: any, index: number) => void;
     handleViceNoNumberChange: (v: any) => void;
     handleNoNumberChange: (v: any) => void;
-    diadocCounteragentsResponse: IDiadocCounteragent[];
+    diadocCounteragentsResponse: IDiadocCounteragents[];
     contactListResponse: IContactsResponse | undefined;
     infoByName: ISupplierDataByNameResponse | undefined;
     taxSystemsResponse: ITaxSystemsResponse | undefined;
@@ -66,12 +66,13 @@ export interface IFormSupplierStepOneProps {
     handleAdditionalBikDataFetch: (bik: string) => void;
     loadingAdditionalInfoBankData: boolean;
     setCompanyType: Dispatch<SetStateAction<string>>;
+    disabledInfoAboutSupplier: boolean;
 }
 export interface IFormSupplierStepTwoProps {
     disabledForm: boolean;
     blockingFiled: boolean | undefined;
     submitStepRegistration(steps: number, needSuccessMess: boolean): Promise<boolean | void>;
-    handleChangeCitiesTransportSchemes: (allValues: Partial<ISaveFormPostSecondStep>) => void;
+    handleChangeCitiesTransportSchemes: (allValues: Partial<ISecondStepFormData>) => void;
     returnStandardFileList: () => string;
     propsTypicalConditions: (
         value: any,
@@ -134,14 +135,14 @@ export interface IFormSupplierStepThreeProps {
 }
 export interface IFormSupplierStepFourProps {
     formMapRef: MutableRefObject<MutableRefObject<any>[]>;
-    fileUploadList: IFilePostData[];
+    fileUploadList: IFileList[];
     disabledForm: boolean;
     blockingFiled: boolean | undefined;
     priceListTemplateLink: string | null;
     filesResponse: IFileData[];
     returnFileList(codeFile: string): UploadFile<any>[];
     uploadFile(options: UploadRequestOption<any>, codeFile: string): void;
-    deleteFile(file: UploadFile<File>): Promise<boolean | void>;
+    deleteFile(file: UploadFile<File & { modelId: string }>): Promise<boolean | void>;
 }
 export interface ISupplierName {
     full_with_opf: string;

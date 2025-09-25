@@ -1,4 +1,4 @@
-import React from 'react';
+import { FC } from 'react';
 
 import { Table, Tooltip } from 'antd';
 import { IWaresGroupsResponse } from 'api/priceChange/types';
@@ -14,7 +14,7 @@ interface IWaresGroupsComponentProps {
     selectedWaresGroup: IValue | null;
 }
 
-export const WaresGroupsComponent: React.FC<IWaresGroupsComponentProps> = ({
+export const WaresGroupsComponent: FC<IWaresGroupsComponentProps> = ({
     isLoading,
     waresGroups,
     selectedWaresGroup,

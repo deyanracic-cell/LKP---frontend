@@ -17,7 +17,7 @@ export const WaresGroupsContainer = () => {
         data: waresGroups,
         isFetching: isFetchingWaresGroups,
         refetch: refetchWaresGroups,
-    } = priceChangeApi.endpoints.getWaresGroups.useQuery({
+    } = priceChangeApi.endpoints.getWaresGroupsInPriceChange.useQuery({
         supplierId,
         showDisabled: priceChangeState.waresGroupDisabled,
     });
@@ -27,7 +27,7 @@ export const WaresGroupsContainer = () => {
             refetchWaresGroups();
             dispatch(priceChangeActions.reLoadWaresgroups(false));
         }
-    }, [priceChangeState.reLoadApplications]);
+    }, [dispatch, priceChangeState.reLoadApplications, refetchWaresGroups]);
 
     const handleClickOnRowInTable = (record: IWaresGroupsResponse) => {
         dispatch(
