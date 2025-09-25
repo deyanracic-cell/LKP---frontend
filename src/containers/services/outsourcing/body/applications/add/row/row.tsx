@@ -1,86 +1,85 @@
-/* eslint-disable */
+import { Dispatch, FC, SetStateAction, useCallback, useEffect, useMemo, useState } from 'react';
+import { useSelector } from 'react-redux';
 
-import { useCallback, useEffect, useMemo, useState } from "react"
-import { Form } from "antd"
-import { useSelector } from "react-redux"
-import { IRootState } from "redux/reducers/state"
-import { outsourcingApi } from "api/outsourcing/api"
+import { Form } from 'antd';
+import { outsourcingApi } from 'api/outsourcing/api';
 import {
     IOutsourcingApplicationAddRowEmployeesRequest,
     IOutsourcingApplicationAddRowRequest,
+    IOutsourcingApplicationsTableRow,
     IOutsourcingEmployeesTableRow,
-} from "api/outsourcing/types"
-import { openNotification } from "modules/common"
-import { DateFormat, IOutsourcingApplicationRowAddContainerProps } from "types"
-import dayjs from "dayjs"
-import { OutsourcingApplicationRowAdd } from "./row/rowAdd"
-import utc from "dayjs/plugin/utc"
-import timezone from "dayjs/plugin/timezone"
+} from 'api/outsourcing/types';
+import dayjs from 'dayjs';
+import timezone from 'dayjs/plugin/timezone';
+import utc from 'dayjs/plugin/utc';
+import { openNotification } from 'modules/common';
+import { IRootState } from 'redux/reducers/state';
+import { DateFormat } from 'types';
+
+import { OutsourcingApplicationRowAdd } from './row/rowAdd';
 // подключаем плагины
-dayjs.extend(utc)
-dayjs.extend(timezone)
-export const OutsourcingApplicationRowAddContainer: React.FC<
+dayjs.extend(utc);
+dayjs.extend(timezone);
+
+interface IOutsourcingApplicationRowAddContainerProps {
+    visible: boolean;
+    setVisible: Dispatch<SetStateAction<boolean>>;
+    addRowRecord: IOutsourcingApplicationsTableRow;
+    refreshTableApplications: () => void;
+}
+
+export const OutsourcingApplicationRowAddContainer: FC<
     IOutsourcingApplicationRowAddContainerProps
-> = (props) => {
-    const stateOutsourcingPeriod = useSelector(
-        (state: IRootState) => state.outsourcing.period
-    )
-    const stateCommon = useSelector((state: IRootState) => state.common)
-    const currentSupplier = useSelector(
-        (state: IRootState) => state.user.currentSupplier
-    )
+> = ({ addRowRecord, visible, setVisible, refreshTableApplications }) => {
+    const stateOutsourcingPeriod = useSelector((state: IRootState) => state.outsourcing.period);
+    const stateCommon = useSelector((state: IRootState) => state.common);
+    const currentSupplier = useSelector((state: IRootState) => state.user.currentSupplier);
+    const [form] = Form.useForm();
     const [filteredListEmployees, setFilteredListEmployees] = useState<
         IOutsourcingEmployeesTableRow[]
-    >([])
+    >([]);
+    const [employeesDataRowRequest, setEmployeesDataRowRequest] = useState<
+        IOutsourcingApplicationAddRowEmployeesRequest[]
+    >([]);
+    const [isDisabledBtnSendEmployees, setIsDisabledBtnSendEmployees] = useState(true);
 
     const {
         data: dataEmployees,
         refetch: refreshTableEmployees,
-        isFetching: loadingEmployees,
+        isFetching: isFetchingEmployees,
     } = outsourcingApi.endpoints.getOtsourcingEmployees.useQuery(
         {
             supplierCode: currentSupplier.id,
-            stores: props.addRowRecord.shopId,
+            stores: addRowRecord.shopId,
         },
-        { skip: !props.visible && !props.addRowRecord }
-    )
+        { skip: !visible && !addRowRecord },
+    );
 
-    const [employeesDataRowRequiest, setEmployeesDataRowRequiest] = useState<
-        IOutsourcingApplicationAddRowEmployeesRequest[]
-    >([])
+    const [applicationRowAddPerformFetch, { isLoading: isLoadingAddApplicationRow }] =
+        outsourcingApi.endpoints.addOtsourcingApplicationRow.useMutation();
 
-    const [isDisabledBtnSendEmployees, setIsDisabledBtnSendEmployees] =
-        useState(true)
-    const [applicationRowAddPerformFetch, { isLoading: loading }] =
-        outsourcingApi.endpoints.addOtsourcingApplicationRow.useMutation()
-
-    const [form] = Form.useForm()
     const filteredEmployees = useMemo(() => {
         return (
             dataEmployees?.data?.tableContent.filter(
-                (employee) => employee.statusName === "VERIFICATION_PASSED"
+                (employee) => employee.statusName === 'VERIFICATION_PASSED',
             ) || []
-        )
-    }, [dataEmployees])
+        );
+    }, [dataEmployees]);
 
     // если имеются изменения по назначениям - разрешаем отправить, иначе смысла отправлять запрос нет
     useEffect(() => {
-        if (employeesDataRowRequiest.length > 0) {
-            setIsDisabledBtnSendEmployees(false)
-        } else {
-            setIsDisabledBtnSendEmployees(true)
-        }
-    }, [employeesDataRowRequiest])
+        setIsDisabledBtnSendEmployees(employeesDataRowRequest.length <= 0);
+    }, [employeesDataRowRequest]);
 
     useEffect(() => {
-        setFilteredListEmployees(filteredEmployees)
-    }, [filteredEmployees])
+        setFilteredListEmployees(filteredEmployees);
+    }, [filteredEmployees]);
 
     useEffect(() => {
-        if (props.visible) {
-            refreshTableEmployees()
+        if (visible) {
+            refreshTableEmployees();
         }
-    }, [props.visible, refreshTableEmployees])
+    }, [visible, refreshTableEmployees]);
 
     useEffect(() => {
         form.setFieldsValue({
@@ -88,153 +87,165 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
                 dayjs(stateOutsourcingPeriod.startDate, DateFormat.toStringDD),
                 dayjs(stateOutsourcingPeriod.endDate, DateFormat.toStringDD),
             ],
-        })
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [stateOutsourcingPeriod])
+        });
+    }, [stateOutsourcingPeriod]);
 
-    const addEmployeeRequest = (
-        empList: IOutsourcingApplicationAddRowEmployeesRequest[]
-    ) => {
+    const addEmployeeRequest = (empList: IOutsourcingApplicationAddRowEmployeesRequest[]) => {
         if (empList.length < 0) {
-            return
+            return;
         }
 
         let updatedEmployeesTaskList: IOutsourcingApplicationAddRowEmployeesRequest[] =
-            structuredClone(employeesDataRowRequiest || [])
+            structuredClone(employeesDataRowRequest || []);
 
         empList.forEach((emp) => {
             const existingEmployeeIndex = updatedEmployeesTaskList.findIndex(
                 (t) =>
                     t.employee === emp.employee &&
                     t.dateFrom === emp.dateFrom &&
-                    t.dateTo === emp.dateTo
+                    t.dateTo === emp.dateTo,
                 // t.guidStringTask === emp.guidStringTask
-            )
+            );
 
             if (existingEmployeeIndex !== -1) {
-                //если сотрудник уже есть в списке, обновляем его статус на deleted: false
-                updatedEmployeesTaskList = updatedEmployeesTaskList.map(
-                    (e, index) =>
-                        index === existingEmployeeIndex
-                            ? { ...e, deleted: false }
-                            : e
-                )
+                // если сотрудник уже есть в списке, обновляем его статус на deleted: false
+                updatedEmployeesTaskList = updatedEmployeesTaskList.map((e, index) =>
+                    index === existingEmployeeIndex ? { ...e, deleted: false } : e,
+                );
             } else {
-                //если сотрудника нет в списке, добавляем его
+                // если сотрудника нет в списке, добавляем его
                 updatedEmployeesTaskList = [
                     ...updatedEmployeesTaskList,
                     { ...emp, deleted: false },
-                ]
+                ];
             }
-        })
+        });
 
-        setEmployeesDataRowRequiest(updatedEmployeesTaskList)
-    }
-    const deleteEmployeeRequest = (
-        emp: IOutsourcingApplicationAddRowEmployeesRequest
+        setEmployeesDataRowRequest(updatedEmployeesTaskList);
+    };
+
+    const deleteEmployeeInEntireRow = (
+        empList: IOutsourcingApplicationAddRowEmployeesRequest[],
     ) => {
-        const existingEmployeeIndex = employeesDataRowRequiest.findIndex(
+        if (!empList || empList.length === 0) {
+            return;
+        }
+
+        let updatedEmployeesTaskList: IOutsourcingApplicationAddRowEmployeesRequest[] =
+            structuredClone(employeesDataRowRequest || []);
+
+        empList.forEach((emp) => {
+            const existingEmployeeIndex = updatedEmployeesTaskList.findIndex(
+                (t) =>
+                    t.employee === emp.employee &&
+                    t.dateFrom === emp.dateFrom &&
+                    t.dateTo === emp.dateTo,
+            );
+
+            if (existingEmployeeIndex !== -1) {
+                updatedEmployeesTaskList = updatedEmployeesTaskList.map((e, index) =>
+                    index === existingEmployeeIndex ? { ...e, deleted: true } : e,
+                );
+            } else {
+                updatedEmployeesTaskList = [...updatedEmployeesTaskList, { ...emp, deleted: true }];
+            }
+        });
+
+        setEmployeesDataRowRequest(updatedEmployeesTaskList);
+    };
+
+    const deleteEmployeeRequest = (emp: IOutsourcingApplicationAddRowEmployeesRequest) => {
+        const existingEmployeeIndex = employeesDataRowRequest.findIndex(
             (t) =>
                 t.employee === emp.employee &&
                 t.dateFrom === emp.dateFrom &&
-                t.dateTo === emp.dateTo
-            // t.guidStringTask === emp.guidStringTask
-        )
+                t.dateTo === emp.dateTo,
+        );
 
-        let updatedEmployeesTaskList
+        let updatedEmployeesTaskList;
 
         if (existingEmployeeIndex !== -1) {
-            //если сотрудник уже есть в списке, обновляем его статус на deleted: true
-            updatedEmployeesTaskList = employeesDataRowRequiest.map(
-                (e, index) =>
-                    index === existingEmployeeIndex
-                        ? { ...e, deleted: true }
-                        : e
-            )
+            // если сотрудник уже есть в списке, обновляем его статус на deleted: true
+            updatedEmployeesTaskList = employeesDataRowRequest.map((e, index) =>
+                index === existingEmployeeIndex ? { ...e, deleted: true } : e,
+            );
         } else {
-            //если сотрудника нет в списке, добавляем его с deleted: true
-            updatedEmployeesTaskList = [
-                ...employeesDataRowRequiest,
-                { ...emp, deleted: true },
-            ]
+            // если сотрудника нет в списке, добавляем его с deleted: true
+            updatedEmployeesTaskList = [...employeesDataRowRequest, { ...emp, deleted: true }];
         }
 
-        setEmployeesDataRowRequiest(updatedEmployeesTaskList)
-    }
+        setEmployeesDataRowRequest(updatedEmployeesTaskList);
+    };
 
-    const close = useCallback(() => {
-        form.resetFields(["employees"])
-        setEmployeesDataRowRequiest([])
-        props.setVisible(false)
-    }, [form, props])
+    const close = () => {
+        form.resetFields(['employees']);
+        setEmployeesDataRowRequest([]);
+        setVisible(false);
+    };
 
     const applyParameters = useCallback(async () => {
-        form.validateFields().then(async (formValues) => {
+        form.validateFields().then(async () => {
             const requestData: IOutsourcingApplicationAddRowRequest = {
                 supplierCode: currentSupplier.id,
+                // харкожим - без таких преобразований в 1с не умеют работать с датой
                 dateFrom: dayjs
-                    .tz(stateOutsourcingPeriod.startDate, "Etc/GMT-10") // устанавливаем часово пояс
-                    .startOf("day") // сбрасываем время на 00:00:00
+                    .tz(stateOutsourcingPeriod.startDate, 'Etc/GMT-10') // устанавливаем часово пояс
+                    .startOf('day') // сбрасываем время на 00:00:00
                     .format(), // преобразуем в строку
-                // харкожим - без таких преобразований в 1с не умеют работать с датой
-                dateTo: dayjs(stateOutsourcingPeriod.endDate, "DD.MM.YYYY") // Парсим дату
-                    .tz("Etc/GMT-10") // Применяем временную зону (UTC+10)
-                    .startOf("day") // Устанавливаем время на 00:00:00
+                dateTo: dayjs(stateOutsourcingPeriod.endDate, 'DD.MM.YYYY') // Парсим дату
+                    .tz('Etc/GMT-10') // Применяем временную зону (UTC+10)
+                    .startOf('day') // Устанавливаем время на 00:00:00
                     .format(), // Форматируем в строку ISO 8601
-                // харкожим - без таких преобразований в 1с не умеют работать с датой
                 stores:
-                    stateCommon.checkStores.length !==
-                    stateCommon.availableStores.length
-                        ? stateCommon.checkStores
-                              .map((param) => param.id)
-                              .join(",")
-                        : "None",
-                store: props.addRowRecord.shopId,
-                direction: props.addRowRecord.directionId,
-                typeWork: props.addRowRecord.typeWorkId,
-                guidStringTask: props.addRowRecord.guidStringTask,
-                employees: employeesDataRowRequiest, //data
-            }
+                    stateCommon.checkStores.length !== stateCommon.availableStores.length
+                        ? stateCommon.checkStores.map((param) => param.id).join(',')
+                        : 'None',
+                store: addRowRecord.shopId,
+                direction: addRowRecord.directionId,
+                typeWork: addRowRecord.typeWorkId,
+                guidStringTask: addRowRecord.guidStringTask,
+                employees: employeesDataRowRequest,
+            };
             try {
-                await applicationRowAddPerformFetch(requestData).unwrap()
-                openNotification("success", "Готово", "Заявка добавлена")
-                props.refreshTableApplications()
-                close()
-            } catch {}
-        })
+                await applicationRowAddPerformFetch(requestData).unwrap();
+                openNotification('success', 'Готово', 'Заявка добавлена');
+                refreshTableApplications();
+                close();
+            } catch (error) {
+                openNotification('error', 'Ошибка', `${error}`);
+            }
+        });
     }, [
         applicationRowAddPerformFetch,
         close,
         currentSupplier.id,
         form,
-        props.addRowRecord.directionId,
-        props.addRowRecord.guidStringTask,
-        props.addRowRecord.shopId,
-        props.addRowRecord.typeWorkId,
+        addRowRecord.directionId,
+        addRowRecord.guidStringTask,
+        addRowRecord.shopId,
+        addRowRecord.typeWorkId,
         stateCommon.availableStores.length,
         stateCommon.checkStores,
         stateOutsourcingPeriod.endDate,
         stateOutsourcingPeriod.startDate,
-        employeesDataRowRequiest,
-    ])
+        employeesDataRowRequest,
+    ]);
 
     return (
         <OutsourcingApplicationRowAdd
             startDate={stateOutsourcingPeriod.startDate}
             endDate={stateOutsourcingPeriod.endDate}
-            visible={props.visible}
-            loading={loadingEmployees || loading}
+            visible={visible}
+            isLoading={isFetchingEmployees || isLoadingAddApplicationRow}
             applyParameters={applyParameters}
             close={close}
             form={form}
-            // changeTableEmployee={changeTableEmployee}
             listEmployees={dataEmployees ? filteredListEmployees : []}
-            addRowRecord={props.addRowRecord}
-            // stateOutsourcing={stateOutsourcing}
+            addRowRecord={addRowRecord}
             isDisabledBtnSendEmployees={isDisabledBtnSendEmployees}
-            employeesDataRowRequiest={employeesDataRowRequiest}
             addEmployeeRequest={addEmployeeRequest}
             deleteEmployeeRequest={deleteEmployeeRequest}
+            deleteEmployeeInEntireRow={deleteEmployeeInEntireRow}
         />
-    )
-}
+    );
+};

@@ -1,4 +1,4 @@
-@import "/src/const/styles.css";
+@import '/src/const/styles.css';
 .ParamsInvoiceForm__subtitle {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);

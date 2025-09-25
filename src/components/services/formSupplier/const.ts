@@ -7,36 +7,36 @@ export const ALCOHOLIC_PRODUCTS_CONFIG = {
     GROUPS_REQUIRING_LICENSE: [
         {
             id: null,
-            groupId: "d658ec28-f919-4d1e-a488-3712cdc8895e",
-            groupName: "НАПИТКИ АЛКОГОЛЬНЫЕ КРЕПКИЕ",
+            groupId: 'd658ec28-f919-4d1e-a488-3712cdc8895e',
+            groupName: 'НАПИТКИ АЛКОГОЛЬНЫЕ КРЕПКИЕ',
             groupCode: 36176,
             paymentDeferment: 40,
-            waresType: "Продуктовое направление (FOOD)",
+            waresType: 'Продуктовое направление (FOOD)',
             groupTypeId: 8,
-            groupTypeName: "АЛКОГОЛЬНАЯ И ТАБАЧНАЯ ПРОДУКЦИЯ",
+            groupTypeName: 'АЛКОГОЛЬНАЯ И ТАБАЧНАЯ ПРОДУКЦИЯ',
             mercury: false,
-            segments: ["255"],
+            segments: ['255'],
         },
         {
             id: null,
-            groupId: "6da1c9a4-1dde-4441-a25b-7f88cb4ef84a",
-            groupName: "ВИНО",
+            groupId: '6da1c9a4-1dde-4441-a25b-7f88cb4ef84a',
+            groupName: 'ВИНО',
             groupCode: 34859,
             paymentDeferment: 40,
-            waresType: "Продуктовое направление (FOOD)",
+            waresType: 'Продуктовое направление (FOOD)',
             groupTypeId: 8,
-            groupTypeName: "АЛКОГОЛЬНАЯ И ТАБАЧНАЯ ПРОДУКЦИЯ",
+            groupTypeName: 'АЛКОГОЛЬНАЯ И ТАБАЧНАЯ ПРОДУКЦИЯ',
             mercury: false,
-            segments: ["260"],
+            segments: ['260'],
         },
     ],
 
     // ID групп, требующих лицензию
     GROUP_IDS_REQUIRING_LICENSE: [
-        "d658ec28-f919-4d1e-a488-3712cdc8895e",
-        "6da1c9a4-1dde-4441-a25b-7f88cb4ef84a",
+        'd658ec28-f919-4d1e-a488-3712cdc8895e',
+        '6da1c9a4-1dde-4441-a25b-7f88cb4ef84a',
     ],
 
     // ID категории алкогольной продукции
     CATEGORY_ID: 8,
-}
+};

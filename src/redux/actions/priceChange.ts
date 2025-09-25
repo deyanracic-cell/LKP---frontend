@@ -1,18 +1,18 @@
 /* eslint-disable */
 
-import { InferActionsTypes } from "redux/store"
-import { IValue } from "types"
+import { InferActionsTypes } from 'redux/store';
+import { IValue } from 'types';
 
 export enum PRICE_CHANGE_ACTIONS {
-    SET_WARES_GROUP = "LKP/PRICE_CHANGE/SET_WARES_GROUP",
-    LOADING = "LKP/PRICE_CHANGE/LOADING",
-    SET_WARESGROUP_DISABLED = "LKP/PRICE_CHANGE/SET_WARESGROUP_DISABLED",
-    SET_VIEW_APPLICATION_ADD = "LKP/PRICE_CHANGE/SET_VIEW_APPLICATION_ADD",
-    SET_RE_LOAD_APPLICATIONS = "LKP/PRICE_CHANGE/SET_RE_LOAD_APPLICATIONS",
-    SET_RE_LOAD_WARESGROUPS = "LKP/PRICE_CHANGE/SET_RE_LOAD_WARESGROUPS",
-    SET_EDIT_APPLICATION_ID = "LKP/PRICE_CHANGE/SET_EDIT_APPLICATION_ID",
-    LOADING_APPLICATION_MODAL = "LKP/PRICE_CHANGE/LOADING_APPLICATION_MODAL",
-    SET_EXPANDED_ROW_KEYS = "LKP/PRICE_CHANGE/SET_EXPANDED_ROW_KEYS",
+    SET_WARES_GROUP = 'LKP/PRICE_CHANGE/SET_WARES_GROUP',
+    LOADING = 'LKP/PRICE_CHANGE/LOADING',
+    SET_WARESGROUP_DISABLED = 'LKP/PRICE_CHANGE/SET_WARESGROUP_DISABLED',
+    SET_VIEW_APPLICATION_ADD = 'LKP/PRICE_CHANGE/SET_VIEW_APPLICATION_ADD',
+    SET_RE_LOAD_APPLICATIONS = 'LKP/PRICE_CHANGE/SET_RE_LOAD_APPLICATIONS',
+    SET_RE_LOAD_WARESGROUPS = 'LKP/PRICE_CHANGE/SET_RE_LOAD_WARESGROUPS',
+    SET_EDIT_APPLICATION_ID = 'LKP/PRICE_CHANGE/SET_EDIT_APPLICATION_ID',
+    LOADING_APPLICATION_MODAL = 'LKP/PRICE_CHANGE/LOADING_APPLICATION_MODAL',
+    SET_EXPANDED_ROW_KEYS = 'LKP/PRICE_CHANGE/SET_EXPANDED_ROW_KEYS',
 }
 
 export const priceChangeActions = {
@@ -51,7 +51,7 @@ export const priceChangeActions = {
             type: PRICE_CHANGE_ACTIONS.SET_RE_LOAD_WARESGROUPS,
             payload,
         }) as const,
-    setEditApplicationID: (payload: string) =>
+    setEditApplicationID: (payload: string[]) =>
         ({
             type: PRICE_CHANGE_ACTIONS.SET_EDIT_APPLICATION_ID,
             payload,
@@ -61,8 +61,6 @@ export const priceChangeActions = {
             type: PRICE_CHANGE_ACTIONS.SET_EXPANDED_ROW_KEYS,
             payload,
         }) as const,
-}
+};
 
-export type PriceChangeActionsType = InferActionsTypes<
-    typeof priceChangeActions
->
+export type PriceChangeActionsType = InferActionsTypes<typeof priceChangeActions>;

@@ -1,111 +1,99 @@
 /* eslint-disable */
 
-import React, { useState, useCallback, useEffect, useRef } from "react"
-import { shallowEqual, useSelector } from "react-redux"
-import { IRootState } from "redux/reducers/state"
-import { selectUserState } from "selectors/layout"
-import { LegitimacyComponent } from "components/services/legitimacy"
-import { authActions, appActions } from "redux/actions"
-import { openNotification } from "modules/common"
-import { useNavigate } from "react-router-dom"
-import Reaptcha from "reaptcha"
-import { useAppDispatch } from "redux/store"
+import React, { useState, useCallback, useEffect, useRef } from 'react';
+import { shallowEqual, useSelector } from 'react-redux';
+import { IRootState } from 'redux/reducers/state';
+import { selectUserState } from 'selectors/layout';
+import { LegitimacyComponent } from 'components/services/legitimacy';
+import { authActions, appActions } from 'redux/actions';
+import { openNotification } from 'modules/common';
+import { useNavigate } from 'react-router-dom';
+import Reaptcha from 'reaptcha';
+import { useAppDispatch } from 'redux/store';
 
 export const ModalLegitimacy: React.FC = () => {
-    const dispatch = useAppDispatch()
-    const navigate = useNavigate()
-    const userState = useSelector(selectUserState, shallowEqual)
-    const visibleModal = useSelector(
-        (state: IRootState) => state.app.ModalLegitimacy
-    )
-    const chk: never[] = []
-    const pln: { value: never; label: JSX.Element }[] = []
+    const dispatch = useAppDispatch();
+    const navigate = useNavigate();
+    const userState = useSelector(selectUserState, shallowEqual);
+    const visibleModal = useSelector((state: IRootState) => state.app.ModalLegitimacy);
+    const chk: never[] = [];
+    const pln: { value: never; label: JSX.Element }[] = [];
     userState.objLegitimacy.forEach(({ id, innerHTML, check }) => {
         // check === true ? chk.push(id) : null
         if (check) {
-            chk.push(id)
+            chk.push(id);
         }
         //чтобы ссылки открывались в новых вкладка
-        const parser = new DOMParser()
-        let content = parser.parseFromString(innerHTML, "text/html")
-        const anchors = content.getElementsByTagName("a")
+        const parser = new DOMParser();
+        let content = parser.parseFromString(innerHTML, 'text/html');
+        const anchors = content.getElementsByTagName('a');
         Array.from(anchors).forEach((a) => {
-            a.setAttribute("target", "_blank")
-        })
+            a.setAttribute('target', '_blank');
+        });
         pln.push({
             value: id,
-            label: (
-                <div
-                    dangerouslySetInnerHTML={{ __html: content.body.innerHTML }}
-                />
-            ),
-        })
-    })
-    const [checkedList, setCheckedList] = useState(chk)
-    const [indeterminate, setIndeterminate] = useState(true)
-    const [checkAll, setCheckAll] = useState(false)
-    const [plainOptions] = useState(pln)
-    const [reCapthca, setReCapthca] = useState(false)
-    const [loading, setLoading] = useState(false)
-    const captchaRef = useRef<Reaptcha>(null)
+            label: <div dangerouslySetInnerHTML={{ __html: content.body.innerHTML }} />,
+        });
+    });
+    const [checkedList, setCheckedList] = useState(chk);
+    const [indeterminate, setIndeterminate] = useState(true);
+    const [checkAll, setCheckAll] = useState(false);
+    const [plainOptions] = useState(pln);
+    const [reCapthca, setReCapthca] = useState(false);
+    const [loading, setLoading] = useState(false);
+    const captchaRef = useRef<Reaptcha>(null);
 
     useEffect(() => {
         if (visibleModal && !reCapthca) {
-            setLoading(true)
+            setLoading(true);
         }
-    }, [reCapthca, visibleModal])
+    }, [reCapthca, visibleModal]);
 
     const onChange = useCallback(
         (list: any) => {
-            setCheckedList(list)
-            setIndeterminate(!!list.length && list.length < plainOptions.length)
-            setCheckAll(list.length === plainOptions.length)
+            setCheckedList(list);
+            setIndeterminate(!!list.length && list.length < plainOptions.length);
+            setCheckAll(list.length === plainOptions.length);
         },
-        [plainOptions.length]
-    )
+        [plainOptions.length],
+    );
 
     const onCheckAllChange = useCallback(
         (e: any) => {
-            setCheckedList(
-                e.target.checked ? plainOptions.map((a) => a.value) : []
-            )
-            setIndeterminate(false)
-            setCheckAll(e.target.checked)
+            setCheckedList(e.target.checked ? plainOptions.map((a) => a.value) : []);
+            setIndeterminate(false);
+            setCheckAll(e.target.checked);
         },
-        [plainOptions]
-    )
+        [plainOptions],
+    );
 
     const onSubmit = useCallback(() => {
-        setLoading(true)
+        setLoading(true);
         if (!reCapthca) {
-            openNotification("error", "Ошибка", "Подтвердите, что вы не робот!")
-            setLoading(false)
-            return
+            openNotification('error', 'Ошибка', 'Подтвердите, что вы не робот!');
+            setLoading(false);
+            return;
         }
         if (!checkAll) {
-            openNotification(
-                "error",
-                "Ошибка",
-                "Выберите все пункты соглашения!"
-            )
-            setLoading(false)
-            return
+            openNotification('error', 'Ошибка', 'Выберите все пункты соглашения!');
+            setLoading(false);
+            return;
         }
         dispatch(
             authActions.sendLegitimacy({
                 list: checkedList,
                 navigate: navigate,
-            })
-        )
-        setLoading(false)
-    }, [checkAll, checkedList, dispatch, navigate, reCapthca])
+            }),
+        );
+        setLoading(false);
+    }, [checkAll, checkedList, dispatch, navigate, reCapthca]);
 
     const setVisibleModal = useCallback(
         (e: boolean) => {
-            dispatch(appActions.modalLegitimacy(e))
+            dispatch(appActions.modalLegitimacy(e));
         },
-        [dispatch]
-    )
+        [dispatch],
+    );
 
     return (
         <LegitimacyComponent
@@ -127,5 +115,5 @@ export const ModalLegitimacy: React.FC = () => {
             setLoading={setLoading}
             captchaRef={captchaRef}
         />
-    )
-}
+    );
+};

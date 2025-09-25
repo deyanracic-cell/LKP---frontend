@@ -1,20 +1,22 @@
-import React, { Dispatch, FC, memo, SetStateAction, useMemo } from "react"
-import { Checkbox, Col, Row } from "antd"
-import { ProForm, ProFormCheckbox, StepsForm } from "@ant-design/pro-components"
-import Reaptcha from "reaptcha"
-import { validationRules } from "utils/validationRules"
-import { ISignUpFormService } from "types"
-import { IWaresGroupsComm } from "api/common/types"
-import environment from "config"
-import "../styles.css"
+import React, { Dispatch, FC, memo, SetStateAction, useMemo } from 'react';
+
+import { ProForm, ProFormCheckbox, StepsForm } from '@ant-design/pro-components';
+import { Checkbox, Col, Row } from 'antd';
+import { IWaresGroupsComm } from 'api/common/types';
+import environment from 'config';
+import Reaptcha from 'reaptcha';
+import { ISignUpFormService } from 'types';
+import { validationRules } from 'utils/validationRules';
+
+import '../styles.css';
 
 interface ISignUpFormStepThree {
-    filteredWaresGroups: IWaresGroupsComm[]
-    filteredServices: ISignUpFormService[]
-    showCaptcha: boolean
-    captchaRef: React.LegacyRef<Reaptcha>
-    setReCaptcha: Dispatch<SetStateAction<boolean>>
-    setLoading: Dispatch<SetStateAction<boolean>>
+    filteredWaresGroups: IWaresGroupsComm[];
+    filteredServices: ISignUpFormService[];
+    showCaptcha: boolean;
+    captchaRef: React.LegacyRef<Reaptcha>;
+    setReCaptcha: Dispatch<SetStateAction<boolean>>;
+    setLoading: Dispatch<SetStateAction<boolean>>;
 }
 
 export const SignUpFormStepThree: FC<ISignUpFormStepThree> = memo((props) => {
@@ -31,55 +33,46 @@ export const SignUpFormStepThree: FC<ISignUpFormStepThree> = memo((props) => {
                     rules={[
                         {
                             ...validationRules.required,
-                            message: "Пожалуйста, укажите сервисы",
+                            message: 'Пожалуйста, укажите сервисы',
                         },
                     ]}
                 >
-                    <Checkbox.Group style={{ width: "100%" }}>
+                    <Checkbox.Group style={{ width: '100%' }}>
                         <Row>
                             {props.filteredServices?.map((o) => {
                                 return (
                                     <Col key={o.value} span={12}>
-                                        <Checkbox value={o.value}>
-                                            {o.label}
-                                        </Checkbox>
+                                        <Checkbox value={o.value}>{o.label}</Checkbox>
                                     </Col>
-                                )
+                                );
                             })}
                         </Row>
                     </Checkbox.Group>
                 </ProForm.Item>
-            )
+            );
         }
-        return null
-    }, [props.filteredServices])
+        return null;
+    }, [props.filteredServices]);
 
     const renderWaresGroup = useMemo(() => {
         if (props.filteredWaresGroups.length > 0) {
             return (
                 <ProForm.Item
                     name="waresGroup"
-                    label={
-                        <p className="SignUpForm__subtitle">
-                            Группы товаров поставщика
-                        </p>
-                    }
+                    label={<p className="SignUpForm__subtitle">Группы товаров поставщика</p>}
                     rules={[
                         {
                             ...validationRules.required,
-                            message:
-                                "Пожалуйста, укажите группы товаров поставщика",
+                            message: 'Пожалуйста, укажите группы товаров поставщика',
                         },
                     ]}
                 >
-                    <Checkbox.Group style={{ width: "100%" }}>
+                    <Checkbox.Group style={{ width: '100%' }}>
                         <Row>
                             {props.filteredWaresGroups
                                 ?.slice()
                                 .sort((a, b) => {
-                                    return a.groupName.localeCompare(
-                                        b.groupName
-                                    )
+                                    return a.groupName.localeCompare(b.groupName);
                                 })
                                 .map((value) => {
                                     return (
@@ -88,15 +81,15 @@ export const SignUpFormStepThree: FC<ISignUpFormStepThree> = memo((props) => {
                                                 {value.groupName}
                                             </Checkbox>
                                         </Col>
-                                    )
+                                    );
                                 })}
                         </Row>
                     </Checkbox.Group>
                 </ProForm.Item>
-            )
+            );
         }
-        return null
-    }, [props.filteredWaresGroups])
+        return null;
+    }, [props.filteredWaresGroups]);
     return (
         <StepsForm.StepForm
             scrollToFirstError
@@ -116,12 +109,12 @@ export const SignUpFormStepThree: FC<ISignUpFormStepThree> = memo((props) => {
                                     if (!value) {
                                         return Promise.reject(
                                             new Error(
-                                                "Пожалуйста, примите соглашение о обработке персональных данных"
-                                            )
-                                        )
+                                                'Пожалуйста, примите соглашение о обработке персональных данных',
+                                            ),
+                                        );
                                     }
 
-                                    return Promise.resolve()
+                                    return Promise.resolve();
                                 },
                             },
                         ]}
@@ -144,5 +137,5 @@ export const SignUpFormStepThree: FC<ISignUpFormStepThree> = memo((props) => {
                 </>
             )}
         </StepsForm.StepForm>
-    )
-})
+    );
+});

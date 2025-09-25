@@ -1,67 +1,61 @@
-import { FC } from "react"
-import { Flex } from "antd/lib"
-import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
-import { IOutsourcingPlanFactReportProps } from "types"
-import { IOutsourcingPlanFactData } from "api/outsourcing/types"
-import { PlanFactTemplate } from "./template"
+import { FC } from 'react';
+
+import { Flex } from 'antd/lib';
+import { IOutsourcingPlanFactData } from 'api/outsourcing/types';
+import { ButtonDashed } from 'components/ui/buttonDashed/buttonDashed';
+
+import { PlanFactTemplate } from './template';
 // import { downloadExcel } from "./exportToExcel"
 
-export const OutsourcingPlanFactReportBody: FC<
-    IOutsourcingPlanFactReportProps
-> = (props: IOutsourcingPlanFactReportProps) => {
+interface IOutsourcingPlanFactReportBodyProps {
+    supplier: string;
+    reportResult: IOutsourcingPlanFactData;
+    printTemplate: (template: JSX.Element) => void;
+}
+
+export const OutsourcingPlanFactReportBody: FC<IOutsourcingPlanFactReportBodyProps> = ({
+    supplier,
+    reportResult,
+    printTemplate,
+}) => {
     const templateProps = {
         dateFrom:
-            props.reportResult && props.reportResult.reportHeader
-                ? new Date(props.reportResult.reportHeader.dateFrom)
+            reportResult && reportResult.reportHeader
+                ? new Date(reportResult.reportHeader.dateFrom)
                 : new Date(),
 
         dateTo:
-            props.reportResult && props.reportResult.reportHeader
-                ? new Date(props.reportResult.reportHeader.dateTo)
+            reportResult && reportResult.reportHeader
+                ? new Date(reportResult.reportHeader.dateTo)
                 : new Date(),
 
-        supplier: props.supplier,
-        data: props.reportResult as IOutsourcingPlanFactData,
-    }
+        supplier,
+        data: reportResult as IOutsourcingPlanFactData,
+    };
 
     // const handleDownload = () => {
     //     downloadExcel(templateProps)
     // }
 
-    return (
+    return reportResult && reportResult?.rows?.length > 0 ? (
         <>
-            {props.reportResult && props.reportResult?.rows?.length > 0 ? (
-                <>
-                    <Flex
-                        style={{ padding: "20px 10px 10px 10px" }}
-                        justify="center"
-                        gap={8}
-                    >
-                        {/* <ButtonDashed */}
-                        {/*    onClick={handleDownload} */}
-                        {/*    width={200} */}
-                        {/*    text="Скачать отчет" */}
-                        {/* /> */}
-                        <ButtonDashed
-                            onClick={() => {
-                                props.printTemplate(
-                                    <PlanFactTemplate
-                                        {...templateProps}
-                                        key="pf_1"
-                                    />
-                                )
-                            }}
-                            width={200}
-                            text="Печатать"
-                        />
-                    </Flex>
-                    <PlanFactTemplate {...templateProps} key="pf_2" />
-                </>
-            ) : (
-                <p className="OutsourcingPlanFactReportBody__notInfo">
-                    Нет данных
-                </p>
-            )}
+            <Flex style={{ padding: '20px 10px 10px 10px' }} justify="center" gap={8}>
+                {/* <ButtonDashed */}
+                {/*    onClick={handleDownload} */}
+                {/*    width={200} */}
+                {/*    text="Скачать отчет" */}
+                {/* /> */}
+                <ButtonDashed
+                    onClick={() =>
+                        printTemplate(<PlanFactTemplate {...templateProps} isPrint key="pf_1" />)
+                    }
+                    width={200}
+                    text="Печатать"
+                />
+            </Flex>
+            <PlanFactTemplate {...templateProps} isPrint={false} key="pf_2" />
         </>
-    )
-}
+    ) : (
+        <p className="OutsourcingPlanFactReportBody__notInfo">Нет данных</p>
+    );
+};

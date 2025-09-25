@@ -1,12 +1,13 @@
-import { ScheduleDeliveryContainer } from "containers/services/scheduleDelivery"
-import "./styles.css"
+import { ScheduleDeliveryContainer } from 'containers/services/scheduleDelivery';
+
+import './styles.css';
 
 const ScheduleDelivery = () => {
     return (
         <div id="schedule-content" className="ScheduleDelivery">
             <ScheduleDeliveryContainer />
         </div>
-    )
-}
+    );
+};
 
-export default ScheduleDelivery
+export default ScheduleDelivery;

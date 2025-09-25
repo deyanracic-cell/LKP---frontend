@@ -1,30 +1,28 @@
-import React from "react"
-import { PageHeader } from "@ant-design/pro-layout"
-import "./styles.css"
-import { TitlePage } from "components/ui/titlePage/titlePage"
+import { FC } from 'react';
+
+import { PageHeader } from '@ant-design/pro-layout';
+import { TitlePage } from 'components/ui/titlePage/titlePage';
+
+import './styles.css';
 
 interface IDocumentProps {
-    title: string
-    code: string
+    title: string;
+    innerHTML: string;
 }
-export const Document: React.FC<IDocumentProps> = (props) => {
+
+export const Document: FC<IDocumentProps> = ({ title, innerHTML }) => {
     return (
         <div className="Document">
             <PageHeader
                 className="document-page-header"
                 backIcon={false}
-                // title={response?.data.title}
-                title={
-                    <TitlePage className="font-size-26" title={props.title} />
-                }
+                title={<TitlePage className="font-size-26" title={title} />}
             />
 
             <div
-                contentEditable="true"
-                dangerouslySetInnerHTML={{
-                    __html: props.code,
-                }}
+                // eslint-disable-next-line react/no-danger
+                dangerouslySetInnerHTML={{ __html: innerHTML }}
             />
         </div>
-    )
-}
+    );
+};

@@ -83,11 +83,7 @@ border-color: transparent transparent transparent #98bd59 ;
     text-transform: lowercase;
 }
 
-.TableScheduleForm
-    .ant-table
-    .ant-table-thead
-    tr
-    .ant-table-column-title:first-of-type {
+.TableScheduleForm .ant-table .ant-table-thead tr .ant-table-column-title:first-of-type {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 16px !important;
@@ -125,8 +121,7 @@ border-color: transparent transparent transparent #98bd59 ;
 .TableScheduleFormContainer__weeks .ant-radio-button-wrapper:hover {
     color: var(--COLOR_HOVER_FIRST);
 }
-.TableScheduleFormContainer__weeks
-    .ant-radio-button-wrapper.ant-radio-button-wrapper-checked {
+.TableScheduleFormContainer__weeks .ant-radio-button-wrapper.ant-radio-button-wrapper-checked {
     border: none;
     background-color: var(--COLOR-ACTIVE_ITEMS);
 }
@@ -134,13 +129,11 @@ border-color: transparent transparent transparent #98bd59 ;
 .TableScheduleFormContainer__weeks .ant-radio-button-wrapper-checked span {
     color: var(--COLOR_TEXT_SECOND);
 }
-.TableScheduleFormContainer__weeks
-    .ant-radio-button-wrapper:not(:first-child)::before {
+.TableScheduleFormContainer__weeks .ant-radio-button-wrapper:not(:first-child)::before {
     width: 0;
     height: 0;
 }
-.TableScheduleForm
-    .ant-table-cell.ant-table-cell-fix-left.ant-table-cell-fix-left-last {
+.TableScheduleForm .ant-table-cell.ant-table-cell-fix-left.ant-table-cell-fix-left-last {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;

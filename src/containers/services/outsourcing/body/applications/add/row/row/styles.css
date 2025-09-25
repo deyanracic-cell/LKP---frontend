@@ -1,4 +1,4 @@
-@import "/src/const/styles.css";
+@import '/src/const/styles.css';
 .outsourcingApplicationRowEmploymentCell__row span {
     display: block;
     height: 30px;
@@ -31,4 +31,8 @@
 }
 .OutsourcingApplicationRowAdd__cellValueText_bold {
     font-weight: 700;
+}
+
+.OutsourcingApplicationRowAdd__deleteBtn {
+    background: var(--COLOR-APPLICATIONS-TABLE-REQUESTED);
 }

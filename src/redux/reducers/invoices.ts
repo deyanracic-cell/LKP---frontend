@@ -1,25 +1,25 @@
 /* eslint-disable */
 
-import { IStateInvoices, DateFormat } from "types"
-import dayjs from "dayjs"
-import { InvoicesActionsType, INVOICES_ACTIONS } from "redux/actions/invoices"
-import { emptyPeriod } from "modules/undersupply"
-import { IInvoicesResponse, IRegisterItemsData } from "api/invoice/types"
+import { IStateInvoices, DateFormat } from 'types';
+import dayjs from 'dayjs';
+import { InvoicesActionsType, INVOICES_ACTIONS } from 'redux/actions/invoices';
+import { emptyPeriod } from 'modules/undersupply';
+import { IInvoicesResponse, IRegisterItemsData } from 'api/invoice/types';
 
 const initialState: IStateInvoices = {
     loadingCommon: false,
     period: {
-        startDate: dayjs().add(-1, "month").format(DateFormat.toStringDD),
+        startDate: dayjs().add(-1, 'month').format(DateFormat.toStringDD),
         endDate: dayjs().format(DateFormat.toStringDD),
     },
     paymentPeriod: emptyPeriod,
     periodRegisters: {
-        startDate: dayjs().add(-3, "month").format(DateFormat.toStringDD),
+        startDate: dayjs().add(-3, 'month').format(DateFormat.toStringDD),
         endDate: dayjs().format(DateFormat.toStringDD),
     },
     invoices: [] as IInvoicesResponse[],
     invoicesFiltersValue: null,
-    selectedRowInvoicesKey: "",
+    selectedRowInvoicesKey: '',
     selectedRowInvoicesKeyForRegisterData: [],
     selectedRowInvoicesForNewRegisterData: [],
     loadingInvoices: false,
@@ -34,123 +34,123 @@ const initialState: IStateInvoices = {
     createRegister: false,
     editRegister: false,
     newRegisterData: [],
-    selectedRowRegistersKey: "",
-    selectedRowRegisterItemsKey: "",
+    selectedRowRegistersKey: '',
+    selectedRowRegisterItemsKey: '',
     collapseRegisters: false,
-}
+};
 
-export type InitialStateType = typeof initialState
+export type InitialStateType = typeof initialState;
 
 export const invoicesReducer = (
     state = initialState,
-    action: InvoicesActionsType
+    action: InvoicesActionsType,
 ): InitialStateType => {
     switch (action.type) {
         case INVOICES_ACTIONS.SET_PERIOD:
             return {
                 ...state,
                 period: action.payload,
-            }
+            };
         case INVOICES_ACTIONS.SET_PAYMENT_PERIOD:
             return {
                 ...state,
                 paymentPeriod: action.payload,
-            }
+            };
         case INVOICES_ACTIONS.LOADING_INVOICES:
             return {
                 ...state,
                 loadingInvoices: action.payload,
-            }
+            };
         case INVOICES_ACTIONS.LOADING_COMMON:
             return {
                 ...state,
                 loadingCommon: action.payload,
-            }
+            };
         case INVOICES_ACTIONS.SET_INVOICES:
             return {
                 ...state,
                 invoices: action.payload,
-            }
+            };
         case INVOICES_ACTIONS.LOADING_REGISTERS:
             return {
                 ...state,
                 loadingRegisters: action.payload,
-            }
+            };
         case INVOICES_ACTIONS.LOADING_REGISTER:
             return {
                 ...state,
                 loadingRegister: action.payload,
-            }
+            };
         case INVOICES_ACTIONS.RE_LOADING_INVOICES:
             return {
                 ...state,
                 reLoadInvoices: action.payload,
-            }
+            };
         case INVOICES_ACTIONS.RE_LOADING_REGISTERS:
             return {
                 ...state,
                 reLoadRegisters: action.payload,
-            }
+            };
         case INVOICES_ACTIONS.SHOW_INVOICE_DATA:
             return {
                 ...state,
                 showInvoiceData: action.payload,
-            }
+            };
         case INVOICES_ACTIONS.SHOW_MODAL_INVOICE_DATA:
             return {
                 ...state,
                 showModalInvoiceData: action.payload,
-            }
+            };
         case INVOICES_ACTIONS.SHOW_REGISTER_DATA:
             return {
                 ...state,
                 showRegisterData: action.payload,
-            }
+            };
         case INVOICES_ACTIONS.SET_ERRORS_CHK:
             return {
                 ...state,
                 errorsChk: action.payload,
-            }
+            };
         case INVOICES_ACTIONS.LOAD_NEW_REGISTER_DATA:
             return {
                 ...state,
                 newRegisterData: action.payload,
-            }
+            };
         case INVOICES_ACTIONS.ADD_REGISTER_ITEM:
             return {
                 ...state,
                 newRegisterData: [...state.newRegisterData, ...action.payload],
-            }
+            };
         case INVOICES_ACTIONS.CREATE_REGISTER:
             return {
                 ...state,
                 createRegister: action.payload,
-            }
+            };
         case INVOICES_ACTIONS.EDIT_REGISTER:
             return {
                 ...state,
                 editRegister: action.payload,
-            }
+            };
         case INVOICES_ACTIONS.SELECTED_ROW_KEY_REGISTERS:
             return {
                 ...state,
                 selectedRowRegistersKey: action.payload,
-            }
+            };
         case INVOICES_ACTIONS.SELECTED_ROW_KEY_REGISTER_ITEMS:
             return {
                 ...state,
                 selectedRowRegisterItemsKey: action.payload,
-            }
+            };
         case INVOICES_ACTIONS.SELECTED_ROW_KEY_INVOICES:
             return {
                 ...state,
                 selectedRowInvoicesKey: action.payload,
-            }
+            };
         case INVOICES_ACTIONS.SELECTED_ROW_KEY_INVOICES_REGISTER_DATA:
             return {
                 ...state,
                 selectedRowInvoicesKeyForRegisterData: action.payload,
-            }
+            };
         case INVOICES_ACTIONS.ADD_SELECTED_ROW_INVOICE_REGISTER_ITEM:
             return {
                 ...state,
@@ -158,35 +158,30 @@ export const invoicesReducer = (
                     ...state.selectedRowInvoicesForNewRegisterData,
                     action.payload,
                 ],
-            }
+            };
         case INVOICES_ACTIONS.SET_SELECTED_ROW_INVOICE_REGISTER_ITEM:
             return {
                 ...state,
                 selectedRowInvoicesForNewRegisterData: action.payload,
-            }
+            };
         case INVOICES_ACTIONS.DEL_SELECTED_ROW_INVOICE_REGISTER_ITEM:
             return {
                 ...state,
                 selectedRowInvoicesForNewRegisterData: [
-                    ...state.selectedRowInvoicesForNewRegisterData.slice(
-                        0,
-                        action.payload
-                    ),
-                    ...state.selectedRowInvoicesForNewRegisterData.slice(
-                        action.payload + 1
-                    ),
+                    ...state.selectedRowInvoicesForNewRegisterData.slice(0, action.payload),
+                    ...state.selectedRowInvoicesForNewRegisterData.slice(action.payload + 1),
                 ],
-            }
+            };
         case INVOICES_ACTIONS.SET_COLLAPSE_REGISTERS:
             return {
                 ...state,
                 collapseRegisters: action.payload,
-            }
+            };
         case INVOICES_ACTIONS.SET_INVOICES_FILTERS_VALUE:
             return {
                 ...state,
                 invoicesFiltersValue: action.payload,
-            }
+            };
         case INVOICES_ACTIONS.DEL_NEW_REGISTER_DATA:
             return {
                 ...state,
@@ -194,12 +189,11 @@ export const invoicesReducer = (
                     ...state.newRegisterData
                         .slice()
                         .filter(
-                            (st: IRegisterItemsData) =>
-                                st.invoiceId !== action.payload.invoiceId
+                            (st: IRegisterItemsData) => st.invoiceId !== action.payload.invoiceId,
                         ),
                 ],
-            }
+            };
         default:
-            return state
+            return state;
     }
-}
+};

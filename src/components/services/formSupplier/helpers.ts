@@ -1,63 +1,85 @@
-import { IWaresGroupsComm } from "api/common/types"
-import { ICommercialRulesData, IWaresGroupForm } from "api/formSupplier/types"
+import { IWaresGroupsComm } from 'api/common/types';
+import { ICommercialRulesData, IFileData, IWaresGroupForm } from 'api/formSupplier/types';
+
+const requiredFileCodesByCompanyType: Record<string, string[]> = {
+    'Юридическое лицо': ['0', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14'],
+    'Индивидуальный предприниматель': ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'],
+    'Крестьянско-фермерское хозяйство': ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'],
+    'Частное лицо': ['0', '2', '3', '4', '5', '7', '10', '15'],
+};
+
+const sortByRequiredAndTitle = (files: IFileData[]): IFileData[] => {
+    return [...files].sort((a, b) => {
+        if (a.required !== b.required) {
+            return a.required ? -1 : 1;
+        }
+
+        return a.title.localeCompare(b.title, 'ru', { sensitivity: 'base' });
+    });
+};
+
+export const filterRequiredFiles = (fileList: IFileData[], companyType: string): IFileData[] => {
+    if (!companyType) return sortByRequiredAndTitle(fileList);
+
+    const requiredFileCodes = requiredFileCodesByCompanyType[companyType] || [];
+    const filteredFiles = fileList.filter((file) => requiredFileCodes.includes(file.code));
+
+    return sortByRequiredAndTitle(filteredFiles);
+};
 
 const getHintRules = (
     max: number | undefined | null,
     min: number | undefined | null,
     typicalConditionMin: number | undefined | null,
-    typicalConditionMax: number | undefined | null
+    typicalConditionMax: number | undefined | null,
 ) => {
     const getValue = (value: number | undefined | null): number | string => {
-        return value === undefined || value === null ? "[не определено]" : value
-    }
+        return value === undefined || value === null ? '[не определено]' : value;
+    };
 
     return `
         Мин. значение: ${getValue(min)},
         Макс. значение:  ${getValue(max)},
         Мин. типовое значение: ${getValue(typicalConditionMin)},
         Макс. типовое значение:  ${getValue(typicalConditionMax)}
-        `
-}
+        `;
+};
 
 export const getInfoPriorityGroup = (
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     form: React.MutableRefObject<any>[],
-    waresGroupsResponseData: IWaresGroupsComm[]
+    waresGroupsResponseData: IWaresGroupsComm[],
 ): {
-    waresGroups: IWaresGroupForm[]
-    waresGroupPriority: IWaresGroupForm | undefined
-    selectedWaresGroupsResponse: IWaresGroupsComm | undefined
+    waresGroups: IWaresGroupForm[];
+    waresGroupPriority: IWaresGroupForm | undefined;
+    selectedWaresGroupsResponse: IWaresGroupsComm | undefined;
 } => {
-    const waresGroups: IWaresGroupForm[] =
-        form[0]?.current?.getFieldValue("waresGroups")
+    const waresGroups: IWaresGroupForm[] = form[0]?.current?.getFieldValue('waresGroups');
     const waresGroupPriority = waresGroups?.find((g) => {
-        return g.priority
-    })
+        return g.priority;
+    });
     const selectedWaresGroupsResponse = waresGroupsResponseData?.find((e) => {
-        return e.groupId === waresGroupPriority?.segmentType
-    })
+        return e.groupId === waresGroupPriority?.segmentType;
+    });
 
-    return { waresGroups, waresGroupPriority, selectedWaresGroupsResponse }
-}
+    return { waresGroups, waresGroupPriority, selectedWaresGroupsResponse };
+};
 export const getCommercialTermsFieldProps = (
     key: string,
     rules: ICommercialRulesData[] | undefined,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     form: React.MutableRefObject<any>[],
-    waresGroupsResponseData: IWaresGroupsComm[] | undefined
+    waresGroupsResponseData: IWaresGroupsComm[] | undefined,
 ) => {
     if (rules === undefined || waresGroupsResponseData === undefined) {
-        return null
+        return null;
     }
-    const { selectedWaresGroupsResponse } = getInfoPriorityGroup(
-        form,
-        waresGroupsResponseData
-    )
+    const { selectedWaresGroupsResponse } = getInfoPriorityGroup(form, waresGroupsResponseData);
     // возращаем пропсы для поля deferment_of_payment
-    if (key === "deferment_of_payment") {
+    if (key === 'deferment_of_payment') {
         const defermentOfPayment = rules.find((r) => {
-            return r.name === "deferment_of_payment"
-        })
+            return r.name === 'deferment_of_payment';
+        });
         return {
             ...(defermentOfPayment && {
                 min: defermentOfPayment.min,
@@ -67,22 +89,21 @@ export const getCommercialTermsFieldProps = (
                     defermentOfPayment.min,
                     defermentOfPayment.max,
                     selectedWaresGroupsResponse?.paymentDeferment,
-                    defermentOfPayment.max
+                    defermentOfPayment.max,
                 ),
             }),
-        }
+        };
     }
     // возращаем пропсы для поля period_changes_goods в зависимости он направления
-    else if (key === "period_changes_goods") {
+    else if (key === 'period_changes_goods') {
         const periodChangesGoods = rules.find((r) => {
-            return r.name === "period_changes_goods_food"
-        })
+            return r.name === 'period_changes_goods_food';
+        });
         const periodChangesNonGoods = rules.find((r) => {
-            return r.name === "period_changes_goods_non_food"
-        })
+            return r.name === 'period_changes_goods_non_food';
+        });
         if (
-            selectedWaresGroupsResponse?.waresType ===
-                "Продуктовое направление (FOOD)" &&
+            selectedWaresGroupsResponse?.waresType === 'Продуктовое направление (FOOD)' &&
             periodChangesGoods
         ) {
             return {
@@ -93,9 +114,9 @@ export const getCommercialTermsFieldProps = (
                     periodChangesGoods.min,
                     periodChangesGoods.max,
                     periodChangesGoods.typicalConditionMin,
-                    periodChangesGoods.typicalConditionMax
+                    periodChangesGoods.typicalConditionMax,
                 ),
-            }
+            };
         }
         // если selectedWaresGroupsResponse?.waresType ===("Непродуктовое направление (NON FOOD)") - возвращаем
         return {
@@ -107,21 +128,19 @@ export const getCommercialTermsFieldProps = (
                     periodChangesNonGoods.min,
                     periodChangesNonGoods.max,
                     periodChangesNonGoods.typicalConditionMin,
-                    periodChangesNonGoods.typicalConditionMax
+                    periodChangesNonGoods.typicalConditionMax,
                 ),
             }),
-        }
+        };
     }
     // возращаем пропсы для всех остальных (тут статика и не зависит от выбора пользователя приоритетной Группы товара)
     const rule = rules.find((r) => {
-        return r.name === key
-    })
+        return r.name === key;
+    });
 
     const computedInitialValue =
         rule?.initialValue ??
-        (rule?.typicalConditionMin !== null
-            ? rule?.typicalConditionMin
-            : undefined)
+        (rule?.typicalConditionMin !== null ? rule?.typicalConditionMin : undefined);
 
     return {
         ...(rule && {
@@ -133,8 +152,8 @@ export const getCommercialTermsFieldProps = (
                 rule.min,
                 rule.max,
                 rule.typicalConditionMin,
-                rule.typicalConditionMax
+                rule.typicalConditionMax,
             ),
         }),
-    }
-}
+    };
+};

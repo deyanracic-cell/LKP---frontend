@@ -1,19 +1,35 @@
-import { Space, Tooltip } from "antd"
-import { PageHeader } from "@ant-design/pro-layout"
-import "./style.css"
-import { ReactComponent as ExcelIcon } from "icons/btn-excel.svg"
-import { ReactComponent as RefreshIcon } from "icons/btn-refresh.svg"
-import { ReactComponent as ManualIcon } from "icons/btn-instruction.svg"
-import { IHeaderPriceChangeComponent } from "types"
-import { ReactComponent as PlusIcon } from "icons/plus.svg"
-import { TitlePage } from "components/ui/titlePage/titlePage"
-import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
-import { ButtonIcon } from "components/ui/buttonIcon/buttonIcon"
-import { Checkbox } from "antd/lib"
+import { FC } from 'react';
 
-export const HeaderPriceChangeComponent: React.FC<
-    IHeaderPriceChangeComponent
-> = (props: IHeaderPriceChangeComponent) => {
+import { PageHeader } from '@ant-design/pro-layout';
+import { Space, Tooltip } from 'antd';
+import { Checkbox } from 'antd/lib';
+import { ButtonDashed } from 'components/ui/buttonDashed/buttonDashed';
+import { ButtonIcon } from 'components/ui/buttonIcon/buttonIcon';
+import { TitlePage } from 'components/ui/titlePage/titlePage';
+import { ReactComponent as ExcelIcon } from 'icons/btn-excel.svg';
+import { ReactComponent as ManualIcon } from 'icons/btn-instruction.svg';
+import { ReactComponent as RefreshIcon } from 'icons/btn-refresh.svg';
+import { ReactComponent as PlusIcon } from 'icons/plus.svg';
+
+import './style.css';
+
+interface IHeaderPriceChangeComponentProps {
+    instruction: string | null;
+    downloadExcel: () => void;
+    showInactivePriceChange: (checked: boolean) => void;
+    waresGroupDisabled: boolean;
+    clickAddApplication: () => void;
+    reLoad: () => void;
+}
+
+export const HeaderPriceChangeComponent: FC<IHeaderPriceChangeComponentProps> = ({
+    instruction,
+    downloadExcel,
+    showInactivePriceChange,
+    waresGroupDisabled,
+    clickAddApplication,
+    reLoad,
+}) => {
     return (
         <PageHeader
             className="price-change-page-header HeaderPriceChangeComponent"
@@ -24,35 +40,21 @@ export const HeaderPriceChangeComponent: React.FC<
                     key="price-change-header-subtitle"
                     className="HeaderPriceChangeComponent__container"
                 >
-                    <Tooltip
-                        title="Показывать неактивные прайс-листы"
-                        key="disabled"
-                    >
+                    <Tooltip title="Показывать неактивные прайс-листы" key="disabled">
                         <Space className="HeaderPriceChangeComponent__checkboxContainer">
                             Показать неактивные
-                            {/* <Switch
-                                defaultChecked={props.waresGroupDisabled}
-                                onChange={props.disabledClick}
-                            /> */}
                             <Checkbox
-                                defaultChecked={props.waresGroupDisabled}
-                                onChange={(e) => {
-                                    props.disabledClick(e.target.checked)
-                                }}
+                                defaultChecked={waresGroupDisabled}
+                                onChange={(e) => showInactivePriceChange(e.target.checked)}
                             />
                         </Space>
                     </Tooltip>
-                    <Tooltip
-                        title="Создать заявку на изменение цен прайса"
-                        key="add"
-                    >
+                    <Tooltip title="Создать заявку на изменение цен прайса" key="add">
                         <ButtonDashed
                             width={98}
                             text="Создать"
                             icon={<PlusIcon />}
-                            onClick={(e) => {
-                                props.handleClickAddApplication(e)
-                            }}
+                            onClick={clickAddApplication}
                         />
                     </Tooltip>
                     <div className="HeaderPriceChangeComponent__btns">
@@ -60,28 +62,24 @@ export const HeaderPriceChangeComponent: React.FC<
                             key="excel"
                             title="Выгрузить"
                             icon={<ExcelIcon />}
-                            onClick={(e) => {
-                                props.handleClickExcel(e)
-                            }}
+                            onClick={downloadExcel}
                         />
                         <ButtonIcon
                             key="refresh"
                             title="Обновить"
                             className="button-refresh"
                             icon={<RefreshIcon />}
-                            onClick={() => {
-                                props.reLoad()
-                            }}
+                            onClick={reLoad}
                         />
 
-                        {props.instruction ? (
+                        {instruction && (
                             <Tooltip title="Инструкция" key="manual">
                                 <a
                                     key="instruction"
                                     download
                                     target="_blank"
                                     rel="noreferrer"
-                                    href={props.instruction}
+                                    href={instruction}
                                 >
                                     <ButtonIcon
                                         key="manual"
@@ -90,10 +88,10 @@ export const HeaderPriceChangeComponent: React.FC<
                                     />
                                 </a>
                             </Tooltip>
-                        ) : null}
+                        )}
                     </div>
                 </div>
             }
         />
-    )
-}
+    );
+};

@@ -1,10 +1,11 @@
-import { FC } from "react"
-import "./styles.css"
+import { FC } from 'react';
 
-interface TitleModalProps {
-    text: string
+import './styles.css';
+
+interface ITitleModalProps {
+    text: string;
 }
 
-export const TitleModal: FC<TitleModalProps> = ({ text }) => {
-    return <h3 className="TitleModal">{text}</h3>
-}
+export const TitleModal: FC<ITitleModalProps> = ({ text }) => {
+    return <h3 className="TitleModal">{text}</h3>;
+};

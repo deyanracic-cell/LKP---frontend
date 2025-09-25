@@ -1,13 +1,13 @@
 /* eslint-disable */
 
-import { Tooltip } from "antd/lib"
-import "./styles.css"
+import { Tooltip } from 'antd/lib';
+import './styles.css';
 
 interface ButtonActionIconProps {
-    title: string
-    className: string
-    icon: React.ReactNode
-    onClick?: (value: any) => void
+    title: string;
+    className: string;
+    icon: React.ReactNode;
+    onClick?: (value: any) => void;
 }
 
 export const ButtonActionIcon: React.FC<ButtonActionIconProps> = (props) => {
@@ -15,11 +15,11 @@ export const ButtonActionIcon: React.FC<ButtonActionIconProps> = (props) => {
         <Tooltip title={props.title}>
             <button
                 type="button"
-                className={`ButtonActionIcon ${props.className ? props.className : ""}`}
+                className={`ButtonActionIcon ${props.className ? props.className : ''}`}
                 onClick={props.onClick}
             >
                 {props.icon}
             </button>
         </Tooltip>
-    )
-}
+    );
+};

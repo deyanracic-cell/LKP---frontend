@@ -1,18 +1,20 @@
 /* eslint-disable */
 
-import { InferActionsTypes } from "redux/store"
-import { ISupplier, IUser, IUnAuthUser } from "types"
+import { InferActionsTypes } from 'redux/store';
+import { ISupplier, IUnAuthUser, IUser } from 'types';
 
 export enum USER_ACTIONS {
-    SET_USER = "LKP/AUTH/SET_USER",
-    CLEAR_USER = "LKP/AUTH/CLEAR_USER",
-    SET_CURRENT_SUPPLIER = "LKP/AUTH/SET_CURRENT_SUPPLIER",
-    SMS_WAS_SEND = "SMS_WAS_SEND",
-    SET_UNAUTH_USER = "SET_UNAUTH_USER",
-    SET_UNAUTH_USER_PHONE = "SET_UNAUTH_USER_PHONE",
-    SHOW_PASSWORD = "SHOW_PASSWORD",
-    SHOW_PHONE = "SHOW_PHONE",
-    NOT_USE_PHONE = "NOT_USE_PHONE",
+    SET_USER = 'LKP/AUTH/SET_USER',
+    CLEAR_USER = 'LKP/AUTH/CLEAR_USER',
+    SET_CURRENT_SUPPLIER = 'LKP/AUTH/SET_CURRENT_SUPPLIER',
+    SMS_WAS_SEND = 'SMS_WAS_SEND',
+    SET_UNAUTH_USER = 'SET_UNAUTH_USER',
+    SET_UNAUTH_USER_PHONE = 'SET_UNAUTH_USER_PHONE',
+    SHOW_PASSWORD = 'SHOW_PASSWORD',
+    SHOW_PHONE = 'SHOW_PHONE',
+    NOT_USE_PHONE = 'NOT_USE_PHONE',
+    IS_AVAILABLE_1C = 'IS_AVAILABLE_1C',
+    CHANGE_QUESTIONNAIRE_CAN_EDIT = 'CHANGE_QUESTIONNAIRE_CAN_EDIT',
 }
 
 export const userActions = {
@@ -60,6 +62,16 @@ export const userActions = {
             type: USER_ACTIONS.NOT_USE_PHONE,
             payload,
         }) as const,
-}
+    setAvailable1C: (payload: boolean) =>
+        ({
+            type: USER_ACTIONS.IS_AVAILABLE_1C,
+            payload,
+        }) as const,
+    changeQuestionnaireCanEdit: (payload: boolean) =>
+        ({
+            type: USER_ACTIONS.CHANGE_QUESTIONNAIRE_CAN_EDIT,
+            payload,
+        }) as const,
+};
 
-export type UserActionsType = InferActionsTypes<typeof userActions>
+export type UserActionsType = InferActionsTypes<typeof userActions>;

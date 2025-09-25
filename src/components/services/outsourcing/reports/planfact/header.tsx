@@ -1,21 +1,32 @@
-/* eslint-disable */
+import { FC } from 'react';
+import { useNavigate } from 'react-router-dom';
 
-import { BaseButton } from "components/ui/BaseButton/BaseButton"
-import { TitlePage } from "components/ui/titlePage/titlePage"
-import { PageHeader } from "@ant-design/pro-layout"
-import locale from "antd/es/date-picker/locale/ru_RU"
-import { inputContainOption } from "modules/antd/utils"
-import { IOutsourcingPlanFactReportProps } from "types"
-import { Col, DatePicker, Form, Row, Select } from "antd"
-import "./styles.css"
-import { useNavigate } from "react-router-dom"
+import { PageHeader } from '@ant-design/pro-layout';
+import { Col, DatePicker, Form, Row, Select } from 'antd';
+import locale from 'antd/es/date-picker/locale/ru_RU';
+import { DefaultOptionType } from 'antd/lib/select';
+import { BaseButton } from 'components/ui/BaseButton/BaseButton';
+import { TitlePage } from 'components/ui/titlePage/titlePage';
+import { inputContainOption } from 'modules/antd/utils';
+import { IOutsourcingTypeWorks } from 'types';
 
-const { Option } = Select
+import './styles.css';
 
-export const OutsourcingPlanFactReportHeader: React.FC<
-    IOutsourcingPlanFactReportProps
-> = (props: IOutsourcingPlanFactReportProps) => {
-    const navigate = useNavigate()
+const { Option } = Select;
+
+interface IOutsourcingPlanFactReportHeaderProps {
+    loading: boolean;
+    generateReport: () => Promise<void>;
+    workTypes: IOutsourcingTypeWorks[];
+}
+
+export const OutsourcingPlanFactReportHeader: FC<IOutsourcingPlanFactReportHeaderProps> = ({
+    loading,
+    generateReport,
+    workTypes,
+}) => {
+    const navigate = useNavigate();
+
     return (
         <div className="OutsourcingPlanFactReportHeader">
             <PageHeader
@@ -27,20 +38,16 @@ export const OutsourcingPlanFactReportHeader: React.FC<
                     <BaseButton
                         type="button"
                         text="Сформировать"
-                        disabled={props.loading}
+                        disabled={loading}
                         key="generateReport"
-                        onClick={() => {
-                            props.generateReport()
-                        }}
+                        onClick={generateReport}
                     />,
                     <BaseButton
                         type="button"
                         text="Назад"
-                        disabled={props.loading}
+                        disabled={loading}
                         key="linkReport"
-                        onClick={() => {
-                            return navigate(-1)
-                        }}
+                        onClick={() => navigate(-1)}
                     />,
                 ]}
             />
@@ -48,11 +55,7 @@ export const OutsourcingPlanFactReportHeader: React.FC<
                 <Col span={11}>
                     <Form.Item
                         name="period"
-                        label={
-                            <p className="OutsourcingPlanFactReportHeader__itemTitle">
-                                Период
-                            </p>
-                        }
+                        label={<p className="OutsourcingPlanFactReportHeader__itemTitle">Период</p>}
                     >
                         <DatePicker.RangePicker
                             className="range-picker OutsourcingPlanFactReportHeader__rangePicker"
@@ -60,7 +63,7 @@ export const OutsourcingPlanFactReportHeader: React.FC<
                             locale={locale}
                             // @ts-ignore
                             getPopupContainer={(trigger) => {
-                                return trigger.parentElement
+                                return trigger.parentElement;
                             }}
                         />
                     </Form.Item>
@@ -69,69 +72,28 @@ export const OutsourcingPlanFactReportHeader: React.FC<
                     <Form.Item
                         name="workTypes"
                         label={
-                            <p className="OutsourcingPlanFactReportHeader__itemTitle">
-                                Виды работ
-                            </p>
+                            <p className="OutsourcingPlanFactReportHeader__itemTitle">Виды работ</p>
                         }
-                        // rules={[{e required: true, message: '' }]}
                     >
                         <Select
                             mode="multiple"
                             maxTagCount="responsive"
                             placeholder="Укажите типы работ"
                             optionFilterProp="children"
-                            filterOption={(input: string, option: any) =>
+                            filterOption={(input: string, option: DefaultOptionType | undefined) =>
                                 inputContainOption(input, option)
                             }
-                            allowClear={true}
+                            allowClear
                         >
-                            {props.workTypes?.map((param) => (
+                            {workTypes?.map((param) => (
                                 <Option key={param.guid} value={param.guid}>
-                                    {param.guid
-                                        ? param.name
-                                        : "Типы работ отстутствуют"}
+                                    {param.guid ? param.name : 'Типы работ отсутствуют'}
                                 </Option>
                             ))}
                         </Select>
                     </Form.Item>
                 </Col>
             </Row>
-
-            {/* <Col span={11} style={{ marginLeft: '10px' }}>
-                    <Form.Item name="checkStores" label="Магазины">
-                        <Select
-                            mode="multiple"
-                            maxTagCount="responsive"
-                            placeholder="Укажите магазины"
-                            optionFilterProp="children"
-                            allowClear={true}
-                            filterOption={(input: string, option: any) =>
-                                inputContainOption(input, option)
-                            }
-                            onChange={(value: string | string[]) => {
-                                if (value.includes('all')) {
-                                    const fr =
-                                        props.stateCommon.filterStores.map(
-                                            (param) => param.id
-                                        )
-                                    props.form.setFieldsValue({
-                                        stores: fr,
-                                    })
-                                } else {
-                                    props.form.setFieldsValue({
-                                        stores: value,
-                                    })
-                                }
-                            }}
-                        >
-                            {props.stateCommon.filterStores.map((param) => (
-                                <Option key={param.id} value={param.id}>
-                                    {param.value}
-                                </Option>
-                            ))}
-                        </Select>
-                    </Form.Item>
-                </Col> */}
         </div>
-    )
-}
+    );
+};

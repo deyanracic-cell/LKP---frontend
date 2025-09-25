@@ -1,21 +1,19 @@
 /* eslint-disable */
 
-import React from "react"
-import "./styles.css"
-import { IRegisterDataComponent } from "types/invoice"
-import { Col, Popconfirm, Row, Space, Table } from "antd"
-import dayjs from "dayjs"
-import { IRegisterItemsData } from "api/invoice/types"
-import { BaseButton } from "components/ui/BaseButton/BaseButton"
-import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
-import { ButtonActionIcon } from "components/ui/buttonActionIcon/buttonActionIcon"
-import { ReactComponent as CloseIcon } from "icons/modal-close.svg"
-import { ReactComponent as InfoIcon } from "icons/info.svg"
-import { ReactComponent as CancelIcon } from "icons/cancel.svg"
+import React from 'react';
+import './styles.css';
+import { IRegisterDataComponent } from 'types/invoice';
+import { Col, Popconfirm, Row, Space, Table } from 'antd';
+import dayjs from 'dayjs';
+import { IRegisterItemsData } from 'api/invoice/types';
+import { BaseButton } from 'components/ui/BaseButton/BaseButton';
+import { ButtonDashed } from 'components/ui/buttonDashed/buttonDashed';
+import { ButtonActionIcon } from 'components/ui/buttonActionIcon/buttonActionIcon';
+import { ReactComponent as CloseIcon } from 'icons/modal-close.svg';
+import { ReactComponent as InfoIcon } from 'icons/info.svg';
+import { ReactComponent as CancelIcon } from 'icons/cancel.svg';
 
-export const RegisterData: React.FC<IRegisterDataComponent> = (
-    props: IRegisterDataComponent
-) => {
+export const RegisterData: React.FC<IRegisterDataComponent> = (props: IRegisterDataComponent) => {
     function getColumns() {
         const commonColumns = [
             {
@@ -23,8 +21,8 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                     <div className="RegisterData__header">
                         <h4 className="RegisterData__headerTitle">
                             {props.createRegister
-                                ? "Создание реестра приходных накладных"
-                                : "Реестр приходных накладных"}
+                                ? 'Создание реестра приходных накладных'
+                                : 'Реестр приходных накладных'}
                         </h4>
                         <Popconfirm
                             title="Отменить изменения в реестре?"
@@ -34,8 +32,8 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                             // }
                             cancelText="Отмена"
                             onConfirm={() => {
-                                props.cancelRegisterClick()
-                                props.closeRegisterData()
+                                props.cancelRegisterClick();
+                                props.closeRegisterData();
                             }}
                         >
                             <button
@@ -101,68 +99,48 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                 //         </Col>
                 //     </Row>
                 // ),
-                className: "RegisterData__titleRegister",
+                className: 'RegisterData__titleRegister',
                 children: [
                     {
                         // width: 120,
-                        title: (
-                            <p className="RegisterData__subtitleText">
-                                № приходной
-                            </p>
-                        ),
-                        dataIndex: "invoiceNumber",
-                        align: "left",
-                        render: (
-                            invoiceNumber: string,
-                            record: IRegisterItemsData
-                        ) => {
+                        title: <p className="RegisterData__subtitleText">№ приходной</p>,
+                        dataIndex: 'invoiceNumber',
+                        align: 'left',
+                        render: (invoiceNumber: string, record: IRegisterItemsData) => {
                             return (
                                 <button
                                     type="button"
                                     className="RegisterData__invoiceNumberBtn"
                                     onClick={(event) => {
                                         // If you don't want click extra trigger collapse, you can prevent this:
-                                        event.stopPropagation()
-                                        props.showInvoiceInfo(record)
+                                        event.stopPropagation();
+                                        props.showInvoiceInfo(record);
                                     }}
                                 >
-                                    <p className="RegisterData__rowTableValue">
-                                        {invoiceNumber}
-                                    </p>
+                                    <p className="RegisterData__rowTableValue">{invoiceNumber}</p>
                                     <InfoIcon />
                                 </button>
-                            )
+                            );
                         },
                     },
                     {
                         width: 75,
-                        title: (
-                            <p className="RegisterData__subtitleText">
-                                Дата приходной
-                            </p>
-                        ),
-                        dataIndex: "invoiceDate",
-                        align: "left",
+                        title: <p className="RegisterData__subtitleText">Дата приходной</p>,
+                        dataIndex: 'invoiceDate',
+                        align: 'left',
                         render: (invoiceDate: string) => {
                             return (
                                 <p className="RegisterData__rowTableValue">
-                                    {dayjs(
-                                        invoiceDate,
-                                        "YYYY-MM-DDTHH:mm:ss"
-                                    ).format("DD.MM.YYYY")}
+                                    {dayjs(invoiceDate, 'YYYY-MM-DDTHH:mm:ss').format('DD.MM.YYYY')}
                                 </p>
-                            )
+                            );
                         },
                     },
                     {
                         // width: 105,
-                        title: (
-                            <p className="RegisterData__subtitleText">
-                                № накладной
-                            </p>
-                        ),
-                        dataIndex: "supplierInvoiceNumber",
-                        align: "left",
+                        title: <p className="RegisterData__subtitleText">№ накладной</p>,
+                        dataIndex: 'supplierInvoiceNumber',
+                        align: 'left',
                         // onCell: () => {
                         //     return {
                         //         colSpan:
@@ -174,15 +152,13 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                         render: (value: string, record: IRegisterItemsData) => {
                             return (
                                 <div className="RegisterData__flexCell">
-                                    <p className="RegisterData__rowTableValue">
-                                        {value}
-                                    </p>
+                                    <p className="RegisterData__rowTableValue">{value}</p>
                                     <Popconfirm
                                         title="Удалить документ из реестра?"
                                         okText="Да"
                                         cancelText="Отмена"
                                         onConfirm={() => {
-                                            props.rowDelClick(record)
+                                            props.rowDelClick(record);
                                         }}
                                     >
                                         <ButtonActionIcon
@@ -192,7 +168,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                                         />
                                     </Popconfirm>
                                 </div>
-                            )
+                            );
                         },
                     },
                     // пока не знаю, пригодится ли
@@ -230,12 +206,12 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                     // },
                 ],
             },
-        ]
+        ];
 
-        return commonColumns
+        return commonColumns;
     }
 
-    const columns = getColumns()
+    const columns = getColumns();
 
     return (
         <Table
@@ -250,11 +226,9 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
             pagination={false}
             rowKey="invoiceId"
             sticky
-            scroll={{ y: 392, x: "max-content" }}
+            scroll={{ y: 392, x: 'max-content' }}
             rowClassName={(record) => {
-                return record.errors
-                    ? "error RegisterData__rowTable"
-                    : "RegisterData__rowTable"
+                return record.errors ? 'error RegisterData__rowTable' : 'RegisterData__rowTable';
             }}
             summary={() => {
                 return (
@@ -270,7 +244,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                                                     okText="Да"
                                                     cancelText="Отмена"
                                                     onConfirm={() => {
-                                                        props.cancelRegisterClick()
+                                                        props.cancelRegisterClick();
                                                     }}
                                                 >
                                                     <ButtonDashed
@@ -283,7 +257,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                                                     okText="Да"
                                                     cancelText="Отмена"
                                                     onConfirm={() => {
-                                                        props.sendNewRegisterClick()
+                                                        props.sendNewRegisterClick();
                                                     }}
                                                 >
                                                     <BaseButton
@@ -297,10 +271,8 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                                                     okText="Да"
                                                     cancelText="Отмена"
                                                     onConfirm={() => {
-                                                        props.setNeedPrintAfterSave(
-                                                            true
-                                                        )
-                                                        props.sendNewRegisterClick()
+                                                        props.setNeedPrintAfterSave(true);
+                                                        props.sendNewRegisterClick();
                                                     }}
                                                 >
                                                     <BaseButton
@@ -317,7 +289,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                                                     okText="Да"
                                                     cancelText="Отмена"
                                                     onConfirm={() => {
-                                                        props.sendChgRegisterClick()
+                                                        props.sendChgRegisterClick();
                                                     }}
                                                 >
                                                     <BaseButton
@@ -328,7 +300,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                                                 </Popconfirm>
                                                 <BaseButton
                                                     onClick={() => {
-                                                        props.printStateRegisterDataClick()
+                                                        props.printStateRegisterDataClick();
                                                     }}
                                                     width={85}
                                                     text="Печатать"
@@ -339,7 +311,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                                                     okText="Да"
                                                     cancelText="Отмена"
                                                     onConfirm={() => {
-                                                        props.cancelChgRegisterClick()
+                                                        props.cancelChgRegisterClick();
                                                     }}
                                                 >
                                                     <ButtonDashed
@@ -351,7 +323,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                                         ) : (
                                             <BaseButton
                                                 onClick={() => {
-                                                    props.printStateRegisterDataClick()
+                                                    props.printStateRegisterDataClick();
                                                 }}
                                                 width={90}
                                                 text="Напечатать"
@@ -363,8 +335,8 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                             </Table.Summary.Cell>
                         </Table.Summary.Row>
                     </Table.Summary>
-                )
+                );
             }}
         />
-    )
-}
+    );
+};
