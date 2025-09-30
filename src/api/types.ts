@@ -1,6 +1,4 @@
-/* eslint-disable */
-
-import { IValue, IValueLabel } from 'types';
+import { IValue } from 'types';
 
 export interface ICommonResponse {
     resultCode: number;
@@ -30,8 +28,7 @@ export interface IAttachmentsResponse extends ICommonResponse {
 export interface IRegisterPartnerResponse extends ICommonResponse {
     data: {
         error: boolean;
-        questionnaire: boolean;
-        messages: string[];
+        body: { error: boolean; questionnaire: boolean; messages: string[] };
     };
     tokens: {
         accessToken: string;

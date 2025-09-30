@@ -12,3 +12,7 @@ export interface ISmsResultResponse extends ICommonResponse {
         text: string;
     };
 }
+
+export interface ICheckBitrixPortalResponse extends ICommonResponse {
+    data: Record<string, unknown>;
+}

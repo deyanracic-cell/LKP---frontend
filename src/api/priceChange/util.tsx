@@ -49,9 +49,10 @@ export const getTableContent = (data: IApplicationsApi[]) => {
     }, []);
     return tableContent;
 };
+
 export const getWaresGroupsTable = (data: IWaresGroupsApi[]) => {
     const tableContent: IWaresGroupsResponse[] = [];
-    data.forEach((element: IWaresGroupsApi, index) => {
+    data.forEach((element: IWaresGroupsApi) => {
         tableContent.push({
             key: element.id,
             id: element.id,

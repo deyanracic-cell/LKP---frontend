@@ -6,7 +6,7 @@ import { ConfigProvider, Layout } from 'antd';
 import locale from 'antd/locale/ru_RU';
 import FooterApp from 'components/LayoutApp/footer';
 import { HeaderApp } from 'components/LayoutApp/HeaderApp';
-import { ModalUserNoUuid } from 'components/main/modalUserNoUuid';
+import LogoutModal from 'components/main/logoutModal';
 import { LAYOUT_COLOR, TABLE_HEADER_COLOR, TABLE_ROW_HOWER_COLOR } from 'const/constants';
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
@@ -42,14 +42,21 @@ const LayoutContainer = () => {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const userState = useSelector(selectUserState, shallowEqual);
-    // const menuFoldState = useSelector(selectMenuFoldState, shallowEqual)
     const [isActiveModalUserNoUuid, setIsActiveModalUserNoUuid] = useState<boolean>(false);
+    const [showNotApprovedUserModal, setShowNotApprovedUserModal] = useState<boolean>(false);
 
     useEffect(() => {
         if (userState) {
             setIsActiveModalUserNoUuid(!userState.uuid && !userState.currentSupplier);
+            setShowNotApprovedUserModal(userState.roles?.length === 0 && userState.isSupplier);
         }
-    }, [userState.uuid, userState.currentSupplier, userState]);
+    }, [
+        userState,
+        userState.uuid,
+        userState.currentSupplier,
+        userState.roles,
+        userState.isSupplier,
+    ]);
 
     useEffect(() => {
         if (contentRef.current && !markInstanceRef.current) {
@@ -59,6 +66,8 @@ const LayoutContainer = () => {
 
     const logoutCallback = useCallback(() => {
         dispatch(authActions.logout({ navigate }));
+        setIsActiveModalUserNoUuid(false);
+        setShowNotApprovedUserModal(false);
     }, [dispatch, navigate]);
 
     const handleSearch = useCallback(
@@ -89,7 +98,6 @@ const LayoutContainer = () => {
             theme={{
                 components: {
                     Layout: {
-                        //   headerBg: HEADER_LAYOUT_COLOR,
                         siderBg: LAYOUT_COLOR,
                         bodyBg: LAYOUT_COLOR,
                     },
@@ -107,38 +115,39 @@ const LayoutContainer = () => {
             <Layout ref={contentRef}>
                 <MenuContainer />
                 <Layout>
-                    <HeaderApp
-                        // name={userState.currentSupplier?.value}
-                        // menuFold={menuFoldState}
-                        searchText={searchText}
-                        handleSearch={handleSearch}
-                    />
+                    <HeaderApp searchText={searchText} handleSearch={handleSearch} />
                     <Content className="site-layout-content">
                         <div className="a-content">
                             {userState &&
-                            userState.type !== 'outsourcing' &&
-                            userState.currentSupplier &&
-                            userState.needChkLegitimacy === true ? (
-                                <div>
-                                    <ModalLegitimacy />
-                                </div>
-                            ) : (
-                                ''
-                            )}
+                                userState.type !== 'outsourcing' &&
+                                userState.currentSupplier &&
+                                userState.needChkLegitimacy && (
+                                    <div>
+                                        <ModalLegitimacy />
+                                    </div>
+                                )}
                             {userState &&
-                            userState.type !== 'outsourcing' &&
-                            !userState.uuid &&
-                            !userState.currentSupplier &&
-                            !userState.questionnaireRequired ? (
-                                <div>
-                                    <ModalUserNoUuid
-                                        isActiveModalUserNoUuid={isActiveModalUserNoUuid}
-                                        setIsActiveModalUserNoUuid={setIsActiveModalUserNoUuid}
-                                        logout={logoutCallback}
-                                    />
-                                </div>
-                            ) : (
-                                ''
+                                userState.type !== 'outsourcing' &&
+                                !userState.uuid &&
+                                !userState.currentSupplier &&
+                                !userState.questionnaireRequired && (
+                                    <div>
+                                        <LogoutModal
+                                            show={isActiveModalUserNoUuid}
+                                            closeModal={() => setIsActiveModalUserNoUuid(false)}
+                                            text="Пользователь ещё не согласован, попробуйте позднее"
+                                            logout={logoutCallback}
+                                        />
+                                    </div>
+                                )}
+
+                            {userState && userState.roles?.length === 0 && userState.isSupplier && (
+                                <LogoutModal
+                                    show={showNotApprovedUserModal}
+                                    closeModal={() => setShowNotApprovedUserModal(false)}
+                                    text="Пользователь еще не согласован. Если анкета поставщика была отправлена ранее по данному ИНН контрагента, то дождитесь согласования или обратитесь в тех. поддержку"
+                                    logout={logoutCallback}
+                                />
                             )}
                             <MainRouter />
                         </div>
