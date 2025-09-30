@@ -1,0 +1,19 @@
+@import '/src/const/styles.css';
+
+.OutsourcingApplicationsFilterModal__subtitle,
+.OutsourcingApplicationsFilterModal .OutsourcingApplicationsFilterModal__rangePicker input {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+}
+
+.OutsourcingApplicationsFilterModal .OutsourcingApplicationsFilterModal__rangePicker input {
+    height: 24px;
+}
+
+.ModalParamsShopsComponent__footer {
+    display: flex;
+}

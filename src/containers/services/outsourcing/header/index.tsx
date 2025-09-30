@@ -14,13 +14,13 @@ import { fileToBase64 } from 'containers/main/excel';
 interface IPageHeaderOutsourcingContainerProps {
     activeTab: string;
     setActiveTab: (activeTab: string) => void;
-    setParametersVisible: (visible: boolean) => void;
+    onOpenFiltersModal: () => void;
 }
 
 export const PageHeaderOutsourcingContainer: FC<IPageHeaderOutsourcingContainerProps> = ({
     activeTab,
     setActiveTab,
-    setParametersVisible,
+    onOpenFiltersModal,
 }) => {
     const dispatch = useAppDispatch();
     const instruction = useSelector((state: IRootState) => state.common.instruction.outsourcing);
@@ -86,7 +86,7 @@ export const PageHeaderOutsourcingContainer: FC<IPageHeaderOutsourcingContainerP
 
     return (
         <PageHeaderOutsourcingForm
-            setParametersVisible={setParametersVisible}
+            onOpenFiltersModal={onOpenFiltersModal}
             refreshTables={refreshTables}
             activeTab={activeTab}
             setActiveTab={setActiveTab}

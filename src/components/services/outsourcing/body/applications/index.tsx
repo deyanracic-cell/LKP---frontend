@@ -1,17 +1,14 @@
 /* eslint-disable */
-
 import { FC, useEffect, useMemo, useState } from 'react';
+
 import { Button, Table } from 'antd';
-import { filterList, filterSearch } from 'modules/utils';
 import { IOutsourcingApplicationsTableRow } from 'api/outsourcing/types';
+
 import './styles.css';
 
 interface IOutsourcingApplicationsComponentProps {
     tableContent: IOutsourcingApplicationsTableRow[];
     columnsAdd: any;
-    filterListTypeWork: string[];
-    filterListDirection: string[];
-    filterListShop: string[];
     clickApplicationAddRow: (record: IOutsourcingApplicationsTableRow) => void;
     getAddressShop: (shop: string) => string;
 }
@@ -23,11 +20,10 @@ export const OutsourcingApplicationsComponent: FC<IOutsourcingApplicationsCompon
     const [key, setKey] = useState(0);
     const getColumns = useMemo(() => {
         return [
-            // т.к. у ячеек с датой строго задана ширина, то для фиксированных столбцов тоже нужно задать, иначе при изменении столбцов, будет каша
             {
                 title: <p className="OutsourcingApplicationsComponent__headerTitle">Магазины</p>,
                 dataIndex: 'shop',
-                className: 'outsorsing-table__shop',
+                className: 'OutsourcingApplicationsComponent__shop',
                 align: 'left',
                 ellipsis: true,
                 fixed: 'left',
@@ -36,10 +32,6 @@ export const OutsourcingApplicationsComponent: FC<IOutsourcingApplicationsCompon
                     a: IOutsourcingApplicationsTableRow,
                     b: IOutsourcingApplicationsTableRow,
                 ) => a.shop.localeCompare(b.shop),
-                filters: filterList(props.filterListShop),
-                filterSearch: (input: any, record: any) => filterSearch(input, record),
-                onFilter: (value: string, record: IOutsourcingApplicationsTableRow) =>
-                    record.shop === value,
                 render: (shop: string, record: IOutsourcingApplicationsTableRow) => {
                     const addressName = props.getAddressShop(shop);
                     return (
@@ -52,7 +44,7 @@ export const OutsourcingApplicationsComponent: FC<IOutsourcingApplicationsCompon
             {
                 title: <p className="OutsourcingApplicationsComponent__headerTitle">Направление</p>,
                 dataIndex: 'direction',
-                className: 'outsorsing-table__direction',
+                className: 'OutsourcingApplicationsComponent__direction',
                 align: 'left',
                 ellipsis: true,
                 width: 130,
@@ -61,27 +53,19 @@ export const OutsourcingApplicationsComponent: FC<IOutsourcingApplicationsCompon
                     a: IOutsourcingApplicationsTableRow,
                     b: IOutsourcingApplicationsTableRow,
                 ) => a.direction.localeCompare(b.direction),
-                filters: filterList(props.filterListDirection),
-                filterSearch: (input: any, record: any) => filterSearch(input, record),
-                onFilter: (value: string, record: IOutsourcingApplicationsTableRow) =>
-                    record.direction === value,
             },
             {
                 title: <p className="OutsourcingApplicationsComponent__headerTitle">Вид работы</p>,
                 dataIndex: 'typeWork',
                 align: 'left',
                 ellipsis: true,
-                className: 'outsorsing-table__typeWork',
+                className: 'OutsourcingApplicationsComponent__typeWork',
                 width: 120,
                 fixed: 'left',
                 sorter: (
                     a: IOutsourcingApplicationsTableRow,
                     b: IOutsourcingApplicationsTableRow,
                 ) => a.typeWork.localeCompare(b.typeWork),
-                filters: filterList(props.filterListTypeWork),
-                filterSearch: (input: any, record: any) => filterSearch(input, record),
-                onFilter: (value: string, record: IOutsourcingApplicationsTableRow) =>
-                    record.typeWork === value,
                 render: (typeWork: string, record: IOutsourcingApplicationsTableRow) => {
                     return (
                         <Button
@@ -107,25 +91,14 @@ export const OutsourcingApplicationsComponent: FC<IOutsourcingApplicationsCompon
                 ),
                 width: 63,
                 dataIndex: 'gender',
-                className: 'outsorsing-table__gender',
+                className: 'OutsourcingApplicationsComponent__gender',
                 align: 'left',
                 ellipsis: true,
                 fixed: 'left',
-                filters: filterList(['М', 'Ж']),
-                filterSearch: (input: any, record: any) => filterSearch(input, record),
-                onFilter: (value: string, record: IOutsourcingApplicationsTableRow) =>
-                    record.gender === value,
             },
             ...props.columnsAdd,
         ];
-    }, [
-        [
-            props.filterListShop,
-            props.filterListDirection,
-            props.filterListTypeWork,
-            props.columnsAdd,
-        ],
-    ]);
+    }, [[props.columnsAdd]]);
 
     useEffect(() => {
         setColumns(getColumns);
@@ -134,16 +107,16 @@ export const OutsourcingApplicationsComponent: FC<IOutsourcingApplicationsCompon
 
     return (
         <Table
+            id="outsourcing-table"
             rowKey={key}
-            className="outsourcing-table OutsourcingApplicationsComponent"
-            id="outsourcing-table OutsourcingApplicationsComponent"
+            className="OutsourcingApplicationsComponent"
             columns={columns}
             dataSource={props.tableContent}
             pagination={false}
             size="small"
             scroll={{ x: 'max-content' }}
             rowClassName="OutsourcingApplicationsComponent__tableRow"
-            sticky={true}
+            sticky
         />
     );
 };

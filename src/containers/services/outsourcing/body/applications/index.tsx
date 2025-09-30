@@ -54,6 +54,16 @@ export const OutsourcingApplicationsContainer = () => {
                 ? stateCommon.checkStores.map((param) => param.id).join(',')
                 : 'None',
     });
+    // console.log('dataApi', dataApi);
+
+    // const [_, { data: createdApp, isSuccess, isLoading: isLoading2, isError }] =
+    //     outsourcingApi.endpoints.getOutsourcingApplications2.useMutation({
+    //         fixedCacheKey: 'outsourcing-applications',
+    //     });
+    // console.log('createdApp', createdApp);
+    // console.log('isSuccess', isSuccess);
+    // console.log('isLoading2', isLoading2);
+    // console.log('isError', isError);
 
     const getTableContentFiltered = (
         tableContent: IOutsourcingApplicationsTableRow[],
@@ -233,16 +243,13 @@ export const OutsourcingApplicationsContainer = () => {
     );
     return (
         <Spin
-            className="OutsourcingApplicationsContainer"
+            // className="OutsourcingApplicationsContainer"
             spinning={isLoading || loadingApplications}
             delay={300}
         >
             <OutsourcingApplicationsComponent
                 tableContent={tableContentFiltered}
                 columnsAdd={columnsAdd}
-                filterListDirection={dataApi ? dataApi.data.direction : []}
-                filterListTypeWork={dataApi ? dataApi.data.typeWork : []}
-                filterListShop={dataApi ? dataApi.data.shop : []}
                 clickApplicationAddRow={clickApplicationAddRow}
                 getAddressShop={getAddressShop}
             />

@@ -71,19 +71,26 @@ export const outsourcingApi = apiSlice.injectEndpoints({
             IOutsourcingApplicationsRequest
         >({
             query: (params) => {
-                //@ts-ignore
-                // const dateUTC = dayjs.utc(params.dateFrom,DateFormat.toStringDDDot).toISOString();
-                // var dateFrom = dayjs(
-                //   params.dateFrom,
-                //   DateFormat.toStringDDDot
-                // ).format();
-                // var dateTo = dayjs(params.dateTo, DateFormat.toStringDDDot).format();
-
                 return `/outsourcing/applications/${params.supplierCode}/${params.dateFrom}/${params.dateTo}/${params.stores}`;
             },
             transformResponse: (response: IOutsourcingApplicationsApiResponse) => {
                 return getTableApplicationsContent(response);
             },
+        }),
+
+        getOutsourcingApplications2: builder.mutation<
+            IOutsourcingApplicationsResponse,
+            IOutsourcingApplicationsRequest
+        >({
+            query: (body) => {
+                return {
+                    url: `/outsourcing/applications/94361?dateFrom=2025-01-01&dateTo=2025-12-31&start=1&size=5`,
+                    method: 'GET',
+                };
+            },
+            // transformResponse: (response: IOutsourcingApplicationsApiResponse) => {
+            //     return getTableApplicationsContent(response);
+            // },
         }),
 
         // endpoint для обновления сотрудника

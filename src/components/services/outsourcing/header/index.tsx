@@ -22,7 +22,7 @@ import { beforeUploadExcel, excelMimeTypes, onChangeUpload } from 'containers/ma
 import './style.css';
 
 interface IPageHeaderOutsourcingComponentProps {
-    setParametersVisible: (visible: boolean) => void;
+    onOpenFiltersModal: () => void;
     refreshTables: () => void;
     activeTab: string;
     setActiveTab: (activeTab: string) => void;
@@ -38,7 +38,7 @@ export const PageHeaderOutsourcingForm: FC<IPageHeaderOutsourcingComponentProps>
     uploadFileEmployees,
     handleClickAddEmployee,
     handleClickAddPretension,
-    setParametersVisible,
+    onOpenFiltersModal,
     refreshTables,
     instruction,
 }) => {
@@ -190,7 +190,7 @@ export const PageHeaderOutsourcingForm: FC<IPageHeaderOutsourcingComponentProps>
                                 key="filter"
                                 title="Фильтры"
                                 icon={<FilterIcon />}
-                                onClick={() => setParametersVisible(true)}
+                                onClick={onOpenFiltersModal}
                             />
                         )}
 

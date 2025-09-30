@@ -3,7 +3,12 @@ import {
     IOutsourcingApplicationsByDate,
     IOutsourcingApplicationsTableRow,
 } from 'api/outsourcing/types';
-import { IApplicationEmployeeInfo, IApplicationEmployeesByDate } from 'types';
+import {
+    IApplicationEmployeeInfo,
+    IApplicationEmployeesByDate,
+    IAvailableStores,
+    IValue,
+} from 'types';
 
 export const getApplicationEmployees = (data: IOutsourcingApplicationsTableRow[]) => {
     const res: IApplicationEmployeeInfo[] = [];
@@ -75,4 +80,25 @@ export const filterApplicationsByDateAndTask = (
             r.gender === value.gender &&
             r.shopId === record.shopId,
     );
+};
+
+export const buildCommonFormValues = (
+    availableFormats: IValue[],
+    availableCities: IValue[],
+    availableStores: IAvailableStores[],
+) => {
+    const formatsIds = availableFormats.map((p) => p.id);
+    const citiesIds = availableCities.map((p) => p.id);
+    const storesIds = availableStores.map((p) => p.id);
+
+    return {
+        formatsIds,
+        citiesIds,
+        storesIds,
+        formValues: {
+            formats: formatsIds,
+            cities: citiesIds,
+            stores: storesIds,
+        },
+    };
 };
