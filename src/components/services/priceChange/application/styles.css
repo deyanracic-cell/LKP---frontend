@@ -255,10 +255,24 @@
     grid: unset !important;
 }
 
+.ModalShowCreatingApplication__arrow_up,
 .ApplicationComponent__increaseText {
     color: var(--COLOR_ITEMS-FIRST);
 }
 
+.ModalShowCreatingApplication__arrow_down,
 .ApplicationComponent__decreaseText {
     color: var(--COLOR_ITEMS-ERROR);
+}
+
+.ModalShowCreatingApplication__text {
+    font-weight: 500;
+}
+
+.ModalShowCreatingApplication__arrow_up,
+.ModalShowCreatingApplication__arrow_down {
+    svg {
+        width: 70px;
+        height: 70px;
+    }
 }

@@ -14,6 +14,7 @@ export interface IApplicationsApi {
     status: IValue;
     focus: boolean;
     error: boolean;
+    typeChange: string;
 }
 
 export interface IApplicationsColumn {

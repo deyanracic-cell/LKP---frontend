@@ -40,6 +40,8 @@ import {
     ExclamationCircleOutlined,
     WarningTwoTone,
     SearchOutlined,
+    ArrowUpOutlined,
+    ArrowDownOutlined,
 } from '@ant-design/icons';
 import { beforeUploadExcel, excelMimeTypes, onChangeUpload } from 'containers/main/excel';
 import { AttachmentsContainer } from 'containers/services/priceChange/application/attachments';
@@ -531,17 +533,15 @@ export const ApplicationComponent: FC<IApplicationComponentProps> = (props) => {
                                                 title: (
                                                     <div>
                                                         <TitleModal text={text} />
-                                                        <div>
-                                                            {applicationList.map(
-                                                                (el: IApplicationsApi) => (
+                                                        {applicationList.map(
+                                                            (el: IApplicationsApi) => (
+                                                                <div style={{ display: 'flex' }}>
                                                                     <p
                                                                         key={el.id}
-                                                                        style={{
-                                                                            fontWeight: 500,
-                                                                        }}
+                                                                        className="ModalShowCreatingApplication__text"
                                                                     >
-                                                                        Создана заявка {el.name}.{' '}
-                                                                        <br />
+                                                                        Создана заявка {el.name}
+                                                                        . <br />
                                                                         Номер заявки: {
                                                                             el.number
                                                                         } от{' '}
@@ -553,12 +553,22 @@ export const ApplicationComponent: FC<IApplicationComponentProps> = (props) => {
                                                                         Статус:{' '}
                                                                         {el?.status?.value || ''}
                                                                     </p>
-                                                                ),
-                                                            )}
-                                                        </div>
+                                                                    {el?.typeChange && (
+                                                                        <>
+                                                                            {el?.typeChange ===
+                                                                            'increase' ? (
+                                                                                <ArrowUpOutlined className="ModalShowCreatingApplication__arrow_up" />
+                                                                            ) : (
+                                                                                <ArrowDownOutlined className="ModalShowCreatingApplication__arrow_down" />
+                                                                            )}
+                                                                        </>
+                                                                    )}
+                                                                </div>
+                                                            ),
+                                                        )}
                                                     </div>
                                                 ),
-                                                width: 550,
+                                                width: 600,
                                                 className: 'ModalShowCreatingApplication',
                                                 icon: null,
                                                 okText: 'ОК',
