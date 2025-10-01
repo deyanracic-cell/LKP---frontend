@@ -1,26 +1,42 @@
 /* eslint-disable */
 
-import React from 'react';
-import { Modal, Tooltip, DatePicker, Form, Select } from 'antd';
+import React, { FC } from 'react';
+import { Modal, Tooltip, DatePicker, Form, Select, FormInstance } from 'antd';
 import { ReactComponent as CloseIcon } from 'icons/cancel.svg';
 import './style.css';
 import locale from 'antd/es/date-picker/locale/ru_RU';
-import { DateFormat, IOptions, ParametersPenaltyRegistryFormPropsType } from 'types';
+import { DateFormat, ICommon, IOptions, PeriodTypeUndersupply } from 'types';
 import { inputContainOption } from 'modules/antd/utils';
 import { BaseButton } from 'components/ui/BaseButton/BaseButton';
 import { TitleModal } from 'components/ui/titleModal/titleModal';
 const { Option } = Select;
 
-export const ParametersPenaltyRegistryForm: React.FC<ParametersPenaltyRegistryFormPropsType> = (
-    props,
-) => {
+interface IParametersPenaltyRegistryFormProps {
+    form: FormInstance;
+    parametersVisible: boolean;
+    onCloseFiltersModal: () => void;
+    applyParameters: () => void;
+    setDefaultParameters: () => void;
+    period: PeriodTypeUndersupply;
+    datePickerOnChangeHandler: (date: any, dateString: string[]) => void;
+    stateCommon: ICommon;
+    setSegmentsParamsValue: (value: any) => void;
+    setProducersParamsValue: (value: any) => void;
+    setStoreFormatsParamsValue: (value: any) => void;
+    setManagerSolutionsStatusParamsValue: (value: any) => void;
+    setIsPromo: (value: boolean | null) => void;
+    listPromo: { key: boolean; value: string }[];
+    listManagerSolutionsStatus: { key: string; value: string }[];
+}
+
+export const ParametersPenaltyRegistryForm: FC<IParametersPenaltyRegistryFormProps> = (props) => {
     return (
         <Modal
             className="modal ParametersPenaltyRegistryForm"
             title={<TitleModal text="Отборы" />}
             open={props.parametersVisible}
             onCancel={() => {
-                props.setParametersVisible(false);
+                props.onCloseFiltersModal();
                 props.setDefaultParameters();
             }}
             closeIcon={<CloseIcon />}
@@ -31,7 +47,7 @@ export const ParametersPenaltyRegistryForm: React.FC<ParametersPenaltyRegistryFo
                         type="button"
                         onClick={() => {
                             props.applyParameters();
-                            props.setParametersVisible(false);
+                            props.onCloseFiltersModal();
                         }}
                     />
                 </Tooltip>
