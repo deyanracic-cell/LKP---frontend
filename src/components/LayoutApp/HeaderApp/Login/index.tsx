@@ -1,31 +1,22 @@
-import { createElement, FC } from 'react';
-import { useSelector } from 'react-redux';
-import { Link, NavLink } from 'react-router-dom';
+/* eslint-disable */
 
-import { CaretDownOutlined, ExportOutlined, ImportOutlined, UserOutlined } from '@ant-design/icons';
-import type { MenuProps } from 'antd';
+import React from 'react';
 import { Dropdown } from 'antd';
+import { ILoginProps } from 'types';
+import { NavLink, Link } from 'react-router-dom';
+import type { MenuProps } from 'antd';
 import { ReactComponent as AsideOpenIcon } from 'icons/aside-arrow.svg';
 import { ReactComponent as EditQuestionnary } from 'icons/edit-pencil.svg';
-import { userActions } from 'redux/actions';
-import { IRootState } from 'redux/reducers/state';
-import { useAppDispatch } from 'redux/store';
+import { UserOutlined, ExportOutlined, ImportOutlined, CaretDownOutlined } from '@ant-design/icons';
 import { selectSupplierWithIdState } from 'selectors';
-import { ISupplier, IUser } from 'types';
-
 import { NotificationContainer } from 'containers/notification';
-
+import { userActions } from 'redux/actions';
+import { useAppDispatch } from 'redux/store';
+import { useSelector } from 'react-redux';
+import { IRootState } from 'redux/reducers/state';
 import './styles.css';
 
-interface IHeaderLoginProps {
-    user: IUser;
-    menuFold: boolean;
-    logout: () => void;
-    editCollapsed: () => void;
-    editSupplier: (supplier: ISupplier) => void;
-}
-
-export const HeaderLogin: FC<IHeaderLoginProps> = (props) => {
+export const HeaderLogin: React.FC<ILoginProps> = (props) => {
     const dispatch = useAppDispatch();
     const isAvailable1C = useSelector((state: IRootState) => state.user.isAvailable1C);
     const isNotOutsourcing =
@@ -70,10 +61,10 @@ export const HeaderLogin: FC<IHeaderLoginProps> = (props) => {
                                         <NavLink
                                             className="HeaderLogin__link-logout"
                                             title="Выйти"
-                                            to="#"
+                                            to={'#'}
                                             onClick={props.logout}
                                         >
-                                            {createElement(ExportOutlined)}
+                                            {React.createElement(ExportOutlined)}
                                         </NavLink>
                                     </div>
                                     {items.length ? (
@@ -106,13 +97,13 @@ export const HeaderLogin: FC<IHeaderLoginProps> = (props) => {
                                         title="Авторизация в ЛКП"
                                         onClick={closeAvailable1CMessage}
                                     >
-                                        {createElement(ImportOutlined)}
+                                        {React.createElement(ImportOutlined)}
                                     </NavLink>
                                 </div>
                             )}
                         </div>
                     </div>
-                    {props.user?.login && (
+                    {props.user?.login ? (
                         <>
                             {isNotOutsourcing && (
                                 <Link
@@ -131,13 +122,17 @@ export const HeaderLogin: FC<IHeaderLoginProps> = (props) => {
                                 editCollapsed={props.editCollapsed}
                             />
                         </>
-                    )}
+                    ) : null}
                     <button
-                        className="HeaderLogin__toogle-btn"
+                        className="HeaderLogin__toogle-btn" //collapsed-btn
                         onClick={props.editCollapsed}
                         title={props.menuFold ? 'Развернуть' : 'Свернуть'}
-                        type="button"
                     >
+                        {/* {React.createElement(
+                            props.menuFold
+                                ? MenuUnfoldOutlined
+                                : MenuFoldOutlined
+                        )} */}
                         <AsideOpenIcon
                             className={`HeaderLogin__toogle-menu-icon ${
                                 props.menuFold ? 'HeaderLogin__toogle-menu-icon_rotated' : ''
