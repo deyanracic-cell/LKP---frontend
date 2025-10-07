@@ -10,6 +10,10 @@
     line-height: 100%;
 }
 
+.ModalParamsShopsComponent__item .ant-form-item-explain-error {
+    font-size: 12px;
+}
+
 .OutsourcingApplicationsFilterModal .OutsourcingApplicationsFilterModal__rangePicker input {
     height: 24px;
 }

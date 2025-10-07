@@ -7,7 +7,6 @@
 }
 #outsourcing-content .ant-tabs-nav {
     margin-bottom: 0;
-    /* padding-bottom: 16px; */
     padding-bottom: 0;
 }
 #outsourcing-content .ant-table-small td {
@@ -40,6 +39,14 @@
     align-items: center;
     gap: 10px;
 }
+
+.PageHeaderOutsourcingForm__wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
 .PageHeaderOutsourcingForm__headerContainer {
     display: flex;
     align-items: center;
@@ -52,4 +59,10 @@
 }
 .PageHeaderOutsourcingForm .ant-page-header-heading {
     align-items: center;
+}
+
+.PageHeaderOutsourcingForm__update:hover {
+    border-color: var(--COLOR_GREEN_BUTTON) !important;
+    opacity: 0.8;
+    margin-left: 3px;
 }

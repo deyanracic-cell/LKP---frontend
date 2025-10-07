@@ -1,3 +1,4 @@
+/* eslint-disable */
 import { FC, useCallback, useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 
@@ -13,22 +14,16 @@ import { DateFormat, DatePickerType, IPeriodString } from 'types';
 import { checkSelectedStores } from 'utils/checkSelectedStores';
 
 interface IOutsourcingApplicationsCompletingContainerProps {
-    applyParameters: (period: IPeriodString) => void;
+    // applyParameters: (period: IPeriodString) => void;
 }
 
 const OutsourcingApplicationsCompletingContainer: FC<
     IOutsourcingApplicationsCompletingContainerProps
 > = (props) => {
-    const dispatch = useAppDispatch();
-    const stateOutsourcing = useSelector((state: IRootState) => {
-        return state.outsourcing;
-    });
-    const user = useSelector((state: IRootState) => {
-        return state.user;
-    });
-    const stateCommon = useSelector((state: IRootState) => {
-        return state.common;
-    });
+    // const dispatch = useAppDispatch();
+    const stateOutsourcing = useSelector((state: IRootState) => state.outsourcing);
+    const user = useSelector((state: IRootState) => state.user);
+    const stateCommon = useSelector((state: IRootState) => state.common);
     const [newChkStores, setCheckStoresValue] = useState<string[]>([]);
     const [newStartDate, setNewStartDate] = useState(stateOutsourcing.period.startDate);
     const [newEndDate, setNewEndDate] = useState(stateOutsourcing.period.endDate);
@@ -62,16 +57,6 @@ const OutsourcingApplicationsCompletingContainer: FC<
         setNewEndDate(stateOutsourcing.period.endDate);
     }, [stateOutsourcing.period.startDate, stateOutsourcing.period.startDate]);
 
-    const datePickerOnChangeHandler = (date: DatePickerType, dateString: string[]) => {
-        if (date === null) {
-            setNewStartDate(stateOutsourcing.period.startDate);
-            setNewEndDate(stateOutsourcing.period.endDate);
-        } else {
-            setNewStartDate(dateString[0]);
-            setNewEndDate(dateString[1]);
-        }
-    };
-
     const applyParameters = useCallback(async () => {
         const selectedStores = checkSelectedStores(stateCommon.filterStores, newChkStores);
 
@@ -103,32 +88,7 @@ const OutsourcingApplicationsCompletingContainer: FC<
         }
     }, [newChkStores, newEndDate, newStartDate, stateCommon.filterStores]);
 
-    const updateApplicationTable = () => {
-        const selectedStores = checkSelectedStores(stateCommon.filterStores, newChkStores);
-
-        if (selectedStores.length === 0) {
-            openNotification('error', 'Ошибка', 'Не выбраны магазины!');
-            return;
-        }
-
-        dispatch(commonActions.loadCheckStores(selectedStores));
-        props.applyParameters({
-            startDate: newStartDate,
-            endDate: newEndDate,
-        });
-    };
-
-    return (
-        <CompletingApplicationComponent
-            sendCompletedWorkLoading={sendCompletedWorkLoading}
-            stateCommon={stateCommon}
-            form={form}
-            setCheckStoresValue={setCheckStoresValue}
-            datePickerOnChangeHandler={datePickerOnChangeHandler}
-            applyParameters={applyParameters}
-            updateApplicationTable={updateApplicationTable}
-        />
-    );
+    return <CompletingApplicationComponent isOpen onCloseFiltersModal={console.log} />;
 };
 
 export default OutsourcingApplicationsCompletingContainer;

@@ -38,8 +38,12 @@ export const PageHeaderOutsourcingContainer: FC<IPageHeaderOutsourcingContainerP
     const [postFileEmployeesPerformFetch] =
         outsourcingApi.endpoints.postFileEmployees.useMutation();
 
-    const refreshTables = () => {
-        dispatch(outsourcingActions.setReloadAllTables(true));
+    const handleReloadEmployeesTable = () => {
+        dispatch(outsourcingActions.setReloadEmployees(true));
+    };
+
+    const handleReloadApplicationsTable = () => {
+        dispatch(outsourcingActions.setReloadApplications(true));
     };
 
     const uploadFileEmployees = useCallback(
@@ -87,13 +91,14 @@ export const PageHeaderOutsourcingContainer: FC<IPageHeaderOutsourcingContainerP
     return (
         <PageHeaderOutsourcingForm
             onOpenFiltersModal={onOpenFiltersModal}
-            refreshTables={refreshTables}
             activeTab={activeTab}
             setActiveTab={setActiveTab}
             instruction={instruction}
             handleClickAddEmployee={handleClickAddEmployee}
             uploadFileEmployees={uploadFileEmployees}
             handleClickAddPretension={handleClickAddPretension}
+            onReloadApplicationsTable={handleReloadApplicationsTable}
+            onReloadEmployeesTable={handleReloadEmployeesTable}
         />
     );
 };

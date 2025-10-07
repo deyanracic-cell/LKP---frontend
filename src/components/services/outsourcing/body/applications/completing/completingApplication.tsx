@@ -1,106 +1,54 @@
-import { Dispatch, FC, SetStateAction } from 'react';
+import { FC } from 'react';
 
-import { Button, DatePicker, Flex, Form, Select, Space } from 'antd';
-import locale from 'antd/es/date-picker/locale/ru_RU';
-import { FormInstance } from 'antd/lib';
-import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button-ok-white.svg';
-import { DatePickerOnChangeHandlerType, ICommon } from 'types';
+import { Modal } from 'antd';
+
+import { BaseButton } from '../../../../../ui/BaseButton/BaseButton';
+import { ButtonDashed } from '../../../../../ui/buttonDashed/buttonDashed';
 
 import './styles.css';
 
 interface ICompletingApplicationComponentProps {
-    stateCommon: ICommon;
-    form: FormInstance;
-    setCheckStoresValue: Dispatch<SetStateAction<string[]>>;
-    datePickerOnChangeHandler: DatePickerOnChangeHandlerType;
-    applyParameters: () => void;
-    sendCompletedWorkLoading: boolean;
-    updateApplicationTable: () => void;
+    isOpen: boolean;
+    onCloseFiltersModal: () => void;
 }
 
-const { Option } = Select;
-
-export const CompletingApplicationComponent: FC<ICompletingApplicationComponentProps> = (props) => {
+export const CompletingApplicationComponent: FC<ICompletingApplicationComponentProps> = ({
+    isOpen,
+    onCloseFiltersModal,
+}) => {
     return (
-        <Form
-            form={props.form}
-            className="completingApplication"
-            onFinish={props.applyParameters}
-            labelCol={{ span: 6 }}
-            layout="horizontal"
-            size="small"
+        <Modal
+            className="modal"
+            title={
+                <div className="CompletingApplicationComponent__title">
+                    Оповещение о завершении назначения
+                </div>
+            }
+            open={isOpen}
+            footer={null}
+            closable={false}
+            maskClosable={false}
+            centered
         >
-            <Flex
-                gap="small"
-                justify="center"
-                className="completingApplication__container"
-                wrap="wrap"
-            >
-                <Form.Item
-                    name="period"
-                    label={<p className="completingApplication__label">Период</p>}
-                    className="completingApplication__item"
-                >
-                    <DatePicker.RangePicker
-                        className="completingApplication__rangePicker"
-                        format="DD.MM.YYYY"
-                        locale={locale}
-                        // @ts-ignore
-                        getPopupContainer={(trigger) => trigger.parentElement}
-                        onChange={props.datePickerOnChangeHandler}
-                    />
-                </Form.Item>
-                <Form.Item
-                    name="stores"
-                    label={<p className="completingApplication__label">Магазины</p>}
-                    className="completingApplication__item"
-                >
-                    <Select
-                        mode="multiple"
-                        maxTagCount="responsive"
-                        placeholder="Укажите магазины"
-                        optionFilterProp="children"
-                        allowClear
-                        onChange={(value: string[]) => {
-                            if (value.includes('all')) {
-                                const fr = props.stateCommon.filterStores.map((param) => param.id);
-                                props.setCheckStoresValue(fr);
-                                props.form.setFieldsValue({ stores: fr });
-                            } else {
-                                props.setCheckStoresValue(value);
-                            }
-                        }}
-                    >
-                        <Option key="all" value="all">
-                            Выбрать все
-                        </Option>
-                        {props.stateCommon.filterStores.map((param) => (
-                            <Option key={param.id} value={param.id}>
-                                {param.value}
-                            </Option>
-                        ))}
-                    </Select>
-                </Form.Item>
-                <Button
-                    className="green completingApplication__update"
-                    size="middle"
-                    htmlType="button"
-                    onClick={props.updateApplicationTable}
-                >
-                    Обновить заявки
-                </Button>
-                <Button
-                    className="red completingApplication__btnFinish"
-                    size="middle"
-                    htmlType="submit"
-                    loading={props.sendCompletedWorkLoading}
-                >
-                    <Space>
-                        <ButtonOkWhiteIcon />
-                        Оповестить о завершении назначения
-                    </Space>
-                </Button>
-            </Flex>
-        </Form>
+            <p className="CompletingApplicationComponent__subtitle">
+                Хотите завершить назначение по работе с заявками?
+            </p>
+
+            <div className="CompletingApplicationComponent__button_wrapper">
+                <ButtonDashed
+                    text="Нет"
+                    onClick={onCloseFiltersModal}
+                    key="cancel"
+                    className="invoice"
+                />
+                <BaseButton
+                    text="Да"
+                    onClick={() => {}}
+                    type="button"
+                    className="CompletingApplicationComponent__button"
+                    key="save"
+                />
+            </div>
+        </Modal>
     );
 };

@@ -27,6 +27,13 @@ export interface IApplicationEmployeesByDate {
     [key: string]: IOutsourcingApplicationsByDate[];
 }
 
+export interface IFilteredDataForOutsourcingApplications {
+    period: IPeriodString;
+    stores: string[];
+    direction: string[];
+    typeWork: string[];
+}
+
 export interface IOutsourcingState {
     period: IPeriodString;
     loading: boolean;
@@ -42,6 +49,7 @@ export interface IOutsourcingState {
     currentEmployeeUpdateGuid: string;
     checkFilterApplicationEmployees: string[];
     applicationEmployeesByDate: IApplicationEmployeesByDate;
+    filters: IFilteredDataForOutsourcingApplications;
 }
 
 export interface IFormItemRevision {

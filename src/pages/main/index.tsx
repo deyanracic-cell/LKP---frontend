@@ -1,22 +1,21 @@
-/* eslint-disable */
-
-import { useLocation } from 'react-router-dom';
 import { shallowEqual, useSelector } from 'react-redux';
+import { useLocation } from 'react-router-dom';
 
-import { menuSelector } from 'selectors';
-import { IRootState } from 'redux/reducers/state';
-import { BannersContainer } from 'containers/main/banners';
-import { LegitimacyContainer } from 'containers/main/legitimacy';
-import { ServicesListContainer } from 'containers/services/servicesList';
-import { ReportsListContainer } from 'containers/services/reportsList';
-import { MainGreetingContainer } from 'containers/main/mainGreetings';
-import { MainMessagesContainer } from 'containers/main/mainMessages';
 import { authorizedServices, Services } from 'base/router';
-import { CommodityCirculationReportContainer } from 'containers/widgets/commodityCirculationReport';
-import { PlanFactDivergenceComponent } from 'components/widgets/planFactDivergence';
-import { PlanFactYearDivergenceComponent } from 'components/widgets/planFactYearDivergence';
 import { EducationalMaterialsComponent } from 'components/main/educationalMaterials';
 import { TitlePage } from 'components/ui/titlePage/titlePage';
+import { PlanFactDivergenceComponent } from 'components/widgets/planFactDivergence';
+import { PlanFactYearDivergenceComponent } from 'components/widgets/planFactYearDivergence';
+import { IRootState } from 'redux/reducers/state';
+import { menuSelector } from 'selectors';
+
+import { BannersContainer } from 'containers/main/banners';
+import { LegitimacyContainer } from 'containers/main/legitimacy';
+import { MainGreetingContainer } from 'containers/main/mainGreetings';
+import { MainMessagesContainer } from 'containers/main/mainMessages';
+import { ReportsListContainer } from 'containers/services/reportsList';
+import { ServicesListContainer } from 'containers/services/servicesList';
+import { CommodityCirculationReportContainer } from 'containers/widgets/commodityCirculationReport';
 
 import './styles.css';
 
@@ -51,7 +50,6 @@ const MainPage = () => {
                             <CommodityCirculationReportContainer />
                             <LegitimacyContainer />
                             <ReportsListContainer />
-                            {/* ЮРИДИЧЕСКАЯ ЛЕГИТИМНОСТЬ */}
                         </div>
                     </>
                 )}

@@ -23,6 +23,7 @@ const initialState: IOutsourcingState = {
     checkFilterApplicationEmployees: [],
     applicationEmployeesByDate: {},
     currentEmployeeUpdateGuid: '',
+    filters: { period: { startDate: '', endDate: '' }, stores: [], direction: [], typeWork: [] },
 };
 
 export type InitialStateType = typeof initialState;
@@ -108,6 +109,11 @@ export const outsourcingReducer = (
             return {
                 ...state,
                 checkFilterApplicationEmployees: action.payload,
+            };
+        case OUTSOURCING_ACTIONS.SET_FILTERED_DATA_FOR_APPLICATIONS:
+            return {
+                ...state,
+                filters: action.payload,
             };
         default:
             return state;
