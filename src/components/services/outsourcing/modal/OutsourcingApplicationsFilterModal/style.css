@@ -10,7 +10,7 @@
     line-height: 100%;
 }
 
-.ModalParamsShopsComponent__item .ant-form-item-explain-error {
+.OutsourcingApplicationsFilterModal__item .ant-form-item-explain-error {
     font-size: 12px;
 }
 
@@ -18,6 +18,6 @@
     height: 24px;
 }
 
-.ModalParamsShopsComponent__footer {
+.OutsourcingApplicationsFilterModal__footer {
     display: flex;
 }

@@ -1,15 +1,12 @@
-/* eslint-disable */
-
-import { DateFormat, IOutsourcingState, IPeriodString } from 'types';
-
-import { OUTSOURCING_ACTIONS, OutsourcingActionsType } from 'redux/actions';
 import dayjs from 'dayjs';
+import { OUTSOURCING_ACTIONS, OutsourcingActionsType } from 'redux/actions';
+import { DateFormat, IOutsourcingState } from 'types';
+
+const startDate = dayjs().startOf('month').format(DateFormat.toStringDDDot);
+const endDate = dayjs().endOf('month').format(DateFormat.toStringDDDot);
 
 const initialState: IOutsourcingState = {
-    period: {
-        startDate: dayjs().startOf('month').format(DateFormat.toStringDDDot),
-        endDate: dayjs().endOf('month').format(DateFormat.toStringDDDot),
-    } as IPeriodString,
+    period: { startDate, endDate },
     loading: false,
     reloadApplications: false,
     reloadEmployees: false,
@@ -23,15 +20,17 @@ const initialState: IOutsourcingState = {
     checkFilterApplicationEmployees: [],
     applicationEmployeesByDate: {},
     currentEmployeeUpdateGuid: '',
-    filters: { period: { startDate: '', endDate: '' }, stores: [], direction: [], typeWork: [] },
+    filtersForApplications: {
+        period: { startDate, endDate },
+        stores: [],
+        direction: [],
+        typeWork: [],
+    },
+    viewAppointmentCompletion: false,
 };
 
-export type InitialStateType = typeof initialState;
-
-export const outsourcingReducer = (
-    state = initialState,
-    action: OutsourcingActionsType,
-): InitialStateType => {
+// eslint-disable-next-line default-param-last
+export const outsourcingReducer = (state = initialState, action: OutsourcingActionsType) => {
     switch (action.type) {
         case OUTSOURCING_ACTIONS.SET_PERIOD:
             return {
@@ -113,7 +112,12 @@ export const outsourcingReducer = (
         case OUTSOURCING_ACTIONS.SET_FILTERED_DATA_FOR_APPLICATIONS:
             return {
                 ...state,
-                filters: action.payload,
+                filtersForApplications: action.payload,
+            };
+        case OUTSOURCING_ACTIONS.SET_VIEW_APPOINTMENT_COMPLETION:
+            return {
+                ...state,
+                viewAppointmentCompletion: action.payload,
             };
         default:
             return state;

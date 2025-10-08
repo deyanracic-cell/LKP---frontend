@@ -49,7 +49,8 @@ export interface IOutsourcingState {
     currentEmployeeUpdateGuid: string;
     checkFilterApplicationEmployees: string[];
     applicationEmployeesByDate: IApplicationEmployeesByDate;
-    filters: IFilteredDataForOutsourcingApplications;
+    filtersForApplications: IFilteredDataForOutsourcingApplications;
+    viewAppointmentCompletion: boolean;
 }
 
 export interface IFormItemRevision {

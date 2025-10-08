@@ -22,9 +22,9 @@ import {
     IFilteredDataForOutsourcingApplications,
 } from 'types';
 
-import { BaseButton } from '../../../ui/BaseButton/BaseButton';
-import { TitleModal } from '../../../ui/titleModal/titleModal';
-import { buildCommonFormValues } from '../utils';
+import { BaseButton } from '../../../../ui/BaseButton/BaseButton';
+import { TitleModal } from '../../../../ui/titleModal/titleModal';
+import { buildCommonFormValues } from '../../utils';
 
 import './style.css';
 
@@ -176,7 +176,7 @@ const OutsourcingApplicationsFilterModal: FC<IOutsourcingApplicationsFilterModal
             onCancel={onCloseFiltersModal}
             closeIcon={<ModalCloseIcon />}
             footer={
-                <div className="ModalParamsShopsComponent__footer">
+                <div className="OutsourcingApplicationsFilterModal__footer">
                     <BaseButton text="Применить" onClick={handleApplyFilters} type="button" />
                 </div>
             }
@@ -198,7 +198,7 @@ const OutsourcingApplicationsFilterModal: FC<IOutsourcingApplicationsFilterModal
                         />
                     </Form.Item>
                     <Form.Item
-                        className="ModalParamsShopsComponent__item"
+                        className="OutsourcingApplicationsFilterModal__item"
                         name="formats"
                         label={
                             <p className="OutsourcingApplicationsFilterModal__subtitle">Форматы</p>
@@ -236,7 +236,7 @@ const OutsourcingApplicationsFilterModal: FC<IOutsourcingApplicationsFilterModal
                         </Select>
                     </Form.Item>
                     <Form.Item
-                        className="ModalParamsShopsComponent__item"
+                        className="OutsourcingApplicationsFilterModal__item"
                         name="cities"
                         label={
                             <p className="OutsourcingApplicationsFilterModal__subtitle">Города</p>
@@ -274,7 +274,7 @@ const OutsourcingApplicationsFilterModal: FC<IOutsourcingApplicationsFilterModal
                         </Select>
                     </Form.Item>
                     <Form.Item
-                        className="ModalParamsShopsComponent__item"
+                        className="OutsourcingApplicationsFilterModal__item"
                         name="stores"
                         label={
                             <p className="OutsourcingApplicationsFilterModal__subtitle">Магазины</p>
@@ -309,7 +309,7 @@ const OutsourcingApplicationsFilterModal: FC<IOutsourcingApplicationsFilterModal
                         </Select>
                     </Form.Item>
                     <Form.Item
-                        className="ModalParamsShopsComponent__item"
+                        className="OutsourcingApplicationsFilterModal__item"
                         name="direction"
                         label={
                             <p className="OutsourcingApplicationsFilterModal__subtitle">
@@ -352,7 +352,7 @@ const OutsourcingApplicationsFilterModal: FC<IOutsourcingApplicationsFilterModal
                         </Select>
                     </Form.Item>
                     <Form.Item
-                        className="ModalParamsShopsComponent__item"
+                        className="OutsourcingApplicationsFilterModal__item"
                         name="typeWork"
                         label={
                             <p className="OutsourcingApplicationsFilterModal__subtitle">

@@ -9,10 +9,12 @@ import { DateFormat } from 'types';
 import './style.css';
 
 const OutsourcingApplicationPeriod = () => {
-    const { period, filters } = useSelector((state: IRootState) => state.outsourcing);
+    const { period, filtersForApplications } = useSelector(
+        (state: IRootState) => state.outsourcing,
+    );
     const effectivePeriod = {
-        startDate: filters.period.startDate || period.startDate,
-        endDate: filters.period.endDate || period.endDate,
+        startDate: filtersForApplications.period.startDate || period.startDate,
+        endDate: filtersForApplications.period.endDate || period.endDate,
     };
 
     return (

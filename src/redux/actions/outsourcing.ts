@@ -24,6 +24,7 @@ export enum OUTSOURCING_ACTIONS {
     SET_APPLICATION_EMPLOYEE_BY_DATE = 'LKP/OUTSOURCING/SET_APPLICATION_EMPLOYEE_BY_DATE',
     SET_CURRENT_EMPLOYEE_GUID_UPDATE = 'LKP/OUTSOURCING/SET_CURRENT_EMPLOYEE_GUID_UPDATE',
     SET_FILTERED_DATA_FOR_APPLICATIONS = 'LKP/OUTSOURCING/SET_FILTERED_DATA_FOR_APPLICATIONS',
+    SET_VIEW_APPOINTMENT_COMPLETION = 'LKP/OUTSOURCING/SET_VIEW_APPOINTMENT_COMPLETION',
 }
 
 export const outsourcingActions = {
@@ -106,6 +107,11 @@ export const outsourcingActions = {
     setFilteredDataForApplications: (payload: IFilteredDataForOutsourcingApplications) =>
         ({
             type: OUTSOURCING_ACTIONS.SET_FILTERED_DATA_FOR_APPLICATIONS,
+            payload,
+        }) as const,
+    setViewAppointmentCompletion: (payload: boolean) =>
+        ({
+            type: OUTSOURCING_ACTIONS.SET_VIEW_APPOINTMENT_COMPLETION,
             payload,
         }) as const,
 };
