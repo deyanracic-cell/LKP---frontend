@@ -130,6 +130,7 @@ export const OutsourcingEmployeeAddOtherItems: FC<IOutsourcingEmployeeAddOtherIt
                         placeholder="Укажите вид документа"
                         disabled={formItemRevision?.documentType}
                         allowClear
+                        className="OutsourcingEmployeeAddComponent__select"
                     >
                         {DOCUMENT_TYPE_LIST.map((item) => {
                             return (
@@ -288,11 +289,12 @@ export const OutsourcingEmployeeAddOtherItems: FC<IOutsourcingEmployeeAddOtherIt
                                 ? option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0
                                 : false;
                         }}
+                        className="OutsourcingEmployeeAddComponent__select"
                     >
                         {listCities.map((param) => {
                             return (
                                 <Option key={param.id} value={param.id}>
-                                    {param.id ? param.value : 'Город неопределен'}
+                                    {param.id ? param.value : 'Город не определен'}
                                 </Option>
                             );
                         })}

@@ -47,7 +47,7 @@ export const OutsourcingEmployeesContainer = () => {
             refreshTableEmployees();
             dispatch(outsourcingActions.setReloadEmployees(false));
         }
-    }, [stateOutsourcing.reloadEmployees]);
+    }, [dispatch, refreshTableEmployees, stateOutsourcing.reloadEmployees]);
 
     const checkEmployeeAppointed = useCallback(
         (record: IOutsourcingEmployeesTableRow): boolean => {
@@ -111,6 +111,7 @@ export const OutsourcingEmployeesContainer = () => {
             }
         },
         [
+            checkEmployeeAppointed,
             currentSupplier.id,
             dispatch,
             employeeDeletePerformFetch,
@@ -129,7 +130,7 @@ export const OutsourcingEmployeesContainer = () => {
                 dispatch(outsourcingActions.loading(false));
             }
         },
-        [currentSupplier.id, dispatch, employeeDeletePerformFetch],
+        [dispatch],
     );
     return (
         <OutsourcingEmployeesComponent

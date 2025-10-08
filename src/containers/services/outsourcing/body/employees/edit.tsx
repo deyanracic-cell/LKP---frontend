@@ -39,7 +39,6 @@ const changeFormItemRevisionValues = (statusName: string) => {
             firstname: true,
             patronymic: true,
             birthdate: true,
-            documentType: true,
             passportSeries: true,
             passportNumber: true,
             passportIssueDate: true,
@@ -131,7 +130,7 @@ export const OutsourcingEmployeeEditContainer = () => {
     useEffect(() => {
         if (getCurrentEmployee?.data.tableContent && viewEditEmployee) {
             const employeeData = getCurrentEmployee.data.tableContent[0];
-            const formattedPhone = formatPhoneForMaskedInput(employeeData.phone);
+            const formattedPhone = formatPhoneForMaskedInput(employeeData?.phone || '');
             form.setFieldsValue({
                 inn: employeeData.inn,
                 surname: employeeData.surname,
@@ -146,6 +145,7 @@ export const OutsourcingEmployeeEditContainer = () => {
                 date: dayjs(employeeData.date, 'DD.MM.YYYY'),
                 oldSurname: employeeData.oldSurname,
                 passportIssueDate: dayjs(employeeData.passportIssueDate, 'YYYY.MM.DD'),
+                documentType: employeeData?.documentType || null,
             });
             setFormItemRevision(changeFormItemRevisionValues(employeeData.statusName));
             setEmployeePhoto(employeeData.fileData);
@@ -207,6 +207,7 @@ export const OutsourcingEmployeeEditContainer = () => {
             passportIssueDate: formValues.passportIssueDate,
             checkID: employeeData?.checkID || '',
             editMoreColumns: changeEditMoreColumns(employeeData?.statusName || ''),
+            documentType: formValues.documentType,
         };
         try {
             await employeeUpdatePerformFetch(requestData).unwrap();

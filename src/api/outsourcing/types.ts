@@ -207,6 +207,7 @@ export interface IOutsourcingEmployeeAddRequest extends IOutsourcingEmployeesReq
     oldSurname: string;
     passportIssueDate: string;
     employeeGuid?: string;
+    documentType: string;
 }
 
 export interface IOutsourcingEmployeeUpdateRequest extends IOutsourcingEmployeeAddRequest {

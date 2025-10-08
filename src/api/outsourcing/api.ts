@@ -118,6 +118,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                         passportIssueDate: body.passportIssueDate,
                         checkID: body.checkID,
                         editMoreColumns: body.editMoreColumns,
+                        documentType: body.documentType,
                     },
                 };
             },
@@ -304,6 +305,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                         oldSurname: body.oldSurname,
                         passportIssueDate: body.passportIssueDate,
                         checkID: '',
+                        documentType: body.documentType,
                     },
                 };
             },

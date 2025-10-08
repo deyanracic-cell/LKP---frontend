@@ -69,6 +69,7 @@ export const OutsourcingEmployeeAddContainer = () => {
                 guidUnreliable: '',
                 oldSurname: formValues.oldSurname,
                 passportIssueDate: formValues.passportIssueDate,
+                documentType: formValues.documentType,
             };
             try {
                 await employeeAddPerformFetch(requestData).unwrap();

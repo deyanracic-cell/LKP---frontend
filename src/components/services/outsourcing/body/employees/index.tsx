@@ -61,7 +61,7 @@ export const OutsourcingEmployeesComponent: FC<IOutsourcingEmployeesComponentPro
             align: 'left',
             fixed: 'left',
             sorter: (a: IOutsourcingEmployeesTableRow, b: IOutsourcingEmployeesTableRow) =>
-                a.date.localeCompare(b.documentType),
+                a.documentType.localeCompare(b.documentType),
         },
         {
             title: <p className="OutsourcingEmployeesComponent__tableHeadTitle">Паспорт</p>,
