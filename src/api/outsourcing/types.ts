@@ -520,18 +520,18 @@ export interface IOutsourcingPlanFactRequest {
 
 export interface OutsourcingPlanFactReportDay {
     date: Date;
-    hoursPlan: Number;
-    hoursFact: Number;
-    employeePlan: Number;
-    employeeFact: Number;
+    hoursPlan: number;
+    hoursFact: number;
+    employeePlan: number;
+    employeeFact: number;
 }
 
 export interface IOutsourcingPlanFactReportRow {
     store: string;
-    storeHoursPlan: Number;
-    storeHoursFact: Number;
-    storeEmpPlan: Number;
-    storeEmpFact: Number;
+    storeHoursPlan: number;
+    storeHoursFact: number;
+    storeEmpPlan: number;
+    storeEmpFact: number;
     days: OutsourcingPlanFactReportDay[];
 }
 

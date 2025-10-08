@@ -1,9 +1,10 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import { FC, memo } from 'react';
+/* eslint-disable */
+import { FC, memo, useState } from 'react';
 
 import {
     ProCard,
     ProForm,
+    ProFormCheckbox,
     ProFormDependency,
     ProFormGroup,
     ProFormList,
@@ -12,9 +13,9 @@ import {
     ProFormTimePicker,
     StepsForm,
 } from '@ant-design/pro-components';
-import { Typography } from 'antd';
 import { ISecondStepFormData } from 'api/formSupplier/types';
 import { REQUIRED_FIELDS_USER, YesNoValuesTypical } from 'const/constants';
+import { openNotification } from 'modules/common';
 import { IFormSupplierStepTwoProps } from 'types';
 import {
     validateDays,
@@ -23,11 +24,13 @@ import {
     validationRules,
 } from 'utils/validationRules';
 
+import { BaseButton } from '../../../ui/BaseButton/BaseButton';
+
 import '../styles.css';
 
-const { Link } = Typography;
-
 export const FormSupplierStepTwo: FC<IFormSupplierStepTwoProps> = memo((props) => {
+    const [haveReadAgreement, setHaveReadAgreement] = useState<boolean>(false);
+
     return (
         <StepsForm.StepForm
             className="FormSupplierComponent__step"
@@ -47,7 +50,6 @@ export const FormSupplierStepTwo: FC<IFormSupplierStepTwoProps> = memo((props) =
                 }
                 const success = await props.submitStepRegistration(1, false);
                 return success;
-                // return props.submitStepRegistration(1, false)
             }}
             onValuesChange={(_, allValues: Partial<ISecondStepFormData>) => {
                 props.handleChangeCitiesTransportSchemes(allValues);
@@ -69,19 +71,54 @@ export const FormSupplierStepTwo: FC<IFormSupplierStepTwoProps> = memo((props) =
                     marginBlockStart: 24,
                 }}
             >
+                <a
+                    key="standardAgreement"
+                    download
+                    target="_blank"
+                    rel="noreferrer"
+                    href={props.returnStandardFileList()}
+                >
+                    <BaseButton
+                        key="download"
+                        text="Скачать"
+                        onClick={() => setHaveReadAgreement(true)}
+                        type="button"
+                        className="StandardAgreement__btn"
+                        width={100}
+                    />
+                </a>
+                <div className="StandardAgreement__scoreCheckbox">
+                    <ProFormCheckbox
+                        name="agreementStandardForm"
+                        disabled={!haveReadAgreement}
+                        rules={[
+                            () => ({
+                                validator(_, value) {
+                                    if (!value) {
+                                        const text =
+                                            typeof value === 'undefined'
+                                                ? 'Для подтверждения необходимо скачать и ознакомиться с договором'
+                                                : 'Пожалуйста, подтвердите ознакомление с договором';
+                                        return Promise.reject(new Error(text));
+                                    }
+
+                                    return Promise.resolve();
+                                },
+                            }),
+                        ]}
+                    >
+                        <p className="FormSupplierComponent__subtitle">
+                            С условиями типовой формы договора поставки ознакомлен
+                        </p>
+                    </ProFormCheckbox>
+                </div>
                 <ProFormGroup size="small">
                     <ProFormSelect
                         disabled={props.blockingFiled}
                         label={
                             <p className="FormSupplierComponent__subtitle">
-                                Подтвердить согласие на подписание{' '}
-                                <Link
-                                    className="FormSupplierComponent__subtitle-link"
-                                    href={props.returnStandardFileList()}
-                                    target="_blank"
-                                >
-                                    типовой формы договора поставки Покупателя
-                                </Link>
+                                Подтвердить согласие на подписание типовой формы договора поставки
+                                Покупателя
                             </p>
                         }
                         colProps={{ md: 18, xl: 12 }}
@@ -500,6 +537,25 @@ export const FormSupplierStepTwo: FC<IFormSupplierStepTwoProps> = memo((props) =
                     }}
                 >
                     {({ getFieldValue }: any) => {
+                        const signing = getFieldValue('signingStandardForm');
+
+                        const extraRules = [
+                            {
+                                validator: (_: any, val: boolean | undefined) => {
+                                    if (signing === 1 && val === false) {
+                                        return Promise.reject(
+                                            new Error(
+                                                'Наличие поддонов обязательно для поставщиков с типовым договором',
+                                            ),
+                                        );
+                                    }
+                                    return Promise.resolve();
+                                },
+                            },
+                        ];
+
+                        const showHardError = signing === 1 && getFieldValue('pallet') === false;
+
                         return (
                             <ProFormSelect
                                 disabled={props.blockingFiled}
@@ -514,56 +570,113 @@ export const FormSupplierStepTwo: FC<IFormSupplierStepTwoProps> = memo((props) =
                                     getFieldValue('pallet'),
                                     YesNoValuesTypical(true),
                                 )}
-                                // options={YesNoValuesTypical(true)}
+                                fieldProps={{
+                                    onChange: () => {
+                                        const notificationText =
+                                            signing === 0
+                                                ? 'Наличие поддонов необязательно для поставщиков с нетиповым договором'
+                                                : 'Наличие поддонов обязательно для поставщиков с типовым договором';
+                                        openNotification('info', '', notificationText);
+                                    },
+                                }}
                                 options={props.optionsDisabled(YesNoValuesTypical(true))}
-                                rules={[validationRules.required]}
+                                rules={[validationRules.required, ...extraRules]}
+                                validateStatus={showHardError ? 'error' : undefined}
                             />
                         );
                     }}
                 </ProForm.Item>
                 <ProFormDependency name={['pallet']}>
                     {({ pallet }) => {
-                        return pallet ? (
-                            <ProForm.Item
-                                noStyle
-                                shouldUpdate={(prevValues: any, currentValues: any) => {
-                                    return (
-                                        prevValues.palletsReturn !== currentValues.palletsReturn ||
-                                        prevValues.signingStandardForm !==
-                                            currentValues.signingStandardForm
-                                    );
-                                }}
-                            >
-                                {({ getFieldValue }: any) => {
-                                    return (
-                                        <ProFormSelect
-                                            disabled={props.blockingFiled}
-                                            label={
-                                                <p className="FormSupplierComponent__subtitle">
-                                                    Являются ли поддоны возвратной тарой
-                                                </p>
-                                            }
-                                            name="palletsReturn"
-                                            colProps={{
-                                                md: 18,
-                                                xl: 12,
-                                            }}
-                                            {...props.propsTypicalConditions(
-                                                getFieldValue('palletsReturn'),
-                                                YesNoValuesTypical(false),
-                                            )}
-                                            // options={YesNoValuesTypical(false)}
-                                            options={props.optionsDisabled(
-                                                YesNoValuesTypical(false),
-                                            )}
-                                            rules={[validationRules.required]}
-                                        />
-                                    );
-                                }}
-                            </ProForm.Item>
-                        ) : (
-                            // eslint-disable-next-line react/jsx-no-useless-fragment
-                            <></>
+                        return (
+                            pallet && (
+                                <ProForm.Item
+                                    noStyle
+                                    shouldUpdate={(prevValues: any, currentValues: any) => {
+                                        return (
+                                            prevValues.palletsReturn !==
+                                                currentValues.palletsReturn ||
+                                            prevValues.signingStandardForm !==
+                                                currentValues.signingStandardForm
+                                        );
+                                    }}
+                                >
+                                    {({ getFieldValue }: any) => {
+                                        const signing = getFieldValue('signingStandardForm');
+                                        const palletsReturn = getFieldValue('palletsReturn');
+
+                                        const options = YesNoValuesTypical(false).map((o) => ({
+                                            label: o.label,
+                                            value: o.value,
+                                            disabled:
+                                                signing === 0
+                                                    ? !o.value
+                                                    : signing
+                                                      ? !o.typicalCondition
+                                                      : false,
+                                        }));
+
+                                        const extraRules = [
+                                            {
+                                                validator: (_: any, val: boolean | undefined) => {
+                                                    if (signing === 0 && val === false) {
+                                                        return Promise.reject(
+                                                            new Error(
+                                                                'Возврат поддонов осуществляется для поставщиков с нетиповым договором',
+                                                            ),
+                                                        );
+                                                    }
+                                                    if (signing === 1 && val === true) {
+                                                        return Promise.reject(
+                                                            new Error(
+                                                                'Возврат поддонов не осуществляется для поставщиков с типовым договором',
+                                                            ),
+                                                        );
+                                                    }
+                                                    return Promise.resolve();
+                                                },
+                                            },
+                                        ];
+
+                                        const showHardError =
+                                            (signing === 0 && palletsReturn === false) ||
+                                            (signing === 1 && palletsReturn === true);
+
+                                        return (
+                                            <ProFormSelect
+                                                disabled={props.blockingFiled}
+                                                label={
+                                                    <p className="FormSupplierComponent__subtitle">
+                                                        Являются ли поддоны возвратной тарой
+                                                    </p>
+                                                }
+                                                name="palletsReturn"
+                                                colProps={{ md: 18, xl: 12 }}
+                                                {...props.propsTypicalConditions(
+                                                    getFieldValue('palletsReturn'),
+                                                    YesNoValuesTypical(false),
+                                                )}
+                                                fieldProps={{
+                                                    onChange: () => {
+                                                        const notificationText =
+                                                            signing === 0
+                                                                ? 'Возврат поддонов осуществляется для поставщиков с нетиповым договором'
+                                                                : 'Возврат поддонов не осуществляется для поставщиков с типовым договором';
+                                                        openNotification(
+                                                            'info',
+                                                            '',
+                                                            notificationText,
+                                                        );
+                                                    },
+                                                }}
+                                                options={options}
+                                                rules={[validationRules.required, ...extraRules]}
+                                                validateStatus={showHardError ? 'error' : undefined}
+                                            />
+                                        );
+                                    }}
+                                </ProForm.Item>
+                            )
                         );
                     }}
                 </ProFormDependency>
@@ -596,9 +709,6 @@ export const FormSupplierStepTwo: FC<IFormSupplierStepTwoProps> = memo((props) =
                                 )}
                                 options={props.optionsDisabled(props.tempModesResponse?.data)}
                                 rules={[validationRules.required]}
-                                // options={
-                                //   tempModesResponse?.data ? tempModesResponse?.data : []
-                                // }
                             />
                         );
                     }}
