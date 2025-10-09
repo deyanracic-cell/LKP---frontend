@@ -1,16 +1,23 @@
 /* eslint-disable */
 
-import React, { useState } from 'react';
-import { ParametersPenaltyRegistryContainerPropsType, PenaltyRegistryFiltersParams } from 'types';
+import React, { FC, useState } from 'react';
+import { PenaltyRegistryFiltersParams, PeriodTypeUndersupply } from 'types';
 import { Form } from 'antd';
 import { ParametersPenaltyRegistryForm } from 'components/services/undersupply/parametersPenaltyRegistry';
 import { useSelector } from 'react-redux';
 import { IRootState } from 'redux/reducers/state';
 import { LIST_MANAGER_SOLUTIONS_STATUS, LIST_PROMO } from 'const/constants';
 
-export const ParametersPenaltyRegistryContainer: React.FC<
-    ParametersPenaltyRegistryContainerPropsType
-> = (props) => {
+interface IParametersPenaltyRegistryContainerProps {
+    parametersVisible: boolean;
+    onCloseFiltersModal: () => void;
+    period: PeriodTypeUndersupply;
+    setFiltersParams: (params: any) => void;
+}
+
+export const ParametersPenaltyRegistryContainer: FC<IParametersPenaltyRegistryContainerProps> = (
+    props,
+) => {
     const [form] = Form.useForm();
     const [newPeriod, setNewPeriod] = useState(props.period);
     const [segmentsParamsValue, setSegmentsParamsValue] = useState([]);
@@ -73,7 +80,7 @@ export const ParametersPenaltyRegistryContainer: React.FC<
         <ParametersPenaltyRegistryForm
             form={form}
             parametersVisible={props.parametersVisible}
-            setParametersVisible={props.setParametersVisible}
+            onCloseFiltersModal={props.onCloseFiltersModal}
             setSegmentsParamsValue={setSegmentsParamsValue}
             setProducersParamsValue={setProducersParamsValue}
             setStoreFormatsParamsValue={setStoreFormatsParamsValue}

@@ -90,14 +90,7 @@ export const PageHeaderTableSupplierForm: React.FC<PageHeaderTableSupplierFormPr
                                 rel="noreferrer"
                                 href={props.instruction}
                             >
-                                <ButtonIcon
-                                    key="manual"
-                                    title="Инструкция"
-                                    icon={<ManualIcon />}
-                                    //   onClick={() => {
-                                    //       props.refreshTableContent()
-                                    //   }}
-                                />
+                                <ButtonIcon key="manual" title="Инструкция" icon={<ManualIcon />} />
                             </a>
                         ) : null}
                     </div>
@@ -117,10 +110,7 @@ export const PageHeaderTableSupplierForm: React.FC<PageHeaderTableSupplierFormPr
                                 className="undersupply-penalty-info-href"
                                 type="link"
                                 to={authServices.get(Services.undersupplyReport).path}
-                                text={
-                                    authServices.get(Services.outsourcingSheetCompletedReport)
-                                        ?.title
-                                }
+                                text={authServices.get(Services.undersupplyReport)?.title}
                             />
                         </div>
                     )}
