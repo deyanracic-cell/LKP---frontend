@@ -44,6 +44,7 @@ const changeFormItemRevisionValues = (statusName: string) => {
             passportIssueDate: true,
             inn: true,
             address: true,
+            documentType: true,
         };
     }
 
@@ -51,6 +52,7 @@ const changeFormItemRevisionValues = (statusName: string) => {
         return {
             ...formItemRevisionInitValue,
             inn: true,
+            documentType: true,
         };
     }
 
@@ -132,19 +134,19 @@ export const OutsourcingEmployeeEditContainer = () => {
             const employeeData = getCurrentEmployee.data.tableContent[0];
             const formattedPhone = formatPhoneForMaskedInput(employeeData?.phone || '');
             form.setFieldsValue({
-                inn: employeeData.inn,
-                surname: employeeData.surname,
-                firstname: employeeData.firstname,
-                patronymic: employeeData.patronymic,
-                passportSeries: employeeData.passportSeries,
-                passportNumber: employeeData.passportNumber,
-                address: employeeData.address,
+                inn: employeeData?.inn || '',
+                surname: employeeData?.surname || '',
+                firstname: employeeData?.firstname || '',
+                patronymic: employeeData?.patronymic || '',
+                passportSeries: employeeData?.passportSeries || '',
+                passportNumber: employeeData?.passportNumber || '',
+                address: employeeData?.address || '',
                 phone: formattedPhone,
-                birthdate: dayjs(employeeData.birthdate, 'DD.MM.YYYY'),
-                city: employeeData.city,
-                date: dayjs(employeeData.date, 'DD.MM.YYYY'),
-                oldSurname: employeeData.oldSurname,
-                passportIssueDate: dayjs(employeeData.passportIssueDate, 'YYYY.MM.DD'),
+                birthdate: dayjs(employeeData?.birthdate || '', 'DD.MM.YYYY'),
+                city: employeeData?.city || '',
+                date: dayjs(employeeData?.date || '', 'DD.MM.YYYY'),
+                oldSurname: employeeData?.oldSurname || '',
+                passportIssueDate: dayjs(employeeData?.passportIssueDate || '', 'YYYY.MM.DD'),
                 documentType: employeeData?.documentType || null,
             });
             setFormItemRevision(changeFormItemRevisionValues(employeeData.statusName));
