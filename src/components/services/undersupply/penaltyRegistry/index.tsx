@@ -290,18 +290,9 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (prop
                     position: ['bottomLeft'],
                     responsive: true,
                     hideOnSinglePage: true,
-                    onShowSizeChange: (current, size) => props.setPageSize(size),
+                    onShowSizeChange: (_, size) => props.setPageSize(size),
                     pageSize: props.pageSize,
-                    // defaultPageSize: props.pageSize
                 }}
-                // rowClassName={(record, index) => {
-                //   let className = index % 2 === 0 ? "table-row-light" : "table-row-dark"
-                //   if (record.promoValue === 'да') {
-                //       className += ' penaltyRegistry__row-promo'
-                //   }
-                //   return className
-                //   }
-                // }
             />
         </Form>
     );

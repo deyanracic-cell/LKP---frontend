@@ -16,7 +16,7 @@ export const Document: FC<IDocumentProps> = ({ title, innerHTML }) => {
             <PageHeader
                 className="document-page-header"
                 backIcon={false}
-                title={<TitlePage className="font-size-26" title={title} />}
+                title={<TitlePage className="font-size-26 text-wrap-auto" title={title} />}
             />
 
             <div
