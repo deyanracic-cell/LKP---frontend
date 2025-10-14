@@ -52,7 +52,7 @@ export const invoiceApi = apiSlice.injectEndpoints({
             },
         }),
         // getExcelInvoice: builder.query<IExcelResponse, string>({
-        //   query: (invoiceId) => `/invoices/documents/invoice/excel/${invoiceId}`,
+        //   query: (invoiceId) => `/invoices/docs/invoice/excel/${invoiceId}`,
         // }),
         excelInvoiceDownloadBlob: builder.mutation<any, IExcelInvoiceRequest>({
             query: (params) => {

@@ -538,16 +538,16 @@ export const FormSupplierStepTwo: FC<IFormSupplierStepTwoProps> = memo((props) =
                 >
                     {({ getFieldValue }: any) => {
                         const signing = getFieldValue('signingStandardForm');
+                        const PALLETS_REQUIRED_TEXT =
+                            'Наличие поддонов для поставок на РЦ - обязательное условие типового договора. В поле «Наличие поддонов» нужно выбрать «Да»';
+                        const PALLETS_NOT_REQUIRED_TEXT =
+                            'Наличие поддонов – не обязательное условие договора, если поставщик подтверждает, что будет работать по договору с протоколом разногласий';
 
                         const extraRules = [
                             {
                                 validator: (_: any, val: boolean | undefined) => {
                                     if (signing === 1 && val === false) {
-                                        return Promise.reject(
-                                            new Error(
-                                                'Наличие поддонов обязательно для поставщиков с типовым договором',
-                                            ),
-                                        );
+                                        return Promise.reject(new Error(PALLETS_REQUIRED_TEXT));
                                     }
                                     return Promise.resolve();
                                 },
@@ -574,8 +574,8 @@ export const FormSupplierStepTwo: FC<IFormSupplierStepTwoProps> = memo((props) =
                                     onChange: () => {
                                         const notificationText =
                                             signing === 0
-                                                ? 'Наличие поддонов необязательно для поставщиков с нетиповым договором'
-                                                : 'Наличие поддонов обязательно для поставщиков с типовым договором';
+                                                ? PALLETS_NOT_REQUIRED_TEXT
+                                                : PALLETS_REQUIRED_TEXT;
                                         openNotification('info', '', notificationText);
                                     },
                                 }}
@@ -604,6 +604,10 @@ export const FormSupplierStepTwo: FC<IFormSupplierStepTwoProps> = memo((props) =
                                     {({ getFieldValue }: any) => {
                                         const signing = getFieldValue('signingStandardForm');
                                         const palletsReturn = getFieldValue('palletsReturn');
+                                        const PALLET_RETURN_DISABLED_TEXT =
+                                            'Возврат поддонов при работе с РЦ не предусмотрен в типовом договоре. В поле «Возврат поддонов» нужно выбрать «Нет»';
+                                        const PALLET_RETURN_ENABLED_TEXT =
+                                            'Возврат поддонов можно предусмотреть, если поставщик подтверждает, что будет работать по договору с протоколом разногласий';
 
                                         const options = YesNoValuesTypical(false).map((o) => ({
                                             label: o.label,
@@ -621,16 +625,12 @@ export const FormSupplierStepTwo: FC<IFormSupplierStepTwoProps> = memo((props) =
                                                 validator: (_: any, val: boolean | undefined) => {
                                                     if (signing === 0 && val === false) {
                                                         return Promise.reject(
-                                                            new Error(
-                                                                'Возврат поддонов осуществляется для поставщиков с нетиповым договором',
-                                                            ),
+                                                            new Error(PALLET_RETURN_ENABLED_TEXT),
                                                         );
                                                     }
                                                     if (signing === 1 && val === true) {
                                                         return Promise.reject(
-                                                            new Error(
-                                                                'Возврат поддонов не осуществляется для поставщиков с типовым договором',
-                                                            ),
+                                                            new Error(PALLET_RETURN_DISABLED_TEXT),
                                                         );
                                                     }
                                                     return Promise.resolve();
@@ -660,8 +660,8 @@ export const FormSupplierStepTwo: FC<IFormSupplierStepTwoProps> = memo((props) =
                                                     onChange: () => {
                                                         const notificationText =
                                                             signing === 0
-                                                                ? 'Возврат поддонов осуществляется для поставщиков с нетиповым договором'
-                                                                : 'Возврат поддонов не осуществляется для поставщиков с типовым договором';
+                                                                ? PALLET_RETURN_ENABLED_TEXT
+                                                                : PALLET_RETURN_DISABLED_TEXT;
                                                         openNotification(
                                                             'info',
                                                             '',
