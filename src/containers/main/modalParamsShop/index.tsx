@@ -2,11 +2,10 @@ import { Dispatch, FC, SetStateAction, useCallback, useEffect, useState } from '
 import { useSelector } from 'react-redux';
 
 import { Form } from 'antd';
-import { outsourcingApi } from 'api/outsourcing/api';
 import { ModalParamsShopsComponent } from 'components/main/modalParamsShop';
 import dayjs from 'dayjs';
 import { openNotification } from 'modules/common';
-import { commonActions, outsourcingActions } from 'redux/actions';
+import { commonActions } from 'redux/actions';
 import { IRootState } from 'redux/reducers/state';
 import { useAppDispatch } from 'redux/store';
 import { DateFormat, DatePickerType, IPeriodString } from 'types';
@@ -27,21 +26,10 @@ interface IModalParamsShopsContainerProps {
 export const ModalParamsShopsContainer: FC<IModalParamsShopsContainerProps> = (props) => {
     const dispatch = useAppDispatch();
     const stateCommon = useSelector((state: IRootState) => state.common);
-    const currentSupplier = useSelector((state: IRootState) => state.user.currentSupplier);
     const [newStartDate, setNewStartDate] = useState(props.period.startDate);
     const [newEndDate, setNewEndDate] = useState(props.period.endDate);
     const [newChkStores, setCheckStoresValue] = useState<string[]>([]);
-    const [needReload, setNeedReload] = useState(false);
-    const [employeesValue, setEmployeesValues] = useState<string[]>([]);
     const [form] = Form.useForm();
-    const { data: listSelectEmployees, isLoading: isLoadingEmployees } =
-        outsourcingApi.endpoints.getOtsourcingEmployees.useQuery(
-            {
-                supplierCode: currentSupplier.id,
-                stores: 'None',
-            },
-            { skip: !props.parametersVisible },
-        );
 
     useEffect(() => {
         dispatch(
@@ -61,34 +49,18 @@ export const ModalParamsShopsContainer: FC<IModalParamsShopsContainerProps> = (p
         }
 
         dispatch(commonActions.loadCheckStores(selectedStores));
-        dispatch(outsourcingActions.setCheckFilterApplicationEmployees(employeesValue));
         props.setParametersVisible(false);
         props.applyParameters({
             startDate: newStartDate,
             endDate: newEndDate,
         });
-    }, [
-        employeesValue,
-        dispatch,
-        newChkStores,
-        newEndDate,
-        newStartDate,
-        props,
-        stateCommon.filterStores,
-    ]);
-
-    useEffect(() => {
-        if (needReload) {
-            applyParameters();
-            setNeedReload(false);
-        }
-    }, [needReload]);
+    }, [dispatch, newChkStores, newEndDate, newStartDate, props, stateCommon.filterStores]);
 
     useEffect(() => {
         const stores = stateCommon.filterStores.map((param) => param.id);
         form.setFieldsValue({ stores });
         setCheckStoresValue(stores);
-    }, [stateCommon.filterStores]);
+    }, [form, stateCommon.filterStores]);
 
     useEffect(() => {
         form.setFieldsValue({
@@ -96,7 +68,12 @@ export const ModalParamsShopsContainer: FC<IModalParamsShopsContainerProps> = (p
             cities: stateCommon.availableCities.map((param) => param.id),
             stores: stateCommon.availableStores.map((param) => param.id),
         });
-    }, [stateCommon.availableFormats, stateCommon.availableCities, stateCommon.availableStores]);
+    }, [
+        stateCommon.availableFormats,
+        stateCommon.availableCities,
+        stateCommon.availableStores,
+        form,
+    ]);
 
     useEffect(() => {
         if (stateCommon.checkStores?.length > 0) {
@@ -104,7 +81,7 @@ export const ModalParamsShopsContainer: FC<IModalParamsShopsContainerProps> = (p
             form.setFieldsValue({ stores });
             setCheckStoresValue(stores);
         }
-    }, [stateCommon.checkStores]);
+    }, [form, stateCommon.checkStores]);
 
     useEffect(() => {
         form.setFieldsValue({
@@ -115,7 +92,7 @@ export const ModalParamsShopsContainer: FC<IModalParamsShopsContainerProps> = (p
         });
         setNewStartDate(props.period.startDate);
         setNewEndDate(props.period.endDate);
-    }, [props.period]);
+    }, [form, props.period]);
 
     const datePickerOnChangeHandler = (date: DatePickerType, dateString: string[]) => {
         if (date === null) {
@@ -139,29 +116,18 @@ export const ModalParamsShopsContainer: FC<IModalParamsShopsContainerProps> = (p
         });
         setCheckStoresValue(stateCommon.availableStores.map((param) => param.id));
         dispatch(commonActions.loadFilterStores(stateCommon.availableStores));
-        setNeedReload(true);
     };
 
     return (
         <ModalParamsShopsComponent
             form={form}
             parametersVisible={props.parametersVisible}
-            listEmployees={
-                listSelectEmployees?.data?.tableContent
-                    ? listSelectEmployees?.data?.tableContent
-                    : []
-            }
-            isLoadingEmployees={isLoadingEmployees}
             setParametersVisible={props.setParametersVisible}
-            setEmployeesValues={setEmployeesValues}
-            period={props.period}
             stateCommon={stateCommon}
             applyParameters={applyParameters}
             datePickerOnChangeHandler={datePickerOnChangeHandler}
             setDefaultParameters={setDefaultParameters}
-            formatsParamsValue={props.formatsParamsValue}
             setFormatsParamsValue={props.setFormatsParamsValue}
-            citiesParamsValue={props.citiesParamsValue}
             setCitiesParamsValue={props.setCitiesParamsValue}
             setCheckStoresValue={setCheckStoresValue}
             periodVisible={props.periodVisible}

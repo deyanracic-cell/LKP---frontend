@@ -90,3 +90,14 @@ export const buildCommonFormValues = (availableFormats: IValue[], availableCitie
         },
     };
 };
+
+export const extractShopAddress = (shopName: string, stores: IValue[]): string => {
+    const regex = /\(([^)]+)\)$/; // адрес в последних скобках
+
+    const found = stores.find((store) => store.value.trim().startsWith(shopName.trim()));
+
+    if (!found) return '';
+
+    const match = found.value.match(regex);
+    return match?.[1]?.trim() ?? '';
+};

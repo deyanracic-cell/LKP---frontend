@@ -47,7 +47,6 @@ export interface IOutsourcingState {
     editPretensionId: string;
     applicationEmpoyees: IApplicationEmployeeInfo[];
     currentEmployeeUpdateGuid: string;
-    checkFilterApplicationEmployees: string[];
     applicationEmployeesByDate: IApplicationEmployeesByDate;
     filtersForApplications: IFilteredDataForOutsourcingApplications;
     viewAppointmentCompletion: boolean;

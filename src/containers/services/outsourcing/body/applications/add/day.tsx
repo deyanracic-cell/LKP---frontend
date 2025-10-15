@@ -16,7 +16,9 @@ import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
 import { openNotification } from 'modules/common';
 import { checkTimeCrossing } from 'modules/utils';
+import { outsourcingActions } from 'redux/actions';
 import { IRootState } from 'redux/reducers/state';
+import { useAppDispatch } from 'redux/store';
 
 import { getFormattedTime, getHoursFact, getHoursPlan, getNameGender } from '../utils';
 
@@ -34,6 +36,7 @@ interface IOutsourcingApplicationDayAddContainerProps {
 export const OutsourcingApplicationDayAddContainer: FC<
     IOutsourcingApplicationDayAddContainerProps
 > = ({ visible, setVisible, addDayRecord, refreshTableApplications }) => {
+    const dispatch = useAppDispatch();
     const stateOutsourcing = useSelector((state: IRootState) => state.outsourcing);
     const stateCommon = useSelector((state: IRootState) => state.common);
     const currentSupplierId = useSelector((state: IRootState) => state.user.currentSupplier.id);
@@ -102,14 +105,14 @@ export const OutsourcingApplicationDayAddContainer: FC<
                 },
             });
         }
-    }, [visible, addDayRecord]);
+    }, [visible, addDayRecord, form]);
 
     useEffect(() => {
         if (visible) {
             refetchOutsourcingEmployees();
             refetchApplicationDayEmployees();
         }
-    }, [visible]);
+    }, [refetchApplicationDayEmployees, refetchOutsourcingEmployees, visible]);
 
     useEffect(() => {
         if (!isFetchingApplicationDayEmployees && applicationDayEmployees) {
@@ -300,6 +303,7 @@ export const OutsourcingApplicationDayAddContainer: FC<
                 openNotification('success', 'Готово', 'Успешное изменение смены');
                 close();
                 refreshTableApplications();
+                dispatch(outsourcingActions.setViewAppointmentCompletion(true));
             } catch (_error) {
                 /* empty */
             }

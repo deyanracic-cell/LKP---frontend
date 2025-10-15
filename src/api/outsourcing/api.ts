@@ -39,6 +39,8 @@ import {
     IOutsourcingWorkRaitingResponse,
     IOutsourcingApplicationSendCompletedRequest,
     IOutsourcingApplicationSendCompletedResponse,
+    IOutsourcingApplicationsRequest2,
+    IOutsourcingApplicationsResponse2,
 } from './types';
 import {
     getPretensionInfoContent,
@@ -79,18 +81,22 @@ export const outsourcingApi = apiSlice.injectEndpoints({
         }),
 
         getOutsourcingApplications2: builder.mutation<
-            IOutsourcingApplicationsResponse,
-            IOutsourcingApplicationsRequest
+            IOutsourcingApplicationsResponse2,
+            IOutsourcingApplicationsRequest2
         >({
             query: (body) => {
                 return {
-                    url: `/outsourcing/applications/94361?dateFrom=2025-01-01&dateTo=2025-12-31&start=1&size=5`,
-                    method: 'GET',
+                    url: `/outsourcing/applications/${body.supplierId}`,
+                    method: 'POST',
+                    body: {
+                        dateFrom: body.dateFrom,
+                        dateTo: body.dateTo,
+                        pagination: body.pagination,
+                        filter: body.filter,
+                        order: body.order,
+                    },
                 };
             },
-            // transformResponse: (response: IOutsourcingApplicationsApiResponse) => {
-            //     return getTableApplicationsContent(response);
-            // },
         }),
 
         // endpoint для обновления сотрудника
@@ -146,7 +152,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
         >({
             query: (body) => {
                 return {
-                    url: `/outsourcing/applications/${body.supplierCode}/${body.dateFrom}/${body.dateTo}`,
+                    url: `/outsourcing/applications/row/${body.supplierCode}/${body.dateFrom}/${body.dateTo}`,
                     method: 'POST',
                     body: {
                         employees: body.employees,

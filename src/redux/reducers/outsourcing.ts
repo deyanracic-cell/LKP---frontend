@@ -17,7 +17,6 @@ const initialState: IOutsourcingState = {
     editPretensionId: '',
     loadingPretension: false,
     applicationEmpoyees: [],
-    checkFilterApplicationEmployees: [],
     applicationEmployeesByDate: {},
     currentEmployeeUpdateGuid: '',
     filtersForApplications: {
@@ -103,11 +102,6 @@ export const outsourcingReducer = (state = initialState, action: OutsourcingActi
             return {
                 ...state,
                 currentEmployeeUpdateGuid: action.payload,
-            };
-        case OUTSOURCING_ACTIONS.SET_CHECK_FILTER_APPLICATION_EMPLOYEE:
-            return {
-                ...state,
-                checkFilterApplicationEmployees: action.payload,
             };
         case OUTSOURCING_ACTIONS.SET_FILTERED_DATA_FOR_APPLICATIONS:
             return {

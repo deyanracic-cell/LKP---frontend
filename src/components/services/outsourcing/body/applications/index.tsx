@@ -1,24 +1,60 @@
-/* eslint-disable */
-import { FC, useEffect, useMemo, useState } from 'react';
+import { Dispatch, FC, SetStateAction, useEffect, useMemo, useState } from 'react';
+import { useSelector } from 'react-redux';
 
-import { Button, Table } from 'antd';
-import { IOutsourcingApplicationsTableRow } from 'api/outsourcing/types';
+import { Button, Table, TablePaginationConfig } from 'antd';
+import { ColumnsType } from 'antd/es/table';
+import type { FilterValue, SorterResult } from 'antd/es/table/interface';
+import {
+    IOrderForOutsourcingApplications,
+    IOutsourcingApplicationsTableRow,
+    IPaginationForOutsourcingApplications,
+} from 'api/outsourcing/types';
+import { IRootState } from 'redux/reducers/state';
+
+import { extractShopAddress } from '../../utils';
 
 import './styles.css';
 
 interface IOutsourcingApplicationsComponentProps {
     tableContent: IOutsourcingApplicationsTableRow[];
-    columnsAdd: any;
+    columnsAdd: ColumnsType<IOutsourcingApplicationsTableRow>;
     clickApplicationAddRow: (record: IOutsourcingApplicationsTableRow) => void;
-    getAddressShop: (shop: string) => string;
+    pagination: IPaginationForOutsourcingApplications;
+    setPagination: Dispatch<SetStateAction<IPaginationForOutsourcingApplications>>;
+    sortParam: IOrderForOutsourcingApplications | null;
+    setSortParam: Dispatch<SetStateAction<IOrderForOutsourcingApplications | null>>;
+    total: number;
 }
 
-export const OutsourcingApplicationsComponent: FC<IOutsourcingApplicationsComponentProps> = (
-    props,
-) => {
-    const [columns, setColumns] = useState<any[]>();
+export const OutsourcingApplicationsComponent: FC<IOutsourcingApplicationsComponentProps> = ({
+    tableContent,
+    columnsAdd,
+    clickApplicationAddRow,
+    pagination,
+    setPagination,
+    sortParam,
+    setSortParam,
+    total,
+}) => {
     const [key, setKey] = useState(0);
-    const getColumns = useMemo(() => {
+    const { availableStores } = useSelector((state: IRootState) => state.common);
+
+    const handleTableChange = (
+        _: TablePaginationConfig,
+        __: Record<string, FilterValue | null>,
+        sorter:
+            | SorterResult<IOutsourcingApplicationsTableRow>
+            | SorterResult<IOutsourcingApplicationsTableRow>[],
+    ) => {
+        const s = Array.isArray(sorter) ? sorter[0] : sorter;
+        const field = s?.field as string | undefined;
+        const order = s?.order as 'ascend' | 'descend' | undefined;
+        const nextSort = field && order ? { id: field, asc: order === 'ascend' } : null;
+
+        setSortParam(nextSort);
+    };
+
+    const columns: ColumnsType<IOutsourcingApplicationsTableRow> = useMemo(() => {
         return [
             {
                 title: <p className="OutsourcingApplicationsComponent__headerTitle">Магазины</p>,
@@ -27,13 +63,11 @@ export const OutsourcingApplicationsComponent: FC<IOutsourcingApplicationsCompon
                 align: 'left',
                 ellipsis: true,
                 fixed: 'left',
-                width: 110,
-                sorter: (
-                    a: IOutsourcingApplicationsTableRow,
-                    b: IOutsourcingApplicationsTableRow,
-                ) => a.shop.localeCompare(b.shop),
-                render: (shop: string, record: IOutsourcingApplicationsTableRow) => {
-                    const addressName = props.getAddressShop(shop);
+                width: 90,
+                sorter: true,
+                sortOrder: sortParam?.id === 'shop' ? (sortParam.asc ? 'ascend' : 'descend') : null,
+                render: (shop: string) => {
+                    const addressName = extractShopAddress(shop, availableStores);
                     return (
                         <div className="shop-table__position" title={addressName || ''}>
                             <p className="shop-table__text">{shop}</p>
@@ -47,12 +81,11 @@ export const OutsourcingApplicationsComponent: FC<IOutsourcingApplicationsCompon
                 className: 'OutsourcingApplicationsComponent__direction',
                 align: 'left',
                 ellipsis: true,
-                width: 130,
+                width: 110,
                 fixed: 'left',
-                sorter: (
-                    a: IOutsourcingApplicationsTableRow,
-                    b: IOutsourcingApplicationsTableRow,
-                ) => a.direction.localeCompare(b.direction),
+                sorter: true,
+                sortOrder:
+                    sortParam?.id === 'direction' ? (sortParam.asc ? 'ascend' : 'descend') : null,
             },
             {
                 title: <p className="OutsourcingApplicationsComponent__headerTitle">Вид работы</p>,
@@ -62,10 +95,9 @@ export const OutsourcingApplicationsComponent: FC<IOutsourcingApplicationsCompon
                 className: 'OutsourcingApplicationsComponent__typeWork',
                 width: 120,
                 fixed: 'left',
-                sorter: (
-                    a: IOutsourcingApplicationsTableRow,
-                    b: IOutsourcingApplicationsTableRow,
-                ) => a.typeWork.localeCompare(b.typeWork),
+                sorter: true,
+                sortOrder:
+                    sortParam?.id === 'typeWork' ? (sortParam.asc ? 'ascend' : 'descend') : null,
                 render: (typeWork: string, record: IOutsourcingApplicationsTableRow) => {
                     return (
                         <Button
@@ -74,7 +106,7 @@ export const OutsourcingApplicationsComponent: FC<IOutsourcingApplicationsCompon
                             className="OutsourcingApplicationsComponent__typeWorkBtn"
                             onClick={(event) => {
                                 event.stopPropagation();
-                                props.clickApplicationAddRow(record);
+                                clickApplicationAddRow(record);
                             }}
                         >
                             {typeWork}
@@ -96,27 +128,38 @@ export const OutsourcingApplicationsComponent: FC<IOutsourcingApplicationsCompon
                 ellipsis: true,
                 fixed: 'left',
             },
-            ...props.columnsAdd,
+            ...columnsAdd,
         ];
-    }, [[props.columnsAdd]]);
+    }, [availableStores, clickApplicationAddRow, columnsAdd, sortParam?.asc, sortParam?.id]);
 
     useEffect(() => {
-        setColumns(getColumns);
         setKey((prev) => prev + 1);
-    }, [props.tableContent, props.columnsAdd]);
+    }, [tableContent, columnsAdd]);
 
     return (
         <Table
             id="outsourcing-table"
-            rowKey={key}
+            key={key}
+            rowKey={(record, index) => {
+                return `${record.shopId}-${record.directionId}-${record.typeWorkId}-${index}`;
+            }}
             className="OutsourcingApplicationsComponent"
             columns={columns}
-            dataSource={props.tableContent}
-            pagination={false}
+            dataSource={tableContent}
             size="small"
             scroll={{ x: 'max-content' }}
             rowClassName="OutsourcingApplicationsComponent__tableRow"
             sticky
+            pagination={{
+                current: pagination.pageNumber,
+                pageSize: pagination.pageSize,
+                total,
+                showSizeChanger: true,
+                pageSizeOptions: [10, 20, 50],
+                onChange: (p, ps) => setPagination({ pageNumber: p, pageSize: ps }),
+            }}
+            onChange={handleTableChange}
+            sortDirections={['ascend', 'descend']}
         />
     );
 };

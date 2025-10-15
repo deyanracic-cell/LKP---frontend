@@ -1,8 +1,10 @@
 import {
+    IFilterForOutsourcingApplications,
     IOutsourcingAddDayEmployeeTableRow,
     IOutsourcingApplicationsTableAddTableRow,
 } from 'api/outsourcing/types';
 import dayjs from 'dayjs';
+import { IFilteredDataForOutsourcingApplications } from 'types';
 
 const formatHoursAndMinutes = (totalMinutes: number): string => {
     let hours = Math.floor(totalMinutes / 60);
@@ -70,4 +72,21 @@ export const checkShowDeleteButton = (record: IOutsourcingApplicationsTableAddTa
     }
 
     return record.outsourcingApplication.some((item) => item.guidEmployee === record.employeeGuid);
+};
+
+export const transformFilter = (
+    filter: IFilteredDataForOutsourcingApplications,
+): IFilterForOutsourcingApplications[] => {
+    const mapping: Record<string, string> = {
+        stores: 'shop',
+        direction: 'direction',
+        typeWork: 'typeWork',
+    };
+
+    return Object.entries(filter)
+        .filter(([key, values]) => key !== 'period' && Array.isArray(values) && values.length > 0)
+        .map(([key, values]) => ({
+            id: mapping[key] ?? key,
+            value: values.join(', '),
+        }));
 };

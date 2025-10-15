@@ -13,7 +13,9 @@ import dayjs from 'dayjs';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
 import { openNotification } from 'modules/common';
+import { outsourcingActions } from 'redux/actions';
 import { IRootState } from 'redux/reducers/state';
+import { useAppDispatch } from 'redux/store';
 import { DateFormat } from 'types';
 
 import { OutsourcingApplicationRowAdd } from './row/rowAdd';
@@ -31,6 +33,7 @@ interface IOutsourcingApplicationRowAddContainerProps {
 export const OutsourcingApplicationRowAddContainer: FC<
     IOutsourcingApplicationRowAddContainerProps
 > = ({ addRowRecord, visible, setVisible, refreshTableApplications }) => {
+    const dispatch = useAppDispatch();
     const stateOutsourcingPeriod = useSelector((state: IRootState) => state.outsourcing.period);
     const stateCommon = useSelector((state: IRootState) => state.common);
     const currentSupplier = useSelector((state: IRootState) => state.user.currentSupplier);
@@ -88,7 +91,7 @@ export const OutsourcingApplicationRowAddContainer: FC<
                 dayjs(stateOutsourcingPeriod.endDate, DateFormat.toStringDD),
             ],
         });
-    }, [stateOutsourcingPeriod]);
+    }, [form, stateOutsourcingPeriod]);
 
     const addEmployeeRequest = (empList: IOutsourcingApplicationAddRowEmployeesRequest[]) => {
         if (empList.length < 0) {
@@ -211,6 +214,7 @@ export const OutsourcingApplicationRowAddContainer: FC<
                 openNotification('success', 'Готово', 'Заявка добавлена');
                 refreshTableApplications();
                 close();
+                dispatch(outsourcingActions.setViewAppointmentCompletion(true));
             } catch (error) {
                 openNotification('error', 'Ошибка', `${error}`);
             }

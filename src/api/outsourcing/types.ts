@@ -30,6 +30,8 @@ export interface IOutsourcingApplicationsTableRow {
     guidStringTask: string;
     gender: string;
     comment: string;
+    timeStart: string;
+    timeEnd: string;
     //Для конструкции Дата: outsourcingApplication IOutsourcingApplications
     [key: string]: IOutsourcingApplications | any;
     outsourcingApplication: IOutsourcingApplications[];
@@ -52,6 +54,61 @@ export interface IOutsourcingApplicationsResponse extends ICommonResponse {
         shop: string[];
     };
 }
+
+interface IPagesInfo {
+    minPageRow: number;
+    maxPageRow: number;
+    rowsInPage: number;
+    rowsTotal: number;
+    pagesTotal: number;
+}
+
+interface IOutsourcingApplication {
+    date: string;
+    timeWork: number;
+    timeBreak: number;
+    note: string;
+    comment: string;
+    countFact: number;
+    countPlan: number;
+    guidTask: string;
+    guidStringTask: string;
+    guidParent: string;
+    parent: boolean;
+    changePlan: number;
+    employee: string;
+    guidEmployee: string;
+}
+
+export interface IRow {
+    row: number;
+    shop: IValue;
+    direction: IValue;
+    typeWork: IValue;
+    gender: string;
+    timeStart: string;
+    timeEnd: string;
+    outsourcingApplication: IOutsourcingApplication[];
+}
+// TODO сделать нормально
+export interface IApplicationsData {
+    pagesInfo: IPagesInfo;
+    stores: IValue[];
+    directions: IValue[];
+    typeWorks: IValue[];
+    rows: IRow[];
+}
+
+interface IDataApplication {
+    id: null;
+    applications: [];
+    pagesInfo: IPagesInfo;
+}
+
+export interface IOutsourcingApplicationsResponse2 extends ICommonResponse {
+    data: IDataApplication;
+}
+
 export interface IOutsourcingApplicationSendCompletedRequest
     extends IOutsourcingApplicationsRequest {
     email: string | null;
@@ -69,6 +126,30 @@ export interface IOutsourcingApplicationsRequest {
     dateFrom: string;
     dateTo: string;
     stores: string;
+}
+
+export interface IPaginationForOutsourcingApplications {
+    pageNumber: number;
+    pageSize: number;
+}
+
+export interface IOrderForOutsourcingApplications {
+    id: string;
+    asc: boolean;
+}
+
+export interface IFilterForOutsourcingApplications {
+    id: string;
+    value: string;
+}
+
+export interface IOutsourcingApplicationsRequest2 {
+    supplierId: string;
+    dateFrom: string;
+    dateTo: string;
+    pagination: IPaginationForOutsourcingApplications;
+    filter: IFilterForOutsourcingApplications[];
+    order: IOrderForOutsourcingApplications[];
 }
 
 export interface IOutsourcingApplicationAddRowEmployeesRequest {

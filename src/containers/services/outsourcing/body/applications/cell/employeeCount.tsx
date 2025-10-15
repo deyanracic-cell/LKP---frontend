@@ -90,8 +90,8 @@ export const EmployeeEmploymentCell: FC<EmployeeEmploymentCellProps> = ({
                     {totalPlannedCount}/{totalFactCount}
                 </p>
                 <p className="EmployeeEmploymentCell__cellText">
-                    {dayjs(data.timeStart, 'HH:mm:ss').format('HH')}-
-                    {dayjs(data.timeEnd, 'HH:mm:ss').format('HH')}
+                    {dayjs(record.timeStart, 'HH:mm:ss').format('HH')}-
+                    {dayjs(record.timeEnd, 'HH:mm:ss').format('HH')}
                 </p>
             </div>
         );
@@ -146,7 +146,7 @@ export const EmployeeEmploymentCell: FC<EmployeeEmploymentCellProps> = ({
                 </Popover>
             )}
 
-            {data.changePlan && (
+            {Boolean(data.changePlan) && (
                 <Popover
                     className={'outsourcing-td outsourcing-change-plan'}
                     content={assignedEmployees.map((e) => (
