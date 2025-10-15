@@ -130,7 +130,11 @@ export const OutsourcingEmployeeEditContainer = () => {
     }, []);
 
     useEffect(() => {
-        if (getCurrentEmployee?.data.tableContent && viewEditEmployee) {
+        if (
+            getCurrentEmployee?.data?.tableContent &&
+            getCurrentEmployee?.data?.tableContent?.length > 0 &&
+            viewEditEmployee
+        ) {
             const employeeData = getCurrentEmployee.data.tableContent[0];
             const formattedPhone = formatPhoneForMaskedInput(employeeData?.phone || '');
             form.setFieldsValue({
@@ -149,8 +153,8 @@ export const OutsourcingEmployeeEditContainer = () => {
                 passportIssueDate: dayjs(employeeData?.passportIssueDate || '', 'YYYY.MM.DD'),
                 documentType: employeeData?.documentType || null,
             });
-            setFormItemRevision(changeFormItemRevisionValues(employeeData.statusName));
-            setEmployeePhoto(employeeData.fileData);
+            setFormItemRevision(changeFormItemRevisionValues(employeeData?.statusName || ''));
+            setEmployeePhoto(employeeData?.fileData || '');
         }
     }, [
         form,
@@ -214,8 +218,8 @@ export const OutsourcingEmployeeEditContainer = () => {
         try {
             await employeeUpdatePerformFetch(requestData).unwrap();
             openNotification('success', 'Готово', 'Информация о сотруднике обновлена');
-            refreshCurrentEmployee(); // после обновления данных - получаем новые данные по обновленному пользователю
             close();
+            dispatch(outsourcingActions.setReloadEmployees(true));
         } catch {
             /* empty */
         }
@@ -229,8 +233,8 @@ export const OutsourcingEmployeeEditContainer = () => {
         currentEmployeeUpdateGuid,
         currentSupplier.id,
         employeeUpdatePerformFetch,
-        refreshCurrentEmployee,
         close,
+        dispatch,
     ]);
 
     return (

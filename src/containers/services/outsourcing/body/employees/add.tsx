@@ -79,6 +79,7 @@ export const OutsourcingEmployeeAddContainer = () => {
                     'Сотрудник добавлен и отправлен на проверку в СБ',
                 );
                 close();
+                dispatch(outsourcingActions.setReloadEmployees(true));
             } catch {
                 /* empty */
             }

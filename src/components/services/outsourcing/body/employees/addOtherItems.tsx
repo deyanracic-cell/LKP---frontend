@@ -4,7 +4,7 @@ import { PhoneOutlined } from '@ant-design/icons';
 import { Col, DatePicker, Form, FormInstance, Input, Row, Select } from 'antd';
 import locale from 'antd/es/date-picker/locale/ru_RU';
 import { MaskedInput } from 'antd-mask-input';
-import { DOCUMENT_TYPE_LIST } from 'const/constants';
+import { DOCUMENT_TYPE_LIST, REQUIRED_FIELD_MESSAGE } from 'const/constants';
 import dayjs, { Dayjs } from 'dayjs';
 import { IFormItemRevision, IValue } from 'types';
 import {
@@ -124,7 +124,12 @@ export const OutsourcingEmployeeAddOtherItems: FC<IOutsourcingEmployeeAddOtherIt
                     label={
                         <p className="OutsourcingEmployeeAddComponent__subtitle">Вид документа</p>
                     }
-                    rules={[validationRules.employeeCard]}
+                    rules={[
+                        {
+                            required: !formItemRevision?.documentType,
+                            message: REQUIRED_FIELD_MESSAGE,
+                        },
+                    ]}
                 >
                     <Select
                         placeholder="Укажите вид документа"
