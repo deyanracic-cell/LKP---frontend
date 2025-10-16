@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { useBlocker } from 'react-router-dom';
+import { useBlocker, useNavigate } from 'react-router-dom';
 
 import OutsourcingApplicationLegend from 'components/services/outsourcing/body/applications/legend/legend';
 import OutsourcingApplicationPeriod from 'components/services/outsourcing/body/applications/period/OutsourcingApplicationPeriod';
@@ -8,22 +8,26 @@ import OutsourcingApplicationAppointmentCompletionModal from 'components/service
 import OutsourcingApplicationsFilterModal from 'components/services/outsourcing/modal/OutsourcingApplicationsFilterModal/OutsourcingApplicationsFilterModal';
 import { TAB_KEYS_OUTSORSING } from 'const/constants';
 import { openNotification } from 'modules/common';
+import { authActions, outsourcingActions } from 'redux/actions';
 import { IRootState } from 'redux/reducers/state';
+import { useAppDispatch } from 'redux/store';
 
 import { OutsourcingApplicationsContainer } from './body/applications';
 import { OutsourcingEmployeesContainer } from './body/employees';
 import { OutsourcingEmployeeAddContainer } from './body/employees/add';
 import { PageHeaderOutsourcingContainer } from './header';
 
-type PendingActionType = 'navigation' | 'filters' | null;
+type PendingActionType = 'navigation' | 'filters' | 'tabChange' | 'logout' | null;
 
 export const OutsourcingContainer = () => {
-    const [isFiltersModalOpen, setIsFiltersModalOpen] = useState<boolean>(false);
+    const dispatch = useAppDispatch();
+    const navigate = useNavigate();
+    const [isFiltersModalOpen, setIsFiltersModalOpen] = useState<boolean>(true);
     const [isAppointmentCompletionModalOpen, setIsAppointmentCompletionModalOpen] =
         useState<boolean>(false);
     const [activeTab, setActiveTab] = useState(TAB_KEYS_OUTSORSING.APPLICATIONS);
-    const viewAppointmentCompletion = useSelector(
-        (state: IRootState) => state.outsourcing.viewAppointmentCompletion,
+    const { viewAppointmentCompletion, appointmentCompletionPendingAction } = useSelector(
+        (state: IRootState) => state.outsourcing,
     );
     const appointmentBlocker = useBlocker(viewAppointmentCompletion);
     const [pendingActionType, setPendingActionType] = useState<PendingActionType>(null);
@@ -72,16 +76,37 @@ export const OutsourcingContainer = () => {
     ]);
 
     useEffect(() => {
-        if (!viewAppointmentCompletion && pendingActionType === 'filters') {
+        if (!appointmentCompletionPendingAction) {
+            return;
+        }
+
+        if (appointmentCompletionPendingAction === 'logout') {
+            pendingActionRef.current = () => {
+                dispatch(authActions.logout({ navigate }));
+            };
+            setPendingActionType('logout');
+            setIsAppointmentCompletionModalOpen(true);
+        }
+
+        dispatch(outsourcingActions.setAppointmentCompletionPendingAction(null));
+    }, [appointmentCompletionPendingAction, dispatch, navigate]);
+
+    useEffect(() => {
+        if (
+            !viewAppointmentCompletion &&
+            pendingActionType &&
+            pendingActionType !== 'navigation' &&
+            pendingActionType !== 'logout'
+        ) {
             clearPendingAction();
         }
     }, [clearPendingAction, pendingActionType, viewAppointmentCompletion]);
 
     useEffect(() => {
-        if (!viewAppointmentCompletion) {
+        if (!viewAppointmentCompletion && pendingActionType !== 'logout') {
             setIsAppointmentCompletionModalOpen(false);
         }
-    }, [viewAppointmentCompletion]);
+    }, [pendingActionType, viewAppointmentCompletion]);
 
     const runPendingAction = useCallback(() => {
         setIsAppointmentCompletionModalOpen(false);
@@ -111,6 +136,31 @@ export const OutsourcingContainer = () => {
         setIsFiltersModalOpen(true);
     };
 
+    const handleSetActiveTab = useCallback(
+        (nextTab: string) => {
+            if (nextTab === activeTab) {
+                return;
+            }
+
+            if (nextTab === TAB_KEYS_OUTSORSING.EMPLOYEES && viewAppointmentCompletion) {
+                pendingActionRef.current = () => setActiveTab(nextTab);
+                setPendingActionType('tabChange');
+                setIsAppointmentCompletionModalOpen(true);
+                return;
+            }
+
+            setActiveTab(nextTab);
+        },
+        [
+            activeTab,
+            pendingActionRef,
+            setActiveTab,
+            setIsAppointmentCompletionModalOpen,
+            setPendingActionType,
+            viewAppointmentCompletion,
+        ],
+    );
+
     useEffect(() => {
         openNotification(
             'info',
@@ -124,7 +174,7 @@ export const OutsourcingContainer = () => {
             <div>
                 <PageHeaderOutsourcingContainer
                     activeTab={activeTab}
-                    setActiveTab={setActiveTab}
+                    setActiveTab={handleSetActiveTab}
                     onOpenFiltersModal={handleOpenFiltersModal}
                 />
                 <OutsourcingApplicationsFilterModal

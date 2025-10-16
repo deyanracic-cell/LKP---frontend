@@ -9,17 +9,15 @@ import {
     IOrderForOutsourcingApplications,
     IOutsourcingAddDayInfo,
     IOutsourcingApplications,
-    IOutsourcingApplicationsRequest2,
+    IOutsourcingApplicationsRequest,
     IOutsourcingApplicationsTableRow,
     IPaginationForOutsourcingApplications,
-    IRow,
 } from 'api/outsourcing/types';
 import { OutsourcingApplicationsComponent } from 'components/services/outsourcing/body/applications';
 import {
     getApplicationEmployees,
     getGroupEmployeesByDateAndTask,
 } from 'components/services/outsourcing/utils';
-import { applicationsExample } from 'const/applicationsExample';
 import dayjs from 'dayjs';
 import { getWeekDay } from 'modules/weeksday';
 import { outsourcingActions } from 'redux/actions';
@@ -40,7 +38,6 @@ export const OutsourcingApplicationsContainer = () => {
         (state: IRootState) => state.outsourcing,
     );
     const { currentSupplier } = useSelector((state: IRootState) => state.user);
-    const [tableContent, setTableContent] = useState<IOutsourcingApplicationsTableRow[]>([]);
     const [addRowRecord, setAddRowRecord] = useState({} as IOutsourcingApplicationsTableRow);
     const [visibleAddRow, setVisibleAddRow] = useState(false);
     const [visibleAddDay, setVisibleAddDay] = useState(false);
@@ -53,21 +50,18 @@ export const OutsourcingApplicationsContainer = () => {
     });
     const [sortParam, setSortParam] = useState<IOrderForOutsourcingApplications | null>(null);
 
-    const [getOutsourcingApplication, { data: applications2, isLoading: isLoadingApplications }] =
-        outsourcingApi.endpoints.getOutsourcingApplications2.useMutation();
-
-    useEffect(() => {
-        handleFetch();
-    }, []);
+    const [getOutsourcingApplication, { data: dataApi, isLoading: isLoadingApplications }] =
+        outsourcingApi.endpoints.getOutsourcingApplications.useMutation();
+    const tableContent = dataApi?.data?.tableContent ?? [];
+    const pagesInfo = dataApi?.data?.pagesInfo;
+    const applications = dataApi?.data?.applications ?? [];
 
     const handleFetch = async () => {
         const { period } = filtersForApplications;
-        const payload: IOutsourcingApplicationsRequest2 = {
+        const payload: IOutsourcingApplicationsRequest = {
             supplierId: currentSupplier.id,
-            // dateFrom: dayjs(period.startDate, DateFormat.toStringDDDot).format(),
-            // dateTo: dayjs(period.endDate, DateFormat.toStringDDDot).format(),
-            dateFrom: dayjs('01.01.2025', DateFormat.toStringDDDot).format(),
-            dateTo: dayjs('31.12.2025', DateFormat.toStringDDDot).format(),
+            dateFrom: dayjs(period.startDate, DateFormat.toStringDDDot).format(),
+            dateTo: dayjs(period.endDate, DateFormat.toStringDDDot).format(),
             pagination: {
                 pageNumber: pagination.pageNumber,
                 pageSize: pagination.pageSize,
@@ -76,69 +70,34 @@ export const OutsourcingApplicationsContainer = () => {
             order: sortParam ? [sortParam] : [],
         };
 
-        // try {
-        //     const res = await getOutsourcingApplication(payload).unwrap();
-        //     console.log('res', res);
-        // } catch (e) {
-        //     // обработка ошибки
-        // }
-    };
-
-    const applications = applicationsExample;
-
-    const changeApplicationRows = (rows: IRow[]): IOutsourcingApplicationsTableRow[] => {
-        const result: IOutsourcingApplicationsTableRow[] = [];
-        rows.forEach((row) => {
-            const obj = {
-                key: '', // составной уникальный ключ, для дальнейшего обновления данных
-                shop: row.shop.value,
-                shopId: row.shop.id,
-                typeWork: row.typeWork.value,
-                typeWorkId: row.typeWork.id,
-                direction: row.direction.value,
-                directionId: row.direction.id,
-                guidStringTask: '',
-                gender: row.gender,
-                comment: '',
-                timeStart: row.timeStart,
-                timeEnd: row.timeEnd,
-                outsourcingApplication: row.outsourcingApplication,
-            };
-            row.outsourcingApplication.forEach((d) => {
-                // @ts-ignore
-                obj[d.date] = d;
-            });
-            // @ts-ignore
-            result.push(obj);
-        });
-
-        return result;
+        try {
+            const res = await getOutsourcingApplication(payload).unwrap();
+            console.log('res', res);
+        } catch (error) {
+            console.log('error', error);
+            // обработка ошибки
+        }
     };
 
     useEffect(() => {
-        if (applications?.rows?.length !== 0) {
-            // TODO изменение контента для таблице сделать в момент запроса в transformResponse
-            const applicationsFiltered = changeApplicationRows(applications?.rows);
-            setTableContent(applicationsFiltered);
+        if (applications.length > 0 && tableContent.length > 0) {
             dispatch(
-                outsourcingActions.setApplicationEmployees(
-                    getApplicationEmployees(applicationsFiltered),
-                ),
+                outsourcingActions.setApplicationEmployees(getApplicationEmployees(tableContent)),
             );
             dispatch(
                 outsourcingActions.setApplicationEmployeesByDate(
-                    getGroupEmployeesByDateAndTask(applicationsFiltered),
+                    getGroupEmployeesByDateAndTask(tableContent),
                 ),
             );
         }
-    }, [applications, dispatch]);
+    }, [dataApi, dispatch]);
 
     useEffect(() => {
         if (reloadApplications) {
-            // refreshTableApplications();
+            handleFetch();
             dispatch(outsourcingActions.setReloadApplications(false));
         }
-    }, [reloadApplications, dispatch, applications]);
+    }, [reloadApplications, dispatch, dataApi]);
 
     const clickApplicationAddRow = (record: IOutsourcingApplicationsTableRow) => {
         setAddRowRecord(record);
@@ -233,7 +192,7 @@ export const OutsourcingApplicationsContainer = () => {
                 setPagination={setPagination}
                 sortParam={sortParam}
                 setSortParam={setSortParam}
-                total={100 ?? 0} // TODO обязательно с бэка
+                total={pagesInfo?.total ?? 0}
             />
             <OutsourcingApplicationRowAddContainer
                 visible={visibleAddRow}

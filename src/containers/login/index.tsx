@@ -1,26 +1,33 @@
-/* eslint-disable */
-
-import React, { useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { shallowEqual, useSelector } from 'react-redux';
-import { selectUserState, selectMenuFoldState } from 'selectors/layout';
-import { HeaderLogin } from 'components/LayoutApp/HeaderApp/Login';
-import { authActions, appActions, userActions } from 'redux/actions';
-import { ISupplier } from 'types';
 import { useNavigate } from 'react-router-dom';
+
+import { HeaderLogin } from 'components/LayoutApp/HeaderApp/Login';
+import { appActions, authActions, outsourcingActions, userActions } from 'redux/actions';
+import { IRootState } from 'redux/reducers/state';
 import { useAppDispatch } from 'redux/store';
-import dayjs from 'dayjs';
-import { Button, List, Divider } from 'antd';
+import { selectMenuFoldState, selectUserState } from 'selectors/layout';
+import { ISupplier } from 'types';
+
 import './styles.css';
 
-const LoginContainer: React.FC = (props) => {
+const LoginContainer = () => {
     const userState = useSelector(selectUserState, shallowEqual);
     const menuFoldState = useSelector(selectMenuFoldState, shallowEqual);
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
+    const viewAppointmentCompletion = useSelector(
+        (state: IRootState) => state.outsourcing.viewAppointmentCompletion,
+    );
 
     const logoutCallback = useCallback(() => {
-        dispatch(authActions.logout({ navigate: navigate }));
-    }, [dispatch, navigate]);
+        if (viewAppointmentCompletion) {
+            dispatch(outsourcingActions.setAppointmentCompletionPendingAction('logout'));
+            return;
+        }
+
+        dispatch(authActions.logout({ navigate }));
+    }, [dispatch, navigate, viewAppointmentCompletion]);
 
     const [collapsed, setCollapsed] = useState(false);
     const collapsedCallBack = useCallback(() => {

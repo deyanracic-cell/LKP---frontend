@@ -1,19 +1,20 @@
-/* eslint-disable */
-
 import React from 'react';
-import { Dropdown } from 'antd';
-import { ILoginProps } from 'types';
-import { NavLink, Link } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import { Link, NavLink } from 'react-router-dom';
+
+import { CaretDownOutlined, ExportOutlined, ImportOutlined, UserOutlined } from '@ant-design/icons';
 import type { MenuProps } from 'antd';
+import { Dropdown } from 'antd';
 import { ReactComponent as AsideOpenIcon } from 'icons/aside-arrow.svg';
 import { ReactComponent as EditQuestionnary } from 'icons/edit-pencil.svg';
-import { UserOutlined, ExportOutlined, ImportOutlined, CaretDownOutlined } from '@ant-design/icons';
-import { selectSupplierWithIdState } from 'selectors';
-import { NotificationContainer } from 'containers/notification';
 import { userActions } from 'redux/actions';
-import { useAppDispatch } from 'redux/store';
-import { useSelector } from 'react-redux';
 import { IRootState } from 'redux/reducers/state';
+import { useAppDispatch } from 'redux/store';
+import { selectSupplierWithIdState } from 'selectors';
+import { ILoginProps } from 'types';
+
+import { NotificationContainer } from 'containers/notification';
+
 import './styles.css';
 
 export const HeaderLogin: React.FC<ILoginProps> = (props) => {
@@ -61,7 +62,7 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                                         <NavLink
                                             className="HeaderLogin__link-logout"
                                             title="Выйти"
-                                            to={'#'}
+                                            to="#"
                                             onClick={props.logout}
                                         >
                                             {React.createElement(ExportOutlined)}
@@ -124,15 +125,11 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                         </>
                     ) : null}
                     <button
-                        className="HeaderLogin__toogle-btn" //collapsed-btn
+                        type="button"
+                        className="HeaderLogin__toogle-btn"
                         onClick={props.editCollapsed}
                         title={props.menuFold ? 'Развернуть' : 'Свернуть'}
                     >
-                        {/* {React.createElement(
-                            props.menuFold
-                                ? MenuUnfoldOutlined
-                                : MenuFoldOutlined
-                        )} */}
                         <AsideOpenIcon
                             className={`HeaderLogin__toogle-menu-icon ${
                                 props.menuFold ? 'HeaderLogin__toogle-menu-icon_rotated' : ''

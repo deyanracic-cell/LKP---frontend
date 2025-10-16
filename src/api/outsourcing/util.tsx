@@ -2,24 +2,27 @@
 
 import dayjs from 'dayjs';
 import {
-    IOutsourcingApplicationsTableRow,
+    IOutsourcingApplicationsApiResponse,
+    IOutsourcingApplicationsForReportApiResponse,
+    IOutsourcingApplicationsForReportResponse,
     IOutsourcingApplicationsResponse,
+    IOutsourcingApplicationsTableRow,
+    IOutsourcingEmployeesApiResponse,
     IOutsourcingEmployeesResponse,
+    IOutsourcingPretensionEmployeeTableRow,
+    IOutsourcingPretensionInfoApi,
+    IOutsourcingPretensionInfoResponse,
     IOutsourcingPretensionsResponse,
     IOutsourcingPretensionsTableApi,
     IOutsourcingPretensionsTableRow,
-    IOutsourcingSelectionEmployeesResponse,
-    IOutsourcingPretensionEmployeeTableRow,
-    IOutsourcingApplicationsApiResponse,
-    IOutsourcingEmployeesApiResponse,
     IOutsourcingSelectionEmployeesApi,
-    IOutsourcingPretensionInfoApi,
-    IOutsourcingPretensionInfoResponse,
+    IOutsourcingSelectionEmployeesResponse,
     IOutsourcingWorkTypesResponse,
 } from './types';
 import { outsourcingApi } from './api';
 import scrollIntoView from 'scroll-into-view';
 import { DateFormat, IOutsourcingTypeWorks } from 'types';
+import { uuidv4 } from '../../modules/undersupply';
 
 export const getWorkTypes = (response: IOutsourcingWorkTypesResponse): IOutsourcingTypeWorks[] => {
     return response.resultCode === 0
@@ -30,7 +33,9 @@ export const getWorkTypes = (response: IOutsourcingWorkTypesResponse): IOutsourc
         : [];
 };
 
-export const getTableApplicationsContent = (response: IOutsourcingApplicationsApiResponse) => {
+export const getTableApplicationsContent = (
+    response: IOutsourcingApplicationsForReportApiResponse,
+) => {
     const tableContent: IOutsourcingApplicationsTableRow[] = [];
     let direction: string[] = [];
     let typeWork: string[] = [];
@@ -69,7 +74,7 @@ export const getTableApplicationsContent = (response: IOutsourcingApplicationsAp
         //@ts-ignore
         tableContent.push(obj);
     });
-    const data: IOutsourcingApplicationsResponse = {
+    const data: IOutsourcingApplicationsForReportResponse = {
         messages: response.messages,
         resultCode: response.resultCode,
         data: {
@@ -80,6 +85,40 @@ export const getTableApplicationsContent = (response: IOutsourcingApplicationsAp
         },
     };
     return data;
+};
+
+export const convertResponseToTableApplicationsContent = (
+    response: IOutsourcingApplicationsApiResponse,
+): IOutsourcingApplicationsResponse => {
+    const result: IOutsourcingApplicationsTableRow[] = [];
+
+    response?.data?.applications.forEach((application) => {
+        const obj: IOutsourcingApplicationsTableRow = {
+            key: uuidv4(),
+            shop: application.shop.value,
+            shopId: application.shop.id,
+            typeWork: application.typeWork.value,
+            typeWorkId: application.typeWork.id,
+            direction: application.direction.value,
+            directionId: application.direction.id,
+            guidStringTask: '',
+            gender: application.gender,
+            comment: '',
+            outsourcingApplication: application.outsourcingApplication,
+        };
+        application.outsourcingApplication.forEach((d) => {
+            obj[d.date] = d;
+        });
+        result.push(obj);
+    });
+
+    return {
+        ...response,
+        data: {
+            ...response.data,
+            tableContent: result,
+        },
+    };
 };
 
 export const getTableEmployeesContent = (response: IOutsourcingEmployeesApiResponse) => {
@@ -322,13 +361,12 @@ export const updateApplications = async (
     stores: string,
     dateFrom: string,
     dateTo: string,
-    response: IOutsourcingApplicationsResponse,
+    response: IOutsourcingApplicationsForReportResponse,
     dispatch: (arg0: any) => void,
 ) => {
-    // if(response.resultCode ===0){
     dispatch(
         outsourcingApi.util.updateQueryData(
-            'getOtsourcingApplications',
+            'getOutsourcingApplicationsForReport',
             {
                 supplierCode: supplierCode,
                 stores: stores,
@@ -383,6 +421,4 @@ export const updateApplications = async (
             },
         ),
     );
-
-    // }
 };

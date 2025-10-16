@@ -87,6 +87,6 @@ export const transformFilter = (
         .filter(([key, values]) => key !== 'period' && Array.isArray(values) && values.length > 0)
         .map(([key, values]) => ({
             id: mapping[key] ?? key,
-            value: values.join(', '),
+            value: values.join(','),
         }));
 };

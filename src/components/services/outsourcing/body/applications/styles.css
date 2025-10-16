@@ -1,6 +1,16 @@
-.OutsourcingApplicationsComponent {
+.OutsourcingTableWrap {
     height: calc(var(--CONTENT_WITHOUT_HEAD_HEIGHT) - 30px - 42px);
-    overflow: scroll;
+    display: flex;
+    flex-direction: column;
+}
+
+.OutsourcingTableWrap__pagination {
+    position: sticky;
+    bottom: -48px;
+    padding: 8px 0;
+    z-index: 1;
+    display: flex;
+    justify-content: flex-end;
 }
 
 .OutsourcingApplicationsComponent .ant-table-header .ant-table-thead .ant-table-cell {
@@ -52,4 +62,5 @@
     line-height: normal;
     white-space: unset !important;
     text-align: left;
+    height: auto;
 }

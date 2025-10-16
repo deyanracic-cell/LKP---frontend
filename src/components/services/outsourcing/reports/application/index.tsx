@@ -47,7 +47,7 @@ const OutsourcingApplicationForm = () => {
         outsourcingApi.endpoints.getWorkTypes.useQuery();
 
     const [getApplications, { data: applicationList, isFetching: isFetchingApplication }] =
-        outsourcingApi.endpoints.getOtsourcingApplications.useLazyQuery();
+        outsourcingApi.endpoints.getOutsourcingApplicationsForReport.useLazyQuery();
 
     const getTableContentFiltered = (tableContent: IOutsourcingApplicationsTableRow[]) => {
         const selectedWorkTypes = form.getFieldValue('workTypes');

@@ -1,7 +1,7 @@
 import { Dispatch, FC, SetStateAction, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 
-import { Button, Table, TablePaginationConfig } from 'antd';
+import { Button, Pagination, Table, TablePaginationConfig } from 'antd';
 import { ColumnsType } from 'antd/es/table';
 import type { FilterValue, SorterResult } from 'antd/es/table/interface';
 import {
@@ -137,29 +137,34 @@ export const OutsourcingApplicationsComponent: FC<IOutsourcingApplicationsCompon
     }, [tableContent, columnsAdd]);
 
     return (
-        <Table
-            id="outsourcing-table"
-            key={key}
-            rowKey={(record, index) => {
-                return `${record.shopId}-${record.directionId}-${record.typeWorkId}-${index}`;
-            }}
-            className="OutsourcingApplicationsComponent"
-            columns={columns}
-            dataSource={tableContent}
-            size="small"
-            scroll={{ x: 'max-content' }}
-            rowClassName="OutsourcingApplicationsComponent__tableRow"
-            sticky
-            pagination={{
-                current: pagination.pageNumber,
-                pageSize: pagination.pageSize,
-                total,
-                showSizeChanger: true,
-                pageSizeOptions: [10, 20, 50],
-                onChange: (p, ps) => setPagination({ pageNumber: p, pageSize: ps }),
-            }}
-            onChange={handleTableChange}
-            sortDirections={['ascend', 'descend']}
-        />
+        <div className="OutsourcingTableWrap">
+            <Table
+                id="outsourcing-table"
+                key={key}
+                rowKey={(record, index) => {
+                    return `${record.shopId}-${record.directionId}-${record.typeWorkId}-${index}`;
+                }}
+                className="OutsourcingApplicationsComponent"
+                columns={columns}
+                dataSource={tableContent}
+                size="small"
+                rowClassName="OutsourcingApplicationsComponent__tableRow"
+                sticky
+                pagination={false}
+                scroll={{ y: 400, x: 'max-content' }}
+                onChange={handleTableChange}
+                sortDirections={['ascend', 'descend']}
+            />
+            <div className="OutsourcingTableWrap__pagination">
+                <Pagination
+                    current={pagination.pageNumber}
+                    pageSize={pagination.pageSize}
+                    total={total}
+                    showSizeChanger
+                    pageSizeOptions={[10, 20, 50, 100]}
+                    onChange={(p, ps) => setPagination({ pageNumber: p, pageSize: ps })}
+                />
+            </div>
+        </div>
     );
 };

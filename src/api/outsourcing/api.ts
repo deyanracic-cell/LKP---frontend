@@ -2,8 +2,6 @@
 
 import { apiSlice } from 'api/apiSlice';
 import {
-    IOutsourcingApplicationsRequest,
-    IOutsourcingApplicationsResponse,
     IOutsourcingEmployeesRequest,
     IOutsourcingEmployeesResponse,
     IOutsourcingEmployeeAddRequest,
@@ -39,10 +37,14 @@ import {
     IOutsourcingWorkRaitingResponse,
     IOutsourcingApplicationSendCompletedRequest,
     IOutsourcingApplicationSendCompletedResponse,
-    IOutsourcingApplicationsRequest2,
-    IOutsourcingApplicationsResponse2,
+    IOutsourcingApplicationsRequest,
+    IOutsourcingApplicationsForReportRequest,
+    IOutsourcingApplicationsForReportResponse,
+    IOutsourcingApplicationsResponse,
+    IOutsourcingApplicationsForReportApiResponse,
 } from './types';
 import {
+    convertResponseToTableApplicationsContent,
     getPretensionInfoContent,
     getTableApplicationsContent,
     getTableEmployeesContent,
@@ -68,21 +70,21 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                 return getWorkTypes(response);
             },
         }),
-        getOtsourcingApplications: builder.query<
-            IOutsourcingApplicationsResponse,
-            IOutsourcingApplicationsRequest
+        getOutsourcingApplicationsForReport: builder.query<
+            IOutsourcingApplicationsForReportResponse,
+            IOutsourcingApplicationsForReportRequest
         >({
             query: (params) => {
                 return `/outsourcing/applications/${params.supplierCode}/${params.dateFrom}/${params.dateTo}/${params.stores}`;
             },
-            transformResponse: (response: IOutsourcingApplicationsApiResponse) => {
+            transformResponse: (response: IOutsourcingApplicationsForReportApiResponse) => {
                 return getTableApplicationsContent(response);
             },
         }),
 
-        getOutsourcingApplications2: builder.mutation<
-            IOutsourcingApplicationsResponse2,
-            IOutsourcingApplicationsRequest2
+        getOutsourcingApplications: builder.mutation<
+            IOutsourcingApplicationsResponse,
+            IOutsourcingApplicationsRequest
         >({
             query: (body) => {
                 return {
@@ -96,6 +98,9 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                         order: body.order,
                     },
                 };
+            },
+            transformResponse: (response: IOutsourcingApplicationsApiResponse) => {
+                return convertResponseToTableApplicationsContent(response);
             },
         }),
 
@@ -147,7 +152,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
         }),
 
         addOtsourcingApplicationRow: builder.mutation<
-            IOutsourcingApplicationsResponse,
+            IOutsourcingApplicationsForReportResponse,
             IOutsourcingApplicationAddRowRequest
         >({
             query: (body) => {
@@ -164,7 +169,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                 };
             },
 
-            transformResponse: (response: IOutsourcingApplicationsApiResponse) => {
+            transformResponse: (response: IOutsourcingApplicationsForReportApiResponse) => {
                 return getTableApplicationsContent(response);
             },
             async onQueryStarted(params, { dispatch, queryFulfilled }) {
@@ -199,7 +204,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
             },
         }),
         addOutsourcingApplicationDay: builder.mutation<
-            IOutsourcingApplicationsResponse,
+            IOutsourcingApplicationsForReportResponse,
             IOutsourcingApplicationAddDayRequest
         >({
             query: (body) => {
@@ -217,7 +222,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                 };
             },
 
-            transformResponse: (response: IOutsourcingApplicationsApiResponse) => {
+            transformResponse: (response: IOutsourcingApplicationsForReportApiResponse) => {
                 return getTableApplicationsContent(response);
             },
             async onQueryStarted(params, { dispatch, queryFulfilled }) {

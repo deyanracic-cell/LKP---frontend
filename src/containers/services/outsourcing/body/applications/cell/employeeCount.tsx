@@ -90,8 +90,8 @@ export const EmployeeEmploymentCell: FC<EmployeeEmploymentCellProps> = ({
                     {totalPlannedCount}/{totalFactCount}
                 </p>
                 <p className="EmployeeEmploymentCell__cellText">
-                    {dayjs(record.timeStart, 'HH:mm:ss').format('HH')}-
-                    {dayjs(record.timeEnd, 'HH:mm:ss').format('HH')}
+                    {data.timeStart ? dayjs(data.timeStart, 'HH:mm:ss').format('HH') : ''}-
+                    {data.timeEnd ? dayjs(data.timeEnd, 'HH:mm:ss').format('HH') : ''}
                 </p>
             </div>
         );

@@ -26,6 +26,7 @@ const initialState: IOutsourcingState = {
         typeWork: [],
     },
     viewAppointmentCompletion: false,
+    appointmentCompletionPendingAction: null,
 };
 
 // eslint-disable-next-line default-param-last
@@ -112,6 +113,11 @@ export const outsourcingReducer = (state = initialState, action: OutsourcingActi
             return {
                 ...state,
                 viewAppointmentCompletion: action.payload,
+            };
+        case OUTSOURCING_ACTIONS.SET_APPOINTMENT_COMPLETION_PENDING_ACTION:
+            return {
+                ...state,
+                appointmentCompletionPendingAction: action.payload,
             };
         default:
             return state;

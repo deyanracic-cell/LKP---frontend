@@ -50,6 +50,7 @@ export interface IOutsourcingState {
     applicationEmployeesByDate: IApplicationEmployeesByDate;
     filtersForApplications: IFilteredDataForOutsourcingApplications;
     viewAppointmentCompletion: boolean;
+    appointmentCompletionPendingAction: 'logout' | null;
 }
 
 export interface IFormItemRevision {
