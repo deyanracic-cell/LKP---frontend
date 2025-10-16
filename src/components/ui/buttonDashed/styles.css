@@ -40,9 +40,7 @@
     border-radius: 30px;
     border: 2px dashed var(--COLOR-ITEMS-SECOND);
 }
-.ButtonDashed.invoice .ButtonDashed__text {
-    color: var(--COLOR_TEXT_THIRD);
-}
+
 .ButtonDashed.invoice:hover .ButtonDashed__text {
-    color: var(--COLOR_HOVER_FIRST);
+    color: var(--COLOR_TEXT_THIRD);
 }
