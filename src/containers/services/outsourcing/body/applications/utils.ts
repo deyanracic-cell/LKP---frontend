@@ -90,3 +90,24 @@ export const transformFilter = (
             value: values.join(','),
         }));
 };
+
+export const getTotalCountRowInfo = (
+    newTableRows: IOutsourcingApplicationsTableAddTableRow[],
+    dayKey: string,
+) => {
+    if (newTableRows.length === 0) return null;
+
+    return newTableRows[0].outsourcingApplication
+        .filter((e) => e.date === dayKey)
+        .reduce(
+            (acc, curr) => {
+                acc.fact += curr.countFact;
+                acc.plan += curr.countPlan;
+                return acc;
+            },
+            {
+                fact: 0,
+                plan: 0,
+            },
+        );
+};

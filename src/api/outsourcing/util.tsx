@@ -93,6 +93,12 @@ export const convertResponseToTableApplicationsContent = (
     const result: IOutsourcingApplicationsTableRow[] = [];
 
     response?.data?.applications.forEach((application) => {
+        const currApplications = application.outsourcingApplication.map((item) => ({
+            ...item,
+            timeStart: application?.timeStart || '',
+            timeEnd: application?.timeEnd || '',
+        }));
+
         const obj: IOutsourcingApplicationsTableRow = {
             key: uuidv4(),
             shop: application.shop.value,
@@ -104,11 +110,14 @@ export const convertResponseToTableApplicationsContent = (
             guidStringTask: '',
             gender: application.gender,
             comment: '',
-            outsourcingApplication: application.outsourcingApplication,
+            timeStart: application.timeStart,
+            timeEnd: application.timeEnd,
+            outsourcingApplication: currApplications,
         };
-        application.outsourcingApplication.forEach((d) => {
+        currApplications.forEach((d) => {
             obj[d.date] = d;
         });
+
         result.push(obj);
     });
 
@@ -152,7 +161,7 @@ export const updateEmployees = async (
     // if(response.resultCode ===0){
     dispatch(
         outsourcingApi.util.updateQueryData(
-            'getOtsourcingEmployees',
+            'getOutsourcingEmployees',
             { supplierCode: supplierCode, stores: stores },
             (draft) => {
                 if (response.data.tableContent.length) {

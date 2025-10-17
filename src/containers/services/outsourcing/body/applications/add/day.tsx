@@ -53,7 +53,7 @@ export const OutsourcingApplicationDayAddContainer: FC<
         data: outsourcingEmployees,
         refetch: refetchOutsourcingEmployees,
         isFetching: isFetchingOutsourcingEmployees,
-    } = outsourcingApi.endpoints.getOtsourcingEmployees.useQuery(
+    } = outsourcingApi.endpoints.getOutsourcingEmployees.useQuery(
         {
             supplierCode: currentSupplierId,
             stores: addDayRecord?.shopId,

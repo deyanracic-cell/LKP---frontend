@@ -30,6 +30,8 @@ export interface IOutsourcingApplicationsTableRow {
     guidStringTask: string;
     gender: string;
     comment: string;
+    timeStart: string;
+    timeEnd: string;
     [key: string]: IOutsourcingApplications | any;
     outsourcingApplication: IOutsourcingApplications[];
 }
@@ -101,6 +103,8 @@ interface IApplication {
     direction: IValue;
     typeWork: IValue;
     guidStringTask: string;
+    timeStart: string;
+    timeEnd: string;
     outsourcingApplication: IOutsourcingApplications[];
     comment: string;
     gender: string;
@@ -176,6 +180,7 @@ export interface IOutsourcingApplications {
     changePlan: boolean;
     employeeGuid: string;
 }
+
 export interface IOutsourcingApplicationsByDate extends IOutsourcingApplications {
     directionId: string;
     typeWorkId: string;

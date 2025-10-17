@@ -34,7 +34,9 @@ export const OutsourcingApplicationRowAddContainer: FC<
     IOutsourcingApplicationRowAddContainerProps
 > = ({ addRowRecord, visible, setVisible, refreshTableApplications }) => {
     const dispatch = useAppDispatch();
-    const stateOutsourcingPeriod = useSelector((state: IRootState) => state.outsourcing.period);
+    const period = useSelector(
+        (state: IRootState) => state.outsourcing.filtersForApplications.period,
+    );
     const stateCommon = useSelector((state: IRootState) => state.common);
     const currentSupplier = useSelector((state: IRootState) => state.user.currentSupplier);
     const [form] = Form.useForm();
@@ -50,7 +52,7 @@ export const OutsourcingApplicationRowAddContainer: FC<
         data: dataEmployees,
         refetch: refreshTableEmployees,
         isFetching: isFetchingEmployees,
-    } = outsourcingApi.endpoints.getOtsourcingEmployees.useQuery(
+    } = outsourcingApi.endpoints.getOutsourcingEmployees.useQuery(
         {
             supplierCode: currentSupplier.id,
             stores: addRowRecord.shopId,
@@ -87,11 +89,11 @@ export const OutsourcingApplicationRowAddContainer: FC<
     useEffect(() => {
         form.setFieldsValue({
             period: [
-                dayjs(stateOutsourcingPeriod.startDate, DateFormat.toStringDD),
-                dayjs(stateOutsourcingPeriod.endDate, DateFormat.toStringDD),
+                dayjs(period.startDate, DateFormat.toStringDD),
+                dayjs(period.endDate, DateFormat.toStringDD),
             ],
         });
-    }, [form, stateOutsourcingPeriod]);
+    }, [form, period]);
 
     const addEmployeeRequest = (empList: IOutsourcingApplicationAddRowEmployeesRequest[]) => {
         if (empList.length < 0) {
@@ -192,10 +194,10 @@ export const OutsourcingApplicationRowAddContainer: FC<
                 supplierCode: currentSupplier.id,
                 // харкожим - без таких преобразований в 1с не умеют работать с датой
                 dateFrom: dayjs
-                    .tz(stateOutsourcingPeriod.startDate, 'Etc/GMT-10') // устанавливаем часово пояс
+                    .tz(period.startDate, 'Etc/GMT-10') // устанавливаем часово пояс
                     .startOf('day') // сбрасываем время на 00:00:00
                     .format(), // преобразуем в строку
-                dateTo: dayjs(stateOutsourcingPeriod.endDate, 'DD.MM.YYYY') // Парсим дату
+                dateTo: dayjs(period.endDate, 'DD.MM.YYYY') // Парсим дату
                     .tz('Etc/GMT-10') // Применяем временную зону (UTC+10)
                     .startOf('day') // Устанавливаем время на 00:00:00
                     .format(), // Форматируем в строку ISO 8601
@@ -230,15 +232,15 @@ export const OutsourcingApplicationRowAddContainer: FC<
         addRowRecord.typeWorkId,
         stateCommon.availableStores.length,
         stateCommon.checkStores,
-        stateOutsourcingPeriod.endDate,
-        stateOutsourcingPeriod.startDate,
+        period.endDate,
+        period.startDate,
         employeesDataRowRequest,
     ]);
 
     return (
         <OutsourcingApplicationRowAdd
-            startDate={stateOutsourcingPeriod.startDate}
-            endDate={stateOutsourcingPeriod.endDate}
+            startDate={period.startDate}
+            endDate={period.endDate}
             visible={visible}
             isLoading={isFetchingEmployees || isLoadingAddApplicationRow}
             applyParameters={applyParameters}

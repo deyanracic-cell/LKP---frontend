@@ -1,4 +1,4 @@
-import { Dispatch, FC, SetStateAction, useEffect, useMemo, useState } from 'react';
+import { FC, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 
 import { Button, Pagination, Table, TablePaginationConfig } from 'antd';
@@ -20,9 +20,9 @@ interface IOutsourcingApplicationsComponentProps {
     columnsAdd: ColumnsType<IOutsourcingApplicationsTableRow>;
     clickApplicationAddRow: (record: IOutsourcingApplicationsTableRow) => void;
     pagination: IPaginationForOutsourcingApplications;
-    setPagination: Dispatch<SetStateAction<IPaginationForOutsourcingApplications>>;
+    setPagination: (value: IPaginationForOutsourcingApplications) => void;
     sortParam: IOrderForOutsourcingApplications | null;
-    setSortParam: Dispatch<SetStateAction<IOrderForOutsourcingApplications | null>>;
+    setSortParam: (value: IOrderForOutsourcingApplications | null) => void;
     total: number;
 }
 

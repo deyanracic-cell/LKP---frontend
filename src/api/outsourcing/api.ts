@@ -268,7 +268,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
             },
         }),
 
-        getOtsourcingEmployees: builder.query<
+        getOutsourcingEmployees: builder.query<
             IOutsourcingEmployeesResponse,
             IOutsourcingEmployeesRequest
         >({
@@ -393,7 +393,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                     if (response.data.resultCode === 0) {
                         dispatch(
                             outsourcingApi.util.updateQueryData(
-                                'getOtsourcingEmployees',
+                                'getOutsourcingEmployees',
                                 {
                                     supplierCode: params.supplierCode,
                                     stores: params.stores,

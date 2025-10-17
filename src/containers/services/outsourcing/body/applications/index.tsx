@@ -1,5 +1,4 @@
-/* eslint-disable */
-import { useEffect, useMemo, useState } from 'react';
+import { SetStateAction, useCallback, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 
 import { Spin } from 'antd';
@@ -32,6 +31,10 @@ import { transformFilter } from './utils';
 
 import './styles.css';
 
+const resolveState = <T,>(action: SetStateAction<T>, prev: T): T => {
+    return typeof action === 'function' ? (action as (arg: T) => T)(prev) : action;
+};
+
 export const OutsourcingApplicationsContainer = () => {
     const dispatch = useAppDispatch();
     const { applicationEmpoyees, filtersForApplications, reloadApplications } = useSelector(
@@ -56,28 +59,59 @@ export const OutsourcingApplicationsContainer = () => {
     const pagesInfo = dataApi?.data?.pagesInfo;
     const applications = dataApi?.data?.applications ?? [];
 
-    const handleFetch = async () => {
-        const { period } = filtersForApplications;
+    const transformedFilters = useMemo(
+        () => transformFilter(filtersForApplications),
+        [filtersForApplications],
+    );
+    const hasRequestFilters = transformedFilters.length > 0;
+    const { startDate, endDate } = filtersForApplications.period;
+
+    const fetchApplications = useCallback(async () => {
+        if (!reloadApplications) {
+            return;
+        }
+
+        if (!hasRequestFilters || !startDate || !endDate || !currentSupplier?.id) {
+            dispatch(outsourcingActions.setReloadApplications(false));
+            return;
+        }
+
         const payload: IOutsourcingApplicationsRequest = {
             supplierId: currentSupplier.id,
-            dateFrom: dayjs(period.startDate, DateFormat.toStringDDDot).format(),
-            dateTo: dayjs(period.endDate, DateFormat.toStringDDDot).format(),
+            dateFrom: dayjs(startDate, DateFormat.toStringDDDot).format(),
+            dateTo: dayjs(endDate, DateFormat.toStringDDDot).format(),
             pagination: {
                 pageNumber: pagination.pageNumber,
                 pageSize: pagination.pageSize,
             },
-            filter: transformFilter(filtersForApplications),
+            filter: transformedFilters,
             order: sortParam ? [sortParam] : [],
         };
 
         try {
-            const res = await getOutsourcingApplication(payload).unwrap();
-            console.log('res', res);
+            await getOutsourcingApplication(payload).unwrap();
         } catch (error) {
-            console.log('error', error);
-            // обработка ошибки
+            /* empty */
+        } finally {
+            dispatch(outsourcingActions.setReloadApplications(false));
         }
-    };
+    }, [
+        currentSupplier?.id,
+        dispatch,
+        endDate,
+        getOutsourcingApplication,
+        hasRequestFilters,
+        pagination.pageNumber,
+        pagination.pageSize,
+        reloadApplications,
+        sortParam,
+        startDate,
+        transformedFilters,
+    ]);
+
+    useEffect(() => {
+        fetchApplications();
+    }, [fetchApplications]);
 
     useEffect(() => {
         if (applications.length > 0 && tableContent.length > 0) {
@@ -92,12 +126,33 @@ export const OutsourcingApplicationsContainer = () => {
         }
     }, [dataApi, dispatch]);
 
-    useEffect(() => {
-        if (reloadApplications) {
-            handleFetch();
-            dispatch(outsourcingActions.setReloadApplications(false));
-        }
-    }, [reloadApplications, dispatch, dataApi]);
+    const handleSetPagination = (value: IPaginationForOutsourcingApplications) => {
+        setPagination((prev) => {
+            const next = resolveState(value, prev);
+
+            const changed = prev.pageNumber !== next.pageNumber || prev.pageSize !== next.pageSize;
+
+            if (changed && hasRequestFilters) {
+                dispatch(outsourcingActions.setReloadApplications(true));
+            }
+
+            return next;
+        });
+    };
+
+    const handleSetSortParam = (value: IOrderForOutsourcingApplications | null) => {
+        setSortParam((prev) => {
+            const next = resolveState(value, prev);
+
+            const changed = prev?.id !== next?.id || prev?.asc !== next?.asc;
+
+            if (changed && hasRequestFilters) {
+                dispatch(outsourcingActions.setReloadApplications(true));
+            }
+
+            return next;
+        });
+    };
 
     const clickApplicationAddRow = (record: IOutsourcingApplicationsTableRow) => {
         setAddRowRecord(record);
@@ -189,9 +244,9 @@ export const OutsourcingApplicationsContainer = () => {
                 columnsAdd={columns}
                 clickApplicationAddRow={clickApplicationAddRow}
                 pagination={pagination}
-                setPagination={setPagination}
+                setPagination={handleSetPagination}
                 sortParam={sortParam}
-                setSortParam={setSortParam}
+                setSortParam={handleSetSortParam}
                 total={pagesInfo?.total ?? 0}
             />
             <OutsourcingApplicationRowAddContainer
