@@ -293,3 +293,11 @@ border-color: var(--COLOR-ACTIVE_ITEMS)
 .FormSupplierComponent__notification .ant-form-item-explain-error {
     white-space: pre-line;
 }
+
+.StandardAgreement__btn {
+    height: 40px;
+}
+
+.StandardAgreement__scoreCheckbox > div > div {
+    margin: 10px 5px;
+}
