@@ -8,7 +8,6 @@ import { DateFormat, IValue, PeriodTypeUndersupply } from 'types';
 import { Form, Spin } from 'antd';
 import { commonActions, servicesActions } from 'redux/actions';
 import dayjs from 'dayjs';
-import { PageHeaderPenaltyRegistryContainer } from '../pageHeaderPenaltyRegistry';
 import { ParametersPenaltyRegistryContainer } from '../parametersPenaltyRegistry';
 import { getScrollPaginationTable } from 'modules/utils';
 import { downloadFile } from 'containers/main/excel';
@@ -19,6 +18,7 @@ import {
 } from 'api/undersupply/types';
 import { useAppDispatch } from 'redux/store';
 import { openNotification } from 'modules/common';
+import PageHeaderPenaltyRegistryForm from 'components/services/undersupply/pageHeaderPenaltyRegistry';
 
 const defaultPeriod = () => {
     const startYear = dayjs().startOf('year');
@@ -44,11 +44,8 @@ const getSupplierSolutions = () => {
     };
 };
 
-export const PenaltyRegistryContainer: React.FC<any> = (props) => {
+export const PenaltyRegistryContainer = () => {
     const dispatch = useAppDispatch();
-    const instruction = useSelector(
-        (state: IRootState) => state.common.instruction.penaltyregistry,
-    );
     const user = useSelector((state: IRootState) => state.user);
     const penaltyRegistryVisible = useSelector(
         (state: IRootState) => state.services.penaltyRegistryVisible,
@@ -305,21 +302,20 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     return (
         <div className="div-table">
             <Spin size="large" spinning={loading} delay={300}>
-                <PageHeaderPenaltyRegistryContainer
-                    setParametersVisible={setParametersVisible}
+                <PageHeaderPenaltyRegistryForm
                     refreshTableContent={getPenaltyRegistry}
-                    user={user}
-                    instruction={instruction}
+                    onOpenFiltersModal={() => setParametersVisible(true)}
+                    tableContent={tableContent || []}
                 />
                 <ParametersPenaltyRegistryContainer
                     parametersVisible={parametersVisible}
-                    setParametersVisible={setParametersVisible}
+                    onCloseFiltersModal={() => setParametersVisible(false)}
                     setFiltersParams={setFiltersParams}
                     period={filtersParams.period}
                 />
                 <div className="div-table__container">
                     <PenaltyRegistryForm
-                        tableContent={tableContent ? tableContent : []}
+                        tableContent={tableContent || []}
                         form={form}
                         isEditing={isEditing}
                         supplierSolutionOnChangeHandler={supplierSolutionOnChangeHandler}
@@ -328,7 +324,6 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
                         onCloseHandler={onCloseHandler}
                         onConfirmHandler={onConfirmHandler}
                         period={filtersParams.period}
-                        // setPeriod={setPeriod}
                         loading={tableLoading}
                         pageSize={pageSize}
                         setPageSize={setPageSize}
