@@ -73,6 +73,13 @@ export const FormSupplierStepFour: FC<IFormSupplierStepFourProps> = memo((props)
                         download
                         icon={<FileExcelOutlined />}
                         color="default"
+                        onClick={() => {
+                            openNotification(
+                                'info',
+                                '',
+                                'При заполнении шаблона прайс-листа изменять содержание таблицы не допускается',
+                            );
+                        }}
                     >
                         cкачать
                     </Button>
