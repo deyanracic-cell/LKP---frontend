@@ -27,12 +27,11 @@ interface IOutsourcingApplicationRowAddContainerProps {
     visible: boolean;
     setVisible: Dispatch<SetStateAction<boolean>>;
     addRowRecord: IOutsourcingApplicationsTableRow;
-    refreshTableApplications: () => void;
 }
 
 export const OutsourcingApplicationRowAddContainer: FC<
     IOutsourcingApplicationRowAddContainerProps
-> = ({ addRowRecord, visible, setVisible, refreshTableApplications }) => {
+> = ({ addRowRecord, visible, setVisible }) => {
     const dispatch = useAppDispatch();
     const period = useSelector(
         (state: IRootState) => state.outsourcing.filtersForApplications.period,
@@ -214,7 +213,7 @@ export const OutsourcingApplicationRowAddContainer: FC<
             try {
                 await applicationRowAddPerformFetch(requestData).unwrap();
                 openNotification('success', 'Готово', 'Заявка добавлена');
-                refreshTableApplications();
+                dispatch(outsourcingActions.setReloadApplications(true));
                 close();
                 dispatch(outsourcingActions.setViewAppointmentCompletion(true));
             } catch (error) {

@@ -51,7 +51,6 @@ import {
     getTablePretensionsContent,
     getTableSelectionEmployeesContent,
     getWorkTypes,
-    updateApplications,
     updateEmployees,
     updatePretensions,
 } from './util';
@@ -168,23 +167,6 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                     },
                 };
             },
-
-            transformResponse: (response: IOutsourcingApplicationsForReportApiResponse) => {
-                return getTableApplicationsContent(response);
-            },
-            async onQueryStarted(params, { dispatch, queryFulfilled }) {
-                try {
-                    const response = await queryFulfilled;
-                    updateApplications(
-                        params.supplierCode,
-                        params.stores,
-                        params.dateFrom,
-                        params.dateTo,
-                        response.data,
-                        dispatch,
-                    );
-                } catch {}
-            },
         }),
         sendCompletedWork: builder.mutation<
             IOutsourcingApplicationSendCompletedResponse,
@@ -220,23 +202,6 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                         date: body.date,
                     },
                 };
-            },
-
-            transformResponse: (response: IOutsourcingApplicationsForReportApiResponse) => {
-                return getTableApplicationsContent(response);
-            },
-            async onQueryStarted(params, { dispatch, queryFulfilled }) {
-                try {
-                    const response = await queryFulfilled;
-                    updateApplications(
-                        params.supplierCode,
-                        params.stores,
-                        params.dateFrom,
-                        params.dateTo,
-                        response.data,
-                        dispatch,
-                    );
-                } catch {}
             },
         }),
 

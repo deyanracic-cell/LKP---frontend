@@ -30,12 +30,11 @@ interface IOutsourcingApplicationDayAddContainerProps {
     visible: boolean;
     setVisible: Dispatch<SetStateAction<boolean>>;
     addDayRecord: IOutsourcingAddDayInfo;
-    refreshTableApplications: () => void;
 }
 
 export const OutsourcingApplicationDayAddContainer: FC<
     IOutsourcingApplicationDayAddContainerProps
-> = ({ visible, setVisible, addDayRecord, refreshTableApplications }) => {
+> = ({ visible, setVisible, addDayRecord }) => {
     const dispatch = useAppDispatch();
     const stateOutsourcing = useSelector((state: IRootState) => state.outsourcing);
     const stateCommon = useSelector((state: IRootState) => state.common);
@@ -302,7 +301,7 @@ export const OutsourcingApplicationDayAddContainer: FC<
                 await changeApplicationDay(requestData).unwrap();
                 openNotification('success', 'Готово', 'Успешное изменение смены');
                 close();
-                refreshTableApplications();
+                dispatch(outsourcingActions.setReloadApplications(true));
                 dispatch(outsourcingActions.setViewAppointmentCompletion(true));
             } catch (_error) {
                 /* empty */

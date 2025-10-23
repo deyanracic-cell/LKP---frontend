@@ -55,9 +55,15 @@ export const OutsourcingApplicationsContainer = () => {
 
     const [getOutsourcingApplication, { data: dataApi, isLoading: isLoadingApplications }] =
         outsourcingApi.endpoints.getOutsourcingApplications.useMutation();
-    const tableContent = dataApi?.data?.tableContent ?? [];
-    const pagesInfo = dataApi?.data?.pagesInfo;
-    const applications = dataApi?.data?.applications ?? [];
+    const tableContent = useMemo(
+        () => dataApi?.data?.tableContent ?? [],
+        [dataApi?.data?.tableContent],
+    );
+    const pagesInfo = useMemo(() => dataApi?.data?.pagesInfo, [dataApi?.data?.pagesInfo]);
+    const applications = useMemo(
+        () => dataApi?.data?.applications ?? [],
+        [dataApi?.data?.applications],
+    );
 
     const transformedFilters = useMemo(
         () => transformFilter(filtersForApplications),
@@ -110,7 +116,9 @@ export const OutsourcingApplicationsContainer = () => {
     ]);
 
     useEffect(() => {
-        fetchApplications();
+        (async () => {
+            await fetchApplications();
+        })();
     }, [fetchApplications]);
 
     useEffect(() => {
@@ -124,7 +132,7 @@ export const OutsourcingApplicationsContainer = () => {
                 ),
             );
         }
-    }, [dataApi, dispatch]);
+    }, [applications.length, dispatch, tableContent]);
 
     const handleSetPagination = (value: IPaginationForOutsourcingApplications) => {
         setPagination((prev) => {
@@ -253,13 +261,11 @@ export const OutsourcingApplicationsContainer = () => {
                 visible={visibleAddRow}
                 setVisible={setVisibleAddRow}
                 addRowRecord={addRowRecord}
-                refreshTableApplications={() => {}}
             />
             <OutsourcingApplicationDayAddContainer
                 visible={visibleAddDay}
                 setVisible={setVisibleAddDay}
                 addDayRecord={addDayRecord}
-                refreshTableApplications={() => {}}
             />
         </Spin>
     );

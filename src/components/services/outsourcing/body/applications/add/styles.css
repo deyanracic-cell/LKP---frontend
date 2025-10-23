@@ -67,5 +67,10 @@
 .OutsourcingApplicationDayAddComponent__table {
     border-radius: 10px;
     background: #fff;
-    box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 0 30px 0 rgba(0, 0, 0, 0.04);
+}
+
+.OutsourcingApplicationDayAddComponent input,
+.OutsourcingApplicationDayAddComponent td p {
+    color: black !important;
 }
