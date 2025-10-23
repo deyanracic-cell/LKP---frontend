@@ -1,30 +1,35 @@
-import React from 'react';
+import { createElement, FC } from 'react';
 import { useSelector } from 'react-redux';
 import { Link, NavLink } from 'react-router-dom';
 
 import { CaretDownOutlined, ExportOutlined, ImportOutlined, UserOutlined } from '@ant-design/icons';
-import type { MenuProps } from 'antd';
-import { Dropdown } from 'antd';
+import { Dropdown, Menu, MenuProps } from 'antd';
 import { ReactComponent as AsideOpenIcon } from 'icons/aside-arrow.svg';
 import { ReactComponent as EditQuestionnary } from 'icons/edit-pencil.svg';
 import { userActions } from 'redux/actions';
 import { IRootState } from 'redux/reducers/state';
 import { useAppDispatch } from 'redux/store';
-import { selectSupplierWithIdState } from 'selectors';
+import { selectSupplierWithIdState, supplierPortalMenuItems } from 'selectors';
 import { ILoginProps } from 'types';
 
 import { NotificationContainer } from 'containers/notification';
 
 import './styles.css';
 
-export const HeaderLogin: React.FC<ILoginProps> = (props) => {
+export const HeaderLogin: FC<ILoginProps> = ({
+    user,
+    menuFold,
+    editSupplier,
+    editCollapsed,
+    logout,
+}) => {
     const dispatch = useAppDispatch();
     const isAvailable1C = useSelector((state: IRootState) => state.user.isAvailable1C);
     const isNotOutsourcing =
-        props.user?.type !== 'outsourcing' && !props.user?.roles.includes('supplier-outsourcing');
+        user?.type !== 'outsourcing' && !user?.roles.includes('supplier-outsourcing');
 
     const onClick: MenuProps['onClick'] = ({ key }: { key: string }) => {
-        props.editSupplier(selectSupplierWithIdState(props.user, key));
+        editSupplier(selectSupplierWithIdState(user, key));
     };
 
     const closeAvailable1CMessage = () => {
@@ -33,7 +38,7 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
         }
     };
 
-    const items: MenuProps['items'] = props.user.suppliers.map(({ id, value }) => {
+    const items: MenuProps['items'] = user.suppliers.map(({ id, value }) => {
         return {
             label: value,
             key: id,
@@ -50,34 +55,34 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                         </image>
                         <div
                             className={`HeaderLogin__user-info ${
-                                props.menuFold ? 'HeaderLogin__user-info_opacity' : ''
+                                menuFold ? 'HeaderLogin__user-info_opacity' : ''
                             }`}
                         >
-                            {props.user.login ? (
+                            {user.login ? (
                                 <>
                                     <div className="HeaderLogin__user-info-top">
                                         <p className="HeaderLogin__login">
-                                            {!props.menuFold ? props.user.name : ''}
+                                            {!menuFold ? user.name : ''}
                                         </p>
                                         <NavLink
                                             className="HeaderLogin__link-logout"
                                             title="Выйти"
                                             to="#"
-                                            onClick={props.logout}
+                                            onClick={logout}
                                         >
-                                            {React.createElement(ExportOutlined)}
+                                            {createElement(ExportOutlined)}
                                         </NavLink>
                                     </div>
                                     {items.length ? (
                                         <span
                                             className={`HeaderLogin__wrapper ${
-                                                props.menuFold ? '' : 'HeaderLogin__wrapper_open'
+                                                menuFold ? '' : 'HeaderLogin__wrapper_open'
                                             }`}
                                         >
                                             <Dropdown menu={{ items, onClick }}>
                                                 <div className="HeaderLogin__supplier">
                                                     <span>
-                                                        {props.user.currentSupplier?.value}
+                                                        {user.currentSupplier?.value}
                                                         <CaretDownOutlined rev={undefined} />
                                                     </span>
                                                 </div>
@@ -89,26 +94,24 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                                 </>
                             ) : (
                                 <div className="HeaderLogin__user-info-top">
-                                    <p className="HeaderLogin__login">
-                                        {!props.menuFold ? 'Войти' : ''}
-                                    </p>
+                                    <p className="HeaderLogin__login">{!menuFold ? 'Войти' : ''}</p>
                                     <NavLink
                                         className="HeaderLogin__link-logout"
                                         to="/login"
                                         title="Авторизация в ЛКП"
                                         onClick={closeAvailable1CMessage}
                                     >
-                                        {React.createElement(ImportOutlined)}
+                                        {createElement(ImportOutlined)}
                                     </NavLink>
                                 </div>
                             )}
                         </div>
                     </div>
-                    {props.user?.login ? (
+                    {user?.login ? (
                         <>
                             {isNotOutsourcing && (
                                 <Link
-                                    className={`HeaderLogin__questionnaire ${props.menuFold ? 'HeaderLogin__questionnaire_opacity' : ''}`}
+                                    className={`HeaderLogin__questionnaire ${menuFold ? 'HeaderLogin__questionnaire_opacity' : ''}`}
                                     to="/questionnaire"
                                 >
                                     Анкетные данные
@@ -118,21 +121,59 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                                 </Link>
                             )}
 
+                            <div className="HeaderLogin__menu_wrapper">
+                                <Menu
+                                    className="HeaderLogin__menu"
+                                    items={supplierPortalMenuItems.map(
+                                        ({ key, link, title, icon, isNewTab }) => {
+                                            return {
+                                                label: (
+                                                    <NavLink
+                                                        to={link}
+                                                        {...(isNewTab
+                                                            ? {
+                                                                  target: '_blank',
+                                                                  rel: 'noopener noreferrer',
+                                                              }
+                                                            : {})}
+                                                        className="HeaderLogin__link"
+                                                    >
+                                                        <div className="HeaderLogin__icon_wrapper">
+                                                            {createElement(icon, {
+                                                                className:
+                                                                    'HeaderLogin__icon iconMenuAnt',
+                                                            })}
+                                                        </div>
+                                                        <p
+                                                            className={`HeaderLogin__text ${menuFold ? 'HeaderLogin__text_opacity' : ''}`}
+                                                        >
+                                                            {title}
+                                                        </p>
+                                                    </NavLink>
+                                                ),
+                                                key,
+                                                title,
+                                            };
+                                        },
+                                    )}
+                                />
+                            </div>
+
                             <NotificationContainer
-                                menuFold={props.menuFold}
-                                editCollapsed={props.editCollapsed}
+                                menuFold={menuFold}
+                                editCollapsed={editCollapsed}
                             />
                         </>
                     ) : null}
                     <button
                         type="button"
                         className="HeaderLogin__toogle-btn"
-                        onClick={props.editCollapsed}
-                        title={props.menuFold ? 'Развернуть' : 'Свернуть'}
+                        onClick={editCollapsed}
+                        title={menuFold ? 'Развернуть' : 'Свернуть'}
                     >
                         <AsideOpenIcon
                             className={`HeaderLogin__toogle-menu-icon ${
-                                props.menuFold ? 'HeaderLogin__toogle-menu-icon_rotated' : ''
+                                menuFold ? 'HeaderLogin__toogle-menu-icon_rotated' : ''
                             }`}
                         />
                     </button>
