@@ -69,6 +69,7 @@ export const OutsourcingEmployeeAddContainer = () => {
                 guidUnreliable: '',
                 oldSurname: formValues.oldSurname,
                 passportIssueDate: formValues.passportIssueDate,
+                documentType: formValues.documentType,
             };
             try {
                 await employeeAddPerformFetch(requestData).unwrap();
@@ -78,6 +79,7 @@ export const OutsourcingEmployeeAddContainer = () => {
                     'Сотрудник добавлен и отправлен на проверку в СБ',
                 );
                 close();
+                dispatch(outsourcingActions.setReloadEmployees(true));
             } catch {
                 /* empty */
             }
