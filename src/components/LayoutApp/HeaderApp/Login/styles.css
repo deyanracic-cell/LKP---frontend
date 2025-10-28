@@ -3,7 +3,6 @@
 .HeaderLogin {
     position: relative;
     width: 100%;
-    height: var(--LEFT_MENU_HEIGHT_HEADER);
 }
 .HeaderLogin__user {
     display: flex;
@@ -87,12 +86,9 @@
     display: none;
 }
 .HeaderLogin__loginContainer {
-    width: var(--LEFT_MENU_WIDTH);
     flex-direction: row;
 }
-.ant-layout-sider-collapsed .HeaderLogin__loginContainer {
-    width: var(--LEFT_MENU_COLLAPSED_WIDTH);
-}
+
 .ant-btn.collapsed-btn {
     transform: scale(1, 1);
     right: 3px;
@@ -160,7 +156,6 @@
     width: 7px;
     height: 14px;
     transition: all 0.5s ease;
-    fill: var(--COLOR-DEFAULT);
     transform: rotate(180deg);
 }
 .HeaderLogin__toogle-btn:hover .HeaderLogin__toogle-menu-icon path {
@@ -210,4 +205,78 @@
 .HeaderLogin__questionnaireIcon {
     width: 20px;
     height: 20px;
+}
+
+.HeaderLogin__menu_wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
+.HeaderLogin__menu_wrapper ul li a {
+    font-family: var(--BASE_FONT);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 120%;
+}
+
+.HeaderLogin .ant-menu .ant-menu-item {
+    height: 38px;
+}
+
+.HeaderLogin__menu_wrapper .ant-menu-item {
+    margin: 0;
+    padding: 0;
+}
+
+.HeaderLogin__menu {
+    background-color: var(--LEFT_MENU_LAYOUT_COLOR);
+}
+
+.ant-menu-item-selected {
+    background-color: transparent !important;
+}
+
+.ant-menu:hover {
+    background-color: transparent !important;
+}
+
+.HeaderLogin__link {
+    display: flex;
+    align-items: center;
+    column-gap: 10px;
+    color: var(--COLOR_TEXT_SECOND) !important;
+    opacity: 0.3;
+    transition: 0.3s;
+}
+
+.HeaderLogin__link:hover {
+    opacity: 1;
+}
+
+.HeaderLogin__icon_wrapper {
+    width: 46px;
+    height: 46px;
+    padding: 0 10px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+}
+
+.HeaderLogin__icon {
+    width: 26px;
+    height: 26px;
+}
+
+.HeaderLogin__text {
+    margin: 0;
+    transition: opacity 0.3s ease !important;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.HeaderLogin__text_opacity {
+    pointer-events: none;
+    opacity: 0;
 }

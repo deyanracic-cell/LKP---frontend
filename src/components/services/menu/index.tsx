@@ -1,21 +1,19 @@
-/* eslint-disable */
-
-import React from 'react';
-import { Menu } from 'antd';
+import { createElement, FC } from 'react';
 import { NavLink } from 'react-router-dom';
+
+import { Menu } from 'antd';
 import { IMenu } from 'types';
+
 import './styles.css';
 
-export const ServicesMenu: React.FC<IMenu> = (props: IMenu) => {
-    const menuItems = props.menuItems;
-    const locationPath = props.pathname;
+export const ServicesMenu: FC<IMenu> = ({ menuItems, pathname, menuFold }) => {
     return (
         <div className="Services-menu">
             <div className="Services-menu__container">
                 <div className="Services-menu__gradient_top" />
                 <Menu
                     className="Services-menu__menu"
-                    items={menuItems.map(({ key, link, title, icon, itAntIcon, isNewTab }) => {
+                    items={menuItems.map(({ key, link, title, icon, isNewTab }) => {
                         return {
                             label: (
                                 <NavLink
@@ -28,17 +26,17 @@ export const ServicesMenu: React.FC<IMenu> = (props: IMenu) => {
                                         : {})}
                                     className={({ isActive }) => {
                                         return isActive
-                                            ? `${locationPath} Services-menu__link Services-menu__link_active`
+                                            ? `${pathname} Services-menu__link Services-menu__link_active`
                                             : `${link} Services-menu__link Services-menu_not-active`;
                                     }}
                                 >
                                     <div className="Services-menu__container-icon">
-                                        {React.createElement(icon, {
+                                        {createElement(icon, {
                                             className: 'Services-menu__icon iconMenuAnt',
                                         })}
                                     </div>
                                     <p
-                                        className={`Services-menu__text ${props.menuFold ? 'Services-menu__text_opacity' : ''}`}
+                                        className={`Services-menu__text ${menuFold ? 'Services-menu__text_opacity' : ''}`}
                                     >
                                         {title}
                                     </p>
@@ -49,7 +47,6 @@ export const ServicesMenu: React.FC<IMenu> = (props: IMenu) => {
                         };
                     })}
                 />
-                <div className="Services-menu__gradient_bottom" />
             </div>
         </div>
     );
