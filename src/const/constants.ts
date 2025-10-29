@@ -134,9 +134,4 @@ export const EXCELJS_BORDER: Partial<ExcelJS.Borders> = {
 
 export const REQUIRED_FIELD_MESSAGE = 'Поле обязательно для заполнения';
 
-export const INITIAL_INFO_ABOUT_PRICE = {
-    show: false,
-    isIncrease: false,
-};
-
 export const DOCUMENT_TYPE_LIST = ['Паспорт гражданина РФ', 'Иностранный паспорт'];

@@ -17,10 +17,7 @@ const PriceChangeApplicationPage = () => {
             <Spin size="large" spinning={priceChangeState.loading}>
                 {(applicationIds || []).map((id, idx) => (
                     <Fragment key={id || idx}>
-                        <ApplicationContainer
-                            applicationId={id}
-                            applicationsCount={applicationIds?.length || 0}
-                        />
+                        <ApplicationContainer applicationId={id} />
                         {applicationIds.length - 1 !== idx && <Divider type="horizontal" />}
                     </Fragment>
                 ))}

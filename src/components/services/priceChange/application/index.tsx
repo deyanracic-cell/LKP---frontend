@@ -52,7 +52,7 @@ import { ButtonIcon } from 'components/ui/buttonIcon/buttonIcon';
 import { ButtonDashed } from 'components/ui/buttonDashed/buttonDashed';
 import { BaseButton } from 'components/ui/BaseButton/BaseButton';
 import { PageHeader } from '@ant-design/pro-layout';
-import { IApplicationsApi } from 'api/priceChange/types';
+import { IApplicationApi } from 'api/priceChange/types';
 import { useVh } from 'hooks/useVh';
 import { uuidv4 } from 'modules/undersupply';
 import './styles.css';
@@ -63,7 +63,7 @@ interface IApplicationComponentProps {
     data: IWaresLists[];
     applyParameters: (
         status: string,
-        funcAfter?: (applicationId: IApplicationsApi[]) => void,
+        funcAfter?: (applicationId: IApplicationApi[]) => void,
     ) => void;
     waresGroup?: string;
     activeWares: boolean;
@@ -87,7 +87,7 @@ interface IApplicationComponentProps {
     confirmSearch: (value: string, field: string) => void;
     activeKey: string;
     setActiveKey: (activeKey: string) => void;
-    infoAboutPrice: IInfoAboutPrice;
+    typeChange: string;
 }
 
 export const ApplicationComponent: FC<IApplicationComponentProps> = (props) => {
@@ -468,15 +468,15 @@ export const ApplicationComponent: FC<IApplicationComponentProps> = (props) => {
                             />
                         )}
                     </div>
-                    {props.infoAboutPrice.show && (
+                    {props.typeChange && (
                         <p
                             className={
-                                props.infoAboutPrice.isIncrease
+                                props.typeChange === 'increase'
                                     ? 'ApplicationComponent__increaseText'
                                     : 'ApplicationComponent__decreaseText'
                             }
                         >
-                            {props.infoAboutPrice.isIncrease ? '- повышение' : '- понижение'}
+                            {props.typeChange === 'increase' ? '- повышение' : '- понижение'}
                         </p>
                     )}
                 </div>
@@ -520,7 +520,7 @@ export const ApplicationComponent: FC<IApplicationComponentProps> = (props) => {
                                 onClick={() =>
                                     props.applyParameters(
                                         StatusApplication.formed,
-                                        (applicationList: IApplicationsApi[]) => {
+                                        (applicationList: IApplicationApi[]) => {
                                             if (!applicationList || applicationList.length === 0) {
                                                 return;
                                             }
@@ -534,19 +534,19 @@ export const ApplicationComponent: FC<IApplicationComponentProps> = (props) => {
                                                     <div>
                                                         <TitleModal text={text} />
                                                         {applicationList.map(
-                                                            (el: IApplicationsApi) => (
-                                                                <div style={{ display: 'flex' }}>
-                                                                    <p
-                                                                        key={el.id}
-                                                                        className="ModalShowCreatingApplication__text"
-                                                                    >
+                                                            (el: IApplicationApi) => (
+                                                                <div
+                                                                    key={el.id}
+                                                                    style={{ display: 'flex' }}
+                                                                >
+                                                                    <p className="ModalShowCreatingApplication__text">
                                                                         Создана заявка {el.name}
                                                                         . <br />
                                                                         Номер заявки: {
                                                                             el.number
                                                                         } от{' '}
                                                                         {dayjs(
-                                                                            el.date,
+                                                                            el.dateFrom,
                                                                             DateFormat.toStringYYY,
                                                                         ).format('DD.MM.YYYY')}
                                                                         . <br />
