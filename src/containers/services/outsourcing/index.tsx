@@ -33,6 +33,19 @@ export const OutsourcingContainer = () => {
     const [pendingActionType, setPendingActionType] = useState<PendingActionType>(null);
     const pendingActionRef = useRef<(() => void) | null>(null);
 
+    useEffect(() => {
+        return () => {
+            dispatch(outsourcingActions.setApplicationsData(null));
+            dispatch(
+                outsourcingActions.setApplicationsPagination({
+                    pageNumber: 1,
+                    pageSize: 10,
+                }),
+            );
+            dispatch(outsourcingActions.setApplicationsSortParam(null));
+        };
+    }, [dispatch]);
+
     const blockerState = appointmentBlocker.state;
     const blockerProceed = appointmentBlocker.proceed;
     const blockerReset = appointmentBlocker.reset;

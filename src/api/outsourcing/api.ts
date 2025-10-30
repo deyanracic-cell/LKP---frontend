@@ -1,47 +1,48 @@
-/* eslint-disable */
-
 import { apiSlice } from 'api/apiSlice';
+import { IAttachmentsResponse, ICommonResponse, IIdResponse } from 'api/types';
+import { IOutsourcingTypeWorks } from 'types';
+
 import {
+    IAttachmentDeleteRequest,
+    IAttachmentPostRequest,
+    IExcelUploadOutsourcingEmployeesRequest,
+    IOutsourcingAddDayEmployeeTableRow,
+    IOutsourcingApplicationAddDayRequest,
+    IOutsourcingApplicationAddRowRequest,
+    IOutsourcingApplicationDayEmployeesApi,
+    IOutsourcingApplicationDayEmployeesRequest,
+    IOutsourcingApplicationDayEmployeesResponse,
+    IOutsourcingApplicationsApiResponse,
+    IOutsourcingApplicationSendCompletedRequest,
+    IOutsourcingApplicationSendCompletedResponse,
+    IOutsourcingApplicationsForReportApiResponse,
+    IOutsourcingApplicationsForReportRequest,
+    IOutsourcingApplicationsForReportResponse,
+    IOutsourcingApplicationsRequest,
+    IOutsourcingApplicationsResponse,
+    IOutsourcingEmployeeAddRequest,
+    IOutsourcingEmployeeDeleteRequest,
+    IOutsourcingEmployeesApiResponse,
     IOutsourcingEmployeesRequest,
     IOutsourcingEmployeesResponse,
-    IOutsourcingEmployeeAddRequest,
-    IOutsourcingEmployeesApiResponse,
-    IExcelUploadOutsourcingEmployeesRequest,
-    IOutsourcingEmployeeDeleteRequest,
+    IOutsourcingEmployeeUpdateRequest,
+    IOutsourcingInfoResponse,
+    IOutsourcingPlanFactRequest,
+    IOutsourcingPlanFactResponse,
+    IOutsourcingPretensionAddRequest,
+    IOutsourcingPretensionInfoApi,
+    IOutsourcingPretensionInfoResponse,
     IOutsourcingPretensionsRequest,
     IOutsourcingPretensionsResponse,
     IOutsourcingPretensionsTableApi,
-    IOutsourcingPretensionAddRequest,
+    IOutsourcingSelectionEmployeesApi,
     IOutsourcingSelectionEmployeesRequest,
     IOutsourcingSelectionEmployeesResponse,
-    IAttachmentPostRequest,
-    IAttachmentDeleteRequest,
-    IOutsourcingInfoResponse,
-    IOutsourcingApplicationAddRowRequest,
-    IOutsourcingApplicationDayEmployeesRequest,
-    IOutsourcingApplicationDayEmployeesResponse,
-    IOutsourcingApplicationDayEmployeesApi,
-    IOutsourcingAddDayEmployeeTableRow,
-    IOutsourcingApplicationAddDayRequest,
-    IOutsourcingApplicationsApiResponse,
-    IOutsourcingSelectionEmployeesApi,
-    IOutsourcingPretensionInfoApi,
-    IOutsourcingPretensionInfoResponse,
     IOutsourcingSheetCompletedRequest,
     IOutsourcingSheetCompletedResponse,
-    IOutsourcingWorkTypesResponse,
-    IOutsourcingPlanFactResponse,
-    IOutsourcingPlanFactRequest,
-    IOutsourcingEmployeeUpdateRequest,
     IOutsourcingSheetWorkRaitingRequest,
     IOutsourcingWorkRaitingResponse,
-    IOutsourcingApplicationSendCompletedRequest,
-    IOutsourcingApplicationSendCompletedResponse,
-    IOutsourcingApplicationsRequest,
-    IOutsourcingApplicationsForReportRequest,
-    IOutsourcingApplicationsForReportResponse,
-    IOutsourcingApplicationsResponse,
-    IOutsourcingApplicationsForReportApiResponse,
+    IOutsourcingWorkTypesResponse,
 } from './types';
 import {
     convertResponseToTableApplicationsContent,
@@ -54,9 +55,6 @@ import {
     updateEmployees,
     updatePretensions,
 } from './util';
-import { IAttachmentsResponse, ICommonResponse, IIdResponse } from 'api/types';
-import { downloadBlobFile } from 'containers/main/excel';
-import { IOutsourcingTypeWorks } from 'types';
 
 export const outsourcingApi = apiSlice.injectEndpoints({
     endpoints: (builder) => ({
@@ -147,7 +145,9 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                 try {
                     const response = await queryFulfilled;
                     updateEmployees(params.supplierCode, params.stores, response.data, dispatch);
-                } catch {}
+                } catch {
+                    /* empty */
+                }
             },
         }),
 
@@ -300,22 +300,11 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                 try {
                     const response = await queryFulfilled;
                     updateEmployees(params.supplierCode, params.stores, response.data, dispatch);
-                } catch {}
+                } catch {
+                    /* empty */
+                }
             },
         }),
-
-        downloadTemplateEmployees: builder.mutation<any, any>({
-            query: () => {
-                return {
-                    url: `outsourcing/employees/excel/upload`,
-                    responseHandler: async (response: any) =>
-                        downloadBlobFile(await response.blob(), `Сотрудники.xlsx`),
-                    // cache: "no-cache",
-                    method: 'GET',
-                };
-            },
-        }),
-
         postFileEmployees: builder.mutation<
             IOutsourcingEmployeesResponse,
             IExcelUploadOutsourcingEmployeesRequest
@@ -334,7 +323,9 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                 try {
                     const response = await queryFulfilled;
                     updateEmployees(params.supplierCode, params.stores, response.data, dispatch);
-                } catch {}
+                } catch {
+                    /* empty */
+                }
             },
         }),
 
@@ -374,7 +365,9 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                             ),
                         );
                     }
-                } catch {}
+                } catch {
+                    /* empty */
+                }
             },
         }),
 
@@ -421,7 +414,9 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                         response.data,
                         dispatch,
                     );
-                } catch {}
+                } catch {
+                    /* empty */
+                }
             },
         }),
 
@@ -466,7 +461,9 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                             ),
                         );
                     }
-                } catch {}
+                } catch {
+                    /* empty */
+                }
             },
         }),
 
@@ -502,7 +499,9 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                             ),
                         );
                     }
-                } catch {}
+                } catch {
+                    /* empty */
+                }
             },
         }),
 

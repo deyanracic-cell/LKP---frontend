@@ -2,7 +2,9 @@ import { Dispatch, SetStateAction } from 'react';
 
 import { FormInstance } from 'antd';
 import {
+    IOrderForOutsourcingApplications,
     IOutsourcingApplicationsByDate,
+    IOutsourcingApplicationsResponse,
     IOutsourcingEmployeesTableRow,
     IOutsourcingPlanFactData,
     IOutsourcingPretensionEmployeeTableRow,
@@ -11,6 +13,7 @@ import {
     IOutsourcingSelectionEmployeesResponse,
     IOutsourcingSheetCompletedReport,
     IOutsourcingWorkRaitingData,
+    IPaginationForOutsourcingApplications,
 } from 'api/outsourcing/types';
 import { Dayjs } from 'dayjs';
 
@@ -32,6 +35,7 @@ export interface IFilteredDataForOutsourcingApplications {
     stores: string[];
     direction: string[];
     typeWork: string[];
+    employeeGuid: string[];
 }
 
 export interface IOutsourcingState {
@@ -48,6 +52,9 @@ export interface IOutsourcingState {
     applicationEmpoyees: IApplicationEmployeeInfo[];
     currentEmployeeUpdateGuid: string;
     applicationEmployeesByDate: IApplicationEmployeesByDate;
+    applicationsData: IOutsourcingApplicationsResponse['data'] | null;
+    applicationsPagination: IPaginationForOutsourcingApplications;
+    applicationsSortParam: IOrderForOutsourcingApplications | null;
     filtersForApplications: IFilteredDataForOutsourcingApplications;
     viewAppointmentCompletion: boolean;
     appointmentCompletionPendingAction: 'logout' | null;

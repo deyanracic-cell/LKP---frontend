@@ -35,11 +35,21 @@ const resolveState = <T,>(action: SetStateAction<T>, prev: T): T => {
     return typeof action === 'function' ? (action as (arg: T) => T)(prev) : action;
 };
 
+const DEFAULT_PAGINATION: IPaginationForOutsourcingApplications = {
+    pageNumber: 1,
+    pageSize: 10,
+};
+
 export const OutsourcingApplicationsContainer = () => {
     const dispatch = useAppDispatch();
-    const { applicationEmpoyees, filtersForApplications, reloadApplications } = useSelector(
-        (state: IRootState) => state.outsourcing,
-    );
+    const {
+        applicationEmpoyees,
+        filtersForApplications,
+        reloadApplications,
+        applicationsData,
+        applicationsPagination,
+        applicationsSortParam,
+    } = useSelector((state: IRootState) => state.outsourcing);
     const { currentSupplier } = useSelector((state: IRootState) => state.user);
     const [addRowRecord, setAddRowRecord] = useState({} as IOutsourcingApplicationsTableRow);
     const [visibleAddRow, setVisibleAddRow] = useState(false);
@@ -47,22 +57,20 @@ export const OutsourcingApplicationsContainer = () => {
     const [addDayRecord, setAddDayRecord] = useState<IOutsourcingAddDayInfo>(
         {} as IOutsourcingAddDayInfo,
     );
-    const [pagination, setPagination] = useState<IPaginationForOutsourcingApplications>({
-        pageNumber: 1,
-        pageSize: 10,
-    });
-    const [sortParam, setSortParam] = useState<IOrderForOutsourcingApplications | null>(null);
+    const pagination = applicationsPagination ?? DEFAULT_PAGINATION;
+    const sortParam = applicationsSortParam ?? null;
 
     const [getOutsourcingApplication, { data: dataApi, isLoading: isLoadingApplications }] =
         outsourcingApi.endpoints.getOutsourcingApplications.useMutation();
+    const currentData = dataApi?.data ?? applicationsData ?? null;
     const tableContent = useMemo(
-        () => dataApi?.data?.tableContent ?? [],
-        [dataApi?.data?.tableContent],
+        () => currentData?.tableContent ?? [],
+        [currentData?.tableContent],
     );
-    const pagesInfo = useMemo(() => dataApi?.data?.pagesInfo, [dataApi?.data?.pagesInfo]);
+    const pagesInfo = useMemo(() => currentData?.pagesInfo, [currentData?.pagesInfo]);
     const applications = useMemo(
-        () => dataApi?.data?.applications ?? [],
-        [dataApi?.data?.applications],
+        () => currentData?.applications ?? [],
+        [currentData?.applications],
     );
 
     const transformedFilters = useMemo(
@@ -95,7 +103,8 @@ export const OutsourcingApplicationsContainer = () => {
         };
 
         try {
-            await getOutsourcingApplication(payload).unwrap();
+            const response = await getOutsourcingApplication(payload).unwrap();
+            dispatch(outsourcingActions.setApplicationsData(response.data));
         } catch (error) {
             /* empty */
         } finally {
@@ -135,31 +144,30 @@ export const OutsourcingApplicationsContainer = () => {
     }, [applications.length, dispatch, tableContent]);
 
     const handleSetPagination = (value: IPaginationForOutsourcingApplications) => {
-        setPagination((prev) => {
-            const next = resolveState(value, prev);
+        const next = resolveState(value, pagination);
 
-            const changed = prev.pageNumber !== next.pageNumber || prev.pageSize !== next.pageSize;
+        const changed =
+            pagination.pageNumber !== next.pageNumber || pagination.pageSize !== next.pageSize;
 
-            if (changed && hasRequestFilters) {
+        if (changed) {
+            dispatch(outsourcingActions.setApplicationsPagination(next));
+            if (hasRequestFilters) {
                 dispatch(outsourcingActions.setReloadApplications(true));
             }
-
-            return next;
-        });
+        }
     };
 
     const handleSetSortParam = (value: IOrderForOutsourcingApplications | null) => {
-        setSortParam((prev) => {
-            const next = resolveState(value, prev);
+        const next = resolveState(value, sortParam);
 
-            const changed = prev?.id !== next?.id || prev?.asc !== next?.asc;
+        const changed = sortParam?.id !== next?.id || sortParam?.asc !== next?.asc;
 
-            if (changed && hasRequestFilters) {
+        if (changed) {
+            dispatch(outsourcingActions.setApplicationsSortParam(next));
+            if (hasRequestFilters) {
                 dispatch(outsourcingActions.setReloadApplications(true));
             }
-
-            return next;
-        });
+        }
     };
 
     const clickApplicationAddRow = (record: IOutsourcingApplicationsTableRow) => {

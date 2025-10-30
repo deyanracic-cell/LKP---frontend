@@ -81,6 +81,7 @@ export const transformFilter = (
         stores: 'shop',
         direction: 'direction',
         typeWork: 'typeWork',
+        employeeGuid: 'employeeGuid',
     };
 
     return Object.entries(filter)

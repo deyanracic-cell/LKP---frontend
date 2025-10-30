@@ -4,6 +4,10 @@ import { DateFormat, IOutsourcingState } from 'types';
 
 const startDate = dayjs().startOf('month').format(DateFormat.toStringDDDot);
 const endDate = dayjs().endOf('month').format(DateFormat.toStringDDDot);
+const defaultApplicationsPagination = {
+    pageNumber: 1,
+    pageSize: 10,
+};
 
 const initialState: IOutsourcingState = {
     period: { startDate, endDate },
@@ -18,12 +22,16 @@ const initialState: IOutsourcingState = {
     loadingPretension: false,
     applicationEmpoyees: [],
     applicationEmployeesByDate: {},
+    applicationsData: null,
+    applicationsPagination: defaultApplicationsPagination,
+    applicationsSortParam: null,
     currentEmployeeUpdateGuid: '',
     filtersForApplications: {
         period: { startDate, endDate },
         stores: [],
         direction: [],
         typeWork: [],
+        employeeGuid: [],
     },
     viewAppointmentCompletion: false,
     appointmentCompletionPendingAction: null,
@@ -98,6 +106,21 @@ export const outsourcingReducer = (state = initialState, action: OutsourcingActi
             return {
                 ...state,
                 applicationEmployeesByDate: action.payload,
+            };
+        case OUTSOURCING_ACTIONS.SET_APPLICATIONS_DATA:
+            return {
+                ...state,
+                applicationsData: action.payload,
+            };
+        case OUTSOURCING_ACTIONS.SET_APPLICATIONS_PAGINATION:
+            return {
+                ...state,
+                applicationsPagination: action.payload,
+            };
+        case OUTSOURCING_ACTIONS.SET_APPLICATIONS_SORT_PARAM:
+            return {
+                ...state,
+                applicationsSortParam: action.payload,
             };
         case OUTSOURCING_ACTIONS.SET_CURRENT_EMPLOYEE_GUID_UPDATE:
             return {

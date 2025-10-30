@@ -1,6 +1,11 @@
 /* eslint-disable */
 import { InferActionsTypes } from 'redux/store';
 import {
+    IOutsourcingApplicationsResponse,
+    IOrderForOutsourcingApplications,
+    IPaginationForOutsourcingApplications,
+} from 'api/outsourcing/types';
+import {
     IApplicationEmployeeInfo,
     IApplicationEmployeesByDate,
     IFilteredDataForOutsourcingApplications,
@@ -25,6 +30,9 @@ export enum OUTSOURCING_ACTIONS {
     SET_FILTERED_DATA_FOR_APPLICATIONS = 'LKP/OUTSOURCING/SET_FILTERED_DATA_FOR_APPLICATIONS',
     SET_VIEW_APPOINTMENT_COMPLETION = 'LKP/OUTSOURCING/SET_VIEW_APPOINTMENT_COMPLETION',
     SET_APPOINTMENT_COMPLETION_PENDING_ACTION = 'LKP/OUTSOURCING/SET_APPOINTMENT_COMPLETION_PENDING_ACTION',
+    SET_APPLICATIONS_DATA = 'LKP/OUTSOURCING/SET_APPLICATIONS_DATA',
+    SET_APPLICATIONS_PAGINATION = 'LKP/OUTSOURCING/SET_APPLICATIONS_PAGINATION',
+    SET_APPLICATIONS_SORT_PARAM = 'LKP/OUTSOURCING/SET_APPLICATIONS_SORT_PARAM',
 }
 
 export const outsourcingActions = {
@@ -101,6 +109,21 @@ export const outsourcingActions = {
     setFilteredDataForApplications: (payload: IFilteredDataForOutsourcingApplications) =>
         ({
             type: OUTSOURCING_ACTIONS.SET_FILTERED_DATA_FOR_APPLICATIONS,
+            payload,
+        }) as const,
+    setApplicationsData: (payload: IOutsourcingApplicationsResponse['data'] | null) =>
+        ({
+            type: OUTSOURCING_ACTIONS.SET_APPLICATIONS_DATA,
+            payload,
+        }) as const,
+    setApplicationsPagination: (payload: IPaginationForOutsourcingApplications) =>
+        ({
+            type: OUTSOURCING_ACTIONS.SET_APPLICATIONS_PAGINATION,
+            payload,
+        }) as const,
+    setApplicationsSortParam: (payload: IOrderForOutsourcingApplications | null) =>
+        ({
+            type: OUTSOURCING_ACTIONS.SET_APPLICATIONS_SORT_PARAM,
             payload,
         }) as const,
     setViewAppointmentCompletion: (payload: boolean) =>

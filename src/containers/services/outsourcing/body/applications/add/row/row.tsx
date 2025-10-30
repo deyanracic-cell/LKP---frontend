@@ -56,7 +56,7 @@ export const OutsourcingApplicationRowAddContainer: FC<
             supplierCode: currentSupplier.id,
             stores: addRowRecord.shopId,
         },
-        { skip: !visible && !addRowRecord },
+        { skip: !visible && !Object.keys(addRowRecord)?.length },
     );
 
     const [applicationRowAddPerformFetch, { isLoading: isLoadingAddApplicationRow }] =

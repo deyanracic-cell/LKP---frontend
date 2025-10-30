@@ -57,7 +57,7 @@ export const OutsourcingApplicationDayAddContainer: FC<
             supplierCode: currentSupplierId,
             stores: addDayRecord?.shopId,
         },
-        { skip: !visible && !addDayRecord },
+        { skip: !visible && !Object.keys(addDayRecord)?.length },
     );
 
     useEffect(() => {

@@ -47,6 +47,7 @@ const OutsourcingApplicationsFilterModal: FC<IOutsourcingApplicationsFilterModal
     const dispatch = useAppDispatch();
     const [form] = Form.useForm();
     const periods = useSelector((state: IRootState) => state.outsourcing.period);
+    const currentSupplier = useSelector((state: IRootState) => state.user.currentSupplier);
     const { availableCities, availableFormats, filterStores, loadingAvailableStores } = useSelector(
         (state: IRootState) => state.common,
     );
@@ -63,6 +64,7 @@ const OutsourcingApplicationsFilterModal: FC<IOutsourcingApplicationsFilterModal
         stores: [],
         direction: [],
         typeWork: [],
+        employeeGuid: [],
     });
 
     const { data: listOfTypesWork, isLoading: isLoadingTypesWork } =
@@ -70,6 +72,11 @@ const OutsourcingApplicationsFilterModal: FC<IOutsourcingApplicationsFilterModal
             skip: !isOpen,
             refetchOnMountOrArgChange: false,
         });
+    const { data: listOfEmployees, isLoading: isLoadingEmployees } =
+        outsourcingApi.endpoints.getOutsourcingEmployees.useQuery(
+            { supplierCode: currentSupplier.id, stores: '' },
+            { skip: !isOpen, refetchOnMountOrArgChange: false },
+        );
 
     const { formatsIds, citiesIds, formValues } = useMemo(
         () => buildCommonFormValues(availableFormats, availableCities),
@@ -182,7 +189,10 @@ const OutsourcingApplicationsFilterModal: FC<IOutsourcingApplicationsFilterModal
             }
         >
             <Form form={form} labelCol={{ span: 6 }} size="small" requiredMark>
-                <Spin size="small" spinning={isLoadingTypesWork || loadingAvailableStores}>
+                <Spin
+                    size="small"
+                    spinning={isLoadingTypesWork || loadingAvailableStores || isLoadingEmployees}
+                >
                     <Form.Item
                         name="period"
                         label={
@@ -387,6 +397,45 @@ const OutsourcingApplicationsFilterModal: FC<IOutsourcingApplicationsFilterModal
                             {(listOfTypesWork || []).map((param) => (
                                 <Option key={param.guid} value={param.guid}>
                                     {param.name}
+                                </Option>
+                            ))}
+                        </Select>
+                    </Form.Item>
+                    <Form.Item
+                        className="OutsourcingApplicationsFilterModal__item"
+                        name="employeeGuid"
+                        label={
+                            <p className="OutsourcingApplicationsFilterModal__subtitle">
+                                Сотрудники
+                            </p>
+                        }
+                    >
+                        <Select
+                            mode="multiple"
+                            maxTagCount="responsive"
+                            placeholder="Укажите сотрудников"
+                            optionFilterProp="children"
+                            allowClear
+                            filterOption={(input: string, option: DefaultOptionType | undefined) =>
+                                inputContainOption(input, option)
+                            }
+                            onChange={(value: string[]) => {
+                                const isAllSelected = value.includes('all');
+                                const employeeIds = (listOfEmployees?.data?.tableContent || []).map(
+                                    (employee) => employee.employeeGuid,
+                                );
+                                const employeeGuid = isAllSelected ? employeeIds : value;
+
+                                setFilteredData((prevState) => ({ ...prevState, employeeGuid }));
+                                form.setFieldsValue({ employeeGuid });
+                            }}
+                        >
+                            <Option key="all" value="all">
+                                Выбрать всех
+                            </Option>
+                            {(listOfEmployees?.data?.tableContent || []).map((param) => (
+                                <Option key={param.employeeGuid} value={param.employeeGuid}>
+                                    {param.employee}
                                 </Option>
                             ))}
                         </Select>
