@@ -240,6 +240,7 @@ export interface IOutsourcingEmployeesTableRow {
     oldSurname: string;
     passportIssueDate: string;
     checkID: string;
+    documentType: string;
 }
 
 export interface IOutsourcingEmployeesResponse extends ICommonResponse {
@@ -275,6 +276,7 @@ export interface IOutsourcingEmployeeAddRequest extends IOutsourcingEmployeesReq
     oldSurname: string;
     passportIssueDate: string;
     employeeGuid?: string;
+    documentType: string;
 }
 
 export interface IOutsourcingEmployeeUpdateRequest extends IOutsourcingEmployeeAddRequest {

@@ -60,6 +60,7 @@ export interface IFormItemRevision {
     firstname: boolean;
     patronymic: boolean;
     birthdate: boolean;
+    documentType: boolean;
     passportSeries: boolean;
     passportNumber: boolean;
     passportIssueDate: boolean;
@@ -68,12 +69,6 @@ export interface IFormItemRevision {
     address: boolean;
     city: boolean;
     date: boolean;
-}
-
-export interface IOutsourcingEmployeeAddOtherItemsProps {
-    formItemRevision?: IFormItemRevision;
-    form: FormInstance;
-    listCities: IValue[];
 }
 
 export interface IUploadPhotoProps {

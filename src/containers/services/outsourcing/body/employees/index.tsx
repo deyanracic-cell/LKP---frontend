@@ -13,15 +13,9 @@ import { IApplicationEmployeesByDate } from 'types';
 
 export const OutsourcingEmployeesContainer = () => {
     const dispatch = useAppDispatch();
-    const stateOutsourcing = useSelector((state: IRootState) => {
-        return state.outsourcing;
-    });
-    const stateCommon = useSelector((state: IRootState) => {
-        return state.common;
-    });
-    const currentSupplier = useSelector((state: IRootState) => {
-        return state.user.currentSupplier;
-    });
+    const stateOutsourcing = useSelector((state: IRootState) => state.outsourcing);
+    const stateCommon = useSelector((state: IRootState) => state.common);
+    const currentSupplier = useSelector((state: IRootState) => state.user.currentSupplier);
 
     const [employeeDeletePerformFetch] =
         outsourcingApi.endpoints.deleteOtsourcingEmployee.useMutation();
@@ -34,11 +28,7 @@ export const OutsourcingEmployeesContainer = () => {
         supplierCode: currentSupplier.id,
         stores:
             stateCommon.checkStores.length !== stateCommon.availableStores.length
-                ? stateCommon.checkStores
-                      .map((param) => {
-                          return param.id;
-                      })
-                      .join(',')
+                ? stateCommon.checkStores.map((param) => param.id).join(',')
                 : 'None',
     });
 
@@ -47,7 +37,7 @@ export const OutsourcingEmployeesContainer = () => {
             refreshTableEmployees();
             dispatch(outsourcingActions.setReloadEmployees(false));
         }
-    }, [stateOutsourcing.reloadEmployees]);
+    }, [dispatch, refreshTableEmployees, stateOutsourcing.reloadEmployees]);
 
     const checkEmployeeAppointed = useCallback(
         (record: IOutsourcingEmployeesTableRow): boolean => {
@@ -99,6 +89,7 @@ export const OutsourcingEmployeesContainer = () => {
                         'Готово',
                         `Сотрудник ${record.employee} деактивирован`,
                     );
+                    dispatch(outsourcingActions.setReloadEmployees(true));
                 } finally {
                     dispatch(outsourcingActions.loading(false));
                 }
@@ -111,6 +102,7 @@ export const OutsourcingEmployeesContainer = () => {
             }
         },
         [
+            checkEmployeeAppointed,
             currentSupplier.id,
             dispatch,
             employeeDeletePerformFetch,
@@ -129,7 +121,7 @@ export const OutsourcingEmployeesContainer = () => {
                 dispatch(outsourcingActions.loading(false));
             }
         },
-        [currentSupplier.id, dispatch, employeeDeletePerformFetch],
+        [dispatch],
     );
     return (
         <OutsourcingEmployeesComponent
