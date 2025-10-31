@@ -326,7 +326,6 @@ const OutsourcingApplicationsFilterModal: FC<IOutsourcingApplicationsFilterModal
                                 Направление
                             </p>
                         }
-                        // rules={[{ required: true, message: REQUIRED_FIELD_MESSAGE }]}
                     >
                         <Select
                             mode="multiple"
@@ -369,7 +368,6 @@ const OutsourcingApplicationsFilterModal: FC<IOutsourcingApplicationsFilterModal
                                 Виды работ
                             </p>
                         }
-                        rules={[{ required: true, message: REQUIRED_FIELD_MESSAGE }]}
                     >
                         <Select
                             mode="multiple"
