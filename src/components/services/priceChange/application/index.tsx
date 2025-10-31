@@ -21,14 +21,7 @@ import {
     FormInstance,
 } from 'antd';
 import { getColumnSearchProps } from 'modules/utils';
-import {
-    actionStatus,
-    DateFormat,
-    IInfoAboutPrice,
-    IValue,
-    IWaresLists,
-    StatusApplication,
-} from 'types';
+import { actionStatus, DateFormat, IValue, IWaresLists, StatusApplication } from 'types';
 import { ReactComponent as ExcelIcon } from 'icons/btn-excel.svg';
 import { ReactComponent as ButtonDeleteIcon } from 'icons/delete.svg';
 import locale from 'antd/es/date-picker/locale/ru_RU';

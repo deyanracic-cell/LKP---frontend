@@ -11,7 +11,6 @@ import {
     DateFormat,
     IChangeData,
     IChangePriceData,
-    IInfoAboutPrice,
     IValue,
     IWaresLists,
     StatusApplication,
