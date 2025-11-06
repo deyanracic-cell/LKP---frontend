@@ -133,6 +133,9 @@ export interface IOutsourcingApplicationsApiResponse extends ICommonResponse {
 export interface IOutsourcingApplicationsResponse extends ICommonResponse {
     data: IOutsourcingApplicationData & {
         tableContent: IOutsourcingApplicationsTableRow[];
+        shop: string[];
+        direction: string[];
+        typeWork: string[];
     };
 }
 

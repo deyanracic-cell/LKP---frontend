@@ -69,7 +69,7 @@ const changeFormItemRevisionValues = (statusName: string) => {
 };
 
 const changeEditMoreColumns = (statusName: string): boolean => {
-    return statusName === 'VERIFICATION_PASSED' || statusName === 'REVISION';
+    return statusName === 'REVISION';
 };
 
 export const OutsourcingEmployeeEditContainer = () => {

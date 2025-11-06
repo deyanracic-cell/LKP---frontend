@@ -5,8 +5,7 @@
 }
 
 .OutsourcingTableWrap__pagination {
-    position: sticky;
-    bottom: -48px;
+    position: relative;
     padding: 8px 0;
     z-index: 1;
     display: flex;

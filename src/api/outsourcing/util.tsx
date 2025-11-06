@@ -50,9 +50,7 @@ export const getTableApplicationsContent = (
         if (!shop.includes(element.shop.value)) {
             shop.push(element.shop.value);
         }
-        if (!shop.includes(element.shop.value)) {
-            shop.push(element.shop.value);
-        }
+
         let obj = {
             key: element.guidStringTask, //составной уникальный ключ, для дальнейшего обновления данных
             // key: `${element.shop.id}_${element.typeWork.id}_${element.direction.id}`,//составной уникальный ключ, для дальнейшего обновления данных
@@ -91,8 +89,20 @@ export const convertResponseToTableApplicationsContent = (
     response: IOutsourcingApplicationsApiResponse,
 ): IOutsourcingApplicationsResponse => {
     const result: IOutsourcingApplicationsTableRow[] = [];
+    const direction: string[] = [];
+    const typeWork: string[] = [];
+    const shop: string[] = [];
 
     response?.data?.applications.forEach((application) => {
+        if (!direction.includes(application.direction.value)) {
+            direction.push(application.direction.value);
+        }
+        if (!typeWork.includes(application.typeWork.value)) {
+            typeWork.push(application.typeWork.value);
+        }
+        if (!shop.includes(application.shop.value)) {
+            shop.push(application.shop.value);
+        }
         const currApplications = application.outsourcingApplication.map((item) => ({
             ...item,
             timeStart: application?.timeStart || '',
@@ -107,9 +117,9 @@ export const convertResponseToTableApplicationsContent = (
             typeWorkId: application.typeWork.id,
             direction: application.direction.value,
             directionId: application.direction.id,
-            guidStringTask: '',
+            guidStringTask: application.guidStringTask,
             gender: application.gender,
-            comment: '',
+            comment: application.comment,
             timeStart: application.timeStart,
             timeEnd: application.timeEnd,
             outsourcingApplication: currApplications,
@@ -126,6 +136,9 @@ export const convertResponseToTableApplicationsContent = (
         data: {
             ...response.data,
             tableContent: result,
+            shop,
+            direction,
+            typeWork,
         },
     };
 };

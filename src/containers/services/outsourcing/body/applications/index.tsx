@@ -264,6 +264,9 @@ export const OutsourcingApplicationsContainer = () => {
                 sortParam={sortParam}
                 setSortParam={handleSetSortParam}
                 total={pagesInfo?.total ?? 0}
+                listOfStoresToFilter={currentData?.shop || []}
+                listOfDirectionToFilter={currentData?.direction || []}
+                listOfTypeWorkToFilter={currentData?.typeWork || []}
             />
             <OutsourcingApplicationRowAddContainer
                 visible={visibleAddRow}
