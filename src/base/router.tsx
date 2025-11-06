@@ -51,18 +51,7 @@ export enum Services {
 }
 
 export const authorizedServices = (roles: string[]) => {
-    var arr = new Map();
-    // if (roles.length) {
-    //   arr.set(Services.form, {
-    //     exact: true,
-    //     path: "/services/form",
-    //     component: FormPage,
-    //     title: "Анкета",
-    //     icon: UndersupplyIcon,
-    //     icon_mini: UndersupplyIconMini,
-    //     itAntIcon: false,
-    //   });
-    // }
+    const arr = new Map();
     if (roles.indexOf('supplier-undersupply') > -1) {
         arr.set(Services.supplierUndersupply, {
             exact: true,
@@ -182,7 +171,7 @@ export const authorizedServices = (roles: string[]) => {
 
 export const authorizedServicesIroute = (roles: string[]): IRoute[] => {
     const services: IRoute[] = [];
-    var arr = authorizedServices(roles);
+    const arr = authorizedServices(roles);
     let i = 0;
     arr.forEach(function (value, key) {
         i++;
