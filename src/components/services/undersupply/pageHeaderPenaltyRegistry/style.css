@@ -1,28 +1,31 @@
 @import '/src/const/styles.css';
 
-.undersupply-href {
-    font-family: var(--BASE_FONT);
-    font-size: 18px;
-}
-
 .PageHeaderPenaltyRegistryForm {
     padding: 0 0 var(--CONTENT_HEADER_PADDING_BOTTOM) 0;
 }
+
 .PageHeaderPenaltyRegistryForm__container {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 20px;
 }
+
 .PageHeaderPenaltyRegistryForm__btns {
     display: flex;
     gap: 10px;
 }
-.PageHeaderPenaltyRegistryForm__links {
-    display: flex;
-    gap: 10px;
+
+.PageHeaderPenaltyRegistryForm__back {
+    width: 100px;
 }
+
 .PageHeaderPenaltyRegistryForm__header-container {
     display: flex;
     gap: 16px;
+}
+
+.PageHeaderPenaltyRegistryForm__download .ButtonDashed__icon {
+    width: unset;
+    height: unset;
 }

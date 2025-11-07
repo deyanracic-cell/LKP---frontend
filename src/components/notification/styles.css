@@ -12,14 +12,14 @@
     display: flex;
     justify-items: center;
     align-items: center;
-    column-gap: 16px;
+    column-gap: 20px;
     background: none;
     border: none;
     cursor: pointer;
 }
 .Notification__icon {
-    width: 28px;
-    height: 30.004px;
+    width: 26px;
+    height: 26px;
 }
 .HeaderLogin .Notification .Notifications__btn {
     padding: 0 10px;

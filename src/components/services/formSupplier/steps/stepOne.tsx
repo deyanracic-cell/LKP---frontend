@@ -503,7 +503,6 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo((props) =
                             <p className="FormSupplierComponent__subtitle">Наличие номера и даты</p>
                         }
                         name="documentManagerNoNumber"
-                        rules={[validationRules.required]}
                         colProps={{ flex: '0 0 auto' }}
                         fieldProps={{
                             onChange: (e) => props.handleNoNumberChange(e.target.checked),
@@ -732,7 +731,6 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo((props) =
                         fieldProps={{
                             onChange: (e) => props.handleViceNoNumberChange(e.target.checked),
                         }}
-                        rules={[validationRules.required]}
                     />
 
                     <ProFormDependency name={['documentViceManagerNoNumber']}>

@@ -1,9 +1,5 @@
 @import 'const/styles.css';
 
-/* .undersupplyrep-page-header{
-    padding: 0;
-    height: var(--PAGE_HEAD_HEIGHT);
-} */
 .PageHeaderReportSupplierForm {
     padding: 0 0 var(--CONTENT_HEADER_PADDING_BOTTOM) 0;
 }
@@ -14,7 +10,12 @@
     align-items: center;
     gap: 10px;
 }
+
 .PageHeaderReportSupplierForm__btns {
     display: flex;
     gap: 10px;
+}
+
+.PageHeaderReportSupplierForm__button {
+    width: 100px;
 }
