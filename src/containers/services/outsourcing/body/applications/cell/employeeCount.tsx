@@ -1,21 +1,21 @@
 /* eslint-disable */
-import { FC, useEffect, useMemo, useState } from "react"
-import { Popover, Row } from "antd"
-import dayjs from "dayjs"
+import { FC, useEffect, useMemo, useState } from 'react';
+import { Popover, Row } from 'antd';
+import dayjs from 'dayjs';
 import {
     IOutsourcingAddDayInfo,
     IOutsourcingApplications,
     IOutsourcingApplicationsTableRow,
-} from "api/outsourcing/types"
-import { useSelector } from "react-redux"
-import { IRootState } from "redux/reducers/state"
-import { filterApplicationsByDateAndTask } from "components/services/outsourcing/utils"
-import "./styles.css"
+} from 'api/outsourcing/types';
+import { useSelector } from 'react-redux';
+import { IRootState } from 'redux/reducers/state';
+import { filterApplicationsByDateAndTask } from 'components/services/outsourcing/utils';
+import './styles.css';
 
 interface EmployeeEmploymentCellProps {
-    record: IOutsourcingApplicationsTableRow
-    row: IOutsourcingApplications
-    clickApplicationAddDay: (data: IOutsourcingAddDayInfo) => void
+    record: IOutsourcingApplicationsTableRow;
+    row: IOutsourcingApplications;
+    clickApplicationAddDay: (data: IOutsourcingAddDayInfo) => void;
 }
 
 export const EmployeeEmploymentCell: FC<EmployeeEmploymentCellProps> = ({
@@ -23,24 +23,22 @@ export const EmployeeEmploymentCell: FC<EmployeeEmploymentCellProps> = ({
     row: data,
     clickApplicationAddDay,
 }) => {
-    const stateOutsourcing = useSelector(
-        (state: IRootState) => state.outsourcing
-    )
+    const stateOutsourcing = useSelector((state: IRootState) => state.outsourcing);
 
-    const [totalPlannedCount, setTotalPlannedCount] = useState(0)
-    const [totalFactCount, setTotalFactCount] = useState(0)
-    const [assignedEmployees, setAssignedEmployees] = useState<string[]>([])
+    const [totalPlannedCount, setTotalPlannedCount] = useState(0);
+    const [totalFactCount, setTotalFactCount] = useState(0);
+    const [assignedEmployees, setAssignedEmployees] = useState<string[]>([]);
     const [dataAddDay, setDataAddDay] = useState<IOutsourcingAddDayInfo>(
-        {} as IOutsourcingAddDayInfo
-    )
+        {} as IOutsourcingAddDayInfo,
+    );
 
     useEffect(() => {
         if (stateOutsourcing.applicationEmployeesByDate) {
             const filteredEmployees = filterApplicationsByDateAndTask(
                 record,
                 data,
-                stateOutsourcing.applicationEmployeesByDate
-            )
+                stateOutsourcing.applicationEmployeesByDate,
+            );
             if (filteredEmployees.length > 0) {
                 const {
                     shopId,
@@ -55,7 +53,7 @@ export const EmployeeEmploymentCell: FC<EmployeeEmploymentCellProps> = ({
                     direction,
                     typeWork,
                     shop,
-                } = filteredEmployees[0]
+                } = filteredEmployees[0];
                 setDataAddDay({
                     shopId,
                     directionId,
@@ -69,27 +67,21 @@ export const EmployeeEmploymentCell: FC<EmployeeEmploymentCellProps> = ({
                     direction,
                     typeWork,
                     shop,
-                })
+                });
 
                 setTotalPlannedCount(() =>
-                    filteredEmployees.reduce(
-                        (acc, curr) => acc + curr.countPlan,
-                        0
-                    )
-                )
-                setTotalFactCount(
-                    () =>
-                        filteredEmployees.filter((e) => e.countFact > 0).length
-                )
+                    filteredEmployees.reduce((acc, curr) => acc + curr.countPlan, 0),
+                );
+                setTotalFactCount(() => filteredEmployees.filter((e) => e.countFact > 0).length);
                 setAssignedEmployees(() =>
                     filteredEmployees
-                        .filter((e) => e.employee !== "")
+                        .filter((e) => e.employee !== '')
                         .map((e) => e.employee)
-                        .sort()
-                )
+                        .sort(),
+                );
             }
         }
-    }, [filterApplicationsByDateAndTask])
+    }, [record, data, stateOutsourcing.applicationEmployeesByDate]);
 
     const cellContent = useMemo(() => {
         return (
@@ -98,12 +90,12 @@ export const EmployeeEmploymentCell: FC<EmployeeEmploymentCellProps> = ({
                     {totalPlannedCount}/{totalFactCount}
                 </p>
                 <p className="EmployeeEmploymentCell__cellText">
-                    {dayjs(data.timeStart, "HH:mm:ss").format("HH")}-
-                    {dayjs(data.timeEnd, "HH:mm:ss").format("HH")}
+                    {dayjs(data.timeStart, 'HH:mm:ss').format('HH')}-
+                    {dayjs(data.timeEnd, 'HH:mm:ss').format('HH')}
                 </p>
             </div>
-        )
-    }, [totalPlannedCount, totalFactCount, data])
+        );
+    }, [totalPlannedCount, totalFactCount, data]);
 
     return (
         <Row
@@ -117,8 +109,8 @@ export const EmployeeEmploymentCell: FC<EmployeeEmploymentCellProps> = ({
                     <Popover
                         className={`outsourcing-td ${
                             totalPlannedCount === totalFactCount
-                                ? "outsourcing-satisfied"
-                                : "outsourcing-not-satisfied"
+                                ? 'outsourcing-satisfied'
+                                : 'outsourcing-not-satisfied'
                         }`}
                         content={assignedEmployees.map((e) => (
                             <div>{e}</div>
@@ -129,7 +121,7 @@ export const EmployeeEmploymentCell: FC<EmployeeEmploymentCellProps> = ({
                     </Popover>
 
                     <Popover
-                        className={"outsourcing-td outsourcing-satisfied"}
+                        className={'outsourcing-td outsourcing-satisfied'}
                         content={assignedEmployees.map((e) => (
                             <div>{e}</div>
                         ))}
@@ -142,8 +134,8 @@ export const EmployeeEmploymentCell: FC<EmployeeEmploymentCellProps> = ({
                 <Popover
                     className={`outsourcing-td ${
                         totalPlannedCount === totalFactCount
-                            ? "outsourcing-satisfied"
-                            : "outsourcing-not-satisfied"
+                            ? 'outsourcing-satisfied'
+                            : 'outsourcing-not-satisfied'
                     }`}
                     content={assignedEmployees.map((e) => (
                         <div>{e}</div>
@@ -156,7 +148,7 @@ export const EmployeeEmploymentCell: FC<EmployeeEmploymentCellProps> = ({
 
             {data.changePlan && (
                 <Popover
-                    className={"outsourcing-td outsourcing-change-plan"}
+                    className={'outsourcing-td outsourcing-change-plan'}
                     content={assignedEmployees.map((e) => (
                         <div>{e}</div>
                     ))}
@@ -166,5 +158,5 @@ export const EmployeeEmploymentCell: FC<EmployeeEmploymentCellProps> = ({
                 </Popover>
             )}
         </Row>
-    )
-}
+    );
+};

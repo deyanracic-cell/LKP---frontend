@@ -2,10 +2,7 @@
     height: calc(var(--CONTENT_WITHOUT_HEAD_HEIGHT) - 30px - 42px);
     overflow: scroll;
 }
-.OutsourcingApplicationsComponent
-    .ant-table-header
-    .ant-table-thead
-    .ant-table-cell {
+.OutsourcingApplicationsComponent .ant-table-header .ant-table-thead .ant-table-cell {
     background-color: #fff;
 }
 .outsorsing-table__shop {

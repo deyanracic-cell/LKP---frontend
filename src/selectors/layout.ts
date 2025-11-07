@@ -1,209 +1,184 @@
-/* eslint-disable */
+import { authorizedServices, Services } from 'base/router';
+import { ReactComponent as AppealsIcon } from 'icons/appeals.svg';
+import { ReactComponent as AssortmentIcon } from 'icons/assortment.svg';
+import { ReactComponent as KeyIcon } from 'icons/key.svg';
+import { ReactComponent as MainIcon } from 'icons/main.svg';
+import { ReactComponent as ManagementIcon } from 'icons/management.svg';
+import { ReactComponent as MerchandisingIcon } from 'icons/merchandising.svg';
+import { ReactComponent as NomenclatureIcon } from 'icons/nomenclature.svg';
+import { ReactComponent as OvhIcon } from 'icons/ovh.svg';
+import { ReactComponent as PersonalDataIcon } from 'icons/personal-data.svg';
+import { IRootState } from 'redux/reducers/state';
+import { createSelector } from 'reselect';
+import { IMenu, IMenuItem, ISupplier, IUser, MenuKeys } from 'types';
 
-import { IRootState } from "redux/reducers/state"
-import { IMenu, IMenuItem, ISupplier, IUser, MenuKeys } from "types"
-import { createSelector } from "reselect"
-import { ReactComponent as AppealsIcon } from "icons/appeals.svg"
-import { ReactComponent as AssortmentIcon } from "icons/assortment.svg"
-import { ReactComponent as MainIcon } from "icons/main.svg"
-import { ReactComponent as ManagementIcon } from "icons/management.svg"
-import { ReactComponent as MerchandisingIcon } from "icons/merchandising.svg"
-import { ReactComponent as NomenclatureIcon } from "icons/nomenclature.svg"
-import { ReactComponent as OvhIcon } from "icons/ovh.svg"
-import { ReactComponent as PersonalDataIcon } from "icons/personal-data.svg"
-import { authorizedServices, Services } from "base/router"
-import { useSelector } from "react-redux"
+// наименование ссылок, которые летят с бека
+// "http://or-server.samberi.com/test_LKP_zavarin/hs/api/" - тестовая
+// "http://rn-lkp.samberi.com/lkp/hs/api/" - продовская
 
-const selectRoles = (state: IRootState) => state.user.roles
-export const selectMenuFoldState = (state: IRootState) => state.app.MenuFold
+const selectRoles = (state: IRootState) => state.user.roles;
+export const selectMenuFoldState = (state: IRootState) => state.app.MenuFold;
 
-export const menuItems = (roles: string[]): IMenuItem[] => {
-    const user1cUrl = useSelector((state: IRootState) => {
-        return state.user.lkp_1cUrl
-    })
-    const userCurrentSupplier = useSelector((state: IRootState) => {
-        return state.user.currentSupplier?.value
-    })
-
-    // наименовение ссылок которые летят с бека
-    // "http://or-server.samberi.com/test_LKP_zavarin/hs/api/" - тестовая
-    // "http://rn-lkp.samberi.com/lkp/hs/api/" - продовская
-    // пришлось писать такой костыль (т.к. временное решение и иного решения не было)
-    const isProduction1cURl =
-        user1cUrl === "http://rn-lkp.samberi.com/lkp/hs/api/"
-    const menu = []
-    const authServices = authorizedServices(roles)
-    menu.push({
+const baseMenuItems: IMenuItem[] = [
+    {
         key: MenuKeys.Main,
-        link: "/",
-        title: "Главная",
+        link: '/',
+        title: 'Главная',
         icon: MainIcon,
         itAntIcon: true,
-    })
-    if (authServices.has(Services.form))
-        menu.push({
-            key: MenuKeys.Form,
-            link: authServices.get(Services.form).path,
-            title: authServices.get(Services.form).title,
-            icon: authServices.get(Services.form).icon_mini,
-            itAntIcon: authServices.get(Services.form).itAntIcon,
-        })
-    if (authServices.has(Services.supplierUndersupply))
-        menu.push({
-            key: MenuKeys.SupplierUndersupply,
-            link: authServices.get(Services.supplierUndersupply).path,
-            title: authServices.get(Services.supplierUndersupply).title,
-            icon: authServices.get(Services.supplierUndersupply).icon_mini,
-            itAntIcon: authServices.get(Services.supplierUndersupply).itAntIcon,
-        })
-    if (authServices.has(Services.scheduleDelivery))
-        menu.push({
-            key: MenuKeys.ScheduleDelivery,
-            link: authServices.get(Services.scheduleDelivery).path,
-            title: authServices.get(Services.scheduleDelivery).title,
-            icon: authServices.get(Services.scheduleDelivery).icon_mini,
-            itAntIcon: authServices.get(Services.scheduleDelivery).itAntIcon,
-        })
-    if (authServices.has(Services.invoice))
-        menu.push({
-            key: MenuKeys.Invoice,
-            link: authServices.get(Services.invoice).path,
-            title: authServices.get(Services.invoice).title,
-            icon: authServices.get(Services.invoice).icon_mini,
-            itAntIcon: authServices.get(Services.invoice).itAntIcon,
-        })
-    if (authServices.has(Services.priceChange))
-        menu.push({
-            key: MenuKeys.PriceChange,
-            link: authServices.get(Services.priceChange).path,
-            title: authServices.get(Services.priceChange).title,
-            icon: authServices.get(Services.priceChange).icon_mini,
-            itAntIcon: authServices.get(Services.priceChange).itAntIcon,
-        })
-    if (authServices.has(Services.outsourcing))
-        menu.push({
-            key: MenuKeys.Outsourcing,
-            link: authServices.get(Services.outsourcing).path,
-            title: authServices.get(Services.outsourcing).title,
-            icon: authServices.get(Services.outsourcing).icon_mini,
-            itAntIcon: authServices.get(Services.outsourcing).itAntIcon,
-        })
-    // захоркоженные ссылки в 1с ЛКП так как решение временное, если есть доступ к одному из сервисов кроме Аутсорс, то отображаем ссылки
-    if (
-        authServices.has(Services.priceChange) ||
-        authServices.has(Services.invoice) ||
-        authServices.has(Services.scheduleDelivery) ||
-        authServices.has(Services.supplierUndersupply)
-    ) {
-        menu.push(
-            {
-                key: "supplier-nomenclature" as MenuKeys,
-                link: "https://suppliers.samberi.com/upravlenie-akkauntom/",
-                title: "Формирование номенклатуры",
-                icon: NomenclatureIcon,
-                itAntIcon: false,
-                isNewTab: true,
-            },
-            {
-                key: "supplier-assortment" as MenuKeys,
-                link: "https://suppliers.samberi.com/upravlenie-akkauntom/",
-                title: "Ассортиментная матрица",
-                icon: AssortmentIcon,
-                itAntIcon: false,
-                isNewTab: true,
-            },
-            {
-                key: "supplier-merchandising" as MenuKeys,
-                link: "https://suppliers.samberi.com/upravlenie-akkauntom/",
-                title: "Мерчандайзинг",
-                icon: MerchandisingIcon,
-                itAntIcon: false,
-                isNewTab: true,
-            },
-            {
-                key: "supplier-dataOVH" as MenuKeys,
-                link: "https://suppliers.samberi.com/upravlenie-akkauntom/",
-                title: "Данные ОВХ",
-                icon: OvhIcon,
-                itAntIcon: false,
-                isNewTab: true,
-            }
-        )
+    },
+];
+
+const serviceMenuConfig: Array<{ key: MenuKeys; service: Services }> = [
+    { key: MenuKeys.Form, service: Services.form },
+    { key: MenuKeys.SupplierUndersupply, service: Services.supplierUndersupply },
+    { key: MenuKeys.ScheduleDelivery, service: Services.scheduleDelivery },
+    { key: MenuKeys.Invoice, service: Services.invoice },
+    { key: MenuKeys.PriceChange, service: Services.priceChange },
+    { key: MenuKeys.Outsourcing, service: Services.outsourcing },
+];
+
+const supplierAccessServices = [
+    Services.priceChange,
+    Services.invoice,
+    Services.scheduleDelivery,
+    Services.supplierUndersupply,
+];
+
+const supplierSupportLinks: IMenuItem[] = [
+    {
+        key: 'supplier-nomenclature' as MenuKeys,
+        link: 'https://suppliers.samberi.com/upravlenie-akkauntom/',
+        title: 'Формирование номенклатуры',
+        icon: NomenclatureIcon,
+        itAntIcon: false,
+        isNewTab: true,
+    },
+    {
+        key: 'supplier-assortment' as MenuKeys,
+        link: 'https://suppliers.samberi.com/upravlenie-akkauntom/',
+        title: 'Ассортиментная матрица',
+        icon: AssortmentIcon,
+        itAntIcon: false,
+        isNewTab: true,
+    },
+    {
+        key: 'supplier-merchandising' as MenuKeys,
+        link: 'https://suppliers.samberi.com/upravlenie-akkauntom/',
+        title: 'Мерчандайзинг',
+        icon: MerchandisingIcon,
+        itAntIcon: false,
+        isNewTab: true,
+    },
+    {
+        key: 'supplier-dataOVH' as MenuKeys,
+        link: 'https://suppliers.samberi.com/upravlenie-akkauntom/',
+        title: 'Данные ОВХ',
+        icon: OvhIcon,
+        itAntIcon: false,
+        isNewTab: true,
+    },
+];
+
+export const supplierPortalMenuItems: IMenuItem[] = [
+    {
+        key: 'supplier-personal-data' as MenuKeys,
+        link: 'https://suppliers.samberi.com/personal-data/',
+        title: 'Личные данные',
+        icon: PersonalDataIcon,
+        itAntIcon: false,
+        isNewTab: true,
+    },
+    {
+        key: 'supplier-account-management' as MenuKeys,
+        link: 'https://suppliers.samberi.com/upravlenie-akkauntom/',
+        title: 'Управление аккаунтом',
+        icon: ManagementIcon,
+        itAntIcon: false,
+        isNewTab: true,
+    },
+    {
+        key: 'supplier-access-rights' as MenuKeys,
+        link: 'https://suppliers.samberi.com/',
+        title: 'Права доступа',
+        icon: KeyIcon,
+        itAntIcon: false,
+        isNewTab: true,
+    },
+    {
+        key: 'supplier-request' as MenuKeys,
+        link: 'https://suppliers.samberi.com/',
+        title: 'Обращение поставщика',
+        icon: AppealsIcon,
+        itAntIcon: false,
+        isNewTab: true,
+    },
+];
+
+const buildServiceMenuItems = (
+    authServices: ReturnType<typeof authorizedServices>,
+): IMenuItem[] => {
+    return serviceMenuConfig.reduce<IMenuItem[]>((items, { key, service }) => {
+        const serviceData = authServices.get(service);
+
+        if (!serviceData) {
+            return items;
+        }
+
+        items.push({
+            key,
+            link: serviceData.path,
+            title: serviceData.title,
+            icon: serviceData.icon_mini,
+            itAntIcon: serviceData.itAntIcon,
+        });
+
+        return items;
+    }, []);
+};
+
+const hasSupplierSupportAccess = (authServices: ReturnType<typeof authorizedServices>): boolean =>
+    supplierAccessServices.some((service) => authServices.has(service));
+
+export const menuItems = (roles: string[]): IMenuItem[] => {
+    const authServices = authorizedServices(roles);
+    const menu: IMenuItem[] = [...baseMenuItems, ...buildServiceMenuItems(authServices)];
+
+    if (hasSupplierSupportAccess(authServices)) {
+        menu.push(...supplierSupportLinks);
     }
 
-    // захоркодкоженные ссылка на старый портал ЛКП, если пользователь авторизован
-    if (userCurrentSupplier) {
-        menu.push(
-            {
-                key: "supplier-account-management" as MenuKeys,
-                link: "https://suppliers.samberi.com/upravlenie-akkauntom/",
-                title: "Управление аккаунтом",
-                icon: ManagementIcon,
-                itAntIcon: false,
-                isNewTab: true,
-            },
-            {
-                key: "supplier-personal-data" as MenuKeys,
-                link: "https://suppliers.samberi.com/personal-data/",
-                title: "Личные данные",
-                icon: PersonalDataIcon,
-                itAntIcon: false,
-                isNewTab: true,
-            },
-            {
-                key: "supplier-request" as MenuKeys,
-                link: "https://suppliers.samberi.com/",
-                title: "Обращение поставщика",
-                icon: AppealsIcon,
-                itAntIcon: false,
-                isNewTab: true,
-            }
-        )
-    }
+    return menu;
+};
 
-    return menu
-}
+const selectMenu = (pathname: string, roles: string[], menuFold: boolean): IMenu => {
+    const currMenu = menuItems(roles);
 
-//Жесткая залепа для проверки функционала. Необходимо реализовать соответствие с типами
-const selectMenu = (
-    pathname: string,
-    roles: string[],
-    menuFold: boolean
-): IMenu => {
-    const _menu = menuItems(roles)
-
-    const selectedMenu = _menu.find((m) => m.link === pathname)
+    const selectedMenu = currMenu.find((m) => m.link === pathname);
     if (selectedMenu) {
         return {
             selectedKeys: selectedMenu.key,
-            menuItems: _menu,
-            menuFold: menuFold,
-            pathname: pathname,
-        }
+            menuItems: currMenu,
+            menuFold,
+            pathname,
+        };
     }
 
     return {
         selectedKeys: MenuKeys.SupplierTasks,
-        menuItems: _menu,
-        menuFold: menuFold,
-        pathname: pathname,
-    }
-}
+        menuItems: currMenu,
+        menuFold,
+        pathname,
+    };
+};
 
 export const menuSelector = (location: string) =>
     createSelector([selectRoles, selectMenuFoldState], (roles, menuFold) =>
-        selectMenu(location, roles, menuFold)
-    )
-export const selectUserState = (state: IRootState) => state.user
-export const selectSupplierState = (state: IRootState) =>
-    state.user.currentSupplier
-
-export const selectRootrState = (state: IRootState) => state
-
-export const selectSupplierWithIdState = (
-    state: IUser,
-    id: string
-): ISupplier => {
-    const supplier = state.suppliers.find((supplier) => supplier.id === id)
-    return supplier ? supplier : state.currentSupplier
-}
+        selectMenu(location, roles, menuFold),
+    );
+export const selectUserState = (state: IRootState) => state.user;
+export const selectSupplierWithIdState = (state: IUser, id: string): ISupplier => {
+    // eslint-disable-next-line no-shadow
+    const supplier = state.suppliers.find((supplier) => supplier.id === id);
+    return supplier || state.currentSupplier;
+};

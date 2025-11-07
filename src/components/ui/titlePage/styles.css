@@ -1,4 +1,4 @@
-@import "/src/const/styles.css";
+@import '/src/const/styles.css';
 
 .TitlePage {
     color: var(--COLOR_TEXT_FIRST);
@@ -8,12 +8,16 @@
     font-weight: 700;
     line-height: normal;
     margin: 0;
-    /* text-wrap: auto; */
 }
 
 .TitlePage.font-size-26 {
     font-size: 26px;
 }
+
 .TitlePage.font-size-30 {
     font-size: 30px;
+}
+
+.TitlePage.text-wrap-auto {
+    text-wrap: auto;
 }

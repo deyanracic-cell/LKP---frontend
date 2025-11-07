@@ -1,96 +1,103 @@
-import React, { useCallback, useEffect, useRef, useState } from "react"
-import MainRouter from "routers/main"
-import { HeaderApp } from "components/LayoutApp/HeaderApp"
-import { selectUserState } from "selectors/layout"
-import { shallowEqual, useSelector } from "react-redux"
-import { MenuContainer } from "containers/services/menu"
-import { ModalLegitimacy } from "containers/services/legitimacy"
-import { ConfigProvider, Layout } from "antd"
-import FooterApp from "components/LayoutApp/footer"
-import "./styles.css"
-import "components/main/banners/styles.css"
-import isSameOrAfter from "dayjs/plugin/isSameOrAfter"
-import isBetween from "dayjs/plugin/isBetween"
-import isoWeek from "dayjs/plugin/isoWeek"
-import "dayjs/locale/ru"
-import locale from "antd/locale/ru_RU"
-import dayjs from "dayjs"
-import customParseFormat from "dayjs/plugin/customParseFormat"
-import {
-    LAYOUT_COLOR,
-    TABLE_HEADER_COLOR,
-    TABLE_ROW_HOWER_COLOR,
-} from "const/constants"
-import { ModalUserNoUuid } from "components/main/modalUserNoUuid"
-import { useAppDispatch } from "redux/store"
-import { authActions } from "redux/actions"
-import { useNavigate } from "react-router-dom"
-import Mark from "mark.js"
+import { ChangeEvent, useCallback, useEffect, useRef, useState } from 'react';
+import { shallowEqual, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 
-dayjs.extend(isSameOrAfter)
-dayjs.extend(isBetween)
-dayjs.extend(isoWeek)
-dayjs.extend(customParseFormat)
+import { ConfigProvider, Layout } from 'antd';
+import locale from 'antd/locale/ru_RU';
+import FooterApp from 'components/LayoutApp/footer';
+import { HeaderApp } from 'components/LayoutApp/HeaderApp';
+import LogoutModal from 'components/main/logoutModal';
+import { LAYOUT_COLOR, TABLE_HEADER_COLOR, TABLE_ROW_HOWER_COLOR } from 'const/constants';
+import dayjs from 'dayjs';
+import customParseFormat from 'dayjs/plugin/customParseFormat';
+import isBetween from 'dayjs/plugin/isBetween';
+import isoWeek from 'dayjs/plugin/isoWeek';
+import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
+import Mark from 'mark.js';
+import { authActions } from 'redux/actions';
+import { useAppDispatch } from 'redux/store';
+import MainRouter from 'routers/main';
+import { selectUserState } from 'selectors/layout';
 
-const { Content } = Layout
+import { ModalLegitimacy } from 'containers/services/legitimacy';
+import { MenuContainer } from 'containers/services/menu';
 
-const LayoutContainer: React.FC = () => {
-    const [searchText, setSearchText] = useState("")
-    const contentRef = useRef<HTMLDivElement>(null)
-    const markInstanceRef = useRef<Mark | null>(null)
+import './styles.css';
+import 'components/main/banners/styles.css';
 
-    const dispatch = useAppDispatch()
-    const navigate = useNavigate()
-    const userState = useSelector(selectUserState, shallowEqual)
-    // const menuFoldState = useSelector(selectMenuFoldState, shallowEqual)
-    const [isActiveModalUserNoUuid, setIsActiveModalUserNoUuid] =
-        useState<boolean>(false)
+import 'dayjs/locale/ru';
+
+dayjs.extend(isSameOrAfter);
+dayjs.extend(isBetween);
+dayjs.extend(isoWeek);
+dayjs.extend(customParseFormat);
+
+const { Content } = Layout;
+
+const LayoutContainer = () => {
+    const [searchText, setSearchText] = useState('');
+    const contentRef = useRef<HTMLDivElement>(null);
+    const markInstanceRef = useRef<Mark | null>(null);
+
+    const dispatch = useAppDispatch();
+    const navigate = useNavigate();
+    const userState = useSelector(selectUserState, shallowEqual);
+    const [isActiveModalUserNoUuid, setIsActiveModalUserNoUuid] = useState<boolean>(false);
+    const [showNotApprovedUserModal, setShowNotApprovedUserModal] = useState<boolean>(false);
 
     useEffect(() => {
         if (userState) {
-            setIsActiveModalUserNoUuid(
-                !userState.uuid && !userState.currentSupplier
-            )
+            setIsActiveModalUserNoUuid(!userState.uuid && !userState.currentSupplier);
+            setShowNotApprovedUserModal(userState.roles?.length === 0 && userState.isSupplier);
         }
-    }, [userState.uuid, userState.currentSupplier])
+    }, [
+        userState,
+        userState.uuid,
+        userState.currentSupplier,
+        userState.roles,
+        userState.isSupplier,
+    ]);
+
     useEffect(() => {
         if (contentRef.current && !markInstanceRef.current) {
-            markInstanceRef.current = new Mark(contentRef.current)
+            markInstanceRef.current = new Mark(contentRef.current);
         }
-    }, [])
+    }, []);
 
     const logoutCallback = useCallback(() => {
-        dispatch(authActions.logout({ navigate }))
-    }, [dispatch, navigate])
+        dispatch(authActions.logout({ navigate }));
+        setIsActiveModalUserNoUuid(false);
+        setShowNotApprovedUserModal(false);
+    }, [dispatch, navigate]);
 
     const handleSearch = useCallback(
-        (event: React.ChangeEvent<HTMLInputElement>) => {
-            const { value } = event.target
-            setSearchText(value)
+        (event: ChangeEvent<HTMLInputElement>) => {
+            const { value } = event.target;
+            setSearchText(value);
 
-            const markInstance = markInstanceRef.current
-            if (!markInstance) return
+            const markInstance = markInstanceRef.current;
+            if (!markInstance) return;
 
-            if (value.trim() === "") {
-                markInstance.unmark()
-                return
+            if (value.trim() === '') {
+                markInstance.unmark();
+                return;
             }
 
             markInstance.unmark({
                 done: () => {
-                    markInstance.mark(value)
+                    markInstance.mark(value);
                 },
-            })
+            });
         },
-        [setSearchText]
-    )
+        [setSearchText],
+    );
+
     return (
         <ConfigProvider
             locale={locale}
             theme={{
                 components: {
                     Layout: {
-                        //   headerBg: HEADER_LAYOUT_COLOR,
                         siderBg: LAYOUT_COLOR,
                         bodyBg: LAYOUT_COLOR,
                     },
@@ -108,42 +115,39 @@ const LayoutContainer: React.FC = () => {
             <Layout ref={contentRef}>
                 <MenuContainer />
                 <Layout>
-                    <HeaderApp
-                        // name={userState.currentSupplier?.value}
-                        // menuFold={menuFoldState}
-                        searchText={searchText}
-                        handleSearch={handleSearch}
-                    />
+                    <HeaderApp searchText={searchText} handleSearch={handleSearch} />
                     <Content className="site-layout-content">
                         <div className="a-content">
                             {userState &&
-                            userState.type !== "outsourcing" &&
-                            userState.currentSupplier &&
-                            userState.needChkLegitimacy === true ? (
-                                <div>
-                                    <ModalLegitimacy />
-                                </div>
-                            ) : (
-                                ""
-                            )}
+                                userState.type !== 'outsourcing' &&
+                                userState.currentSupplier &&
+                                userState.needChkLegitimacy && (
+                                    <div>
+                                        <ModalLegitimacy />
+                                    </div>
+                                )}
                             {userState &&
-                            userState.type !== "outsourcing" &&
-                            !userState.uuid &&
-                            !userState.currentSupplier &&
-                            !userState.questionnaireRequired ? (
-                                <div>
-                                    <ModalUserNoUuid
-                                        isActiveModalUserNoUuid={
-                                            isActiveModalUserNoUuid
-                                        }
-                                        setIsActiveModalUserNoUuid={
-                                            setIsActiveModalUserNoUuid
-                                        }
-                                        logout={logoutCallback}
-                                    />
-                                </div>
-                            ) : (
-                                ""
+                                userState.type !== 'outsourcing' &&
+                                !userState.uuid &&
+                                !userState.currentSupplier &&
+                                !userState.questionnaireRequired && (
+                                    <div>
+                                        <LogoutModal
+                                            show={isActiveModalUserNoUuid}
+                                            closeModal={() => setIsActiveModalUserNoUuid(false)}
+                                            text="Пользователь ещё не согласован, попробуйте позднее"
+                                            logout={logoutCallback}
+                                        />
+                                    </div>
+                                )}
+
+                            {userState && userState.roles?.length === 0 && userState.isSupplier && (
+                                <LogoutModal
+                                    show={showNotApprovedUserModal}
+                                    closeModal={() => setShowNotApprovedUserModal(false)}
+                                    text="Пользователь еще не согласован. Если анкета поставщика была отправлена ранее по данному ИНН контрагента, то дождитесь согласования или обратитесь в тех. поддержку"
+                                    logout={logoutCallback}
+                                />
                             )}
                             <MainRouter />
                         </div>
@@ -152,7 +156,7 @@ const LayoutContainer: React.FC = () => {
                 </Layout>
             </Layout>
         </ConfigProvider>
-    )
-}
+    );
+};
 
-export default LayoutContainer
+export default LayoutContainer;

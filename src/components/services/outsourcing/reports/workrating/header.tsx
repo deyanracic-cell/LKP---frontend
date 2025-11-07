@@ -1,20 +1,22 @@
-import { FC } from "react"
-import { useNavigate } from "react-router-dom"
-import { Col, DatePicker, Form, Row, Select } from "antd"
-import locale from "antd/es/date-picker/locale/ru_RU"
-import { PageHeader } from "@ant-design/pro-layout"
-import { IOutsourcingWorkRatingCompletedReportProps } from "types"
-import { inputContainOption } from "modules/antd/utils"
-import { TitlePage } from "components/ui/titlePage/titlePage"
-import { BaseButton } from "components/ui/BaseButton/BaseButton"
-import "./styles.css"
+import { FC } from 'react';
+import { useNavigate } from 'react-router-dom';
 
-const { Option } = Select
+import { PageHeader } from '@ant-design/pro-layout';
+import { Col, DatePicker, Form, Row, Select } from 'antd';
+import locale from 'antd/es/date-picker/locale/ru_RU';
+import { BaseButton } from 'components/ui/BaseButton/BaseButton';
+import { TitlePage } from 'components/ui/titlePage/titlePage';
+import { inputContainOption } from 'modules/antd/utils';
+import { IOutsourcingWorkRatingCompletedReportProps } from 'types';
 
-export const OutsourcingWorkRatingReportHeader: FC<
-    IOutsourcingWorkRatingCompletedReportProps
-> = (props) => {
-    const navigate = useNavigate()
+import './styles.css';
+
+const { Option } = Select;
+
+export const OutsourcingWorkRatingReportHeader: FC<IOutsourcingWorkRatingCompletedReportProps> = (
+    props,
+) => {
+    const navigate = useNavigate();
 
     return (
         <div className="OutsourcingWorkRatingReportHeader">
@@ -46,9 +48,7 @@ export const OutsourcingWorkRatingReportHeader: FC<
                     <Form.Item
                         name="period"
                         label={
-                            <p className="OutsourcingWorkRatingReportHeader__itemTitle">
-                                Период
-                            </p>
+                            <p className="OutsourcingWorkRatingReportHeader__itemTitle">Период</p>
                         }
                     >
                         <DatePicker.RangePicker
@@ -57,7 +57,7 @@ export const OutsourcingWorkRatingReportHeader: FC<
                             locale={locale}
                             // @ts-ignore
                             getPopupContainer={(trigger) => {
-                                return trigger.parentElement
+                                return trigger.parentElement;
                             }}
                         />
                     </Form.Item>
@@ -78,7 +78,7 @@ export const OutsourcingWorkRatingReportHeader: FC<
                             optionFilterProp="children"
                             // eslint-disable-next-line @typescript-eslint/no-explicit-any
                             filterOption={(input: string, option: any) => {
-                                return inputContainOption(input, option)
+                                return inputContainOption(input, option);
                             }}
                             allowClear
                         >
@@ -90,9 +90,9 @@ export const OutsourcingWorkRatingReportHeader: FC<
                                     >
                                         {employee.employeeGuid
                                             ? employee.employee
-                                            : "Не выбраны сотрудники"}
+                                            : 'Не выбраны сотрудники'}
                                     </Option>
-                                )
+                                );
                             })}
                         </Select>
                     </Form.Item>
@@ -113,18 +113,16 @@ export const OutsourcingWorkRatingReportHeader: FC<
                             optionFilterProp="children"
                             // eslint-disable-next-line @typescript-eslint/no-explicit-any
                             filterOption={(input: string, option: any) => {
-                                return inputContainOption(input, option)
+                                return inputContainOption(input, option);
                             }}
                             allowClear
                         >
                             {props.workTypes?.map((param) => {
                                 return (
                                     <Option key={param.guid} value={param.guid}>
-                                        {param.guid
-                                            ? param.name
-                                            : "Типы работ отстутствуют"}
+                                        {param.guid ? param.name : 'Типы работ отстутствуют'}
                                     </Option>
-                                )
+                                );
                             })}
                         </Select>
                     </Form.Item>
@@ -133,9 +131,7 @@ export const OutsourcingWorkRatingReportHeader: FC<
                     <Form.Item
                         name="checkStores"
                         label={
-                            <p className="OutsourcingWorkRatingReportHeader__itemTitle">
-                                Магазины
-                            </p>
+                            <p className="OutsourcingWorkRatingReportHeader__itemTitle">Магазины</p>
                         }
                     >
                         <Select
@@ -146,23 +142,20 @@ export const OutsourcingWorkRatingReportHeader: FC<
                             allowClear
                             // eslint-disable-next-line @typescript-eslint/no-explicit-any
                             filterOption={(input: string, option: any) => {
-                                return inputContainOption(input, option)
+                                return inputContainOption(input, option);
                             }}
                             onChange={(value: string | string[]) => {
-                                if (value.includes("all")) {
-                                    const fr =
-                                        props.stateCommon.filterStores.map(
-                                            (param) => {
-                                                return param.id
-                                            }
-                                        )
+                                if (value.includes('all')) {
+                                    const fr = props.stateCommon.filterStores.map((param) => {
+                                        return param.id;
+                                    });
                                     props.form.setFieldsValue({
                                         stores: fr,
-                                    })
+                                    });
                                 } else {
                                     props.form.setFieldsValue({
                                         stores: value,
-                                    })
+                                    });
                                 }
                             }}
                         >
@@ -171,12 +164,12 @@ export const OutsourcingWorkRatingReportHeader: FC<
                                     <Option key={param.id} value={param.id}>
                                         {param.value}
                                     </Option>
-                                )
+                                );
                             })}
                         </Select>
                     </Form.Item>
                 </Col>
             </Row>
         </div>
-    )
-}
+    );
+};

@@ -1,19 +1,12 @@
 /* eslint-disable */
 
-import { apiSlice } from "api/apiSlice"
-import {
-    INotificationGetRequest,
-    INotificationReadRequest,
-    INotificationResponse,
-} from "./types"
-import { ICommonResponse } from "api/types"
+import { apiSlice } from 'api/apiSlice';
+import { INotificationGetRequest, INotificationReadRequest, INotificationResponse } from './types';
+import { ICommonResponse } from 'api/types';
 
 export const notificationApi = apiSlice.injectEndpoints({
     endpoints: (builder) => ({
-        getNotifications: builder.query<
-            INotificationResponse,
-            INotificationGetRequest
-        >({
+        getNotifications: builder.query<INotificationResponse, INotificationGetRequest>({
             query: (params) =>
                 `/notifications?page_num=${params.page_num}&page_size=${params.page_size}`,
         }),
@@ -21,23 +14,20 @@ export const notificationApi = apiSlice.injectEndpoints({
             query: () => {
                 return {
                     url: `/notifications/set_read`,
-                    method: "POST",
-                }
+                    method: 'POST',
+                };
             },
         }),
-        postReadNotification: builder.mutation<
-            ICommonResponse,
-            INotificationReadRequest
-        >({
+        postReadNotification: builder.mutation<ICommonResponse, INotificationReadRequest>({
             query: (params) => {
                 return {
                     url: `/notifications/${params.id}`,
-                    method: "PATCH",
+                    method: 'PATCH',
                     body: {
                         isRead: params.isRead,
                     },
-                }
+                };
             },
         }),
     }),
-})
+});

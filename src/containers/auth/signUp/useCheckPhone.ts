@@ -1,18 +1,17 @@
-import { registrationApi } from "api/registrartion/api"
-import { debounce } from "lodash"
-import { openNotification } from "modules/common"
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from 'react';
+
+import { registrationApi } from 'api/registrartion/api';
+import { debounce } from 'lodash';
+import { openNotification } from 'modules/common';
 
 export const useCheckPhone = (
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    formMapRef: React.MutableRefObject<React.MutableRefObject<any>[]>
+    formMapRef: React.MutableRefObject<React.MutableRefObject<any>[]>,
 ) => {
-    const [
-        checkPhoneFetch,
-        { data: checkPhoneResponse, isFetching: loadingCheckPhone },
-    ] = registrationApi.endpoints.checkPhone.useLazyQuery()
+    const [checkPhoneFetch, { data: checkPhoneResponse, isFetching: loadingCheckPhone }] =
+        registrationApi.endpoints.checkPhone.useLazyQuery();
 
-    const [phoneCheckError, setPhoneCheckError] = useState<string | undefined>()
+    const [phoneCheckError, setPhoneCheckError] = useState<string | undefined>();
 
     // debounce функция проверки phone
     const debouncedCheckPhone = useCallback(
@@ -20,43 +19,43 @@ export const useCheckPhone = (
             try {
                 const response = await checkPhoneFetch({
                     params: { phone, inn },
-                }).unwrap()
+                }).unwrap();
                 if (response?.data?.status) {
-                    setPhoneCheckError("Этот номер телефона уже используется")
+                    setPhoneCheckError('Этот номер телефона уже используется');
                     openNotification(
-                        "error",
+                        'error',
                         `Этот номер телефона уже используется: ${phone}`,
-                        "Пожалуйста, используйте другой номер телефона"
-                    )
+                        'Пожалуйста, используйте другой номер телефона',
+                    );
                 } else {
-                    setPhoneCheckError(undefined)
+                    setPhoneCheckError(undefined);
                 }
             } catch {
-                setPhoneCheckError("Ошибка при проверке номера телефона")
+                setPhoneCheckError('Ошибка при проверке номера телефона');
             }
         }, 2000),
-        [checkPhoneFetch]
-    )
+        [checkPhoneFetch],
+    );
 
     const checkHandlePhone = useCallback(
         (phone: string) => {
-            setPhoneCheckError(undefined) // cбрасываем ошибку при каждом изменении
-            const inn = formMapRef.current[0].current.getFieldValue("inn")
-            const normalizePhone = phone.replace(/\s/g, "")
+            setPhoneCheckError(undefined); // cбрасываем ошибку при каждом изменении
+            const inn = formMapRef.current[0].current.getFieldValue('inn');
+            const normalizePhone = phone.replace(/\s/g, '');
             if (normalizePhone && inn) {
-                debouncedCheckPhone(normalizePhone, inn)
+                debouncedCheckPhone(normalizePhone, inn);
             } else {
-                debouncedCheckPhone.cancel()
+                debouncedCheckPhone.cancel();
             }
         },
-        [debouncedCheckPhone, formMapRef]
-    )
+        [debouncedCheckPhone, formMapRef],
+    );
 
     useEffect(() => {
         return () => {
-            debouncedCheckPhone.cancel()
-        }
-    }, [debouncedCheckPhone])
+            debouncedCheckPhone.cancel();
+        };
+    }, [debouncedCheckPhone]);
 
     return {
         checkPhoneResponse,
@@ -64,5 +63,5 @@ export const useCheckPhone = (
         checkHandlePhone,
         phoneCheckError,
         setPhoneCheckError,
-    }
-}
+    };
+};

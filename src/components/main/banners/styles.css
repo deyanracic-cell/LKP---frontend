@@ -1,4 +1,4 @@
-@import "const/styles.css";
+@import 'const/styles.css';
 
 .banner-new {
     height: 490px;
@@ -33,7 +33,7 @@
 .banner-new::-webkit-scrollbar-button:vertical:start {
     width: 14px;
     height: 17px;
-    background-image: url("icons/scroll-arrow-top.svg");
+    background-image: url('icons/scroll-arrow-top.svg');
     background-size: contain;
     background-repeat: no-repeat;
     background-position: top;
@@ -45,7 +45,7 @@
 .banner-new::-webkit-scrollbar-button:vertical:end {
     width: 14px;
     height: 17px;
-    background-image: url("icons/scroll-arrow-bottom.svg");
+    background-image: url('icons/scroll-arrow-bottom.svg');
     background-size: contain;
     background-repeat: no-repeat;
     background-position: bottom;
@@ -147,17 +147,13 @@
     position: relative;
 }
 .banner-new__new-content::after {
-    content: "";
+    content: '';
     position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
     height: 50px;
-    background: linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 1) 100%
-    );
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 1) 100%);
     pointer-events: none;
 }
 .banner-new_vh {

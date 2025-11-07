@@ -1,21 +1,21 @@
 /* eslint-disable */
 
-import { Input, Modal, Typography } from "antd"
-import React from "react"
-import { UserActionFormPropsType } from "types"
-import { SelectBatchParameters } from "./selectBatchParameters"
-import { SelectReasons } from "./selectReasons"
-import "./styles.css"
-import { BaseButton } from "components/ui/BaseButton/BaseButton"
-import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
-import { ReactComponent as CloseIcon } from "icons/cancel.svg"
-import { TitleModal } from "components/ui/titleModal/titleModal"
+import { Input, Modal, Typography } from 'antd';
+import React from 'react';
+import { UserActionFormPropsType } from 'types';
+import { SelectBatchParameters } from './selectBatchParameters';
+import { SelectReasons } from './selectReasons';
+import './styles.css';
+import { BaseButton } from 'components/ui/BaseButton/BaseButton';
+import { ButtonDashed } from 'components/ui/buttonDashed/buttonDashed';
+import { ReactComponent as CloseIcon } from 'icons/cancel.svg';
+import { TitleModal } from 'components/ui/titleModal/titleModal';
 
-const { Title } = Typography
-const { TextArea } = Input
+const { Title } = Typography;
+const { TextArea } = Input;
 
 export const UserActionForm: React.FC<UserActionFormPropsType> = (props) => {
-    if (props.actionType === "investigation") {
+    if (props.actionType === 'investigation') {
         return (
             <Modal
                 className="modal Action"
@@ -24,11 +24,7 @@ export const UserActionForm: React.FC<UserActionFormPropsType> = (props) => {
                 open={props.actionVisible}
                 footer={[
                     <div className="Action__footer-container">
-                        <ButtonDashed
-                            text="Отмена"
-                            onClick={props.handleButtonClick}
-                            width={194}
-                        />
+                        <ButtonDashed text="Отмена" onClick={props.handleButtonClick} width={194} />
                         <BaseButton
                             text="Применить"
                             type="button"
@@ -47,7 +43,7 @@ export const UserActionForm: React.FC<UserActionFormPropsType> = (props) => {
                     batchParameterValue={props.batchParameterValue}
                 />
             </Modal>
-        )
+        );
     } else {
         return (
             <Modal
@@ -57,11 +53,7 @@ export const UserActionForm: React.FC<UserActionFormPropsType> = (props) => {
                 open={props.actionVisible}
                 footer={[
                     <div className="Action__footer-container">
-                        <ButtonDashed
-                            text="Отмена"
-                            onClick={props.handleButtonClick}
-                            width={194}
-                        />
+                        <ButtonDashed text="Отмена" onClick={props.handleButtonClick} width={194} />
                         <BaseButton
                             text="Применить"
                             type="button"
@@ -75,10 +67,7 @@ export const UserActionForm: React.FC<UserActionFormPropsType> = (props) => {
                 onCancel={props.handleButtonClick}
             >
                 <p className="Action__subtitle">Причина недопоставки</p>
-                <SelectReasons
-                    reasonId={props.reasonId}
-                    setReasonValue={props.setReasonValue}
-                />
+                <SelectReasons reasonId={props.reasonId} setReasonValue={props.setReasonValue} />
                 {/* <Select
           className="select-reason"
           showSearch
@@ -109,7 +98,7 @@ export const UserActionForm: React.FC<UserActionFormPropsType> = (props) => {
                     rows={3}
                     value={props.commentValue}
                     onChange={(event) => {
-                        props.setCommentValue(event.target.value)
+                        props.setCommentValue(event.target.value);
                     }}
                 />
                 <p />
@@ -133,6 +122,6 @@ export const UserActionForm: React.FC<UserActionFormPropsType> = (props) => {
                     ))}
                 </Select> */}
             </Modal>
-        )
+        );
     }
-}
+};

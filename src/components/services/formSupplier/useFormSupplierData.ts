@@ -1,5 +1,5 @@
-import { formSupplierApi } from "api/formSupplier/api"
-import { registrationApi } from "api/registrartion/api"
+import { formSupplierApi } from 'api/formSupplier/api';
+import { registrationApi } from 'api/registrartion/api';
 
 export const useFormSupplierData = () => {
     // этот метод пока не доступен
@@ -8,72 +8,58 @@ export const useFormSupplierData = () => {
 
     // используем этот метод для получения группы товаров
     const { data: waresGroupsResponse, isFetching: loadingWaresGroup } =
-        registrationApi.endpoints.getWaresGroups.useQuery()
+        registrationApi.endpoints.getWaresGroups.useQuery();
 
-    const {
-        data: citiesTransportSchemeResponse,
-        isFetching: loadingCitiesTransportScheme,
-    } = formSupplierApi.endpoints.getCitiesTransportScheme.useQuery()
+    const { data: citiesTransportSchemeResponse, isFetching: loadingCitiesTransportScheme } =
+        formSupplierApi.endpoints.getCitiesTransportScheme.useQuery();
 
-    const {
-        data: organizationTypesResponse,
-        isFetching: loadingOrganizationTypes,
-    } = formSupplierApi.endpoints.getOrganizationTypes.useQuery()
+    const { data: organizationTypesResponse, isFetching: loadingOrganizationTypes } =
+        formSupplierApi.endpoints.getOrganizationTypes.useQuery();
 
-    const {
-        data: organizationStatusTMResponse,
-        isFetching: loadingOrganizationStatusTM,
-    } = formSupplierApi.endpoints.getOrganizationStatusTrademark.useQuery()
+    const { data: organizationStatusTMResponse, isFetching: loadingOrganizationStatusTM } =
+        formSupplierApi.endpoints.getOrganizationStatusTrademark.useQuery();
 
-    const {
-        data: commercialOfferTypesResponse,
-        isFetching: loadingCommercialOfferTypes,
-    } = formSupplierApi.endpoints.getCommercialOfferTypes.useQuery()
+    const { data: commercialOfferTypesResponse, isFetching: loadingCommercialOfferTypes } =
+        formSupplierApi.endpoints.getCommercialOfferTypes.useQuery();
 
     const { data: methodSendingResponse, isFetching: loadingMethodSending } =
-        formSupplierApi.endpoints.getMethodOfSendingGoods.useQuery()
+        formSupplierApi.endpoints.getMethodOfSendingGoods.useQuery();
 
-    const {
-        data: transferOfOwnershipResponse,
-        isFetching: loadingTransferOfOwnership,
-    } = formSupplierApi.endpoints.getTransferOfOwnership.useQuery()
+    const { data: transferOfOwnershipResponse, isFetching: loadingTransferOfOwnership } =
+        formSupplierApi.endpoints.getTransferOfOwnership.useQuery();
 
-    const {
-        data: conditionsSendingResponse,
-        isFetching: loadingConditionsSending,
-    } = formSupplierApi.endpoints.getConditionsOfSendingGoods.useQuery()
+    const { data: conditionsSendingResponse, isFetching: loadingConditionsSending } =
+        formSupplierApi.endpoints.getConditionsOfSendingGoods.useQuery();
 
     const { data: freeDeliveryResponse, isFetching: loadingFreeDelivery } =
-        formSupplierApi.endpoints.getFreeDeliveryTypes.useQuery()
+        formSupplierApi.endpoints.getFreeDeliveryTypes.useQuery();
 
     const { data: tempModesResponse, isFetching: loadingTempModes } =
-        formSupplierApi.endpoints.getTempModes.useQuery()
+        formSupplierApi.endpoints.getTempModes.useQuery();
 
     const { data: citiesResponse, isFetching: loadingCities } =
-        formSupplierApi.endpoints.getCities.useQuery()
+        formSupplierApi.endpoints.getCities.useQuery();
 
     const { data: taxSystemsResponse, isFetching: loadingTaxSystems } =
-        formSupplierApi.endpoints.getTaxSystems.useQuery()
+        formSupplierApi.endpoints.getTaxSystems.useQuery();
 
     const { data: filesResponse, isFetching: loadingFiles } =
-        formSupplierApi.endpoints.getFiles.useQuery()
+        formSupplierApi.endpoints.getFiles.useQuery();
 
     const { data: contactListResponse, isFetching: loadingContactList } =
-        formSupplierApi.endpoints.getContacts.useQuery()
+        formSupplierApi.endpoints.getContacts.useQuery();
 
-    const {
-        data: commercialRulesResponse,
-        isFetching: loadingCommercialRules,
-    } = formSupplierApi.endpoints.getCommercialTermsRules.useQuery()
+    const { data: commercialRulesResponse, isFetching: loadingCommercialRules } =
+        formSupplierApi.endpoints.getCommercialTermsRules.useQuery();
 
     const { data: formatsResponse, isFetching: loadingFormats } =
-        formSupplierApi.endpoints.getFormats.useQuery()
+        formSupplierApi.endpoints.getFormats.useQuery();
 
     const { data: standardFormsResponse, isFetching: loadingStandardForms } =
-        formSupplierApi.endpoints.getStandardForms.useQuery()
+        formSupplierApi.endpoints.getStandardForms.useQuery();
 
     const { data: legitimacy, isFetching: loadingLegitimacy } =
-        registrationApi.endpoints.getLegitimacy.useQuery()
+        registrationApi.endpoints.getLegitimacy.useQuery();
 
     return {
         waresGroupsResponse,
@@ -112,5 +98,5 @@ export const useFormSupplierData = () => {
         loadingStandardForms,
         legitimacy,
         loadingLegitimacy,
-    }
-}
+    };
+};

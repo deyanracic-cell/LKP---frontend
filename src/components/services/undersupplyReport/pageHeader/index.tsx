@@ -1,20 +1,25 @@
-/* eslint-disable */
+import { FC } from 'react';
+import { useNavigate } from 'react-router-dom';
 
-import "./style.css"
-import { Tooltip, DatePicker } from "antd"
-import { PageHeader } from "@ant-design/pro-layout"
-import { DateFormat, PageHeaderReportSupplierFormPropsType } from "types"
-import "dayjs/locale/ru"
-import { TitlePage } from "components/ui/titlePage/titlePage"
-import { ButtonIcon } from "components/ui/buttonIcon/buttonIcon"
-import { ReactComponent as FilterIcon } from "icons/btn-filter.svg"
-import { ReactComponent as ManualIcon } from "icons/btn-instruction.svg"
-import { BaseButton } from "components/ui/BaseButton/BaseButton"
+import { PageHeader } from '@ant-design/pro-layout';
+import { DatePicker, Tooltip } from 'antd';
+import { BaseButton } from 'components/ui/BaseButton/BaseButton';
+import { ButtonIcon } from 'components/ui/buttonIcon/buttonIcon';
+import { TitlePage } from 'components/ui/titlePage/titlePage';
+import { ReactComponent as FilterIcon } from 'icons/btn-filter.svg';
+import { ReactComponent as ManualIcon } from 'icons/btn-instruction.svg';
+import { DateFormat, PageHeaderReportSupplierFormPropsType } from 'types';
 
-export const PageHeaderReportSupplierForm: React.FC<
-    PageHeaderReportSupplierFormPropsType
-> = (props) => {
-    const { RangePicker } = DatePicker
+import { ButtonDashed } from '../../../ui/buttonDashed/buttonDashed';
+
+import './style.css';
+
+import 'dayjs/locale/ru';
+
+export const PageHeaderReportSupplierForm: FC<PageHeaderReportSupplierFormPropsType> = (props) => {
+    const navigate = useNavigate();
+    const { RangePicker } = DatePicker;
+
     return (
         <PageHeader
             className="undersupplyrep-page-header PageHeaderReportSupplierForm"
@@ -30,10 +35,10 @@ export const PageHeaderReportSupplierForm: React.FC<
                         className="button-filter"
                         icon={<FilterIcon />}
                         onClick={() => {
-                            props.setParametersVisible(true)
+                            props.setParametersVisible(true);
                         }}
                     />
-                    {props.instruction ? (
+                    {props.instruction && (
                         <Tooltip title="Инструкция" key="manual">
                             <a
                                 key="instruction"
@@ -42,37 +47,39 @@ export const PageHeaderReportSupplierForm: React.FC<
                                 rel="noreferrer"
                                 href={props.instruction}
                             >
-                                <ButtonIcon
-                                    title="Инструкция"
-                                    icon={<ManualIcon />}
-                                />
+                                <ButtonIcon title="Инструкция" icon={<ManualIcon />} />
                             </a>
                         </Tooltip>
-                    ) : null}
+                    )}
                     <Tooltip title="Период" key="period">
                         <RangePicker
                             {...(props.startDate.dayjs && props.endDate.dayjs
                                 ? {
-                                      defaultValue: [
-                                          props.startDate.dayjs,
-                                          props.endDate.dayjs,
-                                      ],
+                                      defaultValue: [props.startDate.dayjs, props.endDate.dayjs],
                                   }
                                 : {})}
                             format={DateFormat.toStringDDDot}
                             onChange={props.datePickerOnChangeHandler}
                         />
                     </Tooltip>
-                    <Tooltip title="Поиск" key="search">
-                        <BaseButton
-                            text="Поиск"
-                            type="button"
-                            onClick={props.refreshTableContent}
-                            width={100}
+                    <div className="PageHeaderReportSupplierForm__btns">
+                        <Tooltip title="Поиск" key="search">
+                            <BaseButton
+                                text="Поиск"
+                                type="button"
+                                onClick={props.refreshTableContent}
+                                width={100}
+                                className="PageHeaderReportSupplierForm__button"
+                            />
+                        </Tooltip>
+                        <ButtonDashed
+                            text="Назад"
+                            onClick={() => navigate('/services/undersupply')}
+                            className="PageHeaderReportSupplierForm__button invoice"
                         />
-                    </Tooltip>
+                    </div>
                 </div>
             }
         />
-    )
-}
+    );
+};

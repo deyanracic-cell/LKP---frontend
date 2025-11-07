@@ -1,18 +1,14 @@
-import React from "react"
-import { Link } from "react-router-dom"
-import { Spin } from "antd"
+import React from 'react';
+import { Link } from 'react-router-dom';
 
-import { commonApi } from "api/common/api"
+import { Spin } from 'antd';
+import { commonApi } from 'api/common/api';
 
-import "./styles.css"
+import './styles.css';
 
 export const EducationalMaterialsComponent: React.FC = () => {
-    const {
-        data: response,
-        isLoading,
-        isFetching,
-    } = commonApi.endpoints.getTutorials.useQuery()
-    const tutorials = response?.data || []
+    const { data: response, isLoading, isFetching } = commonApi.endpoints.getTutorials.useQuery();
+    const tutorials = response?.data || [];
 
     return (
         <div className="EducationalMaterials-wrapper">
@@ -42,5 +38,5 @@ export const EducationalMaterialsComponent: React.FC = () => {
                 </Spin>
             </div>
         </div>
-    )
-}
+    );
+};

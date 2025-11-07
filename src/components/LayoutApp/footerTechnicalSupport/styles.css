@@ -1,8 +1,8 @@
-@import "const/styles.css";
+@import 'const/styles.css';
 
 .FooterTechnicalSupport {
     height: var(--LEFT_MENU_HEIGHT_FOOTER);
-    padding: 0 10px 25px var(--LEFT_MENU_PADDING_LEFT);
+    padding: 0 10px 15px var(--LEFT_MENU_PADDING_LEFT);
     display: flex;
     flex-direction: column;
     row-gap: 15px;
@@ -57,4 +57,27 @@
 }
 .FooterTechnicalSupport__link:hover .FooterTechnicalSupport__icon {
     opacity: 1;
+}
+
+.FooterTechnicalSupport_wrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+.FooterTechnicalSupport__instruction {
+    color: var(--COLOR_TEXT_SECOND);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    opacity: 0.3;
+    margin-left: 55px;
+    transition: opacity 0.3s ease;
+    margin-top: 5px;
+}
+
+.FooterTechnicalSupport__instruction:hover {
+    opacity: 1;
+    color: var(--COLOR_TEXT_SECOND);
 }

@@ -1,17 +1,14 @@
-import React, { FC } from "react"
-import { Checkbox, Form } from "antd"
-import { StepsForm } from "@ant-design/pro-components"
-import { ILegitimacy } from "api/common/types"
-import { REQUIRED_POINTS_OF_LEGITIMACY } from "const/constants"
+import { FC } from 'react';
 
-interface IFormSupplierStepFourProps {
-    isDisabledForm: boolean
-    legitimacy: ILegitimacy[]
-}
+import { StepsForm } from '@ant-design/pro-components';
+import { Checkbox, Form } from 'antd';
+import { REQUIRED_POINTS_OF_LEGITIMACY } from 'const/constants';
+import { IFormSupplierStepFourProps } from 'types';
 
 const FormSupplierStepFour: FC<IFormSupplierStepFourProps> = ({
     isDisabledForm,
     legitimacy,
+    blockingFiled,
 }) => {
     return (
         <StepsForm.StepForm
@@ -21,42 +18,32 @@ const FormSupplierStepFour: FC<IFormSupplierStepFourProps> = ({
             disabled={isDisabledForm}
             scrollToFirstError
         >
-            <h3>
-                Согласие контрагента с условиями работы в Личном кабинете
-                поставщика
-            </h3>
+            <h3>Согласие контрагента с условиями работы в Личном кабинете поставщика</h3>
             {legitimacy?.length > 0 &&
                 legitimacy?.map((info, idx) => {
-                    const parser = new DOMParser()
-                    const content = parser.parseFromString(
-                        info.html,
-                        "text/html"
-                    )
-                    const anchors = content.getElementsByTagName("a")
+                    const parser = new DOMParser();
+                    const content = parser.parseFromString(info.html, 'text/html');
+                    const anchors = content.getElementsByTagName('a');
                     Array.from(anchors).forEach((a) => {
-                        a.setAttribute("target", "_blank")
-                    })
-                    const isRequired = REQUIRED_POINTS_OF_LEGITIMACY.includes(
-                        info.priority
-                    )
+                        a.setAttribute('target', '_blank');
+                    });
+                    const isRequired = REQUIRED_POINTS_OF_LEGITIMACY.includes(info.priority);
 
                     return (
                         <Form.Item
                             key={info.id}
-                            name={["legitimacy", info.id]}
+                            name={['legitimacy', info.id]}
                             valuePropName="checked"
                             className="FormSupplierComponent__step_four__wrapper"
                             rules={[
                                 {
                                     validator: (_, value) => {
-                                        if (!value && isRequired) {
+                                        if (!blockingFiled && !value && isRequired) {
                                             return Promise.reject(
-                                                new Error(
-                                                    "Пожалуйста, подтвердите согласие"
-                                                )
-                                            )
+                                                new Error('Пожалуйста, подтвердите согласие'),
+                                            );
                                         }
-                                        return Promise.resolve()
+                                        return Promise.resolve();
                                     },
                                 },
                             ]}
@@ -73,10 +60,10 @@ const FormSupplierStepFour: FC<IFormSupplierStepFourProps> = ({
                                 </div>
                             </Checkbox>
                         </Form.Item>
-                    )
+                    );
                 })}
         </StepsForm.StepForm>
-    )
-}
+    );
+};
 
-export default FormSupplierStepFour
+export default FormSupplierStepFour;

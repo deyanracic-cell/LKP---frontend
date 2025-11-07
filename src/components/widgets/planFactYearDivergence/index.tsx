@@ -1,53 +1,46 @@
-import React, { useEffect, useState } from "react"
-import { useSelector } from "react-redux"
-import { Select, Spin } from "antd"
-import { BarChart, Bar, XAxis, YAxis, Tooltip } from "recharts"
-import dayjs from "dayjs"
+import React, { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
 
-import { widgetsApi } from "api/widgets/api"
-import { outsourcingApi } from "api/outsourcing/api"
-import { authorizedServices, Services } from "base/router"
-import { IRootState } from "redux/reducers/state"
-import { IPlanFactPostRequest } from "api/widgets/types"
-import { DateFormat } from "types"
+import { Select, Spin } from 'antd';
+import { outsourcingApi } from 'api/outsourcing/api';
+import { widgetsApi } from 'api/widgets/api';
+import { IPlanFactPostRequest } from 'api/widgets/types';
+import { authorizedServices, Services } from 'base/router';
+import dayjs from 'dayjs';
+import { Bar, BarChart, Tooltip, XAxis, YAxis } from 'recharts';
+import { IRootState } from 'redux/reducers/state';
+import { DateFormat } from 'types';
 
-import { createDatesArr, createYearsArr, flatAllDaysOfStores } from "./helpers"
-import { CustomTooltip } from "./customTooltip"
-import "./styles.css"
+import { CustomTooltip } from './customTooltip';
+import { createDatesArr, createYearsArr, flatAllDaysOfStores } from './helpers';
+
+import './styles.css';
 
 export const PlanFactYearDivergenceComponent = () => {
     const userRoles = useSelector((state: IRootState) => {
-        return state.user.roles
-    })
-    const currentSupplier = useSelector(
-        (state: IRootState) => state.user.currentSupplier
-    )
-    const authServices = authorizedServices(userRoles)
+        return state.user.roles;
+    });
+    const currentSupplier = useSelector((state: IRootState) => state.user.currentSupplier);
+    const authServices = authorizedServices(userRoles);
     const {
         data: workTypesData,
         isLoading: isLoadingTypes,
         isFetching: isFetchingTypes,
     } = outsourcingApi.endpoints.getWorkTypes.useQuery(undefined, {
         skip: !authServices.has(Services.outsourcing),
-    })
+    });
     const workTypesModified = (workTypesData || []).map((el) => ({
         typeWork: el.guid,
-    }))
+    }));
     const [filterData, setFilterData] = useState<IPlanFactPostRequest>({
         cities: [],
-        dateFrom: dayjs()
-            .startOf("year")
-            .locale("ru")
-            .format(DateFormat.toServerString),
-        dateTo: dayjs()
-            .endOf("year")
-            .locale("ru")
-            .format(DateFormat.toServerString),
+        dateFrom: dayjs().startOf('year').locale('ru').format(DateFormat.toServerString),
+        dateTo: dayjs().endOf('year').locale('ru').format(DateFormat.toServerString),
         directions: [],
         stores: [],
         supplierId: currentSupplier?.id,
         typeWorks: [],
-    })
+    });
 
     const {
         data: respDays,
@@ -55,38 +48,35 @@ export const PlanFactYearDivergenceComponent = () => {
         isFetching,
     } = widgetsApi.endpoints.postPlanFactDivergence.useQuery(filterData, {
         skip: !filterData.typeWorks?.length,
-    })
+    });
 
-    const isSpinning =
-        isLoading || isFetching || isLoadingTypes || isFetchingTypes
+    const isSpinning = isLoading || isFetching || isLoadingTypes || isFetchingTypes;
 
     useEffect(() => {
         if (!filterData.typeWorks.length && workTypesModified.length > 0) {
             setFilterData({
                 ...filterData,
                 typeWorks: workTypesModified,
-            })
+            });
         }
-    }, [workTypesModified])
+    }, [workTypesModified]);
 
     const onChangeMonth = (value: string) => {
         setFilterData({
             ...filterData,
             dateFrom: value,
-            dateTo: dayjs(value)
-                .endOf("year")
-                .format(DateFormat.toServerString),
-        })
-    }
+            dateTo: dayjs(value).endOf('year').format(DateFormat.toServerString),
+        });
+    };
 
-    const allDaysOfStores = flatAllDaysOfStores(respDays?.data?.rows || [])
-    const years = createYearsArr()
+    const allDaysOfStores = flatAllDaysOfStores(respDays?.data?.rows || []);
+    const years = createYearsArr();
     const { arrOfDates, diffHours, provisionData } = createDatesArr(
         filterData.dateFrom,
-        allDaysOfStores
-    )
+        allDaysOfStores,
+    );
 
-    if (!authServices.has(Services.outsourcing)) return null
+    if (!authServices.has(Services.outsourcing)) return null;
 
     return (
         <div className="PlanFactYearDivergence">
@@ -99,11 +89,8 @@ export const PlanFactYearDivergenceComponent = () => {
                         onChange={onChangeMonth}
                     >
                         {years.map((year) => (
-                            <Select.Option
-                                key={String(year)}
-                                value={String(year)}
-                            >
-                                {dayjs(year).locale("ru").format("YYYY")}
+                            <Select.Option key={String(year)} value={String(year)}>
+                                {dayjs(year).locale('ru').format('YYYY')}
                             </Select.Option>
                         ))}
                     </Select>
@@ -116,23 +103,15 @@ export const PlanFactYearDivergenceComponent = () => {
             </div>
             <Spin spinning={isSpinning}>
                 <div className="PlanFactYearDivergence__chartContainer">
-                    <BarChart
-                        width={460}
-                        height={208}
-                        data={arrOfDates}
-                        margin={{ left: -30 }}
-                    >
+                    <BarChart width={460} height={208} data={arrOfDates} margin={{ left: -30 }}>
                         <XAxis dataKey="date" tickLine={false} interval={0} />
                         <YAxis tickLine={false} />
-                        <Tooltip
-                            content={<CustomTooltip />}
-                            cursor={{ fill: "#eeeeee" }}
-                        />
+                        <Tooltip content={<CustomTooltip />} cursor={{ fill: '#eeeeee' }} />
                         <Bar dataKey="hoursPlan" name="План ч" fill="#fe8126" />
                         <Bar dataKey="hoursFact" name="Факт ч" fill="#72a534" />
                     </BarChart>
                 </div>
             </Spin>
         </div>
-    )
-}
+    );
+};

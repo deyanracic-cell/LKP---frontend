@@ -1,5 +1,5 @@
 /* eslint-disable */
 
-import { IRootState } from "redux/reducers/state"
+import { IRootState } from 'redux/reducers/state';
 
-export const selectApiState = (state: IRootState) => state.api
+export const selectApiState = (state: IRootState) => state.api;

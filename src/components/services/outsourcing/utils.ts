@@ -2,16 +2,14 @@ import {
     IOutsourcingApplications,
     IOutsourcingApplicationsByDate,
     IOutsourcingApplicationsTableRow,
-} from "api/outsourcing/types"
-import { IApplicationEmployeeInfo, IApplicationEmployeesByDate } from "types"
+} from 'api/outsourcing/types';
+import { IApplicationEmployeeInfo, IApplicationEmployeesByDate } from 'types';
 
-export const getApplicationEmployees = (
-    data: IOutsourcingApplicationsTableRow[]
-) => {
-    const res: IApplicationEmployeeInfo[] = []
+export const getApplicationEmployees = (data: IOutsourcingApplicationsTableRow[]) => {
+    const res: IApplicationEmployeeInfo[] = [];
 
     if (!data) {
-        return res
+        return res;
     }
 
     data.forEach((row) => {
@@ -21,17 +19,15 @@ export const getApplicationEmployees = (
                 guidEmployee: appRow.guidEmployee,
                 guidStringTask: appRow.guidStringTask,
                 date: appRow.date,
-            })
-        })
-    })
-    return res
-}
+            });
+        });
+    });
+    return res;
+};
 
-export const getGroupEmployeesByDateAndTask = (
-    data: IOutsourcingApplicationsTableRow[]
-) => {
-    const employeesWithTaskInfo: IOutsourcingApplicationsByDate[] = []
-    const employeesGroupedByDate: IApplicationEmployeesByDate = {}
+export const getGroupEmployeesByDateAndTask = (data: IOutsourcingApplicationsTableRow[]) => {
+    const employeesWithTaskInfo: IOutsourcingApplicationsByDate[] = [];
+    const employeesGroupedByDate: IApplicationEmployeesByDate = {};
 
     data.forEach((row) => {
         const taskInfo = {
@@ -42,30 +38,30 @@ export const getGroupEmployeesByDateAndTask = (
             key: row.key,
             direction: row.direction,
             typeWork: row.typeWork,
-        }
+        };
         row.outsourcingApplication.forEach((e) => {
-            employeesWithTaskInfo.push({ ...e, ...taskInfo })
-        })
-    })
+            employeesWithTaskInfo.push({ ...e, ...taskInfo });
+        });
+    });
 
     employeesWithTaskInfo.forEach((row) => {
         employeesGroupedByDate[row.date] = !employeesGroupedByDate[row.date]
             ? [{ ...row }]
-            : [...employeesGroupedByDate[row.date], { ...row }]
-    })
+            : [...employeesGroupedByDate[row.date], { ...row }];
+    });
 
-    return employeesGroupedByDate
-}
+    return employeesGroupedByDate;
+};
 
 export const filterApplicationsByDateAndTask = (
     record: IOutsourcingApplicationsTableRow,
     value: IOutsourcingApplications,
-    applicationEmployeesByDate: IApplicationEmployeesByDate
+    applicationEmployeesByDate: IApplicationEmployeesByDate,
 ): IOutsourcingApplicationsByDate[] => {
-    const application = applicationEmployeesByDate[value?.date]
+    const application = applicationEmployeesByDate[value?.date];
 
     if (!application) {
-        return []
+        return [];
     }
 
     return application.filter(
@@ -77,6 +73,6 @@ export const filterApplicationsByDateAndTask = (
             r.timeStart === value.timeStart &&
             r.timeEnd === value.timeEnd &&
             r.gender === value.gender &&
-            r.shopId === record.shopId
-    )
-}
+            r.shopId === record.shopId,
+    );
+};

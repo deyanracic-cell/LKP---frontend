@@ -1,6 +1,8 @@
-import React from "react"
-import { Spin } from "antd"
-import "./styles.css"
+import React from 'react';
+
+import { Spin } from 'antd';
+
+import './styles.css';
 
 const Fallback: React.FC = () => {
     return (
@@ -8,7 +10,7 @@ const Fallback: React.FC = () => {
         <Spin size="large">
             <div className="router-lazy-spin" />
         </Spin>
-    )
-}
+    );
+};
 
-export default Fallback
+export default Fallback;
