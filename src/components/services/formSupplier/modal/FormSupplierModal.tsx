@@ -31,9 +31,7 @@ const checkShowCanEditQuestionnaireButton = (status: string, sentAt: string) => 
         const now = dayjs();
         const diffInDays = now.diff(sentDate, 'day');
 
-        // TODO изменено ограничение на 1 день для тестирования
-        // return diffInDays >= 90;
-        return diffInDays >= 1;
+        return diffInDays >= 90;
     }
 
     return STATUSES_THAT_CAN_BE_EDITED.includes(status);

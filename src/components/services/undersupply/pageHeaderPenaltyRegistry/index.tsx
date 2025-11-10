@@ -1,23 +1,45 @@
-/* eslint-disable */
+import { FC } from 'react';
+import { useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 
-import React from 'react';
-import './style.css';
 import { PageHeader } from '@ant-design/pro-layout';
-import { ReactComponent as FilterIcon } from 'icons/btn-filter.svg';
-import { ReactComponent as RefreshIcon } from 'icons/btn-refresh.svg';
-import { ReactComponent as ManualIcon } from 'icons/btn-instruction.svg';
-import { PageHeaderPenaltyRegistryPropsType } from 'types';
+import { PenaltyRegistryResponse } from 'api/undersupply/types';
 import { authorizedServices, Services } from 'base/router';
-import { TitlePage } from 'components/ui/titlePage/titlePage';
-import { ButtonIcon } from 'components/ui/buttonIcon/buttonIcon';
-import { BaseButton } from 'components/ui/BaseButton/BaseButton';
 import { ButtonDashed } from 'components/ui/buttonDashed/buttonDashed';
+import { ButtonIcon } from 'components/ui/buttonIcon/buttonIcon';
+import { TitlePage } from 'components/ui/titlePage/titlePage';
+import { ReactComponent as FilterIcon } from 'icons/btn-filter.svg';
+import { ReactComponent as ManualIcon } from 'icons/btn-instruction.svg';
+import { ReactComponent as RefreshIcon } from 'icons/btn-refresh.svg';
 import { ReactComponent as DowloadIcon } from 'icons/dowload-black.svg';
+import { IRootState } from 'redux/reducers/state';
 
-export const PageHeaderPenaltyRegistryForm: React.FC<PageHeaderPenaltyRegistryPropsType> = (
-    props,
-) => {
-    let authServices = authorizedServices(props.user.roles);
+import { downloadExcelPenaltyRegistry } from '../exportExcel/penaltyRegistry';
+
+import './style.css';
+
+interface IPageHeaderPenaltyRegistryFormProps {
+    refreshTableContent: () => void;
+    onOpenFiltersModal: () => void;
+    tableContent: PenaltyRegistryResponse[];
+}
+
+const PageHeaderPenaltyRegistryForm: FC<IPageHeaderPenaltyRegistryFormProps> = ({
+    refreshTableContent,
+    onOpenFiltersModal,
+    tableContent,
+}) => {
+    const navigate = useNavigate();
+    const roles = useSelector((state: IRootState) => state.user.roles);
+    const authServices = authorizedServices(roles);
+    const instruction = useSelector(
+        (state: IRootState) => state.common.instruction.penaltyregistry,
+    );
+
+    const handleDownload = async () => {
+        await downloadExcelPenaltyRegistry(tableContent);
+    };
+
     return (
         <PageHeader
             className="site-page-header PageHeaderPenaltyRegistryForm"
@@ -25,7 +47,12 @@ export const PageHeaderPenaltyRegistryForm: React.FC<PageHeaderPenaltyRegistryPr
             title={
                 <div className="PageHeaderPenaltyRegistryForm__header-container">
                     <TitlePage title="Реестр штрафов" />
-                    <ButtonDashed text="Скачать" icon={<DowloadIcon />} />
+                    <ButtonDashed
+                        text="Скачать"
+                        icon={<DowloadIcon />}
+                        className="PageHeaderPenaltyRegistryForm__download"
+                        onClick={handleDownload}
+                    />
                 </div>
             }
             extra={
@@ -35,51 +62,39 @@ export const PageHeaderPenaltyRegistryForm: React.FC<PageHeaderPenaltyRegistryPr
                             title="Фильтры"
                             className="button-filter"
                             icon={<FilterIcon />}
-                            onClick={() => {
-                                props.setParametersVisible(true);
-                            }}
+                            onClick={onOpenFiltersModal}
                         />
                         <ButtonIcon
                             title="Обновить"
                             className="button-refresh"
                             icon={<RefreshIcon />}
-                            onClick={() => {
-                                props.refreshTableContent();
-                            }}
+                            onClick={refreshTableContent}
                         />
-                        {props.instruction ? (
+                        {instruction && (
                             <a
                                 key="instruction"
                                 download
                                 target="_blank"
                                 rel="noreferrer"
-                                href={props.instruction}
+                                href={instruction}
                             >
-                                <ButtonIcon
-                                    title="Инструкция"
-                                    icon={<ManualIcon />}
-                                    // onClick={() => {
-                                    //     props.refreshTableContent()
-                                    // }}
-                                />
+                                <ButtonIcon title="Инструкция" icon={<ManualIcon />} />
                             </a>
-                        ) : null}
+                        )}
                     </div>
-                    <div className="PageHeaderPenaltyRegistryForm__links">
-                        {authServices.has(Services.supplierUndersupply)
-                            ? [
-                                  <BaseButton
-                                      key="penalty-info-href"
-                                      className="undersupply-href"
-                                      type="link"
-                                      to={authServices.get(Services.supplierUndersupply).path}
-                                      text={authServices.get(Services.supplierUndersupply).title}
-                                  />,
-                              ]
-                            : []}
-                    </div>
+                    {authServices.has(Services.supplierUndersupply) && (
+                        <ButtonDashed
+                            text="Назад"
+                            onClick={() =>
+                                navigate(authServices.get(Services.supplierUndersupply).path)
+                            }
+                            className="PageHeaderPenaltyRegistryForm__back invoice"
+                        />
+                    )}
                 </div>
             }
         />
     );
 };
+
+export default PageHeaderPenaltyRegistryForm;

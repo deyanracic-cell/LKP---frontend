@@ -1,9 +1,10 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import { FC, memo } from 'react';
+/* eslint-disable */
+import { FC, memo, useState } from 'react';
 
 import {
     ProCard,
     ProForm,
+    ProFormCheckbox,
     ProFormDependency,
     ProFormGroup,
     ProFormList,
@@ -12,7 +13,6 @@ import {
     ProFormTimePicker,
     StepsForm,
 } from '@ant-design/pro-components';
-import { Typography } from 'antd';
 import { ISecondStepFormData } from 'api/formSupplier/types';
 import { REQUIRED_FIELDS_USER, YesNoValuesTypical } from 'const/constants';
 import { openNotification } from 'modules/common';
@@ -24,11 +24,13 @@ import {
     validationRules,
 } from 'utils/validationRules';
 
+import { BaseButton } from '../../../ui/BaseButton/BaseButton';
+
 import '../styles.css';
 
-const { Link } = Typography;
-
 export const FormSupplierStepTwo: FC<IFormSupplierStepTwoProps> = memo((props) => {
+    const [haveReadAgreement, setHaveReadAgreement] = useState<boolean>(false);
+
     return (
         <StepsForm.StepForm
             className="FormSupplierComponent__step"
@@ -48,7 +50,6 @@ export const FormSupplierStepTwo: FC<IFormSupplierStepTwoProps> = memo((props) =
                 }
                 const success = await props.submitStepRegistration(1, false);
                 return success;
-                // return props.submitStepRegistration(1, false)
             }}
             onValuesChange={(_, allValues: Partial<ISecondStepFormData>) => {
                 props.handleChangeCitiesTransportSchemes(allValues);
@@ -70,19 +71,54 @@ export const FormSupplierStepTwo: FC<IFormSupplierStepTwoProps> = memo((props) =
                     marginBlockStart: 24,
                 }}
             >
+                <a
+                    key="standardAgreement"
+                    download
+                    target="_blank"
+                    rel="noreferrer"
+                    href={props.returnStandardFileList()}
+                >
+                    <BaseButton
+                        key="download"
+                        text="Скачать"
+                        onClick={() => setHaveReadAgreement(true)}
+                        type="button"
+                        className="StandardAgreement__btn"
+                        width={100}
+                    />
+                </a>
+                <div className="StandardAgreement__scoreCheckbox">
+                    <ProFormCheckbox
+                        name="agreementStandardForm"
+                        disabled={!haveReadAgreement}
+                        rules={[
+                            () => ({
+                                validator(_, value) {
+                                    if (!value) {
+                                        const text =
+                                            typeof value === 'undefined'
+                                                ? 'Для подтверждения необходимо скачать и ознакомиться с договором'
+                                                : 'Пожалуйста, подтвердите ознакомление с договором';
+                                        return Promise.reject(new Error(text));
+                                    }
+
+                                    return Promise.resolve();
+                                },
+                            }),
+                        ]}
+                    >
+                        <p className="FormSupplierComponent__subtitle">
+                            С условиями типовой формы договора поставки ознакомлен
+                        </p>
+                    </ProFormCheckbox>
+                </div>
                 <ProFormGroup size="small">
                     <ProFormSelect
                         disabled={props.blockingFiled}
                         label={
                             <p className="FormSupplierComponent__subtitle">
-                                Подтвердить согласие на подписание{' '}
-                                <Link
-                                    className="FormSupplierComponent__subtitle-link"
-                                    href={props.returnStandardFileList()}
-                                    target="_blank"
-                                >
-                                    типовой формы договора поставки Покупателя
-                                </Link>
+                                Подтвердить согласие на подписание типовой формы договора поставки
+                                Покупателя
                             </p>
                         }
                         colProps={{ md: 18, xl: 12 }}
@@ -502,16 +538,16 @@ export const FormSupplierStepTwo: FC<IFormSupplierStepTwoProps> = memo((props) =
                 >
                     {({ getFieldValue }: any) => {
                         const signing = getFieldValue('signingStandardForm');
+                        const PALLETS_REQUIRED_TEXT =
+                            'Наличие поддонов для поставок на РЦ - обязательное условие типового договора. В поле «Наличие поддонов» нужно выбрать «Да»';
+                        const PALLETS_NOT_REQUIRED_TEXT =
+                            'Наличие поддонов – не обязательное условие договора, если поставщик подтверждает, что будет работать по договору с протоколом разногласий';
 
                         const extraRules = [
                             {
                                 validator: (_: any, val: boolean | undefined) => {
                                     if (signing === 1 && val === false) {
-                                        return Promise.reject(
-                                            new Error(
-                                                'Наличие поддонов обязательно для поставщиков с типовым договором',
-                                            ),
-                                        );
+                                        return Promise.reject(new Error(PALLETS_REQUIRED_TEXT));
                                     }
                                     return Promise.resolve();
                                 },
@@ -538,8 +574,8 @@ export const FormSupplierStepTwo: FC<IFormSupplierStepTwoProps> = memo((props) =
                                     onChange: () => {
                                         const notificationText =
                                             signing === 0
-                                                ? 'Наличие поддонов необязательно для поставщиков с нетиповым договором'
-                                                : 'Наличие поддонов обязательно для поставщиков с типовым договором';
+                                                ? PALLETS_NOT_REQUIRED_TEXT
+                                                : PALLETS_REQUIRED_TEXT;
                                         openNotification('info', '', notificationText);
                                     },
                                 }}
@@ -568,6 +604,10 @@ export const FormSupplierStepTwo: FC<IFormSupplierStepTwoProps> = memo((props) =
                                     {({ getFieldValue }: any) => {
                                         const signing = getFieldValue('signingStandardForm');
                                         const palletsReturn = getFieldValue('palletsReturn');
+                                        const PALLET_RETURN_DISABLED_TEXT =
+                                            'Возврат поддонов при работе с РЦ не предусмотрен в типовом договоре. В поле «Возврат поддонов» нужно выбрать «Нет»';
+                                        const PALLET_RETURN_ENABLED_TEXT =
+                                            'Возврат поддонов можно предусмотреть, если поставщик подтверждает, что будет работать по договору с протоколом разногласий';
 
                                         const options = YesNoValuesTypical(false).map((o) => ({
                                             label: o.label,
@@ -585,16 +625,12 @@ export const FormSupplierStepTwo: FC<IFormSupplierStepTwoProps> = memo((props) =
                                                 validator: (_: any, val: boolean | undefined) => {
                                                     if (signing === 0 && val === false) {
                                                         return Promise.reject(
-                                                            new Error(
-                                                                'Возврат поддонов осуществляется для поставщиков с нетиповым договором',
-                                                            ),
+                                                            new Error(PALLET_RETURN_ENABLED_TEXT),
                                                         );
                                                     }
                                                     if (signing === 1 && val === true) {
                                                         return Promise.reject(
-                                                            new Error(
-                                                                'Возврат поддонов не осуществляется для поставщиков с типовым договором',
-                                                            ),
+                                                            new Error(PALLET_RETURN_DISABLED_TEXT),
                                                         );
                                                     }
                                                     return Promise.resolve();
@@ -624,8 +660,8 @@ export const FormSupplierStepTwo: FC<IFormSupplierStepTwoProps> = memo((props) =
                                                     onChange: () => {
                                                         const notificationText =
                                                             signing === 0
-                                                                ? 'Возврат поддонов осуществляется для поставщиков с нетиповым договором'
-                                                                : 'Возврат поддонов не осуществляется для поставщиков с типовым договором';
+                                                                ? PALLET_RETURN_ENABLED_TEXT
+                                                                : PALLET_RETURN_DISABLED_TEXT;
                                                         openNotification(
                                                             'info',
                                                             '',

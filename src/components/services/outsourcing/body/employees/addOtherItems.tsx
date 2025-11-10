@@ -1,12 +1,12 @@
-import React, { memo } from 'react';
+import { FC, memo } from 'react';
 
-// eslint-disable-next-line import/no-extraneous-dependencies
 import { PhoneOutlined } from '@ant-design/icons';
-import { Col, DatePicker, Form, Input, Row, Select } from 'antd';
+import { Col, DatePicker, Form, FormInstance, Input, Row, Select } from 'antd';
 import locale from 'antd/es/date-picker/locale/ru_RU';
 import { MaskedInput } from 'antd-mask-input';
+import { DOCUMENT_TYPE_LIST, REQUIRED_FIELD_MESSAGE } from 'const/constants';
 import dayjs, { Dayjs } from 'dayjs';
-import { IOutsourcingEmployeeAddOtherItemsProps } from 'types';
+import { IFormItemRevision, IValue } from 'types';
 import {
     validateAddress,
     validateInnIndividual,
@@ -26,8 +26,14 @@ const adjustedMinAgeDate = minAgeDate.date(
         : minAgeDate.date(),
 );
 
-export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddOtherItemsProps> =
-    memo(({ form, formItemRevision, listCities }) => {
+interface IOutsourcingEmployeeAddOtherItemsProps {
+    formItemRevision?: IFormItemRevision;
+    form: FormInstance;
+    listCities: IValue[];
+}
+
+export const OutsourcingEmployeeAddOtherItems: FC<IOutsourcingEmployeeAddOtherItemsProps> = memo(
+    ({ form, formItemRevision, listCities }) => {
         return (
             <>
                 <Form.Item
@@ -112,6 +118,35 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                     />
                 </Form.Item>
 
+                <Form.Item
+                    className="OutsourcingEmployeeAddComponent__item"
+                    name="documentType"
+                    label={
+                        <p className="OutsourcingEmployeeAddComponent__subtitle">Вид документа</p>
+                    }
+                    rules={[
+                        {
+                            required: !formItemRevision?.documentType,
+                            message: REQUIRED_FIELD_MESSAGE,
+                        },
+                    ]}
+                >
+                    <Select
+                        placeholder="Укажите вид документа"
+                        disabled={formItemRevision?.documentType}
+                        allowClear
+                        className="OutsourcingEmployeeAddComponent__select"
+                    >
+                        {DOCUMENT_TYPE_LIST.map((item) => {
+                            return (
+                                <Option key={item} value={item}>
+                                    {item}
+                                </Option>
+                            );
+                        })}
+                    </Select>
+                </Form.Item>
+
                 <Row style={{ width: '100%' }} justify="end">
                     <Col span={11}>
                         <Form.Item
@@ -127,14 +162,12 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                                     required: true,
                                     message: 'Пожалуйста, введите серию паспорта',
                                 },
-                                // { validator: validateSeriesPassport },
                             ]}
                         >
                             <Input
                                 disabled={formItemRevision?.passportSeries}
                                 placeholder="серия"
                                 style={{ marginLeft: '10px' }}
-                                // maxLength={4}
                             />
                         </Form.Item>
                     </Col>
@@ -150,13 +183,11 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                                     required: true,
                                     message: 'Пожалуйста, введите номер паспорта',
                                 },
-                                // { validator: validateNumberPassport },
                             ]}
                         >
                             <Input
                                 placeholder="номер"
                                 disabled={formItemRevision?.passportNumber}
-                                // maxLength={6}
                             />
                         </Form.Item>
                     </Col>
@@ -263,11 +294,12 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                                 ? option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0
                                 : false;
                         }}
+                        className="OutsourcingEmployeeAddComponent__select"
                     >
                         {listCities.map((param) => {
                             return (
                                 <Option key={param.id} value={param.id}>
-                                    {param.id ? param.value : 'Город неопределен'}
+                                    {param.id ? param.value : 'Город не определен'}
                                 </Option>
                             );
                         })}
@@ -291,4 +323,5 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                 </Form.Item>
             </>
         );
-    });
+    },
+);

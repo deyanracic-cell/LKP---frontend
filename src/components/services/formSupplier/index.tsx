@@ -180,18 +180,19 @@ export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo((prop
         const listSegments = waresGroupsResponse?.data.find((w) => {
             return w.groupId === segmentValue;
         })?.segments[0];
+        let standardAgreement = null;
 
         if (listSegments) {
-            var stadardForm = standardFormsResponse?.data.find((f) =>
-                // @ts-ignore
+            standardAgreement = standardFormsResponse?.data.find((f) =>
                 f.segments.includes(listSegments),
             );
         }
-        if (!stadardForm) {
-            stadardForm = standardFormsResponse?.data.find((f) => !f.segments.length);
+
+        if (!standardAgreement) {
+            standardAgreement = standardFormsResponse?.data.find((f) => !f.segments.length);
         }
 
-        return stadardForm?.link ? stadardForm?.link : '';
+        return standardAgreement?.link ?? '';
     };
 
     const isTypicalConditions = (value: any, options: any) => {

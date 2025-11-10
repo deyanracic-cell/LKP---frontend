@@ -173,7 +173,7 @@ export const authorizedServicesIroute = (roles: string[]): IRoute[] => {
     const services: IRoute[] = [];
     const arr = authorizedServices(roles);
     let i = 0;
-    arr.forEach(function (value) {
+    arr.forEach((value) => {
         i++;
         services.push({
             key: i,

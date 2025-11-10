@@ -84,7 +84,7 @@ export const NotificationContainer: FC<INotificationContainerProps> = (props) =>
                     }),
                 );
             } catch (e) {
-                console.error('Failed to mark as read', e);
+                /* empty */
             } finally {
                 setActiveSpinLoadingItems((prev) => prev.filter((itemId) => itemId !== id));
             }
@@ -105,7 +105,7 @@ export const NotificationContainer: FC<INotificationContainerProps> = (props) =>
             );
             setActiveNotifications(0);
         } catch (e) {
-            console.error('Failed to mark all as read', e);
+            /* empty */
         }
     }, [triggerMarkAllAsRead]);
 
@@ -122,7 +122,7 @@ export const NotificationContainer: FC<INotificationContainerProps> = (props) =>
             setNotificationList((prev) => [...prev, ...response.data]);
             setLoadMoreNotificationsPageNumber((prev) => prev + 1);
         } catch (e) {
-            console.error('Failed to load more notifications', e);
+            /* empty */
         }
     }, [
         triggerGetNotifications,

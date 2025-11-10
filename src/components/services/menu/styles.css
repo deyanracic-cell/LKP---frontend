@@ -28,9 +28,6 @@
 
 .Services-menu__container {
     overflow-x: auto;
-    height: calc(
-        var(--LEFT_MENU_HEIGHT_MAIN) - 20px
-    ); /* минусуем разделитель и высоту чтобы не слипалось с footer */
     padding: 16px 10px 16px var(--LEFT_MENU_PADDING_LEFT);
 }
 .Services-menu__container::-webkit-scrollbar {
@@ -110,16 +107,6 @@
 .ant-menu-inline .ant-menu-item::after {
     border-right: 0 !important;
 }
-
-/* .anticon.iconMenuAnt{
-    color: #6B6B6B  !important;
-    stroke-width: 20;
-    stroke: white ;
-} */
-
-/* .Services-menu .ant-menu.ant-menu-inline-collapsed > .ant-menu-item, .ant-menu.ant-menu-inline-collapsed > .ant-menu-item-group > .ant-menu-item-group-list > .ant-menu-item, .ant-menu.ant-menu-inline-collapsed > .ant-menu-item-group > .ant-menu-item-group-list > .ant-menu-submenu > .ant-menu-submenu-title, .ant-menu.ant-menu-inline-collapsed > .ant-menu-submenu > .ant-menu-submenu-title{
-    padding: 0 calc(50% - 24px / 2);
-} */
 
 .Services-menu ul li a {
     font-family: var(--BASE_FONT) !important;
