@@ -27,7 +27,7 @@ import { CheckOutlined, EditOutlined, ExclamationCircleOutlined } from '@ant-des
 import { GroupContainer } from './group';
 import { priceChangeApi } from 'api/priceChange/api';
 import {
-    IApplicationsApi,
+    IApplicationApi,
     IApprovalApi,
     IChangeWaresPriceApi,
     IDataSendToApproveApplicationRequest,
@@ -51,7 +51,6 @@ interface IApplicationContainerProps {
 export const ApplicationContainer: FC<IApplicationContainerProps> = ({ applicationId }) => {
     const navigate = useNavigate();
     const dispatch = useAppDispatch();
-
     const [form] = Form.useForm();
     const [formComment] = Form.useForm();
     const user = useSelector((state: IRootState) => state.user);
@@ -79,6 +78,7 @@ export const ApplicationContainer: FC<IApplicationContainerProps> = ({ applicati
 
     const [visibleGroup, setVisibleGroup] = useState(false);
     const [searchedColumn, setSearchedColumn] = useState('');
+    const [typeChange, setTypeChange] = useState<string>('');
 
     const {
         data: { data: waresRulesPriceChange } = {},
@@ -124,7 +124,6 @@ export const ApplicationContainer: FC<IApplicationContainerProps> = ({ applicati
                 warning = false;
             for (let i in record.regionsPrice) {
                 const region = record.regionsPrice[i];
-                // if (warningInflation) {
                 if (warningInflation && warningDay) {
                     break;
                 }
@@ -207,9 +206,7 @@ export const ApplicationContainer: FC<IApplicationContainerProps> = ({ applicati
             dateFrom: responseApplication.data.dateFrom
                 ? dayjs(responseApplication.data.dateFrom, 'YYYY-MM-DDTHH:mm:ss')
                 : '',
-            // status: result.status.value,
             comment: responseApplication.data.comment,
-            // ...newPrice
         });
         updateWaresTablePrice(responseApplication.data.waresList);
         setTitleApplication(
@@ -218,10 +215,11 @@ export const ApplicationContainer: FC<IApplicationContainerProps> = ({ applicati
                 ' на изменение цен прайса ' +
                 responseApplication.data.priceList.value,
         );
+
+        setTypeChange(responseApplication?.data?.typeChange || '');
         setBaseDocument(responseApplication.data.base);
         setEditWaresGroup(responseApplication.data.priceList.id);
         setStatusApplication(responseApplication.data.status);
-        dispatch(priceChangeActions.loadingApplicationModal(false));
     }, [
         activeWares,
         applicationPerformFetch,
@@ -248,7 +246,6 @@ export const ApplicationContainer: FC<IApplicationContainerProps> = ({ applicati
         setTableContent(responseWaresList.tableContent);
         setRegions(responseWaresList.regions);
         setEditWaresGroup(priceChangeState.waresGroup ? priceChangeState.waresGroup.id : '');
-        dispatch(priceChangeActions.loadingApplicationModal(false));
     }, [
         activeWares,
         currentSupplier.id,
@@ -268,7 +265,7 @@ export const ApplicationContainer: FC<IApplicationContainerProps> = ({ applicati
                     fetchDataWaresList();
                 }
             } finally {
-                // dispatch(priceChangeActions.loadingApplicationModal(false));
+                dispatch(priceChangeActions.loadingApplicationModal(false));
             }
         }
     }, [
@@ -687,12 +684,12 @@ export const ApplicationContainer: FC<IApplicationContainerProps> = ({ applicati
     const applyParameters = useCallback(
         async (
             requestData: IPostApplicationRequest,
-            funcAfter?: (applicationList: IApplicationsApi[]) => void,
+            funcAfter?: (applicationList: IApplicationApi[]) => void,
         ) => {
             try {
                 let statusId = '';
                 let applicationIdLocal = [''];
-                let list: IApplicationsApi[] = [];
+                let list: IApplicationApi[] = [];
                 if (applicationId) {
                     const response1 = await chgPriceChangeApplicationPerformFetch({
                         applicationId: applicationId,
@@ -702,9 +699,8 @@ export const ApplicationContainer: FC<IApplicationContainerProps> = ({ applicati
                     statusId = response1.dataApi[0].status.id;
                     applicationIdLocal = [applicationId];
                 } else {
-                    const response2 =
+                    const dataApi =
                         await addPriceChangeApplicationPerformFetch(requestData).unwrap();
-                    const { dataApi } = response2;
                     if (dataApi?.length > 1) {
                         applicationIdLocal = dataApi.map((el) => el.id);
                     } else {
@@ -726,12 +722,15 @@ export const ApplicationContainer: FC<IApplicationContainerProps> = ({ applicati
                     funcAfter(list);
                 } else {
                     if (statusId === StatusApplication.formation) {
-                        const notificationText = list.map((el: IApplicationsApi) => (
+                        const notificationText = list.map((el: IApplicationApi) => (
                             <div key={el.id} style={{ marginBottom: 12 }}>
                                 <p style={{ margin: 0 }}>Создана заявка {el.name}.</p>
                                 <p style={{ margin: 0 }}>
                                     Номер заявки: {el.number} от{' '}
-                                    {dayjs(el.date, DateFormat.toStringYYY).format('DD.MM.YYYY')}.
+                                    {dayjs(el.dateFrom, DateFormat.toStringYYY).format(
+                                        'DD.MM.YYYY',
+                                    )}
+                                    .
                                 </p>
                                 <p style={{ margin: 0 }}>Статус: {el?.status?.value || ''}</p>
                             </div>
@@ -750,6 +749,7 @@ export const ApplicationContainer: FC<IApplicationContainerProps> = ({ applicati
                         ]),
                     );
                 }
+            } catch {
             } finally {
                 dispatch(priceChangeActions.loadingApplicationModal(false));
             }
@@ -767,7 +767,7 @@ export const ApplicationContainer: FC<IApplicationContainerProps> = ({ applicati
     );
 
     const validateContent = useCallback(
-        (status: string, funcAfter?: (applicationList: IApplicationsApi[]) => void) => {
+        (status: string, funcAfter?: (applicationList: IApplicationApi[]) => void) => {
             try {
                 dispatch(priceChangeActions.loadingApplicationModal(true));
                 form.validateFields()
@@ -1156,6 +1156,7 @@ export const ApplicationContainer: FC<IApplicationContainerProps> = ({ applicati
                 confirmSearch={confirmSearch}
                 activeKey={activeKey}
                 setActiveKey={setActiveKey}
+                typeChange={typeChange}
             />
             <CommentComponent
                 form={formComment}
