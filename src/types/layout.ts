@@ -1,6 +1,6 @@
 /* eslint-disable */
 
-import { IUser, ISupplier } from 'types';
+import { FunctionComponent, SVGProps } from 'react';
 
 export enum MenuKeys {
     Main = 'main',
@@ -16,26 +16,18 @@ export enum MenuKeys {
 export interface IMenuItem {
     key: MenuKeys;
     link: string;
-    title: string;
-    icon: any;
+    title: string | string[];
+    icon:
+        | FunctionComponent<SVGProps<SVGSVGElement> & { title?: string }>
+        | FunctionComponent<SVGProps<SVGSVGElement> & { title?: string }>[];
     itAntIcon: boolean;
     isNewTab?: boolean;
+    hasSeveralTitles?: boolean;
 }
+
 export interface IMenu {
     menuItems: IMenuItem[];
     selectedKeys: MenuKeys;
     menuFold: boolean;
     pathname: string;
-}
-
-export interface ILayout {
-    user: IUser;
-}
-
-export interface ILoginProps {
-    user: IUser;
-    menuFold: boolean;
-    logout: () => void;
-    editCollapsed: () => void;
-    editSupplier: (supplier: ISupplier) => void;
 }

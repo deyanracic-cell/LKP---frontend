@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 
 import { Layout } from 'antd';
 import FooterTechnicalSupport from 'components/LayoutApp/footerTechnicalSupport';
-import { ServicesMenu } from 'components/services/menu';
+import ServicesMenu from 'components/services/menu';
 import { menuSelector } from 'selectors/layout';
 
 import LoginContainer from 'containers/login';
