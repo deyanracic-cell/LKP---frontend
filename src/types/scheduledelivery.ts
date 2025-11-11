@@ -5,7 +5,6 @@ import { DateType, IUser } from 'types';
 import {
     IApplicationPreviewRequest,
     IApplicationsResponse,
-    IApplicationAddRequest,
     IScheduleCommonResponse,
     IScheduleTableConditionsContent,
     ITableScheduleConditionsFilters,
@@ -223,18 +222,6 @@ export interface IScheduleApplicationContainerProps {
     setSdApplicationId: (sdApplicationId: string) => void;
     setNeedSetDefaultParams: (needSetDefaultParams: boolean) => void;
     setModalEdit: (modalEdit: boolean) => void;
-}
-
-export interface IModalChangeApplicationContainerProps {
-    visible: boolean;
-    setVisible: (visible: boolean) => void;
-    title: string;
-    sendSheduleApplication: (sdApplicationId: string) => void;
-    sdApplicationId: string;
-    needSetDefaultParams: boolean;
-    setNeedSetDefaultParams: (needSetDefaultParams: boolean) => void;
-    modalEdit: boolean;
-    previewClick: (requestData: IApplicationAddRequest) => void;
 }
 
 export interface IInfoAboutDelivery {

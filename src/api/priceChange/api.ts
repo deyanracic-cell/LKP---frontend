@@ -27,6 +27,7 @@ import {
     IHistoryWaresResponse,
     IExcelUploadRequest,
     IWaresRulesResponse,
+    IApplicationApi,
 } from './types';
 import {
     deleteApplicationTableData,
@@ -172,7 +173,7 @@ export const priceChangeApi = apiSlice.injectEndpoints({
                 }));
             },
         }),
-        postApplication: builder.mutation<IApplicationsResponse, IPostApplicationRequest>({
+        postApplication: builder.mutation<IApplicationApi[], IPostApplicationRequest>({
             query: (params) => {
                 return {
                     url: `/price_change/application`,
@@ -180,20 +181,8 @@ export const priceChangeApi = apiSlice.injectEndpoints({
                     body: params,
                 };
             },
-            transformResponse: (response: { data: IApplicationsApi[] }) => {
-                return {
-                    tableContent: getTableContent(response.data),
-                    dataApi: response.data,
-                };
-            },
-            async onQueryStarted(params, { dispatch, queryFulfilled }) {
-                // `updateQueryData` requires the endpoint name and cache key arguments,
-                // so it knows which piece of cache state to update
-                try {
-                    const response = await queryFulfilled;
-
-                    updateApplicationTableData(params.supplierCode, response.data, dispatch);
-                } catch {}
+            transformResponse: (response: { data: IApplicationApi[] }) => {
+                return response.data;
             },
         }),
         putApplication: builder.mutation<IApplicationsResponse, IPutApplicationRequest>({

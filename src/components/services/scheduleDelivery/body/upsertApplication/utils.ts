@@ -1,10 +1,11 @@
 import { getWeekDay, getWeekNumber } from 'modules/weeksday';
 import { IInfoAboutDelivery, IScheduleDeliveryDays } from 'types';
 
-import {
-    IDeliveryTimeList,
-    IItemsOrderDays,
-} from 'containers/services/scheduleDelivery/body/upsertApplication';
+import { IDeliveryTimeList } from 'containers/services/scheduleDelivery/body/upsertApplication';
+
+interface IItemsOrderDays {
+    [key: string]: string;
+}
 
 export const convertDeliveryTimeToFieldsValue = (
     deliveryTime: IDeliveryTimeList[],
