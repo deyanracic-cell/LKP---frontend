@@ -160,6 +160,8 @@ export interface IApplicationAddRequest {
     userUuid: string | null;
     isTemporarySchedule: boolean;
     needSend: boolean;
+    email?: string;
+    phone?: string;
 }
 
 export interface IApplicationPreviewRequest extends IApplicationAddRequest {}
