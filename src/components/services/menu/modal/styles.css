@@ -1,0 +1,44 @@
+.RedirectToOneCModal__redirect-modal .ant-modal-content {
+    padding: 32px;
+}
+
+.RedirectToOneCModal__modal-title {
+    margin: 0 0 12px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.RedirectToOneCModal__modal-description {
+    margin: 0;
+    font-size: 14px;
+    line-height: 20px;
+    opacity: 0.8;
+}
+
+.RedirectToOneCModal__modal-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.RedirectToOneCModal__modal-label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.RedirectToOneCModal__modal-input-wrapper {
+    display: flex;
+    gap: 8px;
+}
+
+.RedirectToOneCModal__modal-input-wrapper .ant-input {
+    flex: 1;
+}
+
+.RedirectToOneCModal__copy-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}

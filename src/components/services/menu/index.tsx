@@ -1,12 +1,24 @@
-import { createElement, FC, FunctionComponent, SVGProps } from 'react';
+import { createElement, FC, FunctionComponent, SVGProps, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 
 import { Menu } from 'antd';
 import { IMenu } from 'types';
 
+import RedirectToOneCModal from './modal/RedirectToOneCModal';
+
 import './styles.css';
 
+const ONE_C_LINK_KEY = 'supplier-nomenclature-and-assortment';
+
 const ServicesMenu: FC<IMenu> = ({ menuItems, pathname, menuFold }) => {
+    const [isRedirectModalVisible, setIsRedirectModalVisible] = useState(false);
+
+    const handleMenuItemClick = (key: string) => {
+        if (key === ONE_C_LINK_KEY) {
+            setIsRedirectModalVisible(true);
+        }
+    };
+
     return (
         <div className="Services-menu">
             <div className="Services-menu__container">
@@ -24,6 +36,7 @@ const ServicesMenu: FC<IMenu> = ({ menuItems, pathname, menuFold }) => {
                                     {...(isNewTab
                                         ? { target: '_blank', rel: 'noopener noreferrer' }
                                         : {})}
+                                    onClick={() => handleMenuItemClick(key as string)}
                                     className={({ isActive }) =>
                                         isActive
                                             ? `${pathname} Services-menu__link Services-menu__link_active`
@@ -97,6 +110,10 @@ const ServicesMenu: FC<IMenu> = ({ menuItems, pathname, menuFold }) => {
                     )}
                 />
             </div>
+            <RedirectToOneCModal
+                isOpen={isRedirectModalVisible}
+                closeModal={() => setIsRedirectModalVisible(false)}
+            />
         </div>
     );
 };
