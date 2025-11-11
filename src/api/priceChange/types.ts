@@ -14,6 +14,7 @@ export interface IApplicationsApi {
     status: IValue;
     focus: boolean;
     error: boolean;
+    typeChange: string;
 }
 
 export interface IApplicationsColumn {
@@ -58,6 +59,7 @@ export interface IWaresGroupsResponse {
     date: string;
     active: boolean;
 }
+
 export interface IApplicationsDeleteRequest {
     applicationId: string;
     fileId: string;
@@ -72,11 +74,6 @@ export interface IApplicationsPostRequest {
 export interface IDirectionsResponse {
     label: string;
     value: string;
-}
-export interface IApplicationRequest {
-    applicationId: string;
-    activity: boolean;
-    searchedWares: string;
 }
 
 export interface IPriceWaresApi {
@@ -106,13 +103,13 @@ export interface IWaresListsApi {
     code: string;
     warning: boolean;
     warningDescription: string;
-    // priceGroup: IValue;
     producer: string;
     regionsPrice: IRegionPriceWaresApi[];
 }
 
 export interface IApplicationApi {
     id: string;
+    name: string;
     number: string;
     comment: string;
     dateFrom: string;
@@ -121,11 +118,19 @@ export interface IApplicationApi {
     waresList: IWaresListsApi[];
     priceList: IValue;
     base: IValue;
+    typeChange: string;
+}
+
+export interface IApplicationRequest {
+    applicationId: string;
+    activity: boolean;
+    searchedWares: string;
 }
 
 export interface IApplicationResponse extends ICommonResponse {
     data: IApplicationApi;
 }
+
 export interface IWaresListRequest {
     supplierId: string;
     waresGroup: string | undefined;

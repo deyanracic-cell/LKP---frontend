@@ -169,11 +169,19 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
             closeIcon={<ModalCloseIcon />}
             footer={
                 <div className="ModalChangeApplicationForm__footer">
-                    <Button type="link" key={'preview'} onClick={props.previewClick}>
-                        Предварительный просмотр
-                    </Button>
+                    <ButtonDashed
+                        key="preview"
+                        onClick={props.previewClick}
+                        text="Предварительный просмотр"
+                    />
+
                     <div className="ModalChangeApplicationForm__footer-container">
-                        <ButtonDashed text="Отмена" onClick={closeModal} key="close" />
+                        <ButtonDashed
+                            text="Отмена"
+                            onClick={closeModal}
+                            key="close"
+                            className="invoice"
+                        />
                         <BaseButton
                             key="save"
                             text="Сохранить"
@@ -669,7 +677,6 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                                                                             'itemsOrderDays',
                                                                         );
 
-                                                                    let fridayZero = false;
                                                                     //{День заказа: [День поставки]}
                                                                     const orderDaySeliveryDays: any =
                                                                         {};
@@ -684,13 +691,6 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                                                                             itemsOrderDays[i];
 
                                                                         if (daysBefore) {
-                                                                            if (
-                                                                                deliveryDay === 4 &&
-                                                                                daysBefore === '0'
-                                                                            ) {
-                                                                                fridayZero = true;
-                                                                            }
-
                                                                             const orderDay =
                                                                                 DAYS_ARR.at(
                                                                                     deliveryDay -
@@ -735,7 +735,6 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                                                                         ];
 
                                                                     if (
-                                                                        currentIndex !== 5 &&
                                                                         currentDays.length > 1 &&
                                                                         props.lockedBy ===
                                                                             'delivery'
@@ -756,54 +755,7 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
 
                                                                         return Promise.reject();
                                                                     }
-                                                                    if (
-                                                                        currentIndex === 5 &&
-                                                                        fridayZero &&
-                                                                        currentDays.length > 1 &&
-                                                                        props.lockedBy ===
-                                                                            'delivery'
-                                                                    ) {
-                                                                        if (
-                                                                            currentDays.slice(
-                                                                                -1,
-                                                                            )[0] === value.name
-                                                                        ) {
-                                                                            openNotification(
-                                                                                'error',
-                                                                                'Ошибка',
-                                                                                'Не допустима установка на день заказа ПТ более одного дня поставки при наличии графика ПТ-0',
-                                                                            );
-                                                                        }
-                                                                        return Promise.reject();
-                                                                    }
 
-                                                                    if (
-                                                                        currentIndex === 5 &&
-                                                                        currentDays.length > 3 &&
-                                                                        props.lockedBy ===
-                                                                            'delivery'
-                                                                    ) {
-                                                                        if (
-                                                                            currentDays.slice(
-                                                                                -1,
-                                                                            )[0] === value.name
-                                                                        ) {
-                                                                            openNotification(
-                                                                                'error',
-                                                                                'Ошибка',
-                                                                                'Недопустимый график поставки. На день заказа ' +
-                                                                                    getWeekDay(
-                                                                                        currentIndex,
-                                                                                    ) +
-                                                                                    ' приходится более 3 дней поставки: ' +
-                                                                                    currentDays.join(
-                                                                                        ', ',
-                                                                                    ) +
-                                                                                    '. Измените срок поставки',
-                                                                            );
-                                                                        }
-                                                                        return Promise.reject();
-                                                                    }
                                                                     //если с текущим полем все хорошо, нужно перепроверить поля с ошибками
                                                                     const needValidateFields: string[][] =
                                                                         [];
