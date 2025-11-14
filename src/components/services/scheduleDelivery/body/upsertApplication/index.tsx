@@ -619,7 +619,7 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                                     className="ModalChangeApplicationForm__item"
                                     label={
                                         <p className="ModalChangeApplicationForm__subtitle">
-                                            Срок поставки
+                                            Срок доставки, дн
                                         </p>
                                     }
                                     style={{ marginBottom: 0 }}
