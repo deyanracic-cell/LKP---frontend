@@ -1,39 +1,40 @@
 /* eslint-disable */
-
 import { ChangeEvent, FC, useCallback, useEffect, useState } from 'react';
-import { Form } from 'antd';
-import {
-    IAvailableStores,
-    NotCompareWithInitial,
-    IScheduleInitialModalContent,
-    IScheduleDeliveryDays,
-    IValue,
-    IOptions,
-    DateFormat,
-    IInfoAboutDelivery,
-} from 'types';
-import { ModalChangeApplicationForm } from 'components/services/scheduleDelivery/body/upsertApplication';
-import { openNotification } from 'modules/common';
 import { useSelector } from 'react-redux';
-import { IRootState } from 'redux/reducers/state';
-import { arrWeeksDay } from 'modules/weeksday';
-import _ from 'lodash';
-import { commonActions, scheduleDeliveryActions } from 'redux/actions';
+
+import { Form } from 'antd';
+import { scheduleDeliveryApi } from 'api/scheduleDelivery/api';
 import {
-    IScheduleApplicationDataAddApi,
     IApplicationAddRequest,
     IPossibleOptions,
+    IScheduleApplicationDataAddApi,
 } from 'api/scheduleDelivery/types';
-import { scheduleDeliveryApi } from 'api/scheduleDelivery/api';
-import dayjs from 'dayjs';
-import { useAppDispatch } from 'redux/store';
-import { calculateDeliveryDays } from './utils';
+import { ModalChangeApplicationForm } from 'components/services/scheduleDelivery/body/upsertApplication';
 import {
     calcDeliveryFromOrder,
     calcOrderFromDelivery,
     convertDeliveryDaysToFieldsValue,
     convertDeliveryTimeToFieldsValue,
 } from 'components/services/scheduleDelivery/body/upsertApplication/utils';
+import dayjs from 'dayjs';
+import _ from 'lodash';
+import { openNotification } from 'modules/common';
+import { arrWeeksDay } from 'modules/weeksday';
+import { commonActions, scheduleDeliveryActions } from 'redux/actions';
+import { IRootState } from 'redux/reducers/state';
+import { useAppDispatch } from 'redux/store';
+import {
+    DateFormat,
+    IAvailableStores,
+    IInfoAboutDelivery,
+    IOptions,
+    IScheduleDeliveryDays,
+    IScheduleInitialModalContent,
+    IValue,
+    NotCompareWithInitial,
+} from 'types';
+
+import { calculateDeliveryDays, calculateDeliveryDaysForTemporaryPeriod } from './utils';
 
 const weeksday = arrWeeksDay();
 
@@ -47,7 +48,6 @@ export interface IModalChangeApplicationContainerProps {
     visible: boolean;
     setVisible: (visible: boolean) => void;
     title: string;
-    sendSheduleApplication: (sdApplicationId: string) => void;
     sdApplicationId: string;
     needSetDefaultParams: boolean;
     setNeedSetDefaultParams: (needSetDefaultParams: boolean) => void;
@@ -63,6 +63,8 @@ export const ModalChangeApplicationContainer: FC<IModalChangeApplicationContaine
     // подписываемся на поля формы
     const dateFrom = Form.useWatch('dateFrom', form);
     const dayOrder = Form.useWatch('dayOrder', form);
+    const temporarySchedule = Form.useWatch('temporarySchedule', form);
+    const dateTo = Form.useWatch('dateTo', form);
 
     const [deliveryDaysLine, setDeliveryDaysLine] = useState<string>('');
     const [nearestDelivery, setNearestDelivery] = useState<string | null>(null);
@@ -96,22 +98,22 @@ export const ModalChangeApplicationContainer: FC<IModalChangeApplicationContaine
         scheduleDeliveryApi.endpoints.addApplication.useMutation();
 
     useEffect(() => {
-        const dateValues = calculateDeliveryDays(dateFrom, dayOrder, weeksday);
+        const dateValues = temporarySchedule
+            ? calculateDeliveryDaysForTemporaryPeriod(dateFrom, dateTo, infoAboutDelivery, weeksday)
+            : calculateDeliveryDays(dateFrom, dayOrder, weeksday);
 
         setDeliveryDaysLine(dateValues.join(', '));
         setNearestDelivery(dateValues[0]); // пишем ближайшую дату
-    }, [dateFrom, dayOrder, form]);
+    }, [dateFrom, dateTo, dayOrder, form, infoAboutDelivery, temporarySchedule]);
 
     useEffect(() => {
         setFormatsParamsValue(stateCommon.availableFormats.map((param: IValue) => param.id));
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [stateCommon.availableFormats]);
 
     useEffect(() => {
         if (!props.visible) {
             setDefaultParameters();
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [props.visible]);
 
     useEffect(() => {
@@ -147,7 +149,7 @@ export const ModalChangeApplicationContainer: FC<IModalChangeApplicationContaine
 
     useEffect(() => {
         const value = form.getFieldValue('stores');
-        //при изменении фильтров по городам или формату - выбираются автоматически все магазины в этом списке
+        // при изменении фильтров по городам или формату - выбираются автоматически все магазины в этом списке
         const filterStoresId = filterStores.map((param: IValue) => param.id);
         let checkFilterStores;
         if (!selAllFilterStores && value && value.length > 0) {
@@ -241,12 +243,12 @@ export const ModalChangeApplicationContainer: FC<IModalChangeApplicationContaine
         let bool = false;
         const count = (arr: any[], val: any) =>
             arr.reduce((count, curr) => (curr === val ? 1 : 0) + count, 0);
-        for (let key in oldValues) {
+        for (const key in oldValues) {
             if (key in NotCompareWithInitial || !(key in values)) {
                 continue;
             }
             let arraysHasSameElements;
-            //@ts-ignore
+            // @ts-ignore
             const oldValue = oldValues[key];
             const newValue = values[key];
             if (Array.isArray(oldValue)) {
@@ -288,8 +290,8 @@ export const ModalChangeApplicationContainer: FC<IModalChangeApplicationContaine
                 dateTo: '',
                 deliveryDays: [],
                 productOrderDays: [],
-                deliveryDaysLine: deliveryDaysLine,
-                nearestDelivery: nearestDelivery,
+                deliveryDaysLine,
+                nearestDelivery,
             };
             const newDataObj: IScheduleApplicationDataAddApi = { ...data };
             const oldDataObj: IScheduleApplicationDataAddApi = { ...data };
@@ -360,7 +362,7 @@ export const ModalChangeApplicationContainer: FC<IModalChangeApplicationContaine
                 sdApplicationId: props.sdApplicationId ? props.sdApplicationId : '',
                 userUuid: currentUser.uuid,
                 isTemporarySchedule: values.temporarySchedule,
-                needSend: needSend,
+                needSend,
             };
             return requestData;
         },
@@ -639,9 +641,9 @@ export const ModalChangeApplicationContainer: FC<IModalChangeApplicationContaine
                 }) => {
                     const enabled: string[] = [];
                     possibleOptions?.data.forEach((i: IPossibleOptions) => {
-                        //@ts-ignore
+                        // @ts-ignore
                         if (valueString.includes(i[optionNameCurrent])) {
-                            //@ts-ignore
+                            // @ts-ignore
                             enabled.push(i[object.optionName]);
                         }
                     });

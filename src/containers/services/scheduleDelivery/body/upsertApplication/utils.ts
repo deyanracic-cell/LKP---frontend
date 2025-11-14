@@ -1,5 +1,5 @@
 import dayjs, { Dayjs } from 'dayjs';
-import { IWeekDay } from 'types';
+import { IInfoAboutDelivery, IWeekDay } from 'types';
 
 import 'dayjs/locale/ru';
 
@@ -38,6 +38,46 @@ export const calculateDeliveryDays = (
         })
         .map((day) => {
             const dayjsDate = dayjs(day);
+            const weekdayShort = dayjsDate.locale('ru').format('dd');
+            const capitalizedWeekday = weekdayShort.charAt(0).toUpperCase() + weekdayShort.slice(1);
+            const formattedDate = dayjsDate.format('DD.MM.YYYY');
+            return `${capitalizedWeekday} - ${formattedDate}`;
+        });
+};
+
+// рассчитываем дни доставки для временного графика
+export const calculateDeliveryDaysForTemporaryPeriod = (
+    dateFrom: Dayjs | null,
+    dateTo: Dayjs | null,
+    infoAboutDelivery: IInfoAboutDelivery[],
+    weeksDays: IWeekDay[],
+) => {
+    if (!dateFrom || !dateTo || !infoAboutDelivery.length) {
+        return [];
+    }
+
+    const orderDates: string[] = [];
+
+    infoAboutDelivery.forEach((item) => {
+        const deliveryWeekdayNumber = weeksDays.find((d) => d.name === item.delivery)?.number;
+        if (!deliveryWeekdayNumber) return;
+
+        const currentIsoWeekday = dateFrom.isoWeekday() || 7; // 1–7 (Пн–Вс)
+        const deltaDays = (deliveryWeekdayNumber - currentIsoWeekday + 7) % 7;
+        const deliveryDate = dateFrom.add(deltaDays, 'day');
+
+        if (deliveryDate.isBefore(dateFrom) || deliveryDate.isAfter(dateTo)) {
+            return;
+        }
+
+        const orderDate = deliveryDate.subtract(item.time, 'day');
+        orderDates.push(orderDate.format('YYYY-MM-DD'));
+    });
+
+    return orderDates
+        .sort((a, b) => new Date(a).getTime() - new Date(b).getTime())
+        .map((isoDate) => {
+            const dayjsDate = dayjs(isoDate);
             const weekdayShort = dayjsDate.locale('ru').format('dd');
             const capitalizedWeekday = weekdayShort.charAt(0).toUpperCase() + weekdayShort.slice(1);
             const formattedDate = dayjsDate.format('DD.MM.YYYY');
