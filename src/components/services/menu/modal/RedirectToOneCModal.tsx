@@ -1,51 +1,62 @@
-/* eslint-disable */
-import { FC, useCallback } from 'react';
+import { FC } from 'react';
+import { useSelector } from 'react-redux';
 
-import { CopyOutlined } from '@ant-design/icons';
-import { Button, Input, message, Modal } from 'antd';
+import {
+    CopyOutlined,
+    EyeInvisibleOutlined,
+    EyeTwoTone,
+    LockOutlined,
+    UserOutlined,
+} from '@ant-design/icons';
+import { Button, Form, Input, Modal, Tooltip } from 'antd';
+import { authApi } from 'api/auth/api';
+import { LINK_TO_1C_DEV, LINK_TO_1C_PROD } from 'const/constants';
+import { IRootState } from 'redux/reducers/state';
+
+import { openNotification } from '../../../../modules/common';
+import { BaseButton } from '../../../ui/BaseButton/BaseButton';
+import { TitlePage } from '../../../ui/titlePage/titlePage';
+
+import './styles.css';
 
 interface IRedirectToOneCModalProps {
     isOpen: boolean;
     closeModal: () => void;
 }
 
-const MOCK_ONE_C_CREDENTIALS = {
-    login: 'supplier_login',
-    password: 'EncryptedPassword123',
+const getOneCBaseUrl = (userOneCUrl: string): string => {
+    const isProdOneC = userOneCUrl === 'http://rn-lkp.samberi.com/lkp/hs/api/';
+    return isProdOneC ? LINK_TO_1C_PROD : LINK_TO_1C_DEV;
 };
 
+const passwordIconRender = (visible: boolean) =>
+    visible ? <EyeTwoTone rev={undefined} /> : <EyeInvisibleOutlined rev={undefined} />;
+
 const RedirectToOneCModal: FC<IRedirectToOneCModalProps> = ({ isOpen, closeModal }) => {
-    const fallbackCopy = useCallback((value: string) => {
-        if (typeof document === 'undefined') {
-            throw new Error('Clipboard is not available');
+    const { lkp_1cUrl: lkp1cUrl, login } = useSelector((state: IRootState) => state.user);
+
+    const { data: informationAboutLoggingInTo1c, isFetching } =
+        authApi.endpoints.redirection1C.useQuery(login || '', {
+            skip: !isOpen,
+        });
+
+    const handleCopy = (value?: string) => {
+        if (!value) return;
+
+        navigator.clipboard.writeText(value).catch(() => {
+            openNotification('error', 'Ошибка', 'Не удалось скопировать в буфер обмена');
+        });
+    };
+
+    const handleRedirectTo1C = () => {
+        if (!lkp1cUrl) {
+            openNotification('error', 'Ошибка', 'Не удалось определить адрес 1С');
+            return;
         }
 
-        const textarea = document.createElement('textarea');
-        textarea.value = value;
-        textarea.style.position = 'fixed';
-        textarea.style.opacity = '0';
-        document.body.appendChild(textarea);
-        textarea.focus();
-        textarea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textarea);
-    }, []);
-
-    const copyToClipboard = useCallback(
-        async (value: string) => {
-            try {
-                if (typeof navigator !== 'undefined' && navigator?.clipboard?.writeText) {
-                    await navigator.clipboard.writeText(value);
-                } else {
-                    fallbackCopy(value);
-                }
-                message.success('Скопировано');
-            } catch (error) {
-                message.error('Не удалось скопировать');
-            }
-        },
-        [fallbackCopy],
-    );
+        const baseUrl = getOneCBaseUrl(lkp1cUrl);
+        window.open(baseUrl, '_blank', 'noopener,noreferrer');
+    };
 
     return (
         <Modal
@@ -54,60 +65,79 @@ const RedirectToOneCModal: FC<IRedirectToOneCModalProps> = ({ isOpen, closeModal
             footer={null}
             centered
             className="RedirectToOneCModal__redirect-modal"
+            width={500}
+            loading={isFetching}
         >
-            <h3 className="RedirectToOneCModal__modal-title">Переадресация на 1с ЛКП</h3>
+            <TitlePage title="Переадресация на 1с ЛКП" className="font-size-26" />
             <p className="RedirectToOneCModal__modal-description">
                 Для перехода в систему 1с ЛКП необходимо в новой открывшейся вкладке при авторизации
                 внести свои учетные данные логина и зашифрованного пароля путем поочередного
                 копирования и вставки.
             </p>
-            <div className="RedirectToOneCModal__modal-field">
-                <label className="RedirectToOneCModal__modal-label" htmlFor="services-menu-login">
-                    Логин
-                </label>
-                <div className="RedirectToOneCModal__modal-input-wrapper">
-                    <Input
-                        id="services-menu-login"
-                        value={MOCK_ONE_C_CREDENTIALS.login}
-                        readOnly
-                        size="large"
+            <Form
+                name="loginForm"
+                className="RedirectToOneCModal__form"
+                initialValues={{ remember: true }}
+            >
+                <div>
+                    <Form.Item name="login">
+                        <Input
+                            prefix={<UserOutlined rev={undefined} />}
+                            placeholder="Логин"
+                            autoComplete="off"
+                            readOnly
+                            value={informationAboutLoggingInTo1c?.data?.login || ''}
+                            defaultValue={informationAboutLoggingInTo1c?.data?.login || ''}
+                            className="RedirectToOneCModal__input"
+                            addonAfter={
+                                <Tooltip title="Скопировать">
+                                    <Button
+                                        type="text"
+                                        icon={<CopyOutlined rev={undefined} />}
+                                        onClick={() =>
+                                            handleCopy(
+                                                informationAboutLoggingInTo1c?.data?.login || '',
+                                            )
+                                        }
+                                    />
+                                </Tooltip>
+                            }
+                        />
+                    </Form.Item>
+
+                    <Form.Item name="password">
+                        <Input.Password
+                            prefix={<LockOutlined rev={undefined} />}
+                            autoComplete="off"
+                            placeholder="Пароль"
+                            readOnly
+                            value={informationAboutLoggingInTo1c?.data?.hashedPassword || ''}
+                            defaultValue={informationAboutLoggingInTo1c?.data?.hashedPassword || ''}
+                            className="RedirectToOneCModal__input"
+                            iconRender={passwordIconRender}
+                            addonAfter={
+                                <Tooltip title="Скопировать">
+                                    <Button
+                                        type="text"
+                                        icon={<CopyOutlined rev={undefined} />}
+                                        onClick={() =>
+                                            handleCopy(
+                                                informationAboutLoggingInTo1c?.data
+                                                    ?.hashedPassword || '',
+                                            )
+                                        }
+                                    />
+                                </Tooltip>
+                            }
+                        />
+                    </Form.Item>
+                    <BaseButton
+                        text="Перейти в 1с ЛКП"
+                        type="button"
+                        onClick={handleRedirectTo1C}
                     />
-                    <Button
-                        type="default"
-                        icon={<CopyOutlined />}
-                        className="RedirectToOneCModal__copy-button"
-                        onClick={() => copyToClipboard(MOCK_ONE_C_CREDENTIALS.login)}
-                    >
-                        Скопировать
-                    </Button>
                 </div>
-            </div>
-            <div className="RedirectToOneCModal__modal-field">
-                <label
-                    className="RedirectToOneCModal__modal-label"
-                    htmlFor="services-menu-password"
-                >
-                    Пароль
-                </label>
-                <div className="RedirectToOneCModal__modal-input-wrapper">
-                    <Input
-                        id="services-menu-password"
-                        type="password"
-                        value={MOCK_ONE_C_CREDENTIALS.password}
-                        readOnly
-                        size="large"
-                        autoComplete="off"
-                    />
-                    <Button
-                        type="default"
-                        icon={<CopyOutlined />}
-                        className="RedirectToOneCModal__copy-button"
-                        onClick={() => copyToClipboard(MOCK_ONE_C_CREDENTIALS.password)}
-                    >
-                        Скопировать
-                    </Button>
-                </div>
-            </div>
+            </Form>
         </Modal>
     );
 };

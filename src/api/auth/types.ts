@@ -16,3 +16,11 @@ export interface ISmsResultResponse extends ICommonResponse {
 export interface ICheckBitrixPortalResponse extends ICommonResponse {
     data: Record<string, unknown>;
 }
+
+export interface IRedirection1CResponse extends ICommonResponse {
+    data: {
+        login: string;
+        hashedPassword: string;
+        name: string;
+    };
+}

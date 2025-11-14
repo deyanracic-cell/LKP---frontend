@@ -12,16 +12,9 @@ import { IRootState } from 'redux/reducers/state';
 import { createSelector } from 'reselect';
 import { IMenu, IMenuItem, ISupplier, IUser, MenuKeys } from 'types';
 
-import { LINK_TO_1C_DEV, LINK_TO_1C_PROD } from '../const/constants';
-
 const selectRoles = (state: IRootState) => state.user.roles;
 export const selectMenuFoldState = (state: IRootState) => state.app.MenuFold;
 export const selectUserState = (state: IRootState) => state.user;
-
-const getOneCBaseUrl = (userOneCUrl: string): string => {
-    const isProdOneC = userOneCUrl === 'http://rn-lkp.samberi.com/lkp/hs/api/';
-    return isProdOneC ? LINK_TO_1C_PROD : LINK_TO_1C_DEV;
-};
 
 const baseMenuItems: IMenuItem[] = [
     {
@@ -49,18 +42,18 @@ const supplierAccessServices = [
     Services.supplierUndersupply,
 ];
 
-const supplierSupportLinks = (userOneCUrl: string): IMenuItem[] => [
+const supplierSupportLinks = [
     {
-        key: 'supplier-nomenclature-and-assortment' as MenuKeys,
-        link: getOneCBaseUrl(userOneCUrl),
+        key: MenuKeys.NomenclatureAndAssortment,
+        link: '#',
         title: ['Формирование номенклатуры', 'Ассортиментная матрица'],
         icon: [NomenclatureIcon, AssortmentIcon],
         itAntIcon: false,
-        isNewTab: true,
+        isNewTab: false,
         hasSeveralTitles: true,
     },
     {
-        key: 'supplier-merchandising' as MenuKeys,
+        key: MenuKeys.Merchandising,
         link: 'https://suppliers.samberi.com/upravlenie-akkauntom/',
         title: 'Мерчандайзинг',
         icon: MerchandisingIcon,
@@ -69,7 +62,7 @@ const supplierSupportLinks = (userOneCUrl: string): IMenuItem[] => [
     },
     // TODO временно скрыто
     // {
-    //     key: 'supplier-dataOVH' as MenuKeys,
+    //     key: MenuKeys.SupplierOvh,
     //     link: 'https://suppliers.samberi.com/upravlenie-akkauntom/',
     //     title: 'Данные ОВХ',
     //     icon: OvhIcon,
@@ -80,7 +73,7 @@ const supplierSupportLinks = (userOneCUrl: string): IMenuItem[] => [
 
 export const supplierPortalMenuItems: IMenuItem[] = [
     {
-        key: 'supplier-personal-data' as MenuKeys,
+        key: MenuKeys.PersonalData,
         link: 'https://suppliers.samberi.com/personal-data/',
         title: 'Личные данные',
         icon: PersonalDataIcon,
@@ -88,7 +81,7 @@ export const supplierPortalMenuItems: IMenuItem[] = [
         isNewTab: true,
     },
     {
-        key: 'supplier-account-management' as MenuKeys,
+        key: MenuKeys.SupplierAccountManagement,
         link: 'https://suppliers.samberi.com/upravlenie-akkauntom/',
         title: 'Управление аккаунтом',
         icon: ManagementIcon,
@@ -96,7 +89,7 @@ export const supplierPortalMenuItems: IMenuItem[] = [
         isNewTab: true,
     },
     {
-        key: 'supplier-access-rights' as MenuKeys,
+        key: MenuKeys.SupplierAccessRights,
         link: 'https://suppliers.samberi.com/',
         title: 'Права доступа',
         icon: KeyIcon,
@@ -104,7 +97,7 @@ export const supplierPortalMenuItems: IMenuItem[] = [
         isNewTab: true,
     },
     {
-        key: 'supplier-request' as MenuKeys,
+        key: MenuKeys.SupplierRequest,
         link: 'https://suppliers.samberi.com/',
         title: 'Обращение поставщика',
         icon: AppealsIcon,
@@ -138,24 +131,19 @@ const buildServiceMenuItems = (
 const hasSupplierSupportAccess = (authServices: ReturnType<typeof authorizedServices>): boolean =>
     supplierAccessServices.some((service) => authServices.has(service));
 
-export const menuItems = (roles: string[], userOneCUrl: string | null): IMenuItem[] => {
+export const menuItems = (roles: string[]): IMenuItem[] => {
     const authServices = authorizedServices(roles);
     const menu: IMenuItem[] = [...baseMenuItems, ...buildServiceMenuItems(authServices)];
 
     if (hasSupplierSupportAccess(authServices)) {
-        menu.push(...supplierSupportLinks(userOneCUrl || ''));
+        menu.push(...supplierSupportLinks);
     }
 
     return menu;
 };
 
-const selectMenu = (
-    pathname: string,
-    roles: string[],
-    menuFold: boolean,
-    userOneCUrl: string | null,
-): IMenu => {
-    const currMenu = menuItems(roles, userOneCUrl);
+const selectMenu = (pathname: string, roles: string[], menuFold: boolean): IMenu => {
+    const currMenu = menuItems(roles);
 
     const selectedMenu = currMenu.find((m) => m.link === pathname);
     if (selectedMenu) {
@@ -176,8 +164,8 @@ const selectMenu = (
 };
 
 export const menuSelector = (location: string) =>
-    createSelector([selectRoles, selectMenuFoldState, selectUserState], (roles, menuFold, user) =>
-        selectMenu(location, roles, menuFold, user.lkp_1cUrl),
+    createSelector([selectRoles, selectMenuFoldState], (roles, menuFold) =>
+        selectMenu(location, roles, menuFold),
     );
 
 export const selectSupplierWithIdState = (state: IUser, id: string): ISupplier => {

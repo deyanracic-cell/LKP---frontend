@@ -11,6 +11,13 @@ export enum MenuKeys {
     PriceChange = 'supplier-price',
     Form = 'form',
     Outsourcing = 'supplier-outsourcing',
+    NomenclatureAndAssortment = 'supplier-nomenclature-and-assortment',
+    Merchandising = 'supplier-merchandising',
+    SupplierOvh = 'supplier-dataOVH',
+    PersonalData = 'supplier-personal-data',
+    SupplierAccountManagement = 'supplier-account-management',
+    SupplierAccessRights = 'supplier-access-rights',
+    SupplierRequest = 'supplier-request',
 }
 
 export interface IMenuItem {

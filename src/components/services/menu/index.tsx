@@ -1,20 +1,22 @@
-import { createElement, FC, FunctionComponent, SVGProps, useState } from 'react';
+import { createElement, FC, FunctionComponent, MouseEvent, SVGProps, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 
 import { Menu } from 'antd';
-import { IMenu } from 'types';
+import { IMenu, MenuKeys } from 'types';
 
 import RedirectToOneCModal from './modal/RedirectToOneCModal';
 
 import './styles.css';
 
-const ONE_C_LINK_KEY = 'supplier-nomenclature-and-assortment';
+const ONE_C_LINK_KEY = MenuKeys.NomenclatureAndAssortment;
 
-const ServicesMenu: FC<IMenu> = ({ menuItems, pathname, menuFold }) => {
+const ServicesMenu: FC<IMenu> = ({ menuItems, menuFold }) => {
     const [isRedirectModalVisible, setIsRedirectModalVisible] = useState(false);
 
-    const handleMenuItemClick = (key: string) => {
+    const handleMenuItemClick = (key: string, event?: MouseEvent<HTMLAnchorElement>) => {
         if (key === ONE_C_LINK_KEY) {
+            event?.preventDefault();
+            event?.stopPropagation();
             setIsRedirectModalVisible(true);
         }
     };
@@ -36,12 +38,14 @@ const ServicesMenu: FC<IMenu> = ({ menuItems, pathname, menuFold }) => {
                                     {...(isNewTab
                                         ? { target: '_blank', rel: 'noopener noreferrer' }
                                         : {})}
-                                    onClick={() => handleMenuItemClick(key as string)}
-                                    className={({ isActive }) =>
-                                        isActive
-                                            ? `${pathname} Services-menu__link Services-menu__link_active`
-                                            : `${link} Services-menu__link Services-menu_not-active`
-                                    }
+                                    onClick={(event) => handleMenuItemClick(key as string, event)}
+                                    className={({ isActive }) => {
+                                        const shouldBeActive = key !== ONE_C_LINK_KEY && isActive;
+
+                                        return shouldBeActive
+                                            ? 'Services-menu__link Services-menu__link_active'
+                                            : 'Services-menu__link Services-menu_not-active';
+                                    }}
                                 >
                                     {isMultiple ? (
                                         <div className="Services-menu__multiple_wrapper">
