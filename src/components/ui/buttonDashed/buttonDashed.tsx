@@ -1,16 +1,17 @@
 /* eslint-disable */
+import { FC, ReactNode } from 'react';
 
 import './styles.css';
 
 interface ButtonDashedProps {
-    icon?: React.ReactNode;
+    icon?: ReactNode;
     onClick?: (event: any) => void;
     className?: string;
     disabled?: boolean;
     text: string;
     width?: number;
 }
-export const ButtonDashed: React.FC<ButtonDashedProps> = ({
+export const ButtonDashed: FC<ButtonDashedProps> = ({
     icon,
     onClick,
     className,
@@ -21,8 +22,8 @@ export const ButtonDashed: React.FC<ButtonDashedProps> = ({
     return (
         <button
             onClick={onClick}
-            className={`ButtonDashed ${className ? className : ''}`}
-            style={{ maxWidth: width ? width + 'px' : '100%' }}
+            className={`ButtonDashed ${className || ''}`}
+            style={{ maxWidth: width ? `${width}px` : '100%' }}
             disabled={disabled}
             type="button"
         >

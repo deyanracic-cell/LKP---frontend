@@ -38,6 +38,7 @@
     font-weight: 400;
     line-height: normal;
     margin: 0;
+    white-space: normal;
 }
 .ApplicationsComponent__cellText_danger {
     color: var(--COLOR_TEXT_THIRD);
@@ -71,6 +72,11 @@
     .ApplicationsComponent__btnName {
     cursor: default;
 }
+
+.ApplicationsComponent__btnName {
+    height: auto;
+}
+
 #applications-table
     .ApplicationsComponent__row.ant-table-row-level-1
     .ApplicationsComponent__btnName:hover

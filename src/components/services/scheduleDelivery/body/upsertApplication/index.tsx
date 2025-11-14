@@ -1,39 +1,33 @@
 /* eslint-disable */
-import '../styles.css';
-import {
-    Button,
-    DatePicker,
-    Form,
-    Input,
-    Modal,
-    Select,
-    Space,
-    Spin,
-    Switch,
-    TimePicker,
-} from 'antd';
-import { DateFormat, IModalChangeApplicationFormProps, IOptions } from 'types';
-import { ReactComponent as ModalCloseIcon } from 'icons/cancel.svg';
+import { FC } from 'react';
+
+import { DatePicker, Form, Input, Modal, Select, Space, Spin, Switch, TimePicker } from 'antd';
 import locale from 'antd/es/date-picker/locale/ru_RU';
-import { arrWeeksDay, getWeekDay, getWeekNumber } from 'modules/weeksday';
-import dayjs, { Dayjs } from 'dayjs';
+import { RuleObject } from 'antd/es/form';
+import type { NamePath } from 'antd/es/form/interface';
+import { Divider } from 'antd/lib';
 import { scheduleDeliveryApi } from 'api/scheduleDelivery/api';
-import _ from 'lodash';
-import { openNotification } from 'modules/common';
-import { TitleModal } from 'components/ui/titleModal/titleModal';
-import './styles.css';
 import { BaseButton } from 'components/ui/BaseButton/BaseButton';
 import { ButtonDashed } from 'components/ui/buttonDashed/buttonDashed';
-import { Divider } from 'antd/lib';
-import { RuleObject } from 'antd/es/form';
-import { FC } from 'react';
+import { TitleModal } from 'components/ui/titleModal/titleModal';
+import { REQUIRED_FIELD_MESSAGE } from 'const/constants';
+import dayjs, { Dayjs } from 'dayjs';
+import { ReactComponent as ModalCloseIcon } from 'icons/cancel.svg';
+import _ from 'lodash';
+import { openNotification } from 'modules/common';
+import { arrWeeksDay, getWeekDay, getWeekNumber } from 'modules/weeksday';
+import { DateFormat, IModalChangeApplicationFormProps, IOptions } from 'types';
+import { CalendarOutlined, ExclamationCircleFilled } from '@ant-design/icons';
+
+import { IDeliveryTimeList } from 'containers/services/scheduleDelivery/body/upsertApplication';
+
 import {
     calcDeliveryFromOrder,
     calcOrderFromDelivery,
     convertDeliveryTimeToFieldsValue,
 } from './utils';
-import { IDeliveryTimeList } from 'containers/services/scheduleDelivery/body/upsertApplication';
-import { REQUIRED_FIELD_MESSAGE } from 'const/constants';
+
+import './styles.css';
 
 const { Option } = Select;
 
@@ -53,14 +47,15 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
 
     const closeModal = () => {
         props.setVisible(false);
-        // props.setDefaultParameters();
     };
 
-    const disabledDate = (currentDate: Dayjs, getFieldValue: any) => {
-        // let ruCurrentDate = currentDate.locale('ru')
-        const dayDelivery = getFieldValue('dayDelivery')?.map((i: string) => getWeekNumber(i));
+    const disabledDate = (currentDate: Dayjs, getFieldValue: (name: NamePath) => unknown) => {
+        const dayDelivery = getFieldValue('dayDelivery') as string[] | undefined;
         const currentWeekDay = currentDate.isoWeekday();
-        const disabledWeekDay = dayDelivery ? !dayDelivery.includes(currentWeekDay) : true;
+        const disabledWeekDay = dayDelivery
+            ? !dayDelivery.map((i) => getWeekNumber(i)).includes(currentWeekDay)
+            : true;
+
         if (getFieldValue('temporarySchedule')) {
             return (
                 currentDate < dayjs().startOf('day') ||
@@ -84,13 +79,20 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                 disabledWeekDay
             );
         }
+
         return currentDate < dayjs().startOf('day') || disabledWeekDay;
     };
-    const validatorDate = (value: Dayjs, getFieldValue: any) => {
-        const dayDelivery = getFieldValue('dayDelivery')?.map((i: string) => getWeekNumber(i));
+
+    const validatorDate = (value: Dayjs, getFieldValue: (name: NamePath) => unknown) => {
+        const rawDayDelivery = getFieldValue('dayDelivery') as string[] | undefined;
+        const dayDelivery = Array.isArray(rawDayDelivery)
+            ? rawDayDelivery.map((i: string) => getWeekNumber(i))
+            : undefined;
+
         if (!value) {
             return Promise.resolve();
         }
+
         const currentWeekDay = value.isoWeekday();
         if (!dayDelivery || dayDelivery.includes(currentWeekDay)) {
             if (getFieldValue('temporarySchedule')) {
@@ -119,6 +121,7 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                 return Promise.resolve();
             }
         }
+
         return Promise.reject(new Error('Измените дату применения графика поставки'));
     };
 
@@ -169,11 +172,19 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
             closeIcon={<ModalCloseIcon />}
             footer={
                 <div className="ModalChangeApplicationForm__footer">
-                    <Button type="link" key={'preview'} onClick={props.previewClick}>
-                        Предварительный просмотр
-                    </Button>
+                    <ButtonDashed
+                        key="preview"
+                        onClick={props.previewClick}
+                        text="Предварительный просмотр"
+                    />
+
                     <div className="ModalChangeApplicationForm__footer-container">
-                        <ButtonDashed text="Отмена" onClick={closeModal} key="close" />
+                        <ButtonDashed
+                            text="Отмена"
+                            onClick={closeModal}
+                            key="close"
+                            className="invoice"
+                        />
                         <BaseButton
                             key="save"
                             text="Сохранить"
@@ -205,7 +216,7 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                             maxTagCount="responsive"
                             placeholder="Укажите форматы"
                             optionFilterProp="children"
-                            allowClear={true}
+                            allowClear
                             filterOption={(
                                 input: string,
                                 option: { children: string } | undefined,
@@ -216,9 +227,9 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                                     : false
                             }
                             onChange={(value: string | string[]) => {
-                                //@ts-ignore
+                                // @ts-ignore
                                 if (value.includes('all')) {
-                                    let fr = props.stateCommon.availableFormats.map(
+                                    const fr = props.stateCommon.availableFormats.map(
                                         (param) => param.id,
                                     );
                                     props.setFormatsParamsValue(fr);
@@ -249,7 +260,7 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                             maxTagCount="responsive"
                             placeholder="Укажите города"
                             optionFilterProp="children"
-                            allowClear={true}
+                            allowClear
                             filterOption={(
                                 input: string,
                                 option: { children: string } | undefined,
@@ -260,9 +271,9 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                                     : false
                             }
                             onChange={(value: string | string[]) => {
-                                //@ts-ignore
+                                // @ts-ignore
                                 if (value.includes('all')) {
-                                    let fr = props.stateCommon.availableCities.map(
+                                    const fr = props.stateCommon.availableCities.map(
                                         (param) => param.id,
                                     );
                                     props.setCitiesParamsValue(fr);
@@ -292,7 +303,7 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                             mode="multiple"
                             maxTagCount="responsive"
                             placeholder="Укажите магазины"
-                            allowClear={true}
+                            allowClear
                             optionFilterProp="children"
                             filterOption={(
                                 input: string,
@@ -304,9 +315,9 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                                     : false
                             }
                             onChange={(value: string | string[]) => {
-                                //@ts-ignore
+                                // @ts-ignore
                                 if (value.includes('all')) {
-                                    let fr = props.filterStores.map((param) => param.id);
+                                    const fr = props.filterStores.map((param) => param.id);
                                     // props.setCheckStoresValue(fr)
                                     props.form.setFieldsValue({
                                         stores: fr,
@@ -341,7 +352,7 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                             mode="multiple"
                             maxTagCount="responsive"
                             placeholder="Укажите товарные группы"
-                            allowClear={true}
+                            allowClear
                             optionFilterProp="children"
                             disabled={props.modalEdit}
                             filterOption={(
@@ -383,7 +394,7 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                             maxTagCount="responsive"
                             placeholder="Укажите производителей"
                             optionFilterProp="children"
-                            allowClear={true}
+                            allowClear
                             disabled={props.modalEdit}
                             filterOption={(
                                 input: string,
@@ -422,7 +433,7 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                             maxTagCount="responsive"
                             placeholder="Укажите температурные режимы"
                             optionFilterProp="children"
-                            allowClear={true}
+                            allowClear
                             disabled={props.modalEdit}
                             filterOption={(
                                 input: string,
@@ -453,7 +464,7 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                         }
                         rules={[{ required: true, message: REQUIRED_FIELD_MESSAGE }]}
                     >
-                        <Select placeholder="Укажите способ отправки" allowClear={true}>
+                        <Select placeholder="Укажите способ отправки" allowClear>
                             {responseSending?.data?.map((param) => (
                                 <Option key={param.id} value={param.id}>
                                     {param.value}
@@ -496,9 +507,9 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                                 className="ModalChangeApplicationForm__item_errParent"
                                 dependencies={['dayOrder']}
                                 rules={[
-                                    ({ getFieldValue }) => ({
-                                        validator(_, value) {
-                                            const arrDisabled = getFieldValue('dayOrder') || [];
+                                    ({ getFieldValue: getField }) => ({
+                                        validator(__, value) {
+                                            const arrDisabled = getField('dayOrder') || [];
 
                                             if (
                                                 !value ||
@@ -520,9 +531,9 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                                     maxTagCount="responsive"
                                     placeholder="Укажите выходные дни для заказа"
                                     optionFilterProp="children"
-                                    allowClear={true}
+                                    allowClear
                                     onChange={(value: string | string[]) => {
-                                        //@ts-ignore
+                                        // @ts-ignore
                                         if (value.includes('all')) {
                                             const fr = weeksday.map((param) => param.name);
                                             props.form.setFieldsValue({
@@ -554,7 +565,7 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                         rules={[
                             { required: true, message: REQUIRED_FIELD_MESSAGE },
                             ({ getFieldValue }) => ({
-                                validator(_) {
+                                validator() {
                                     const weekends: string[] = getFieldValue('weekendsOrder') ?? [];
                                     const selected: string[] = getFieldValue('dayOrder') ?? [];
 
@@ -578,9 +589,7 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                             placeholder="Укажите дни заказа"
                             optionFilterProp="children"
                             disabled={props.lockedBy === 'delivery'}
-                            //@ts-ignore
-                            onSelect={(value: any, option: Option) => {
-                                //@ts-ignore
+                            onSelect={(value: string, option) => {
                                 if (value.includes('all')) {
                                     const fr = weeksday.map((param) => param.name);
                                     props.handleAddFullClick('order', fr);
@@ -610,7 +619,7 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                                     className="ModalChangeApplicationForm__item"
                                     label={
                                         <p className="ModalChangeApplicationForm__subtitle">
-                                            Срок поставки
+                                            Срок доставки, дн
                                         </p>
                                     }
                                     style={{ marginBottom: 0 }}
@@ -643,9 +652,9 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                                                                 required: true,
                                                                 message: '',
                                                             },
-                                                            ({ getFieldValue }: any) => ({
+                                                            ({ getFieldValue }) => ({
                                                                 validator(
-                                                                    _: RuleObject,
+                                                                    __: RuleObject,
                                                                     valueInput: number,
                                                                 ) {
                                                                     if (!valueInput) {
@@ -669,8 +678,7 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                                                                             'itemsOrderDays',
                                                                         );
 
-                                                                    let fridayZero = false;
-                                                                    //{День заказа: [День поставки]}
+                                                                    // {День заказа: [День поставки]}
                                                                     const orderDaySeliveryDays: any =
                                                                         {};
 
@@ -684,13 +692,6 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                                                                             itemsOrderDays[i];
 
                                                                         if (daysBefore) {
-                                                                            if (
-                                                                                deliveryDay === 4 &&
-                                                                                daysBefore === '0'
-                                                                            ) {
-                                                                                fridayZero = true;
-                                                                            }
-
                                                                             const orderDay =
                                                                                 DAYS_ARR.at(
                                                                                     deliveryDay -
@@ -716,7 +717,7 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                                                                             }
                                                                         }
                                                                     }
-                                                                    //@ts-ignore
+                                                                    // @ts-ignore
                                                                     const currentIndex: number =
                                                                         DAYS_ARR.at(
                                                                             getWeekNumber(
@@ -735,7 +736,6 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                                                                         ];
 
                                                                     if (
-                                                                        currentIndex !== 5 &&
                                                                         currentDays.length > 1 &&
                                                                         props.lockedBy ===
                                                                             'delivery'
@@ -756,79 +756,32 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
 
                                                                         return Promise.reject();
                                                                     }
-                                                                    if (
-                                                                        currentIndex === 5 &&
-                                                                        fridayZero &&
-                                                                        currentDays.length > 1 &&
-                                                                        props.lockedBy ===
-                                                                            'delivery'
-                                                                    ) {
-                                                                        if (
-                                                                            currentDays.slice(
-                                                                                -1,
-                                                                            )[0] === value.name
-                                                                        ) {
-                                                                            openNotification(
-                                                                                'error',
-                                                                                'Ошибка',
-                                                                                'Не допустима установка на день заказа ПТ более одного дня поставки при наличии графика ПТ-0',
-                                                                            );
-                                                                        }
-                                                                        return Promise.reject();
-                                                                    }
 
-                                                                    if (
-                                                                        currentIndex === 5 &&
-                                                                        currentDays.length > 3 &&
-                                                                        props.lockedBy ===
-                                                                            'delivery'
-                                                                    ) {
-                                                                        if (
-                                                                            currentDays.slice(
-                                                                                -1,
-                                                                            )[0] === value.name
-                                                                        ) {
-                                                                            openNotification(
-                                                                                'error',
-                                                                                'Ошибка',
-                                                                                'Недопустимый график поставки. На день заказа ' +
-                                                                                    getWeekDay(
-                                                                                        currentIndex,
-                                                                                    ) +
-                                                                                    ' приходится более 3 дней поставки: ' +
-                                                                                    currentDays.join(
-                                                                                        ', ',
-                                                                                    ) +
-                                                                                    '. Измените срок поставки',
-                                                                            );
-                                                                        }
-                                                                        return Promise.reject();
-                                                                    }
-                                                                    //если с текущим полем все хорошо, нужно перепроверить поля с ошибками
+                                                                    // если с текущим полем все хорошо, нужно перепроверить поля с ошибками
                                                                     const needValidateFields: string[][] =
                                                                         [];
                                                                     props.inputList.data.forEach(
-                                                                        (i) => {
+                                                                        (element) => {
                                                                             if (
-                                                                                i.name !==
+                                                                                element.name !==
                                                                                     value.name &&
                                                                                 props.form.getFieldError(
                                                                                     [
                                                                                         'itemsOrderDays',
-                                                                                        i.name,
+                                                                                        element.name,
                                                                                     ],
                                                                                 ).length > 0 &&
                                                                                 props.form.getFieldValue(
                                                                                     [
                                                                                         'itemsOrderDays',
-                                                                                        i.name,
+                                                                                        element.name,
                                                                                     ],
                                                                                 ) !== undefined
                                                                             ) {
                                                                                 needValidateFields.push(
                                                                                     [
                                                                                         'itemsOrderDays',
-                                                                                        i.name,
+                                                                                        element.name,
                                                                                     ],
                                                                                 );
                                                                             }
@@ -885,9 +838,7 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                             placeholder="Укажите дни поставки"
                             optionFilterProp="children"
                             disabled={props.lockedBy === 'order'}
-                            //@ts-ignore
-                            onSelect={(value: any, option: Option) => {
-                                //@ts-ignore
+                            onSelect={(value: string, option) => {
                                 if (value.includes('all')) {
                                     const fr = weeksday.map((param) => param.name);
                                     props.handleAddFullClick('delivery', fr);
@@ -922,10 +873,10 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                         }
                         rules={[{ required: true, message: REQUIRED_FIELD_MESSAGE }]}
                     >
-                        <TimePicker style={{ width: '100%' }} locale={locale} format={'HH:mm'} />
+                        <TimePicker style={{ width: '100%' }} locale={locale} format="HH:mm" />
                     </Form.Item>
 
-                    {temporaryPeriod ? (
+                    {temporaryPeriod && (
                         <Form.Item
                             className="ModalChangeApplicationForm__item"
                             name="temporarySchedule"
@@ -941,10 +892,74 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                                 className="switch-crash"
                                 defaultChecked={false}
                                 disabled={props.modalEdit}
+                                onChange={(checked) => {
+                                    if (!checked) return;
+
+                                    Modal.confirm({
+                                        title: (
+                                            <div className="InformationModal__wrapper">
+                                                <p className="InformationModal__text m0">
+                                                    При создании заказов через опцию{' '}
+                                                    <span>«Временный график»</span> необходимо
+                                                    учитывать следующее:
+                                                </p>
+                                                <p className="mb0">
+                                                    <CalendarOutlined style={{ marginRight: 8 }} />
+                                                    Как установить дату заказа?
+                                                </p>
+                                                <ul className="mt0">
+                                                    <li>
+                                                        <p
+                                                            className="InformationModal__text "
+                                                            style={{ margin: '8px 0 0' }}
+                                                        >
+                                                            <span>Дата заказа</span> будет
+                                                            определяться как{' '}
+                                                            <span>«Дата поставки»</span> (которая
+                                                            попадает в период действия временного
+                                                            графика){' '}
+                                                            <span>минус «Срок поставки»</span>,
+                                                            указанный в вашем профиле.
+                                                        </p>
+                                                    </li>
+                                                </ul>
+                                                <p
+                                                    className="InformationModal__text"
+                                                    style={{ margin: '8px 0 0' }}
+                                                >
+                                                    <span>Результат:</span> Дата заказа в системе
+                                                    может быть <span>раньше</span>, чем значение в
+                                                    поле «Применить график с даты».
+                                                </p>
+                                                <p className="mb0">
+                                                    <ExclamationCircleFilled
+                                                        style={{ marginRight: 8 }}
+                                                    />
+                                                    На что обратить внимание?
+                                                </p>
+                                                <p className="InformationModal__text m0">
+                                                    Вы можете назначать даты поставки{' '}
+                                                    <span>только на те дни</span>, которые попадают
+                                                    в «Доступный период для действия временного
+                                                    графика».
+                                                </p>
+                                            </div>
+                                        ),
+                                        width: 600,
+                                        className: 'InformationModal',
+                                        centered: true,
+                                        icon: null,
+                                        okText: 'ОК',
+                                        okButtonProps: { type: 'primary' },
+                                        cancelButtonProps: { style: { display: 'none' } },
+                                        closable: false,
+                                        maskClosable: false,
+                                        keyboard: false,
+                                        onOk() {},
+                                    });
+                                }}
                             />
                         </Form.Item>
-                    ) : (
-                        ''
                     )}
                     <Form.Item
                         className="ModalChangeApplicationForm__item"
@@ -962,26 +977,29 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                                         Применить график с даты поставки
                                     </p>
                                 }
-                                help={
+                                className="ModalChangeApplicationForm__item_errParent"
+                                extra={
                                     !getFieldValue('temporarySchedule') && prohibitionRegularPeriod
-                                        ? 'Установлен запрет на изменение графиков в период: ' +
-                                          prohibitionRegularPeriod?.startDate.dayjs.format(
+                                        ? `Установлен запрет на изменение графиков в период: ${prohibitionRegularPeriod?.startDate.dayjs.format(
                                               'DD.MM.YYYY',
-                                          ) +
-                                          ' - ' +
-                                          prohibitionRegularPeriod?.endDate.dayjs.format(
+                                          )} - ${prohibitionRegularPeriod?.endDate.dayjs.format(
                                               'DD.MM.YYYY',
-                                          )
-                                        : ''
+                                          )}`
+                                        : undefined
                                 }
+                                dependencies={[
+                                    'temporarySchedule',
+                                    'dayDelivery',
+                                    'itemsOrderDays',
+                                ]}
                                 rules={[
                                     {
                                         required: true,
                                         message: 'Укажите дату применения графика поставки',
                                     },
-                                    ({ getFieldValue }) => ({
-                                        validator(_, value) {
-                                            return validatorDate(value, getFieldValue);
+                                    ({ getFieldValue: getField }) => ({
+                                        validator(__, value) {
+                                            return validatorDate(value, getField);
                                         },
                                     }),
                                 ]}
@@ -998,7 +1016,7 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                             </Form.Item>
                         )}
                     </Form.Item>
-                    {temporaryPeriod ? (
+                    {temporaryPeriod && (
                         // Поле окончание графиков - действует только, если заполнен интервал временных графиков в 1с и поставлена галочка Временный график temporarySchedule
                         <Form.Item
                             className="ModalChangeApplicationForm__item"
@@ -1015,41 +1033,56 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                                             Действует по
                                         </p>
                                     }
+                                    dependencies={['dateFrom', 'temporarySchedule']}
                                     help={
-                                        getFieldValue('temporarySchedule')
-                                            ? 'Доступный период для временного графика: ' +
-                                              temporaryPeriod?.startDate.dayjs.format(
-                                                  'DD.MM.YYYY',
-                                              ) +
-                                              ' - ' +
-                                              temporaryPeriod?.endDate.dayjs.format('DD.MM.YYYY')
-                                            : ''
+                                        getFieldValue('temporarySchedule') ? (
+                                            <span className="ModalChangeApplicationForm__extra">
+                                                Доступный период для временного графика:{' '}
+                                                {temporaryPeriod?.startDate.dayjs.format(
+                                                    'DD.MM.YYYY',
+                                                )}{' '}
+                                                -{' '}
+                                                {temporaryPeriod?.endDate.dayjs.format(
+                                                    'DD.MM.YYYY',
+                                                )}
+                                            </span>
+                                        ) : undefined
                                     }
                                     rules={[
                                         {
                                             required: getFieldValue('temporarySchedule'),
                                             message: '',
                                         },
-                                        ({ getFieldValue }) => ({
-                                            validator(_, value) {
-                                                // return validatorDate(value, getFieldValue);
-                                                if (getFieldValue('temporarySchedule')) {
+                                        ({ getFieldValue: getField }) => ({
+                                            validator(__, value) {
+                                                if (!getField('temporarySchedule'))
+                                                    return Promise.resolve();
+
+                                                if (!value) return Promise.resolve();
+                                                const dateFrom: Dayjs | undefined =
+                                                    getField('dateFrom');
+                                                const startBound =
+                                                    dateFrom ?? temporaryPeriod?.startDate.dayjs;
+                                                const endBound = temporaryPeriod?.endDate.dayjs;
+
+                                                if (dateFrom && value.isBefore(dateFrom, 'day')) {
+                                                    return Promise.reject();
+                                                }
+
+                                                if (startBound && endBound) {
                                                     if (
-                                                        value.isBetween(
-                                                            getFieldValue('dateFrom')
-                                                                ? getFieldValue('dateFrom')
-                                                                : temporaryPeriod?.startDate.dayjs,
-                                                            temporaryPeriod?.endDate.dayjs,
-                                                            'days',
+                                                        !value.isBetween(
+                                                            startBound,
+                                                            endBound,
+                                                            'day',
                                                             '[]',
                                                         )
                                                     ) {
-                                                        return Promise.resolve();
+                                                        return Promise.reject();
                                                     }
-                                                } else {
-                                                    return Promise.resolve();
                                                 }
-                                                return Promise.reject();
+
+                                                return Promise.resolve();
                                             },
                                         }),
                                     ]}
@@ -1062,15 +1095,18 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                                         size="small"
                                         locale={locale}
                                         disabledDate={(currentDate: Dayjs) => {
-                                            // return disabledDate(currentDate, getFieldValue);
-
                                             if (getFieldValue('temporarySchedule')) {
+                                                const dateFrom = getFieldValue('dateFrom');
+                                                const startDate = dayjs(dateFrom).isBefore(
+                                                    dayjs(temporaryPeriod?.startDate.dayjs),
+                                                )
+                                                    ? temporaryPeriod?.startDate.dayjs
+                                                    : dateFrom;
+
                                                 return (
                                                     currentDate < dayjs().startOf('day') ||
                                                     !currentDate.isBetween(
-                                                        getFieldValue('dateFrom')
-                                                            ? getFieldValue('dateFrom')
-                                                            : temporaryPeriod?.startDate.dayjs,
+                                                        startDate,
                                                         temporaryPeriod?.endDate.dayjs,
                                                         'days',
                                                         '[]',
@@ -1083,8 +1119,6 @@ export const ModalChangeApplicationForm: FC<IModalChangeApplicationFormProps> = 
                                 </Form.Item>
                             )}
                         </Form.Item>
-                    ) : (
-                        ''
                     )}
                     <Form.Item
                         className="ModalChangeApplicationForm__item"
