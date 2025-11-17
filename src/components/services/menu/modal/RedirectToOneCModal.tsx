@@ -32,6 +32,15 @@ const getOneCBaseUrl = (userOneCUrl: string): string => {
 const passwordIconRender = (visible: boolean) =>
     visible ? <EyeTwoTone rev={undefined} /> : <EyeInvisibleOutlined rev={undefined} />;
 
+const canUseAsyncClipboard = () => {
+    return (
+        typeof window !== 'undefined' &&
+        typeof navigator !== 'undefined' &&
+        !!navigator.clipboard?.writeText &&
+        window.isSecureContext
+    );
+};
+
 const RedirectToOneCModal: FC<IRedirectToOneCModalProps> = ({ isOpen, closeModal }) => {
     const { lkp_1cUrl: lkp1cUrl, login } = useSelector((state: IRootState) => state.user);
 
@@ -57,12 +66,7 @@ const RedirectToOneCModal: FC<IRedirectToOneCModalProps> = ({ isOpen, closeModal
             if (!successful) {
                 throw new Error('execCommand returned false');
             }
-            openNotification(
-                'success',
-                'Готово fallbackCopyToClipboard',
-                'Скопировано в буфер обмена',
-            );
-        } catch (err) {
+        } catch {
             openNotification(
                 'error',
                 'Ошибка',
@@ -73,19 +77,17 @@ const RedirectToOneCModal: FC<IRedirectToOneCModalProps> = ({ isOpen, closeModal
         }
     };
 
-    const handleCopy = (value?: string) => {
+    const handleCopy = async (value?: string) => {
         if (!value) return;
 
-        if (typeof navigator !== 'undefined' && navigator.clipboard && window.isSecureContext) {
-            navigator.clipboard
-                .writeText(value)
-                .then(() => {
-                    openNotification('success', 'Готово clipboard', 'Скопировано в буфер обмена');
-                })
-                .catch(() => {
-                    fallbackCopyToClipboard(value);
-                });
-        } else {
+        if (!canUseAsyncClipboard()) {
+            fallbackCopyToClipboard(value);
+            return;
+        }
+
+        try {
+            await navigator.clipboard.writeText(value);
+        } catch {
             fallbackCopyToClipboard(value);
         }
     };
