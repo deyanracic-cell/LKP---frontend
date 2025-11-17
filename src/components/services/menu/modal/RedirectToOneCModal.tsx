@@ -40,12 +40,54 @@ const RedirectToOneCModal: FC<IRedirectToOneCModalProps> = ({ isOpen, closeModal
             skip: !isOpen,
         });
 
+    const fallbackCopyToClipboard = (text: string) => {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.top = '0';
+        textarea.style.left = '0';
+        textarea.style.opacity = '0';
+
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+
+        try {
+            const successful = document.execCommand('copy');
+            if (!successful) {
+                throw new Error('execCommand returned false');
+            }
+            openNotification(
+                'success',
+                'Готово fallbackCopyToClipboard',
+                'Скопировано в буфер обмена',
+            );
+        } catch (err) {
+            openNotification(
+                'error',
+                'Ошибка',
+                'Не удалось скопировать, попробуйте вручную (Ctrl+C)',
+            );
+        } finally {
+            document.body.removeChild(textarea);
+        }
+    };
+
     const handleCopy = (value?: string) => {
         if (!value) return;
 
-        navigator.clipboard.writeText(value).catch(() => {
-            openNotification('error', 'Ошибка', 'Не удалось скопировать в буфер обмена');
-        });
+        if (typeof navigator !== 'undefined' && navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard
+                .writeText(value)
+                .then(() => {
+                    openNotification('success', 'Готово clipboard', 'Скопировано в буфер обмена');
+                })
+                .catch(() => {
+                    fallbackCopyToClipboard(value);
+                });
+        } else {
+            fallbackCopyToClipboard(value);
+        }
     };
 
     const handleRedirectTo1C = () => {
