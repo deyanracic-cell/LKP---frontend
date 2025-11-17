@@ -213,7 +213,7 @@ export interface IOutsourcingAddDayInfo {
     gender: string;
     guidTask: string;
     date: string;
-    guidStringTask: string;
+    guidStringTask: string[] | string;
     direction: string;
     typeWork: string;
     shop: string;
@@ -471,6 +471,7 @@ export interface IOutsourcingApplicationDayEmployeesRequest {
     timeEnd: string;
     gender: string;
     guidTask: string;
+    guidStringTask: string;
 }
 
 export interface IOutsourcingApplicationDayEmployeesResponse extends ICommonResponse {

@@ -50,11 +50,14 @@ export const EmployeeEmploymentCell: FC<EmployeeEmploymentCellProps> = ({
                     gender,
                     guidTask,
                     date,
-                    guidStringTask,
                     direction,
                     typeWork,
                     shop,
                 } = filteredEmployees[0];
+                const guidStringTaskArr = filteredEmployees.map(
+                    (employees) => employees.guidStringTask,
+                );
+
                 setDataAddDay({
                     shopId,
                     directionId,
@@ -64,7 +67,7 @@ export const EmployeeEmploymentCell: FC<EmployeeEmploymentCellProps> = ({
                     gender,
                     guidTask,
                     date,
-                    guidStringTask,
+                    guidStringTask: guidStringTaskArr,
                     direction,
                     typeWork,
                     shop,

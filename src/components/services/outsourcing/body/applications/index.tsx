@@ -177,10 +177,23 @@ export const OutsourcingApplicationsComponent: FC<IOutsourcingApplicationsCompon
                 align: 'left',
                 ellipsis: true,
                 fixed: 'left',
+                filters: filterList(['М', 'Ж', 'Любой']),
+                filterSearch: true,
+                onFilter: (value: string, record: IOutsourcingApplicationsTableRow) =>
+                    record.gender === value,
             },
             ...columnsAdd,
         ];
-    }, [availableStores, clickApplicationAddRow, columnsAdd, sortParam?.asc, sortParam?.id]);
+    }, [
+        availableStores,
+        clickApplicationAddRow,
+        columnsAdd,
+        listOfDirectionToFilter,
+        listOfStoresToFilter,
+        listOfTypeWorkToFilter,
+        sortParam?.asc,
+        sortParam?.id,
+    ]);
 
     useEffect(() => {
         setKey((prev) => prev + 1);

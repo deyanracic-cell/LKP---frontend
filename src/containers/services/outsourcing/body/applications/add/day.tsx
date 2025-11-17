@@ -82,6 +82,9 @@ export const OutsourcingApplicationDayAddContainer: FC<
             timeEnd: getFormattedTime(addDayRecord?.date, addDayRecord?.timeEnd),
             gender: getNameGender(addDayRecord?.gender),
             guidTask: addDayRecord?.guidTask,
+            guidStringTask: Array.isArray(addDayRecord.guidStringTask)
+                ? addDayRecord.guidStringTask.join(',')
+                : addDayRecord.guidStringTask,
         },
         {
             skip: !visible && !addDayRecord?.date,
@@ -153,12 +156,21 @@ export const OutsourcingApplicationDayAddContainer: FC<
                         timeEnd: addDayRecord.timeEnd,
                         timeWork: 0,
                         timeBreak: 0,
-                        guidStringTask: addDayRecord.guidStringTask,
+                        guidStringTask: addDayRecord.guidStringTask[0],
                     },
                 ]);
             }
         }
-    }, [isFetchingApplicationDayEmployees, applicationDayEmployees]);
+    }, [
+        isFetchingApplicationDayEmployees,
+        applicationDayEmployees,
+        form,
+        filteredListEmployees,
+        outsourcingEmployees?.data.tableContent,
+        addDayRecord.timeStart,
+        addDayRecord.timeEnd,
+        addDayRecord.guidStringTask,
+    ]);
 
     const close = () => {
         form.resetFields();
@@ -280,7 +292,8 @@ export const OutsourcingApplicationDayAddContainer: FC<
                 store: addDayRecord.shopId,
                 direction: addDayRecord.directionId,
                 typeWork: addDayRecord.typeWorkId,
-                guidStringTask: addDayRecord.guidStringTask,
+                // TODO необходимо ли guidStringTask при назначении/удалении сотрудника?
+                guidStringTask: addDayRecord.guidStringTask[0],
                 guidTask: addDayRecord.guidTask,
                 date: dayjs
                     .tz(formValues.period.date, 'Etc/GMT-10')
