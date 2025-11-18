@@ -20,7 +20,7 @@ export const getWeekDay = (num: number) => {
             return 'error';
     }
 };
-export const getWeekNumber = (num: string) => {
+export const getWeekNumber = (num: string): number => {
     switch (num) {
         case 'Пн':
             return 1;
