@@ -32,7 +32,7 @@ export const ModalLegitimacy: React.FC = () => {
         });
         pln.push({
             value: id,
-            label: <div dangerouslySetInnerHTML={{ __html: content.body.innerHTML }}></div>,
+            label: <div dangerouslySetInnerHTML={{ __html: content.body.innerHTML }} />,
         });
     });
     const [checkedList, setCheckedList] = useState(chk);

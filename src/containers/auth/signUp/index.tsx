@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { MutableRefObject, useCallback, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 
@@ -7,6 +7,7 @@ import { Spin } from 'antd/lib';
 import { registrationApi } from 'api/registrartion/api';
 import { IRegisterPartnerRequest } from 'api/registrartion/types';
 import { SignUpForm } from 'components/auth/signUp';
+import useFilteredLegitimacy from 'hooks/useFilteredLegitimacy';
 import { openNotification } from 'modules/common';
 import { lsSaveToken } from 'modules/local_storage/token';
 import Reaptcha from 'reaptcha';
@@ -27,15 +28,14 @@ export const SignUpContainer = () => {
         registrationApi.endpoints.getWaresGroups.useQuery();
     const { data: services, isFetching: loadingServices } =
         registrationApi.endpoints.getServices.useQuery();
+    const { data: legitimacy, isFetching: loadingLegitimacy } =
+        registrationApi.endpoints.getLegitimacy.useQuery();
 
     const [registerPartnerFetch] = registrationApi.endpoints.registerPartner.useMutation();
     const [loading, setLoading] = useState(false);
-    const [reCapthca, setReCapthca] = useState(false);
+    const [reCaptcha, setReCaptcha] = useState(false);
     const captchaRef = useRef<Reaptcha>(null);
-    const formMapRef = useRef<
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        React.MutableRefObject<ProFormInstance<any> | undefined>[]
-    >([]);
+    const formMapRef = useRef<MutableRefObject<ProFormInstance>[]>([]);
     const { filteredServices, filteredWaresGroups, handleTypeChange } = useSignUpFormFilters(
         services,
         waresGroup?.data,
@@ -48,10 +48,13 @@ export const SignUpContainer = () => {
 
     const { contactErrorInfo, loadingInfoByInn, updateContractStatusAndError, debouncedInnSearch } =
         useInnFormHandler(formMapRef);
+
+    const filteredLegitimacy = useFilteredLegitimacy(legitimacy);
+
     const submitRegistration = useCallback(
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         async (values: any) => {
-            if (!reCapthca) {
+            if (!reCaptcha) {
                 openNotification('error', 'Ошибка', 'Подтвердите, что вы не робот!');
                 setLoading(false);
                 return;
@@ -66,7 +69,6 @@ export const SignUpContainer = () => {
                 lastname: values.lastname,
                 firstname: values.firstname,
                 surname: values.surname,
-                // phone: values.phone,
                 phone: values.phone.replace(/\s/g, ''),
                 email: values.email,
                 password: values.password,
@@ -104,7 +106,7 @@ export const SignUpContainer = () => {
                 setLoading(false);
             }
         },
-        [navigate, reCapthca, registerPartnerFetch, dispatch],
+        [navigate, reCaptcha, registerPartnerFetch, dispatch],
     );
 
     return (
@@ -115,7 +117,8 @@ export const SignUpContainer = () => {
                     loadingTypeValues ||
                     loadingServices ||
                     loadingWaresGroup ||
-                    loadingInfoByInn
+                    loadingInfoByInn ||
+                    loadingLegitimacy
                 }
             >
                 <SignUpForm
@@ -125,7 +128,7 @@ export const SignUpContainer = () => {
                     debouncedInnSearch={debouncedInnSearch}
                     setLoading={setLoading}
                     submitRegistration={submitRegistration}
-                    setReCapthca={setReCapthca}
+                    setReCaptcha={setReCaptcha}
                     captchaRef={captchaRef}
                     filteredServices={filteredServices}
                     filteredWaresGroups={filteredWaresGroups}
@@ -137,6 +140,7 @@ export const SignUpContainer = () => {
                     loadingCheckPhone={loadingCheckPhone}
                     checkHandlePhone={checkHandlePhone}
                     phoneCheckError={phoneCheckError}
+                    legitimacy={filteredLegitimacy}
                 />
             </Spin>
         </div>

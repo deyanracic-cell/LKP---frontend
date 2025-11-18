@@ -1,21 +1,20 @@
-/* eslint-disable */
-
 import { apiSlice } from 'api/apiSlice';
-import {
-    IPartnerInfoByInnResponse,
-    IRegisterPartnerRequest,
-    IWaresGroupsRegistrationResponse,
-} from './types';
-import { IValueLabel } from 'types';
+import { ILegitimacy, IWaresGroupsComm } from 'api/common/types';
+import { getWaresGroupData } from 'api/common/util';
 import {
     ICheckEmailResponse,
     ICheckPhoneRequest,
     ICheckPhoneResponse,
     IRegisterPartnerResponse,
 } from 'api/types';
+import { IValueLabel } from 'types';
+
+import {
+    IPartnerInfoByInnResponse,
+    IRegisterPartnerRequest,
+    IWaresGroupsRegistrationResponse,
+} from './types';
 import { getServiceData } from './util';
-import { IWaresGroupsComm } from 'api/common/types';
-import { getWaresGroupData } from 'api/common/util';
 
 export const registrationApi = apiSlice.injectEndpoints({
     endpoints: (builder) => ({
@@ -40,6 +39,12 @@ export const registrationApi = apiSlice.injectEndpoints({
                 data: { code: string; title: string; description: string }[];
             }) => {
                 return getServiceData(response.data);
+            },
+        }),
+        getLegitimacy: builder.query<ILegitimacy[], void>({
+            query: () => `/registration/legitimacy`,
+            transformResponse: (response: { data: ILegitimacy[] }) => {
+                return response.data;
             },
         }),
         getPartnerInfoByInn: builder.query<IPartnerInfoByInnResponse, string>({

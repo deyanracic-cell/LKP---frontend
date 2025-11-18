@@ -164,27 +164,6 @@ export interface ISupplierState {
     status: SupplierStatusType;
 }
 
-export interface ISignUpFormProps {
-    submitRegistration(values: any): Promise<boolean | void>;
-    formMapRef: MutableRefObject<MutableRefObject<any>[]>;
-    setLoading(loading: boolean): any;
-    setReCapthca(reCapthca: boolean): any;
-    captchaRef: React.LegacyRef<Reaptcha> | undefined;
-    contactErrorInfo: IContactErrorInfo;
-    checkContact: (contactValue: number) => void;
-    debouncedInnSearch: DebouncedFunc<(inn: string) => void>;
-    filteredServices: ISignUpFormService[];
-    filteredWaresGroups: IWaresGroupsComm[];
-    handleTypeChange: (value: string) => void;
-    typeValues: IValueLabel[] | undefined;
-    checkHandleEmail: (email: string) => void;
-    loadingCheckEmail: boolean;
-    emailCheckError: string | undefined;
-    loadingCheckPhone: boolean;
-    checkHandlePhone: (phone: string) => void;
-    phoneCheckError: string | undefined;
-}
-
 export interface ISignUpFormStepOne {
     typeValues: IValueLabel[] | undefined;
     handleTypeChange: (value: string) => void;
@@ -192,13 +171,7 @@ export interface ISignUpFormStepOne {
     debouncedInnSearch: DebouncedFunc<(inn: string) => void>;
     contactErrorInfo: IContactErrorInfo;
 }
-export interface ISignUpFormStepThree {
-    filteredWaresGroups: IWaresGroupsComm[];
-    filteredServices: ISignUpFormService[];
-    setReCapthca: (reCapthca: boolean) => void;
-    captchaRef: React.LegacyRef<Reaptcha> | undefined;
-    setLoading: (loading: boolean) => void;
-}
+
 export interface ISignUpFormService {
     label: React.ReactNode;
     value: string;
