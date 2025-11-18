@@ -25,7 +25,7 @@ import { DebouncedFunc } from 'lodash';
 import Reaptcha from 'reaptcha';
 import { IWaresGroupsRegistrationResponse } from 'api/registrartion/types';
 import { IValueResponse } from 'api/types';
-import { IWaresGroupsComm } from 'api/common/types';
+import { ILegitimacy, IWaresGroupsComm } from 'api/common/types';
 import { IValueLabel } from './common';
 
 export interface IFormSupplierStepOneProps {
@@ -133,17 +133,25 @@ export interface IFormSupplierStepThreeProps {
     waresGroupsResponse: IWaresGroupsRegistrationResponse | undefined;
     transferOfOwnershipResponse: IValueLabelTypicalResponse | undefined;
 }
+
 export interface IFormSupplierStepFourProps {
+    isDisabledForm: boolean;
+    legitimacy: ILegitimacy[];
+    blockingFiled?: boolean;
+}
+
+export interface IFormSupplierStepFiveProps {
     formMapRef: MutableRefObject<MutableRefObject<any>[]>;
     fileUploadList: IFileList[];
     disabledForm: boolean;
     blockingFiled: boolean | undefined;
     priceListTemplateLink: string | null;
     filesResponse: IFileData[];
-    returnFileList(codeFile: string): UploadFile<any>[];
-    uploadFile(options: UploadRequestOption<any>, codeFile: string): void;
+    returnFileList(codeFile: string): UploadFile[];
+    uploadFile(options: UploadRequestOption, codeFile: string): void;
     deleteFile(file: UploadFile<File & { modelId: string }>): Promise<boolean | void>;
 }
+
 export interface ISupplierName {
     full_with_opf: string;
     short_with_opf: string;

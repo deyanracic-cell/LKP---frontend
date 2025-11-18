@@ -137,3 +137,5 @@ export const REQUIRED_POINTS_OF_LEGITIMACY = [1, 2, 4, 5, 6, 7, 11];
 export const REQUIRED_FIELD_MESSAGE = 'Поле обязательно для заполнения';
 
 export const DOCUMENT_TYPE_LIST = ['Паспорт гражданина РФ', 'Иностранный паспорт'];
+
+export const REQUIRED_POINTS_OF_LEGITIMACY = [1, 2, 4, 5, 6, 7, 11];
