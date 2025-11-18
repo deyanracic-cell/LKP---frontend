@@ -272,7 +272,7 @@ export const scheduleDeliveryApi = apiSlice.injectEndpoints({
             },
         }),
         getTemporaryPeriod: builder.query<IPeriod | undefined, void>({
-            query: (params) => `/schedule_delivery/temporary_period`,
+            query: () => `/schedule_delivery/temporary_period`,
             transformResponse: (response: { data: { dateFrom: string; dateTo: string } }) => {
                 let object: IPeriod | undefined = undefined;
                 if (response.data?.dateFrom) {
@@ -295,7 +295,7 @@ export const scheduleDeliveryApi = apiSlice.injectEndpoints({
             },
         }),
         getProhibitionRegularPeriod: builder.query<IPeriod | undefined, void>({
-            query: (params) => `/schedule_delivery/prohibition_period`,
+            query: () => `/schedule_delivery/prohibition_period`,
             transformResponse: (response: { data: { dateFrom: string; dateTo: string } }) => {
                 let object: IPeriod | undefined = undefined;
                 if (response.data?.dateFrom) {
@@ -319,5 +319,3 @@ export const scheduleDeliveryApi = apiSlice.injectEndpoints({
         }),
     }),
 });
-// export const {
-// } = scheduleDeliveryApi;

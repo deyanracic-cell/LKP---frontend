@@ -1,30 +1,35 @@
 /* eslint-disable */
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { FC, useCallback, useEffect, useMemo, useState } from 'react';
+import { useSelector } from 'react-redux';
+
+import { scheduleDeliveryApi } from 'api/scheduleDelivery/api';
+import {
+    IApplicationPreviewRequest,
+    IScheduleTableConditionsContent,
+} from 'api/scheduleDelivery/types';
+import { TAB_KEYS } from 'const/constants';
+import dayjs from 'dayjs';
+import { openNotification } from 'modules/common';
+import { scheduleDeliveryActions } from 'redux/actions';
+import { IRootState } from 'redux/reducers/state';
+import { useAppDispatch } from 'redux/store';
 import {
     IScheduleDeliveryDays,
     IScheduleInitialModalContent,
     ITabsScheduleDeliveryContainerProps,
 } from 'types';
+
+import { ScheduleApplicationContainer } from 'containers/services/scheduleDelivery/body/applications';
 import { TableScheduleFormContainer } from 'containers/services/scheduleDelivery/body/common';
 import { TableScheduleConditionsContainer } from 'containers/services/scheduleDelivery/body/conditions';
-import { ScheduleApplicationContainer } from 'containers/services/scheduleDelivery/body/applications';
 import { ModalChangeApplicationContainer } from 'containers/services/scheduleDelivery/body/upsertApplication';
-import dayjs from 'dayjs';
-import { openNotification } from 'modules/common';
-import { useSelector } from 'react-redux';
-import { scheduleDeliveryActions } from 'redux/actions';
-import { IRootState } from 'redux/reducers/state';
-import {
-    IScheduleTableConditionsContent,
-    IApplicationPreviewRequest,
-} from 'api/scheduleDelivery/types';
-import { scheduleDeliveryApi } from 'api/scheduleDelivery/api';
-import { useAppDispatch } from 'redux/store';
-import { TAB_KEYS } from 'const/constants';
-import { ModalCancelScheduleDeliveryContainer } from './cancelSchedule';
+
 import { ModalConditionsPreviewContainer } from './applicationPreview';
+import { ModalCancelScheduleDeliveryContainer } from './cancelSchedule';
+
 import './styles.css';
-export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContainerProps> = ({
+
+export const TabsScheduleDeliveryContainer: FC<ITabsScheduleDeliveryContainerProps> = ({
     visibleModalChg,
     setVisibleModalChg,
     title,
@@ -57,7 +62,7 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
             setModalEdit(false);
             setSdApplicationId('');
         }
-    }, [initialModalValue, newModalValue, visibleModalChg]);
+    }, [dispatch, initialModalValue, newModalValue, visibleModalChg]);
 
     const getHeightSCroll = () => {
         const divCom = document.getElementById('div-common');
@@ -117,11 +122,11 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
         [dispatch, setModalEdit, setVisibleModalChg, setTitle],
     );
 
-    const sendSheduleApplication = async (sdApplicationId: string) => {
+    const sendSheduleApplication = async (applicationId: string) => {
         try {
             dispatch(scheduleDeliveryActions.loading(true));
             const response = await sendScheduleApplicationPerformFetch({
-                sdApplicationId: sdApplicationId,
+                sdApplicationId: applicationId,
                 userUuid: user.uuid,
             }).unwrap();
             dispatch(scheduleDeliveryActions.setSdApplicationIdUpdateTbl(response.data.id));
@@ -137,7 +142,6 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
             setRowDelete(row);
             setVisibleModalCancel(true);
         },
-        // [props]
         [setVisibleModalCancel, setRowDelete],
     );
     const [visiblePreview, setVisiblePreview] = useState(false);
@@ -213,7 +217,6 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
                 visible={visibleModalChg}
                 setVisible={setVisibleModalChg}
                 title={title}
-                sendSheduleApplication={sendSheduleApplication}
                 sdApplicationId={sdApplicationId}
                 needSetDefaultParams={needSetDefaultParams}
                 setNeedSetDefaultParams={setNeedSetDefaultParams}
