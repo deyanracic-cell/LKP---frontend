@@ -211,7 +211,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
             IOutsourcingApplicationDayEmployeesRequest
         >({
             query: (params) =>
-                `/outsourcing/application/employees/${params.supplierCode}/${params.timeStart}/${params.timeEnd}/${params.store}/${params.direction}/${params.typeWork}/${params.guidTask}/${params.gender}`,
+                `/outsourcing/application/employees/${params.supplierCode}/${params.timeStart}/${params.timeEnd}/${params.store}/${params.direction}/${params.typeWork}/${params.gender}?guid_string_task=${params.guidStringTask}`,
 
             transformResponse: (response: IOutsourcingApplicationDayEmployeesApi) => {
                 return {
