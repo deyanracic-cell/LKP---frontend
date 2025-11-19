@@ -6,18 +6,15 @@ import { ReactComponent as MainIcon } from 'icons/main.svg';
 import { ReactComponent as ManagementIcon } from 'icons/management.svg';
 import { ReactComponent as MerchandisingIcon } from 'icons/merchandising.svg';
 import { ReactComponent as NomenclatureIcon } from 'icons/nomenclature.svg';
-import { ReactComponent as OvhIcon } from 'icons/ovh.svg';
+// import { ReactComponent as OvhIcon } from 'icons/ovh.svg';
 import { ReactComponent as PersonalDataIcon } from 'icons/personal-data.svg';
 import { IRootState } from 'redux/reducers/state';
 import { createSelector } from 'reselect';
 import { IMenu, IMenuItem, ISupplier, IUser, MenuKeys } from 'types';
 
-// наименование ссылок, которые летят с бека
-// "http://or-server.samberi.com/test_LKP_zavarin/hs/api/" - тестовая
-// "http://rn-lkp.samberi.com/lkp/hs/api/" - продовская
-
 const selectRoles = (state: IRootState) => state.user.roles;
 export const selectMenuFoldState = (state: IRootState) => state.app.MenuFold;
+export const selectUserState = (state: IRootState) => state.user;
 
 const baseMenuItems: IMenuItem[] = [
     {
@@ -45,44 +42,38 @@ const supplierAccessServices = [
     Services.supplierUndersupply,
 ];
 
-const supplierSupportLinks: IMenuItem[] = [
+const supplierSupportLinks = [
     {
-        key: 'supplier-nomenclature' as MenuKeys,
-        link: 'https://suppliers.samberi.com/upravlenie-akkauntom/',
-        title: 'Формирование номенклатуры',
-        icon: NomenclatureIcon,
+        key: MenuKeys.NomenclatureAndAssortment,
+        link: '#',
+        title: ['Формирование номенклатуры', 'Ассортиментная матрица'],
+        icon: [NomenclatureIcon, AssortmentIcon],
         itAntIcon: false,
-        isNewTab: true,
+        isNewTab: false,
+        hasSeveralTitles: true,
     },
     {
-        key: 'supplier-assortment' as MenuKeys,
-        link: 'https://suppliers.samberi.com/upravlenie-akkauntom/',
-        title: 'Ассортиментная матрица',
-        icon: AssortmentIcon,
-        itAntIcon: false,
-        isNewTab: true,
-    },
-    {
-        key: 'supplier-merchandising' as MenuKeys,
+        key: MenuKeys.Merchandising,
         link: 'https://suppliers.samberi.com/upravlenie-akkauntom/',
         title: 'Мерчандайзинг',
         icon: MerchandisingIcon,
         itAntIcon: false,
         isNewTab: true,
     },
-    {
-        key: 'supplier-dataOVH' as MenuKeys,
-        link: 'https://suppliers.samberi.com/upravlenie-akkauntom/',
-        title: 'Данные ОВХ',
-        icon: OvhIcon,
-        itAntIcon: false,
-        isNewTab: true,
-    },
+    // TODO временно скрыто
+    // {
+    //     key: MenuKeys.SupplierOvh,
+    //     link: 'https://suppliers.samberi.com/upravlenie-akkauntom/',
+    //     title: 'Данные ОВХ',
+    //     icon: OvhIcon,
+    //     itAntIcon: false,
+    //     isNewTab: true,
+    // },
 ];
 
 export const supplierPortalMenuItems: IMenuItem[] = [
     {
-        key: 'supplier-personal-data' as MenuKeys,
+        key: MenuKeys.PersonalData,
         link: 'https://suppliers.samberi.com/personal-data/',
         title: 'Личные данные',
         icon: PersonalDataIcon,
@@ -90,7 +81,7 @@ export const supplierPortalMenuItems: IMenuItem[] = [
         isNewTab: true,
     },
     {
-        key: 'supplier-account-management' as MenuKeys,
+        key: MenuKeys.SupplierAccountManagement,
         link: 'https://suppliers.samberi.com/upravlenie-akkauntom/',
         title: 'Управление аккаунтом',
         icon: ManagementIcon,
@@ -98,7 +89,7 @@ export const supplierPortalMenuItems: IMenuItem[] = [
         isNewTab: true,
     },
     {
-        key: 'supplier-access-rights' as MenuKeys,
+        key: MenuKeys.SupplierAccessRights,
         link: 'https://suppliers.samberi.com/',
         title: 'Права доступа',
         icon: KeyIcon,
@@ -106,7 +97,7 @@ export const supplierPortalMenuItems: IMenuItem[] = [
         isNewTab: true,
     },
     {
-        key: 'supplier-request' as MenuKeys,
+        key: MenuKeys.SupplierRequest,
         link: 'https://suppliers.samberi.com/',
         title: 'Обращение поставщика',
         icon: AppealsIcon,
@@ -176,7 +167,7 @@ export const menuSelector = (location: string) =>
     createSelector([selectRoles, selectMenuFoldState], (roles, menuFold) =>
         selectMenu(location, roles, menuFold),
     );
-export const selectUserState = (state: IRootState) => state.user;
+
 export const selectSupplierWithIdState = (state: IUser, id: string): ISupplier => {
     // eslint-disable-next-line no-shadow
     const supplier = state.suppliers.find((supplier) => supplier.id === id);

@@ -3,13 +3,12 @@
 .ant-menu {
     display: flex;
     flex-direction: column;
-    /* row-gap: 21px; */
 }
 .ant-menu::before {
     display: none;
 }
 .ant-menu .ant-menu-item {
-    height: 46px;
+    height: auto;
 }
 .ant-menu-item-selected {
     background-color: transparent !important;
@@ -161,7 +160,6 @@
     align-items: center;
 }
 .Services-menu__icon {
-    /* padding: 10px; */
     width: 26px;
     height: 26px;
 }
@@ -171,4 +169,17 @@
 .Services-menu .ant-menu-item {
     margin: 0;
     padding: 0;
+}
+
+.Services-menu__multiple_wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.Services-menu__multiple_element {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
 }

@@ -137,3 +137,6 @@ export const REQUIRED_POINTS_OF_LEGITIMACY = [1, 2, 4, 5, 6, 7, 11];
 export const REQUIRED_FIELD_MESSAGE = 'Поле обязательно для заполнения';
 
 export const DOCUMENT_TYPE_LIST = ['Паспорт гражданина РФ', 'Иностранный паспорт'];
+
+export const LINK_TO_1C_PROD = 'https://lkp.samberi.com/lkp/ru_RU/';
+export const LINK_TO_1C_DEV = 'https://or-server.samberi.com/test_LKP_zavarin/ru_RU/';
