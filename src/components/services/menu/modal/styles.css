@@ -1,0 +1,20 @@
+.RedirectToOneCModal__redirect-modal .ant-modal-content {
+    padding: 32px;
+}
+
+.RedirectToOneCModal__modal-description {
+    margin: 16px 0;
+    font-size: 14px;
+    line-height: 20px;
+    opacity: 0.8;
+}
+
+.RedirectToOneCModal__form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.RedirectToOneCModal__input > span > span {
+    height: 34px;
+}

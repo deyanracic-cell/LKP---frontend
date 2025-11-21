@@ -126,7 +126,7 @@ export const FormSupplierContainer = () => {
         }
 
         const { fourthStep } = formData;
-        formMapRef.current[3].current?.setFieldsValue({
+        formMapRef.current[4].current?.setFieldsValue({
             files: fourthStep?.fileList?.reduce(
                 (acc, file) => ({
                     ...acc,

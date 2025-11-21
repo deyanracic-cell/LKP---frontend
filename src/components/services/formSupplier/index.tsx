@@ -36,12 +36,14 @@ import { filterRequiredFiles, getInfoPriorityGroup } from './helpers';
 import { FormSupplierStepOne } from './steps/stepOne';
 import { FormSupplierStepTwo } from './steps/stepTwo';
 import { FormSupplierStepThree } from './steps/stepThree';
-import { FormSupplierStepFour } from './steps/stepFour';
+import FormSupplierStepFour from './steps/stepFour';
+import { FormSupplierStepFive } from './steps/stepFive';
 import { useFormSupplierData } from './useFormSupplierData';
 import { useAlcoholLicenseLogic } from './useAlcoholLicenseLogic';
 import { useBankData } from './useBankData';
 import { useBankAdditionalDetailsData } from './useBankAdditionalDetailsData';
 import './styles.css';
+import useFilteredLegitimacy from 'hooks/useFilteredLegitimacy';
 
 export interface IFormSupplierComponentProps {
     submitStepRegistration: (steps: number, needSuccessMess: boolean) => Promise<boolean>;
@@ -118,9 +120,12 @@ export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo((prop
         loadingFormats,
         standardFormsResponse,
         loadingStandardForms,
+        legitimacy,
+        loadingLegitimacy,
     } = useFormSupplierData();
 
     const filteredRequiredFiles = filterRequiredFiles(filesResponse?.data || [], props.companyType);
+    const filteredLegitimacy = useFilteredLegitimacy(legitimacy);
 
     const { isAlco, setIsAlco, optionsDisabledAlco } = useAlcoholLicenseLogic(props.formMapRef);
 
@@ -559,7 +564,8 @@ export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo((prop
                     loadingFormats ||
                     loadingStandardForms ||
                     loadingCitiesTransportScheme ||
-                    props.isLoadingDiadocCounteragents
+                    props.isLoadingDiadocCounteragents ||
+                    loadingLegitimacy
                 }
             >
                 <StepsForm
@@ -701,6 +707,11 @@ export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo((prop
                         transferOfOwnershipResponse={transferOfOwnershipResponse}
                     />
                     <FormSupplierStepFour
+                        isDisabledForm={props.disabledForm}
+                        legitimacy={filteredLegitimacy}
+                        blockingFiled={blockingFiled}
+                    />
+                    <FormSupplierStepFive
                         formMapRef={props.formMapRef}
                         fileUploadList={props.fileUploadList}
                         disabledForm={props.disabledForm}

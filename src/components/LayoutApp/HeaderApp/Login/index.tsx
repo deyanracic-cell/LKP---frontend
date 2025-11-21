@@ -1,4 +1,4 @@
-import { createElement, FC } from 'react';
+import { createElement, FC, FunctionComponent, SVGProps } from 'react';
 import { useSelector } from 'react-redux';
 import { Link, NavLink } from 'react-router-dom';
 
@@ -10,18 +10,26 @@ import { userActions } from 'redux/actions';
 import { IRootState } from 'redux/reducers/state';
 import { useAppDispatch } from 'redux/store';
 import { selectSupplierWithIdState, supplierPortalMenuItems } from 'selectors';
-import { ILoginProps } from 'types';
+import { ISupplier, IUser } from 'types';
 
 import { NotificationContainer } from 'containers/notification';
 
 import './styles.css';
 
-export const HeaderLogin: FC<ILoginProps> = ({
+interface IHeaderLoginProps {
+    user: IUser;
+    menuFold: boolean;
+    logout: () => void;
+    editCollapsed: () => void;
+    editSupplier: (supplier: ISupplier) => void;
+}
+
+export const HeaderLogin: FC<IHeaderLoginProps> = ({
     user,
     menuFold,
-    editSupplier,
-    editCollapsed,
     logout,
+    editCollapsed,
+    editSupplier,
 }) => {
     const dispatch = useAppDispatch();
     const isAvailable1C = useSelector((state: IRootState) => state.user.isAvailable1C);
@@ -126,6 +134,10 @@ export const HeaderLogin: FC<ILoginProps> = ({
                                     className="HeaderLogin__menu"
                                     items={supplierPortalMenuItems.map(
                                         ({ key, link, title, icon, isNewTab }) => {
+                                            const normalizedTitle = Array.isArray(title)
+                                                ? title.join(' / ')
+                                                : title;
+
                                             return {
                                                 label: (
                                                     <NavLink
@@ -139,10 +151,17 @@ export const HeaderLogin: FC<ILoginProps> = ({
                                                         className="HeaderLogin__link"
                                                     >
                                                         <div className="HeaderLogin__icon_wrapper">
-                                                            {createElement(icon, {
-                                                                className:
-                                                                    'HeaderLogin__icon iconMenuAnt',
-                                                            })}
+                                                            {createElement(
+                                                                icon as FunctionComponent<
+                                                                    SVGProps<SVGSVGElement> & {
+                                                                        title?: string;
+                                                                    }
+                                                                >,
+                                                                {
+                                                                    className:
+                                                                        'HeaderLogin__icon iconMenuAnt',
+                                                                },
+                                                            )}
                                                         </div>
                                                         <p
                                                             className={`HeaderLogin__text ${menuFold ? 'HeaderLogin__text_opacity' : ''}`}
@@ -152,7 +171,7 @@ export const HeaderLogin: FC<ILoginProps> = ({
                                                     </NavLink>
                                                 ),
                                                 key,
-                                                title,
+                                                title: normalizedTitle,
                                             };
                                         },
                                     )}
