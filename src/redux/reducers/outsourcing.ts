@@ -1,15 +1,16 @@
-/* eslint-disable */
-
-import { DateFormat, IOutsourcingState, IPeriodString } from 'types';
-
-import { OUTSOURCING_ACTIONS, OutsourcingActionsType } from 'redux/actions';
 import dayjs from 'dayjs';
+import { OUTSOURCING_ACTIONS, OutsourcingActionsType } from 'redux/actions';
+import { DateFormat, IOutsourcingState } from 'types';
+
+const startDate = dayjs().startOf('month').format(DateFormat.toStringDDDot);
+const endDate = dayjs().endOf('month').format(DateFormat.toStringDDDot);
+const defaultApplicationsPagination = {
+    pageNumber: 1,
+    pageSize: 10,
+};
 
 const initialState: IOutsourcingState = {
-    period: {
-        startDate: dayjs().startOf('month').format(DateFormat.toStringDDDot),
-        endDate: dayjs().endOf('month').format(DateFormat.toStringDDDot),
-    } as IPeriodString,
+    period: { startDate, endDate },
     loading: false,
     reloadApplications: false,
     reloadEmployees: false,
@@ -20,17 +21,24 @@ const initialState: IOutsourcingState = {
     editPretensionId: '',
     loadingPretension: false,
     applicationEmpoyees: [],
-    checkFilterApplicationEmployees: [],
     applicationEmployeesByDate: {},
+    applicationsData: null,
+    applicationsPagination: defaultApplicationsPagination,
+    applicationsSortParam: null,
     currentEmployeeUpdateGuid: '',
+    filtersForApplications: {
+        period: { startDate, endDate },
+        stores: [],
+        direction: [],
+        typeWork: [],
+        employeeGuid: [],
+    },
+    viewAppointmentCompletion: false,
+    appointmentCompletionPendingAction: null,
 };
 
-export type InitialStateType = typeof initialState;
-
-export const outsourcingReducer = (
-    state = initialState,
-    action: OutsourcingActionsType,
-): InitialStateType => {
+// eslint-disable-next-line default-param-last
+export const outsourcingReducer = (state = initialState, action: OutsourcingActionsType) => {
     switch (action.type) {
         case OUTSOURCING_ACTIONS.SET_PERIOD:
             return {
@@ -99,15 +107,40 @@ export const outsourcingReducer = (
                 ...state,
                 applicationEmployeesByDate: action.payload,
             };
+        case OUTSOURCING_ACTIONS.SET_APPLICATIONS_DATA:
+            return {
+                ...state,
+                applicationsData: action.payload,
+            };
+        case OUTSOURCING_ACTIONS.SET_APPLICATIONS_PAGINATION:
+            return {
+                ...state,
+                applicationsPagination: action.payload,
+            };
+        case OUTSOURCING_ACTIONS.SET_APPLICATIONS_SORT_PARAM:
+            return {
+                ...state,
+                applicationsSortParam: action.payload,
+            };
         case OUTSOURCING_ACTIONS.SET_CURRENT_EMPLOYEE_GUID_UPDATE:
             return {
                 ...state,
                 currentEmployeeUpdateGuid: action.payload,
             };
-        case OUTSOURCING_ACTIONS.SET_CHECK_FILTER_APPLICATION_EMPLOYEE:
+        case OUTSOURCING_ACTIONS.SET_FILTERED_DATA_FOR_APPLICATIONS:
             return {
                 ...state,
-                checkFilterApplicationEmployees: action.payload,
+                filtersForApplications: action.payload,
+            };
+        case OUTSOURCING_ACTIONS.SET_VIEW_APPOINTMENT_COMPLETION:
+            return {
+                ...state,
+                viewAppointmentCompletion: action.payload,
+            };
+        case OUTSOURCING_ACTIONS.SET_APPOINTMENT_COMPLETION_PENDING_ACTION:
+            return {
+                ...state,
+                appointmentCompletionPendingAction: action.payload,
             };
         default:
             return state;

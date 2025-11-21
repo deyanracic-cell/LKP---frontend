@@ -1,9 +1,7 @@
 /* eslint-disable */
-
 import { FC, useCallback, useEffect, useMemo, useState } from 'react';
-import { DateFormat, DatePickerType, IApplicationEmployeesByDate } from 'types';
-import dayjs from 'dayjs';
-import { getWeekDay } from 'modules/weeksday';
+import { useSelector } from 'react-redux';
+
 import { FormInstance } from 'antd';
 import {
     IOutsourcingApplicationAddRowEmployeesRequest,
@@ -15,13 +13,17 @@ import {
     ISelectedEmployees,
 } from 'api/outsourcing/types';
 import { OutsourcingApplicationRowAddComponent } from 'components/services/outsourcing/body/applications/add/row/row';
-import { useSelector } from 'react-redux';
-import { IRootState } from 'redux/reducers/state';
+import { BaseButton } from 'components/ui/BaseButton/BaseButton';
+import dayjs from 'dayjs';
 import { openNotification } from 'modules/common';
 import { checkTimeCrossing } from 'modules/utils';
-import { BaseButton } from 'components/ui/BaseButton/BaseButton';
+import { getWeekDay } from 'modules/weeksday';
+import { IRootState } from 'redux/reducers/state';
+import { DateFormat, DatePickerType, IApplicationEmployeesByDate } from 'types';
+
+import { checkShowDeleteButton, getTotalCountRowInfo } from '../../../utils';
 import { OutsourcingApplicationRowEmploymentCell } from './rowEmploymentCell';
-import { checkShowDeleteButton } from '../../../utils';
+
 import './styles.css';
 
 interface IOutsourcingApplicationRowAddProps {
@@ -121,7 +123,6 @@ export const OutsourcingApplicationRowAdd: FC<IOutsourcingApplicationRowAddProps
                     if (timeOverlap) {
                         result.isAvailable = true;
                         result.employee = task.employee;
-
                         result.otherTasks.push({
                             shop: task.shop,
                             typeWork: task.typeWork,
@@ -376,7 +377,7 @@ export const OutsourcingApplicationRowAdd: FC<IOutsourcingApplicationRowAddProps
 
                     // если есть задачи на текущую дату, то проходим по ним
                     if (currDateTasks) {
-                        for (let task of currDateTasks) {
+                        for (const task of currDateTasks) {
                             // проверяем, назначался ли такой сотрудник на **эту задачу**
                             const isAssignedToTask = task.guidEmployee === record.employeeGuid;
 
@@ -424,7 +425,7 @@ export const OutsourcingApplicationRowAdd: FC<IOutsourcingApplicationRowAddProps
 
             const currDate = updatedState[data.date];
             if (currDate) {
-                for (let emp in currDate) {
+                for (const emp in currDate) {
                     if (
                         currDate[emp].guidTask === data.guidTask &&
                         !isUpdated &&
@@ -469,7 +470,7 @@ export const OutsourcingApplicationRowAdd: FC<IOutsourcingApplicationRowAddProps
             data: IOutsourcingApplications,
             isAssigned: boolean,
         ): boolean => {
-            let currIsAssigned = isAssigned;
+            const currIsAssigned = isAssigned;
 
             const currentDay = dayjs();
             const clickDay = dayjs(data.date, 'YYYY-MM-DD');
@@ -543,27 +544,6 @@ export const OutsourcingApplicationRowAdd: FC<IOutsourcingApplicationRowAddProps
         [applicationEmployeesByDateLocal],
     );
 
-    const getTotalCountRowInfo = useCallback(
-        (newTableRows: IOutsourcingApplicationsTableAddTableRow[], dayKey: string) => {
-            if (newTableRows.length === 0) return null;
-            const total = newTableRows[0].outsourcingApplication
-                .filter((e) => e.date === dayKey)
-                .reduce(
-                    (acc, curr) => {
-                        acc.fact += curr.countFact;
-                        acc.plan += curr.countPlan;
-                        return acc;
-                    },
-                    {
-                        fact: 0,
-                        plan: 0,
-                    },
-                );
-            return total;
-        },
-        [newTableRows],
-    );
-
     const getColumnsAdd = useCallback(() => {
         const columns: any = [];
 
@@ -600,9 +580,8 @@ export const OutsourcingApplicationRowAdd: FC<IOutsourcingApplicationRowAddProps
                                                     {total?.plan}/{total?.fact}
                                                 </p>
                                             );
-                                        } else {
-                                            return <p></p>;
                                         }
+                                        return <p />;
                                     }
                                     if (row && record) {
                                         const total = getTotalAssignedEmloyeesRowInfo(row, record);

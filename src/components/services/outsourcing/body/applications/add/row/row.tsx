@@ -14,7 +14,7 @@ import { ReactComponent as ModalCloseIcon } from 'icons/cancel.svg';
 import type { TableProps as RcTableProps } from 'rc-table/lib/Table';
 import { DatePickerOnChangeHandlerType } from 'types';
 
-import { OutsourcingApplicationLegendComponent } from '../../legend/legend';
+import OutsourcingApplicationLegend from '../../legend/legend';
 import { OutsourcingApplicationRowAddFormComponent } from './rowForm';
 import { OutsourcingApplicationRowAddTableComponent } from './rowTable';
 
@@ -102,7 +102,7 @@ export const OutsourcingApplicationRowAddComponent: FC<
                 datePickerOnChangeHandler={datePickerOnChangeHandler}
                 changeTableEmployee={changeTableEmployee}
             />
-            <OutsourcingApplicationLegendComponent redText="не назначен" greenText="назначен" />
+            <OutsourcingApplicationLegend redText="не назначен" greenText="назначен" />
             <OutsourcingApplicationRowAddTableComponent columns={columns} tableRows={tableRows} />
         </Modal>
     );

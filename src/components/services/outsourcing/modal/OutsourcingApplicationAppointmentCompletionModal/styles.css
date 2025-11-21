@@ -1,0 +1,15 @@
+.CompletingApplicationComponent__title,
+.CompletingApplicationComponent__subtitle {
+    width: 100%;
+    text-align: center;
+}
+
+.CompletingApplicationComponent__button_wrapper {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.CompletingApplicationComponent__button {
+    flex-shrink: unset;
+}

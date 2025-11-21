@@ -3,7 +3,7 @@ import {
     IOutsourcingApplicationsByDate,
     IOutsourcingApplicationsTableRow,
 } from 'api/outsourcing/types';
-import { IApplicationEmployeeInfo, IApplicationEmployeesByDate } from 'types';
+import { IApplicationEmployeeInfo, IApplicationEmployeesByDate, IValue } from 'types';
 
 export const getApplicationEmployees = (data: IOutsourcingApplicationsTableRow[]) => {
     const res: IApplicationEmployeeInfo[] = [];
@@ -75,4 +75,29 @@ export const filterApplicationsByDateAndTask = (
             r.gender === value.gender &&
             r.shopId === record.shopId,
     );
+};
+
+export const buildCommonFormValues = (availableFormats: IValue[], availableCities: IValue[]) => {
+    const formatsIds = availableFormats.map((p) => p.id);
+    const citiesIds = availableCities.map((p) => p.id);
+
+    return {
+        formatsIds,
+        citiesIds,
+        formValues: {
+            formats: formatsIds,
+            cities: citiesIds,
+        },
+    };
+};
+
+export const extractShopAddress = (shopName: string, stores: IValue[]): string => {
+    const regex = /\(([^)]+)\)$/; // адрес в последних скобках
+
+    const found = stores.find((store) => store.value.trim().startsWith(shopName.trim()));
+
+    if (!found) return '';
+
+    const match = found.value.match(regex);
+    return match?.[1]?.trim() ?? '';
 };

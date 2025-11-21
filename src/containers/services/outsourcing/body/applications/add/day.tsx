@@ -16,7 +16,9 @@ import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
 import { openNotification } from 'modules/common';
 import { checkTimeCrossing } from 'modules/utils';
+import { outsourcingActions } from 'redux/actions';
 import { IRootState } from 'redux/reducers/state';
+import { useAppDispatch } from 'redux/store';
 
 import { getFormattedTime, getHoursFact, getHoursPlan, getNameGender } from '../utils';
 
@@ -28,12 +30,12 @@ interface IOutsourcingApplicationDayAddContainerProps {
     visible: boolean;
     setVisible: Dispatch<SetStateAction<boolean>>;
     addDayRecord: IOutsourcingAddDayInfo;
-    refreshTableApplications: () => void;
 }
 
 export const OutsourcingApplicationDayAddContainer: FC<
     IOutsourcingApplicationDayAddContainerProps
-> = ({ visible, setVisible, addDayRecord, refreshTableApplications }) => {
+> = ({ visible, setVisible, addDayRecord }) => {
+    const dispatch = useAppDispatch();
     const stateOutsourcing = useSelector((state: IRootState) => state.outsourcing);
     const stateCommon = useSelector((state: IRootState) => state.common);
     const currentSupplierId = useSelector((state: IRootState) => state.user.currentSupplier.id);
@@ -50,12 +52,12 @@ export const OutsourcingApplicationDayAddContainer: FC<
         data: outsourcingEmployees,
         refetch: refetchOutsourcingEmployees,
         isFetching: isFetchingOutsourcingEmployees,
-    } = outsourcingApi.endpoints.getOtsourcingEmployees.useQuery(
+    } = outsourcingApi.endpoints.getOutsourcingEmployees.useQuery(
         {
             supplierCode: currentSupplierId,
             stores: addDayRecord?.shopId,
         },
-        { skip: !visible && !addDayRecord },
+        { skip: !visible && !Object.keys(addDayRecord)?.length },
     );
 
     useEffect(() => {
@@ -80,6 +82,9 @@ export const OutsourcingApplicationDayAddContainer: FC<
             timeEnd: getFormattedTime(addDayRecord?.date, addDayRecord?.timeEnd),
             gender: getNameGender(addDayRecord?.gender),
             guidTask: addDayRecord?.guidTask,
+            guidStringTask: Array.isArray(addDayRecord.guidStringTask)
+                ? addDayRecord.guidStringTask.join(',')
+                : addDayRecord.guidStringTask,
         },
         {
             skip: !visible && !addDayRecord?.date,
@@ -102,14 +107,14 @@ export const OutsourcingApplicationDayAddContainer: FC<
                 },
             });
         }
-    }, [visible, addDayRecord]);
+    }, [visible, addDayRecord, form]);
 
     useEffect(() => {
         if (visible) {
             refetchOutsourcingEmployees();
             refetchApplicationDayEmployees();
         }
-    }, [visible]);
+    }, [refetchApplicationDayEmployees, refetchOutsourcingEmployees, visible]);
 
     useEffect(() => {
         if (!isFetchingApplicationDayEmployees && applicationDayEmployees) {
@@ -151,12 +156,21 @@ export const OutsourcingApplicationDayAddContainer: FC<
                         timeEnd: addDayRecord.timeEnd,
                         timeWork: 0,
                         timeBreak: 0,
-                        guidStringTask: addDayRecord.guidStringTask,
+                        guidStringTask: addDayRecord.guidStringTask[0],
                     },
                 ]);
             }
         }
-    }, [isFetchingApplicationDayEmployees, applicationDayEmployees]);
+    }, [
+        isFetchingApplicationDayEmployees,
+        applicationDayEmployees,
+        form,
+        filteredListEmployees,
+        outsourcingEmployees?.data.tableContent,
+        addDayRecord.timeStart,
+        addDayRecord.timeEnd,
+        addDayRecord.guidStringTask,
+    ]);
 
     const close = () => {
         form.resetFields();
@@ -278,7 +292,8 @@ export const OutsourcingApplicationDayAddContainer: FC<
                 store: addDayRecord.shopId,
                 direction: addDayRecord.directionId,
                 typeWork: addDayRecord.typeWorkId,
-                guidStringTask: addDayRecord.guidStringTask,
+                // TODO необходимо ли guidStringTask при назначении/удалении сотрудника?
+                guidStringTask: addDayRecord.guidStringTask[0],
                 guidTask: addDayRecord.guidTask,
                 date: dayjs
                     .tz(formValues.period.date, 'Etc/GMT-10')
@@ -299,7 +314,8 @@ export const OutsourcingApplicationDayAddContainer: FC<
                 await changeApplicationDay(requestData).unwrap();
                 openNotification('success', 'Готово', 'Успешное изменение смены');
                 close();
-                refreshTableApplications();
+                dispatch(outsourcingActions.setReloadApplications(true));
+                dispatch(outsourcingActions.setViewAppointmentCompletion(true));
             } catch (_error) {
                 /* empty */
             }

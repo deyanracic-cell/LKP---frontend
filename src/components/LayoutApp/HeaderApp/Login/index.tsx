@@ -115,7 +115,7 @@ export const HeaderLogin: FC<IHeaderLoginProps> = ({
                             )}
                         </div>
                     </div>
-                    {user?.login && (
+                    {user?.login ? (
                         <>
                             {isNotOutsourcing && (
                                 <Link
@@ -183,7 +183,7 @@ export const HeaderLogin: FC<IHeaderLoginProps> = ({
                                 editCollapsed={editCollapsed}
                             />
                         </>
-                    )}
+                    ) : null}
                     <button
                         type="button"
                         className="HeaderLogin__toogle-btn"

@@ -1,15 +1,16 @@
-/* eslint-disable */
 import { FC, useEffect, useMemo, useState } from 'react';
+import { useSelector } from 'react-redux';
+
 import { Popover, Row } from 'antd';
-import dayjs from 'dayjs';
 import {
     IOutsourcingAddDayInfo,
     IOutsourcingApplications,
     IOutsourcingApplicationsTableRow,
 } from 'api/outsourcing/types';
-import { useSelector } from 'react-redux';
-import { IRootState } from 'redux/reducers/state';
 import { filterApplicationsByDateAndTask } from 'components/services/outsourcing/utils';
+import dayjs from 'dayjs';
+import { IRootState } from 'redux/reducers/state';
+
 import './styles.css';
 
 interface EmployeeEmploymentCellProps {
@@ -49,11 +50,14 @@ export const EmployeeEmploymentCell: FC<EmployeeEmploymentCellProps> = ({
                     gender,
                     guidTask,
                     date,
-                    guidStringTask,
                     direction,
                     typeWork,
                     shop,
                 } = filteredEmployees[0];
+                const guidStringTaskArr = filteredEmployees.map(
+                    (employees) => employees.guidStringTask,
+                );
+
                 setDataAddDay({
                     shopId,
                     directionId,
@@ -63,7 +67,7 @@ export const EmployeeEmploymentCell: FC<EmployeeEmploymentCellProps> = ({
                     gender,
                     guidTask,
                     date,
-                    guidStringTask,
+                    guidStringTask: guidStringTaskArr,
                     direction,
                     typeWork,
                     shop,
@@ -86,16 +90,16 @@ export const EmployeeEmploymentCell: FC<EmployeeEmploymentCellProps> = ({
     const cellContent = useMemo(() => {
         return (
             <div className="EmployeeEmploymentCell__cell">
-                <p className={`EmployeeEmploymentCell__cellText`}>
+                <p className="EmployeeEmploymentCell__cellText">
                     {totalPlannedCount}/{totalFactCount}
                 </p>
                 <p className="EmployeeEmploymentCell__cellText">
-                    {dayjs(data.timeStart, 'HH:mm:ss').format('HH')}-
-                    {dayjs(data.timeEnd, 'HH:mm:ss').format('HH')}
+                    {data.timeStart ? dayjs(data.timeStart, 'HH:mm:ss').format('HH') : ''}-
+                    {data.timeEnd ? dayjs(data.timeEnd, 'HH:mm:ss').format('HH') : ''}
                 </p>
             </div>
         );
-    }, [totalPlannedCount, totalFactCount, data]);
+    }, [totalPlannedCount, totalFactCount, data.timeStart, data.timeEnd]);
 
     return (
         <Row
@@ -121,7 +125,7 @@ export const EmployeeEmploymentCell: FC<EmployeeEmploymentCellProps> = ({
                     </Popover>
 
                     <Popover
-                        className={'outsourcing-td outsourcing-satisfied'}
+                        className="outsourcing-td outsourcing-satisfied"
                         content={assignedEmployees.map((e) => (
                             <div>{e}</div>
                         ))}
@@ -146,9 +150,9 @@ export const EmployeeEmploymentCell: FC<EmployeeEmploymentCellProps> = ({
                 </Popover>
             )}
 
-            {data.changePlan && (
+            {Boolean(data.changePlan) && (
                 <Popover
-                    className={'outsourcing-td outsourcing-change-plan'}
+                    className="outsourcing-td outsourcing-change-plan"
                     content={assignedEmployees.map((e) => (
                         <div>{e}</div>
                     ))}

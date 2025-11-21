@@ -2,24 +2,27 @@
 
 import dayjs from 'dayjs';
 import {
-    IOutsourcingApplicationsTableRow,
+    IOutsourcingApplicationsApiResponse,
+    IOutsourcingApplicationsForReportApiResponse,
+    IOutsourcingApplicationsForReportResponse,
     IOutsourcingApplicationsResponse,
+    IOutsourcingApplicationsTableRow,
+    IOutsourcingEmployeesApiResponse,
     IOutsourcingEmployeesResponse,
+    IOutsourcingPretensionEmployeeTableRow,
+    IOutsourcingPretensionInfoApi,
+    IOutsourcingPretensionInfoResponse,
     IOutsourcingPretensionsResponse,
     IOutsourcingPretensionsTableApi,
     IOutsourcingPretensionsTableRow,
-    IOutsourcingSelectionEmployeesResponse,
-    IOutsourcingPretensionEmployeeTableRow,
-    IOutsourcingApplicationsApiResponse,
-    IOutsourcingEmployeesApiResponse,
     IOutsourcingSelectionEmployeesApi,
-    IOutsourcingPretensionInfoApi,
-    IOutsourcingPretensionInfoResponse,
+    IOutsourcingSelectionEmployeesResponse,
     IOutsourcingWorkTypesResponse,
 } from './types';
 import { outsourcingApi } from './api';
 import scrollIntoView from 'scroll-into-view';
 import { DateFormat, IOutsourcingTypeWorks } from 'types';
+import { uuidv4 } from '../../modules/undersupply';
 
 export const getWorkTypes = (response: IOutsourcingWorkTypesResponse): IOutsourcingTypeWorks[] => {
     return response.resultCode === 0
@@ -30,7 +33,9 @@ export const getWorkTypes = (response: IOutsourcingWorkTypesResponse): IOutsourc
         : [];
 };
 
-export const getTableApplicationsContent = (response: IOutsourcingApplicationsApiResponse) => {
+export const getTableApplicationsContent = (
+    response: IOutsourcingApplicationsForReportApiResponse,
+) => {
     const tableContent: IOutsourcingApplicationsTableRow[] = [];
     let direction: string[] = [];
     let typeWork: string[] = [];
@@ -45,9 +50,7 @@ export const getTableApplicationsContent = (response: IOutsourcingApplicationsAp
         if (!shop.includes(element.shop.value)) {
             shop.push(element.shop.value);
         }
-        if (!shop.includes(element.shop.value)) {
-            shop.push(element.shop.value);
-        }
+
         let obj = {
             key: element.guidStringTask, //составной уникальный ключ, для дальнейшего обновления данных
             // key: `${element.shop.id}_${element.typeWork.id}_${element.direction.id}`,//составной уникальный ключ, для дальнейшего обновления данных
@@ -69,7 +72,7 @@ export const getTableApplicationsContent = (response: IOutsourcingApplicationsAp
         //@ts-ignore
         tableContent.push(obj);
     });
-    const data: IOutsourcingApplicationsResponse = {
+    const data: IOutsourcingApplicationsForReportResponse = {
         messages: response.messages,
         resultCode: response.resultCode,
         data: {
@@ -80,6 +83,64 @@ export const getTableApplicationsContent = (response: IOutsourcingApplicationsAp
         },
     };
     return data;
+};
+
+export const convertResponseToTableApplicationsContent = (
+    response: IOutsourcingApplicationsApiResponse,
+): IOutsourcingApplicationsResponse => {
+    const result: IOutsourcingApplicationsTableRow[] = [];
+    const direction: string[] = [];
+    const typeWork: string[] = [];
+    const shop: string[] = [];
+
+    response?.data?.applications.forEach((application) => {
+        if (!direction.includes(application.direction.value)) {
+            direction.push(application.direction.value);
+        }
+        if (!typeWork.includes(application.typeWork.value)) {
+            typeWork.push(application.typeWork.value);
+        }
+        if (!shop.includes(application.shop.value)) {
+            shop.push(application.shop.value);
+        }
+        const currApplications = application.outsourcingApplication.map((item) => ({
+            ...item,
+            timeStart: application?.timeStart || '',
+            timeEnd: application?.timeEnd || '',
+        }));
+
+        const obj: IOutsourcingApplicationsTableRow = {
+            key: uuidv4(),
+            shop: application.shop.value,
+            shopId: application.shop.id,
+            typeWork: application.typeWork.value,
+            typeWorkId: application.typeWork.id,
+            direction: application.direction.value,
+            directionId: application.direction.id,
+            guidStringTask: application.guidStringTask,
+            gender: application.gender,
+            comment: application.comment,
+            timeStart: application.timeStart,
+            timeEnd: application.timeEnd,
+            outsourcingApplication: currApplications,
+        };
+        currApplications.forEach((d) => {
+            obj[d.date] = d;
+        });
+
+        result.push(obj);
+    });
+
+    return {
+        ...response,
+        data: {
+            ...response.data,
+            tableContent: result,
+            shop,
+            direction,
+            typeWork,
+        },
+    };
 };
 
 export const getTableEmployeesContent = (response: IOutsourcingEmployeesApiResponse) => {
@@ -113,7 +174,7 @@ export const updateEmployees = async (
     // if(response.resultCode ===0){
     dispatch(
         outsourcingApi.util.updateQueryData(
-            'getOtsourcingEmployees',
+            'getOutsourcingEmployees',
             { supplierCode: supplierCode, stores: stores },
             (draft) => {
                 if (response.data.tableContent.length) {
@@ -315,74 +376,4 @@ export const getPretensionInfoContent = (response: IOutsourcingPretensionInfoApi
         };
     }
     return res;
-};
-
-export const updateApplications = async (
-    supplierCode: string,
-    stores: string,
-    dateFrom: string,
-    dateTo: string,
-    response: IOutsourcingApplicationsResponse,
-    dispatch: (arg0: any) => void,
-) => {
-    // if(response.resultCode ===0){
-    dispatch(
-        outsourcingApi.util.updateQueryData(
-            'getOtsourcingApplications',
-            {
-                supplierCode: supplierCode,
-                stores: stores,
-                dateFrom: dateFrom,
-                dateTo: dateTo,
-            },
-            (draft) => {
-                if (response.data.tableContent.length) {
-                    draft.data.shop = [...new Set([...draft.data.shop, ...response.data.shop])];
-                    draft.data.typeWork = [
-                        ...new Set([...draft.data.typeWork, ...response.data.typeWork]),
-                    ];
-                    draft.data.direction = [
-                        ...new Set([...draft.data.direction, ...response.data.direction]),
-                    ];
-
-                    let scrollElement, top, elementKey;
-
-                    response.data.tableContent.forEach(
-                        (element: IOutsourcingApplicationsTableRow) => {
-                            const index = draft.data.tableContent.findIndex(
-                                (s) => s.key === element.key,
-                            );
-
-                            if (index > -1) {
-                                draft.data.tableContent[index] = element;
-                                elementKey = element.key;
-                            } else {
-                                draft.data.tableContent = draft.data.tableContent.concat(
-                                    response.data.tableContent,
-                                );
-                            }
-                        },
-                    );
-
-                    if (elementKey) {
-                        scrollElement = document
-                            .getElementById('pretensions-table')
-                            ?.querySelectorAll("[data-row-key='" + elementKey + "']")[0];
-                        top = 0.5;
-                    } else {
-                        scrollElement = document.getElementById('outsourcing-table');
-                        top = 1;
-                    }
-                    // @ts-ignore
-                    scrollIntoView(scrollElement, {
-                        align: {
-                            top: top,
-                        },
-                    });
-                }
-            },
-        ),
-    );
-
-    // }
 };

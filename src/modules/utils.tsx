@@ -1,8 +1,9 @@
 /* eslint-disable */
 
-import dayjs, { Dayjs } from 'dayjs';
+import dayjs from 'dayjs';
 import { Button, Input, Space, Spin } from 'antd';
 import { SearchOutlined } from '@ant-design/icons';
+import { ColumnFilterItem } from 'antd/es/table/interface';
 
 let searchInput: any;
 
@@ -118,14 +119,14 @@ export const getColumnSearchProps = (
     },
 });
 
-export const filterSearch = (input: any, record: any) => {
-    return record.text.toUpperCase().includes(input.toUpperCase());
+export const filterSearch = (input: string, record: ColumnFilterItem) => {
+    return String(record.text).toLowerCase().includes(input.toLowerCase());
 };
 
-export const filterList = (arrayValues: string[] | null, loading?: boolean) => {
+export const filterList = (arrayValues: string[] | null, loading?: boolean): ColumnFilterItem[] => {
     return !loading && arrayValues
         ? arrayValues.map((t: string) => ({ text: t, value: t }))
-        : [{ text: <Spin size="small" spinning={true}></Spin> }];
+        : [{ text: <Spin size="small" spinning={true} />, value: '__loading__' }];
 };
 export function getScrollPaginationTable(
     classParent: string,
