@@ -58,6 +58,9 @@ export const useFormSupplierData = () => {
     const { data: standardFormsResponse, isFetching: loadingStandardForms } =
         formSupplierApi.endpoints.getStandardForms.useQuery();
 
+    const { data: legitimacy, isFetching: loadingLegitimacy } =
+        registrationApi.endpoints.getLegitimacy.useQuery();
+
     return {
         waresGroupsResponse,
         loadingWaresGroup,
@@ -93,5 +96,7 @@ export const useFormSupplierData = () => {
         loadingFormats,
         standardFormsResponse,
         loadingStandardForms,
+        legitimacy,
+        loadingLegitimacy,
     };
 };

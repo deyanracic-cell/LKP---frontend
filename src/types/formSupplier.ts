@@ -25,7 +25,7 @@ import { DebouncedFunc } from 'lodash';
 import Reaptcha from 'reaptcha';
 import { IWaresGroupsRegistrationResponse } from 'api/registrartion/types';
 import { IValueResponse } from 'api/types';
-import { IWaresGroupsComm } from 'api/common/types';
+import { ILegitimacy, IWaresGroupsComm } from 'api/common/types';
 import { IValueLabel } from './common';
 
 export interface IFormSupplierStepOneProps {
@@ -133,17 +133,25 @@ export interface IFormSupplierStepThreeProps {
     waresGroupsResponse: IWaresGroupsRegistrationResponse | undefined;
     transferOfOwnershipResponse: IValueLabelTypicalResponse | undefined;
 }
+
 export interface IFormSupplierStepFourProps {
+    isDisabledForm: boolean;
+    legitimacy: ILegitimacy[];
+    blockingFiled?: boolean;
+}
+
+export interface IFormSupplierStepFiveProps {
     formMapRef: MutableRefObject<MutableRefObject<any>[]>;
     fileUploadList: IFileList[];
     disabledForm: boolean;
     blockingFiled: boolean | undefined;
     priceListTemplateLink: string | null;
     filesResponse: IFileData[];
-    returnFileList(codeFile: string): UploadFile<any>[];
-    uploadFile(options: UploadRequestOption<any>, codeFile: string): void;
+    returnFileList(codeFile: string): UploadFile[];
+    uploadFile(options: UploadRequestOption, codeFile: string): void;
     deleteFile(file: UploadFile<File & { modelId: string }>): Promise<boolean | void>;
 }
+
 export interface ISupplierName {
     full_with_opf: string;
     short_with_opf: string;
@@ -164,27 +172,6 @@ export interface ISupplierState {
     status: SupplierStatusType;
 }
 
-export interface ISignUpFormProps {
-    submitRegistration(values: any): Promise<boolean | void>;
-    formMapRef: MutableRefObject<MutableRefObject<any>[]>;
-    setLoading(loading: boolean): any;
-    setReCapthca(reCapthca: boolean): any;
-    captchaRef: React.LegacyRef<Reaptcha> | undefined;
-    contactErrorInfo: IContactErrorInfo;
-    checkContact: (contactValue: number) => void;
-    debouncedInnSearch: DebouncedFunc<(inn: string) => void>;
-    filteredServices: ISignUpFormService[];
-    filteredWaresGroups: IWaresGroupsComm[];
-    handleTypeChange: (value: string) => void;
-    typeValues: IValueLabel[] | undefined;
-    checkHandleEmail: (email: string) => void;
-    loadingCheckEmail: boolean;
-    emailCheckError: string | undefined;
-    loadingCheckPhone: boolean;
-    checkHandlePhone: (phone: string) => void;
-    phoneCheckError: string | undefined;
-}
-
 export interface ISignUpFormStepOne {
     typeValues: IValueLabel[] | undefined;
     handleTypeChange: (value: string) => void;
@@ -192,13 +179,7 @@ export interface ISignUpFormStepOne {
     debouncedInnSearch: DebouncedFunc<(inn: string) => void>;
     contactErrorInfo: IContactErrorInfo;
 }
-export interface ISignUpFormStepThree {
-    filteredWaresGroups: IWaresGroupsComm[];
-    filteredServices: ISignUpFormService[];
-    setReCapthca: (reCapthca: boolean) => void;
-    captchaRef: React.LegacyRef<Reaptcha> | undefined;
-    setLoading: (loading: boolean) => void;
-}
+
 export interface ISignUpFormService {
     label: React.ReactNode;
     value: string;

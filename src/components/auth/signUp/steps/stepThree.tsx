@@ -1,15 +1,25 @@
-import { memo, useMemo } from 'react';
+import React, { Dispatch, FC, memo, SetStateAction, useMemo } from 'react';
 
 import { ProForm, ProFormCheckbox, StepsForm } from '@ant-design/pro-components';
 import { Checkbox, Col, Row } from 'antd';
+import { IWaresGroupsComm } from 'api/common/types';
 import environment from 'config';
 import Reaptcha from 'reaptcha';
-import { ISignUpFormStepThree } from 'types';
+import { ISignUpFormService } from 'types';
 import { validationRules } from 'utils/validationRules';
 
 import '../styles.css';
 
-export const SignUpFormStepThree: React.FC<ISignUpFormStepThree> = memo((props) => {
+interface ISignUpFormStepThree {
+    filteredWaresGroups: IWaresGroupsComm[];
+    filteredServices: ISignUpFormService[];
+    showCaptcha: boolean;
+    captchaRef: React.LegacyRef<Reaptcha>;
+    setReCaptcha: Dispatch<SetStateAction<boolean>>;
+    setLoading: Dispatch<SetStateAction<boolean>>;
+}
+
+export const SignUpFormStepThree: FC<ISignUpFormStepThree> = memo((props) => {
     const renderServices = useMemo(() => {
         if (props.filteredServices.length > 0) {
             return (
@@ -89,34 +99,43 @@ export const SignUpFormStepThree: React.FC<ISignUpFormStepThree> = memo((props) 
         >
             {renderWaresGroup}
             {renderServices}
-            <ProFormCheckbox
-                name="agreement"
-                rules={[
-                    {
-                        ...validationRules.required,
-                        message: 'Пожалуйста, примите соглашение о обработке персональных данных',
-                    },
-                ]}
-            >
-                {`При размещении (вводе) своих персональных данных на
+            {props.showCaptcha && (
+                <>
+                    <ProFormCheckbox
+                        name="agreement"
+                        rules={[
+                            {
+                                validator: (_, value) => {
+                                    if (!value) {
+                                        return Promise.reject(
+                                            new Error(
+                                                'Пожалуйста, примите соглашение о обработке персональных данных',
+                                            ),
+                                        );
+                                    }
+
+                                    return Promise.resolve();
+                                },
+                            },
+                        ]}
+                    >
+                        {`При размещении (вводе) своих персональных данных на
                             Интернет-сайте lkp-new.samberi.com и нажатии на
                             кнопку "Регистрация" я даю своё СОГЛАСИЕ на
                             обработку своих персональных данных, указанных в
                             настоящей Анкете, и подтверждаю, что даю такое
                             согласие, действуя в своей воле и своем интересе`}
-            </ProFormCheckbox>
-            <div className="captcha">
-                <Reaptcha
-                    ref={props.captchaRef}
-                    sitekey={environment.default.SITE_KEY}
-                    onVerify={() => {
-                        return props.setReCapthca(true);
-                    }}
-                    onRender={() => {
-                        return props.setLoading(false);
-                    }}
-                />
-            </div>
+                    </ProFormCheckbox>
+                    <div className="captcha">
+                        <Reaptcha
+                            ref={props.captchaRef}
+                            sitekey={environment.default.SITE_KEY}
+                            onVerify={() => props.setReCaptcha(true)}
+                            onRender={() => props.setLoading(false)}
+                        />
+                    </div>
+                </>
+            )}
         </StepsForm.StepForm>
     );
 });

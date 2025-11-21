@@ -1,4 +1,5 @@
 @import '/src/const/styles.css';
+
 .form-supplier-content {
     height: var(--CONTENT_HEIGHT);
     overflow: auto;
@@ -300,4 +301,17 @@ border-color: var(--COLOR-ACTIVE_ITEMS)
 
 .StandardAgreement__scoreCheckbox > div > div {
     margin: 10px 5px;
+}
+
+.FormSupplierComponent__step_four__wrapper {
+    max-width: unset;
+    margin-bottom: 20px;
+}
+
+.FormSupplierComponent__step_four__checkbox_wrapper {
+    display: flex;
+}
+
+.FormSupplierComponent__step_four__title span {
+    background: unset !important;
 }
