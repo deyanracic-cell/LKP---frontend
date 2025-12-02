@@ -9,6 +9,7 @@
     line-height: 100%;
     margin: 0;
 }
+
 .ModalParamsShopsComponent .ModalParamsShopsComponent__rangePicker input {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);

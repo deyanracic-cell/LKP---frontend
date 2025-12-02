@@ -16,6 +16,12 @@ import { priceChangeReducer } from './priceChange';
 import { apiSlice } from 'api/apiSlice';
 import { outsourcingReducer } from './outsourcing';
 
+import {
+    merchandisersFiltersReducer,
+    merchandisersReducer,
+    merchandisingScheduleDetailPageReducer,
+} from '../slices/merchandising';
+
 const rootReducer = () =>
     combineReducers<IRootState>({
         api: apiReducer,
@@ -31,6 +37,9 @@ const rootReducer = () =>
         priceChange: priceChangeReducer,
         outsourcing: outsourcingReducer,
         apiSlice: apiSlice.reducer,
+        merchandisers: merchandisersReducer,
+        merchandisingScheduleDetail: merchandisingScheduleDetailPageReducer,
+        merchandisersFilters: merchandisersFiltersReducer,
     });
 
 export default rootReducer;

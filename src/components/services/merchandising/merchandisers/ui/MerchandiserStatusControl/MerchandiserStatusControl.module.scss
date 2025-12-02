@@ -1,0 +1,15 @@
+.deactivateBtn {
+    border: none;
+    margin: 0;
+    margin-top: auto;
+    outline: none;
+    background: transparent;
+    text-decoration: underline;
+    cursor: pointer;
+    color: var(--COLOR-APPLICATIONS-TABLE-REQUESTED);
+
+    &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+}

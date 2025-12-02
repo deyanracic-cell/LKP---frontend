@@ -1,0 +1,65 @@
+.MerchandisingScheduleTable {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    gap: 20px;
+
+    :global(.ant-table-thead th.ant-table-cell) {
+        background: var(--MERCH_TABLE_HEADER_BG);
+        padding: 10px 6px;
+    }
+
+    :global(.ant-table-row td.ant-table-cell) {
+        padding: 10px 6px;
+        position: relative;
+    }
+
+    :global {
+        tr.highlightedRow > .ant-table-cell {
+            background-color: var(--COLOR_TABLE_ROW_HOVER) !important;
+        }
+
+        tr.highlightedRow-light > .ant-table-cell {
+            background-color: var(--MERCH_TABLE_ROW_BG_HIGHLIGHT_LIGHT);
+            transition: background-color 0.2s;
+        }
+
+        /* ховер любой ячейки */
+        .ant-table-row > .ant-table-cell:hover {
+            background-color: var(--MERCH_TABLE_CELL_BG_HOVER);
+        }
+
+        /* на всякий случай: ховер в подсвеченной строке — ещё раз явно */
+        tr.highlightedRow-light > .ant-table-cell:hover {
+            background-color: var(--MERCH_TABLE_CELL_BG_HOVER);
+        }
+    }
+}
+
+.btn {
+    &:hover {
+        border-color: var(--COLOR_GREEN_BUTTON) !important;
+        color: var(--COLOR_GREEN_BUTTON) !important;
+
+        & svg {
+            fill: var(--COLOR_GREEN_BUTTON) !important;
+        }
+    }
+}
+
+.TableWrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+}
+
+.TableWrap .ant-table-container {
+    height: 100%;
+}
+
+.TableWrap .ant-table-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}

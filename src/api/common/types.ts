@@ -24,7 +24,7 @@ export interface IWaresGroupsComm {
     groupId: string;
     groupName: string;
     paymentDeferment: number;
-    groupCode: string;
+    groupCode: number;
     waresType: string;
     groupTypeId: string;
     groupTypeName: string;
