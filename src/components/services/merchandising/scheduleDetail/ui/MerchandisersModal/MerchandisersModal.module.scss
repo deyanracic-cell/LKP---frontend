@@ -1,0 +1,23 @@
+.MerchandisersModal {
+    height: 700px;
+}
+
+.search {
+    width: 100%;
+}
+
+.merchandisersList {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow-y: auto;
+    flex-wrap: nowrap;
+}
+
+.checkbox {
+    width: 100%;
+}
+
+.stores {
+    margin-left: 20px;
+}

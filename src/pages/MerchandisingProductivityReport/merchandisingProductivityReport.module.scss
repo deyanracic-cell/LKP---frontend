@@ -1,0 +1,38 @@
+.header {
+    padding: 0;
+}
+
+h3 {
+    margin-top: 0;
+}
+
+.table {
+    :global {
+        .grand-total-row .ant-table-cell {
+            font-weight: bold;
+            font-size: 16px;
+            color: red;
+        }
+
+        .agg-row .num {
+            color: #000000cf;
+            font-weight: 500;
+        }
+
+        .detail-row .num {
+            color: #0000009e;
+            font-weight: 300;
+        }
+
+        .store-group-row .num {
+            font-weight: 700;
+        }
+    }
+}
+
+.filtersRow {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 20px;
+    align-items: start;
+}

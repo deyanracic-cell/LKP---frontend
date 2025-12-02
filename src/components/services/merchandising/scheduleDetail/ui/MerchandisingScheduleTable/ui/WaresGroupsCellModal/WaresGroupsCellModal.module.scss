@@ -1,0 +1,16 @@
+.waresGroupList {
+    max-height: 400px;
+    overflow: auto;
+    margin-top: 24px;
+
+    :global {
+        .ant-checkbox-group-item {
+            width: 100%;
+            padding: 4px 0;
+        }
+
+        .ant-checkbox-wrapper {
+            align-items: start;
+        }
+    }
+}

@@ -1,18 +1,24 @@
 /* eslint-disable */
 
 import {
-    IMain,
-    IAuth,
-    IUser,
     IApp,
-    IUndersupply,
+    IAuth,
     ICommon,
-    IServices,
+    IMain,
+    IOutsourcingState,
     IScheduleDelivery,
+    IServices,
     IStateInvoices,
     IStatePriceChange,
-    IOutsourcingState,
+    IUndersupply,
+    IUser,
 } from 'types';
+
+import {
+    IMerchandisersFiltersState,
+    IMerchandisersState,
+    IMerchandisingScheduleDetailState,
+} from '../slices/merchandising';
 
 export interface IRootState {
     api: any;
@@ -28,4 +34,12 @@ export interface IRootState {
     priceChange: IStatePriceChange;
     outsourcing: IOutsourcingState;
     apiSlice: any;
+
+    // Мерчандайзинг
+    // детали графика
+    merchandisingScheduleDetail: IMerchandisingScheduleDetailState;
+    // мерчандайзеры
+    merchandisers: IMerchandisersState;
+    // фильтры по мерчандайзерам
+    merchandisersFilters: IMerchandisersFiltersState;
 }

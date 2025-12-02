@@ -1,0 +1,30 @@
+.modalTitle {
+    font-size: 22px;
+
+    > span {
+        color: var(--COLOR_GREEN_BUTTON);
+        font-size: 24px;
+        font-weight: bold;
+    }
+}
+
+.bigCheckbox {
+    :global(.ant-checkbox) {
+        transform: scale(1.2);
+        transform-origin: left center;
+    }
+
+    :global(.ant-checkbox) + span {
+        margin-inline-start: 6px;
+    }
+}
+
+.bigCheckboxText {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.error {
+    font-size: 20px;
+    color: var(--COLOR_ITEMS-ERROR);
+}
