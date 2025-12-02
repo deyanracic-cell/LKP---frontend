@@ -14,6 +14,7 @@ import { checkFetchErrorMessage, openNotification } from 'modules/common';
 import { useDispatch } from 'react-redux';
 import { apiSlice } from 'api/apiSlice';
 import { checkErrorToShowNotification } from 'utils/checkErrorToShowNotification';
+import { IRootState } from '../reducers/state';
 
 export type InferActionsTypes<T> = T extends {
     [keys: string]: (...args: any[]) => infer U;
@@ -56,5 +57,10 @@ sagaMiddleware.run(rootSaga);
 
 export type AppDispatch = typeof store.dispatch;
 export const useAppDispatch: () => AppDispatch = useDispatch; // Export a hook that can be reused to resolve types
+
+export interface ThunkConfig<T> {
+    rejectValue: T;
+    state: IRootState;
+}
 
 export default store;

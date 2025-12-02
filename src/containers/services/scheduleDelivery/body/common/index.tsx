@@ -1,21 +1,15 @@
 /* eslint-disable */
 import { Fragment, useEffect, useState } from 'react';
-import { Col, Popover, Radio, Row, Space } from 'antd';
+import { Col, Popover, Radio, Row } from 'antd';
 import { TableScheduleForm } from 'components/services/scheduleDelivery/body/common';
-import {
-    DateFormat,
-    IValue,
-    mapPeriodsSchedule,
-    PeriodsSchedule,
-    // ITableScheduleFormContainerProps,
-} from 'types';
+import { DateFormat, IValue, mapPeriodsSchedule, PeriodsSchedule } from 'types';
 import dayjs from 'dayjs';
 import { useSelector } from 'react-redux';
 import { scheduleDeliveryActions } from 'redux/actions';
 import { getWeekDay } from 'modules/weeksday';
 import { IRootState } from 'redux/reducers/state';
 import { scheduleDeliveryApi } from 'api/scheduleDelivery/api';
-import { IScheduleDeliveryPropsData, IScheduleDeliveryComm } from 'api/scheduleDelivery/types';
+import { IScheduleDeliveryComm, IScheduleDeliveryPropsData } from 'api/scheduleDelivery/types';
 import { useAppDispatch } from 'redux/store';
 import './styles.css';
 
@@ -110,7 +104,7 @@ export const TableScheduleFormContainer: React.FC = () => {
                                         Товарные группы:
                                     </p>
                                     <div className="TableScheduleFormContainer__fragColumn">
-                                        {el.waresGroups.map((wg: IValue) => (
+                                        {el.waresGroups.map((wg) => (
                                             <p className="TableScheduleFormContainer__text">
                                                 {wg.value}
                                             </p>
@@ -123,7 +117,7 @@ export const TableScheduleFormContainer: React.FC = () => {
                                     </p>
                                     <div className="TableScheduleFormContainer__fragColumn">
                                         {el.producers.length > 0 ? (
-                                            el.producers.map((pr: IValue) => (
+                                            el.producers.map((pr) => (
                                                 <p className="TableScheduleFormContainer__text">
                                                     {pr.value}
                                                 </p>

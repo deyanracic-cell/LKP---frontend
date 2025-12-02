@@ -1,0 +1,23 @@
+.merchCellTd,
+.storesCellTd {
+    position: relative;
+}
+
+.storesCellContent {
+    position: absolute;
+    inset: 0;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.storeFilter {
+    padding: 10px;
+}
+
+.responsibleInfo {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 120px;
+}

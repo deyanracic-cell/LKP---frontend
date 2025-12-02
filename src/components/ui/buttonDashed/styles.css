@@ -10,6 +10,12 @@
     cursor: pointer;
     width: 100%;
 }
+
+.ButtonDashed:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
 .ButtonDashed__text {
     margin: 0;
     color: var(--COLOR_TEXT_FIRST);
@@ -20,21 +26,26 @@
     line-height: 140%;
     transition: all 0.3s ease;
 }
+
 .ButtonDashed__icon {
     width: 12px;
     height: 12px;
     transition: all 0.3s ease;
 }
+
 .ButtonDashed:hover .ButtonDashed__text {
     color: var(--COLOR_HOVER_FIRST);
 }
+
 .ButtonDashed .ButtonDashed__icon path {
     transition: all 0.3s ease;
 }
+
 .ButtonDashed:hover .ButtonDashed__icon path {
     stroke: var(--COLOR_HOVER_FIRST);
     fill: var(--COLOR_HOVER_FIRST);
 }
+
 .ButtonDashed.invoice {
     height: 50px;
     border-radius: 30px;

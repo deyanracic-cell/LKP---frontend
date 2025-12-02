@@ -6,33 +6,33 @@ import dayjs from 'dayjs';
 import scrollIntoView from 'scroll-into-view';
 import { DateFormat, DateType, IPeriod } from 'types';
 import {
+    IApplicationAddRequest,
+    IApplicationDeleteRequest,
+    IApplicationEditDataResponse,
+    IApplicationInfoResponse,
     IApplicationPreviewRequest,
+    IApplicationRequest,
     IApplicationsInfoResponse,
+    IApplicationsRequest,
+    IApplicationsResponse,
+    ICancelScheduleRequest,
+    IDataIdResponse,
+    IEditSettingsRequest,
     IExcelConditionsRequest,
     IExcelScheduleRequest,
+    IPossibleOptionsResponse,
+    IScheduleApplicationInfoApi,
     IScheduleCommonRequest,
     IScheduleCommonResponse,
     IScheduleConditionRequest,
     IScheduleConditionResponse,
+    IScheduleDeliveryCommApi,
+    IScheduleTableApplicationContentApi,
     IScheduleTableConditionsContentApi,
     IScheduleTableContentApi,
     ISendApplicationRequest,
-    IDataIdResponse,
-    ICancelScheduleRequest,
-    IEditSettingsRequest,
-    ISettingsResponse,
-    IApplicationInfoResponse,
-    IScheduleApplicationInfoApi,
     ISetApprovalRequest,
-    IApplicationsRequest,
-    IApplicationsResponse,
-    IScheduleTableApplicationContentApi,
-    IApplicationDeleteRequest,
-    IApplicationRequest,
-    IApplicationEditDataResponse,
-    IPossibleOptionsResponse,
-    IApplicationAddRequest,
-    IScheduleDeliveryCommApi,
+    ISettingsResponse,
 } from './types';
 import { getConditionsTable, getContentInfoModal, getTableApplicationsContent } from './util';
 
@@ -73,6 +73,13 @@ export const scheduleDeliveryApi = apiSlice.injectEndpoints({
                 });
                 return { data: tableContent };
             },
+        }),
+        getScheduleCommonRaw: builder.query<
+            { data: IScheduleTableContentApi[] },
+            IScheduleCommonRequest
+        >({
+            query: (p) =>
+                `/schedule_delivery/comm/${p.supplierCode}/${p.dateFrom}/${p.dateTo}/${p.stores}`,
         }),
         getSheduleCondition: builder.query<IScheduleConditionResponse, IScheduleConditionRequest>({
             query: (params) =>

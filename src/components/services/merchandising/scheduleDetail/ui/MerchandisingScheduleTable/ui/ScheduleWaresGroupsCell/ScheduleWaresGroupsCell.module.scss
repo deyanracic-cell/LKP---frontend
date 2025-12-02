@@ -1,0 +1,18 @@
+.waresGroups {
+    width: 100px;
+
+    > div {
+        padding: 6px 0;
+
+        &:not(:last-child) {
+            border-bottom: 1px solid var(--COLOR_TABLE_BORDER);
+        }
+    }
+}
+
+.waresGroupsStr {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 12px;
+}

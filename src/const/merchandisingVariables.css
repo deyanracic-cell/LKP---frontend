@@ -1,0 +1,19 @@
+:root {
+    /* ячейка: прошлый день / нельзя создать смену */
+    --MERCHANDISING_SCHEDULE_CELL_BG_DISABLED: #e0e0e0;
+
+    /* ячейка: ожидается поставка */
+    --MERCHANDISING_SCHEDULE_CELL_BG_DELIVERY: rgb(250 184 198 / 75%);
+
+    /* заголовок таблицы */
+    --MERCH_TABLE_HEADER_BG: #fff;
+
+    /* сильная подсветка строки */
+    --MERCH_TABLE_ROW_BG_HIGHLIGHT: var(--COLOR_TABLE_ROW_HOVER);
+
+    /* мягкая подсветка строки */
+    --MERCH_TABLE_ROW_BG_HIGHLIGHT_LIGHT: #e9e9e9;
+
+    /* ховер ячейки */
+    --MERCH_TABLE_CELL_BG_HOVER: #d1d1d1;
+}
