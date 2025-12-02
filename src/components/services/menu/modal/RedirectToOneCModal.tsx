@@ -42,12 +42,17 @@ const canUseAsyncClipboard = () => {
 };
 
 const RedirectToOneCModal: FC<IRedirectToOneCModalProps> = ({ isOpen, closeModal }) => {
-    const { lkp_1cUrl: lkp1cUrl, login } = useSelector((state: IRootState) => state.user);
+    const {
+        lkp_1cUrl: lkp1cUrl,
+        login,
+        currentSupplier,
+    } = useSelector((state: IRootState) => state.user);
 
     const { data: informationAboutLoggingInTo1c, isFetching } =
-        authApi.endpoints.redirection1C.useQuery(login || '', {
-            skip: !isOpen,
-        });
+        authApi.endpoints.redirection1C.useQuery(
+            { email: login || '', company: currentSupplier.id || '' },
+            { skip: !isOpen },
+        );
 
     const fallbackCopyToClipboard = (text: string) => {
         const textarea = document.createElement('textarea');
@@ -155,8 +160,8 @@ const RedirectToOneCModal: FC<IRedirectToOneCModalProps> = ({ isOpen, closeModal
                             autoComplete="off"
                             placeholder="Пароль"
                             readOnly
-                            value={informationAboutLoggingInTo1c?.data?.hashedPassword || ''}
-                            defaultValue={informationAboutLoggingInTo1c?.data?.hashedPassword || ''}
+                            value={informationAboutLoggingInTo1c?.data?.password || ''}
+                            defaultValue={informationAboutLoggingInTo1c?.data?.password || ''}
                             className="RedirectToOneCModal__input"
                             iconRender={passwordIconRender}
                             addonAfter={
@@ -166,8 +171,7 @@ const RedirectToOneCModal: FC<IRedirectToOneCModalProps> = ({ isOpen, closeModal
                                         icon={<CopyOutlined rev={undefined} />}
                                         onClick={() =>
                                             handleCopy(
-                                                informationAboutLoggingInTo1c?.data
-                                                    ?.hashedPassword || '',
+                                                informationAboutLoggingInTo1c?.data?.password || '',
                                             )
                                         }
                                     />
