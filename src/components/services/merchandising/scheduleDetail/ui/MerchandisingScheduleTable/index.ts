@@ -1,0 +1,1 @@
+export { MerchandisingScheduleTable } from './MerchandisingScheduleTable';

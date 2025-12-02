@@ -1,0 +1,38 @@
+.header {
+    padding: 0;
+}
+
+h3 {
+    margin-top: 0;
+}
+
+.MerchandisingSchedulePage {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+:global {
+    .ant-layout-content:has(.merchandising-schedule-detail) {
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+
+        .a-content {
+            display: flex;
+            flex-direction: column;
+            flex: 1 1 auto;
+            min-height: 0;
+        }
+    }
+}
+
+.table {
+    margin-top: 20px;
+}
+
+.actionBtnDisabled {
+    opacity: 0.4;
+}

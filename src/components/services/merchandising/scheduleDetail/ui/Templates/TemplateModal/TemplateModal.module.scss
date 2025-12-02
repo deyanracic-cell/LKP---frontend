@@ -1,0 +1,33 @@
+.TemplateModal {
+    :global {
+        .ant-form-item {
+            margin: 0;
+        }
+
+        .ant-form-horizontal .ant-form-item-control {
+            flex: initial;
+        }
+
+        .ant-table-tbody > tr > td {
+            vertical-align: top;
+        }
+    }
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.scheduleWork {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}

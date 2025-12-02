@@ -4,7 +4,6 @@ import { ReactComponent as AssortmentIcon } from 'icons/assortment.svg';
 import { ReactComponent as KeyIcon } from 'icons/key.svg';
 import { ReactComponent as MainIcon } from 'icons/main.svg';
 import { ReactComponent as ManagementIcon } from 'icons/management.svg';
-import { ReactComponent as MerchandisingIcon } from 'icons/merchandising.svg';
 import { ReactComponent as NomenclatureIcon } from 'icons/nomenclature.svg';
 // import { ReactComponent as OvhIcon } from 'icons/ovh.svg';
 import { ReactComponent as PersonalDataIcon } from 'icons/personal-data.svg';
@@ -33,6 +32,7 @@ const serviceMenuConfig: Array<{ key: MenuKeys; service: Services }> = [
     { key: MenuKeys.Invoice, service: Services.invoice },
     { key: MenuKeys.PriceChange, service: Services.priceChange },
     { key: MenuKeys.Outsourcing, service: Services.outsourcing },
+    { key: MenuKeys.Merchandising, service: Services.merchandising },
 ];
 
 const supplierAccessServices = [
@@ -52,14 +52,7 @@ const supplierSupportLinks = [
         isNewTab: false,
         hasSeveralTitles: true,
     },
-    {
-        key: MenuKeys.Merchandising,
-        link: 'https://suppliers.samberi.com/upravlenie-akkauntom/',
-        title: 'Мерчандайзинг',
-        icon: MerchandisingIcon,
-        itAntIcon: false,
-        isNewTab: true,
-    },
+
     // TODO временно скрыто
     // {
     //     key: MenuKeys.SupplierOvh,

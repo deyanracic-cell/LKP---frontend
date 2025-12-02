@@ -15,9 +15,17 @@
     transition: all 0.3s ease;
     width: 100%;
 }
+
+.BaseButton:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
 .BaseButton:hover {
     opacity: 0.8;
 }
+
 .BaseButton__text {
     color: var(--COLOR_TEXT_SECOND);
     font-family: var(--BASE_FONT);
@@ -28,26 +36,33 @@
     margin: 0;
     text-align: center;
 }
+
 .BaseButton.undersupply-penalty-info-href {
     font-family: var(--BASE_FONT);
     font-size: 18px;
 }
+
 .BaseButton.border-r20 {
     border-radius: 20px;
 }
+
 .BaseButton.not-active {
     background-color: var(--COLOR_ITEMS-THIRD);
     border: 1px solid var(--COLOR_BASE_BTN);
 }
+
 .BaseButton.not-active .BaseButton__text {
     color: var(--COLOR_TEXT_FIRST);
 }
+
 .BaseButton.not-active:hover {
     opacity: 1;
 }
+
 .BaseButton.not-active:hover .BaseButton__text {
     color: var(--COLOR_HOVER_FIRST);
 }
+
 .BaseButton.height-32 {
     height: 32px;
 }

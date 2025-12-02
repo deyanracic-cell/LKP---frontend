@@ -8,11 +8,13 @@ export enum DateFormat {
     toStringYYY = 'YYYY-MM-DD',
     toServerString = 'YYYY-MM-DDTHH:mm:ss',
 }
+
 export interface IAvailableStores extends IValue {
     city: IValue;
     format: IValue;
     region: IValue;
 }
+
 export interface ICommon {
     stores: IValue[];
     segments: IValue[];
@@ -85,6 +87,7 @@ export interface IInstruction {
     priceChange: string | null;
     outsourcing: string | null;
     priceList: string | null;
+    merchandising: string | undefined;
 }
 
 export interface IValueLabel {

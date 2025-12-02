@@ -1,5 +1,5 @@
 /* eslint-disable */
-import React from 'react';
+import React, { lazy } from 'react';
 
 import { TeamOutlined } from '@ant-design/icons';
 import { ReactComponent as DocumentManagerIcon } from 'icons/document-manager.svg';
@@ -9,6 +9,7 @@ import { ReactComponent as RevaluationIcon } from 'icons/revaluation.svg';
 import { ReactComponent as ShortagesIcon } from 'icons/shortages.svg';
 import { ReactComponent as SupplyIcon } from 'icons/supply.svg';
 import { ReactComponent as UndersupplyIcon } from 'icons/undersupply.svg';
+import { ReactComponent as MerchandisingIcon } from 'icons/merchandising.svg';
 import { IRoute } from 'types/route';
 
 const UndersupplyPage = React.lazy(() => import('pages/undersupply'));
@@ -33,6 +34,14 @@ const OutsourcingApplicationsReport = React.lazy(
     () => import('containers/services/outsourcing/reports/application'),
 );
 
+const MerchandisersPage = lazy(() => import('pages/MerchandisersPage'));
+const MerchandisingSchedulePage = lazy(() => import('pages/MerchandisingSchedulePage'));
+const MerchandisingScheduleDetailPage = lazy(() => import('pages/MerchandisingScheduleDetailPage'));
+
+const MerchandisingProductivityReport = lazy(() => import('pages/MerchandisingProductivityReport'));
+const MerchandisingScheduleReport = lazy(() => import('pages/MerchandisingScheduleReport'));
+const MerchandisersDeactivationReport = lazy(() => import('pages/MerchandisersDeactivationReport'));
+
 export enum Services {
     supplierUndersupply = 'undersupply',
     penaltyregistry = 'penaltyregistry',
@@ -47,6 +56,12 @@ export enum Services {
     outsourcingPlanFactReport = 'outsourcingPlanFactReport',
     outsourcingSheetWorkRaitingReport = 'outsourcingSheetWorkRaitingReport',
     outsourcingApplicationsReport = 'outsourcingApplicationsReport',
+    merchandising = 'merchandising',
+    merchandisingDetail = 'merchandisingDetail',
+    merchandisers = 'merchandisers',
+    merchandisingProductivityReport = 'merchandisingProductivityReport',
+    merchandisingScheduleReport = 'merchandisingScheduleReport',
+    merchandisersDeactivationReport = 'merchandisersDeactivationReport',
 }
 
 export const authorizedServices = (roles: string[]) => {
@@ -163,6 +178,68 @@ export const authorizedServices = (roles: string[]) => {
             component: OutsourcingApplicationsReport,
             icon: TeamOutlined,
             title: 'Заявки',
+            itAntIcon: false,
+        });
+    }
+
+    if (roles.indexOf('supplier-merchandising') > -1) {
+        arr.set(Services.merchandising, {
+            exact: true,
+            path: '/services/merchandising',
+            component: MerchandisingSchedulePage,
+            title: 'Мерчандайзинг',
+            icon: MerchandisingIcon,
+            icon_mini: MerchandisingIcon,
+            itAntIcon: false,
+        });
+
+        arr.set(Services.merchandisers, {
+            exact: true,
+            path: '/services/merchandising/merchandisers',
+            component: MerchandisersPage,
+            title: 'Мерчандайзинг/сотрудники',
+            icon: MerchandisingIcon,
+            icon_mini: MerchandisingIcon,
+            itAntIcon: false,
+        });
+
+        arr.set(Services.merchandisersDeactivationReport, {
+            exact: false,
+            path: '/services/merchandising/merchandisers/reports/deactivation',
+            component: MerchandisersDeactivationReport,
+            title: 'Мерчандайзинг/отчет деактивации мерчандайзера',
+            icon: MerchandisingIcon,
+            icon_mini: MerchandisingIcon,
+            itAntIcon: false,
+        });
+
+        arr.set(Services.merchandisingProductivityReport, {
+            exact: false,
+            path: '/services/merchandising/reports/productivity/',
+            component: MerchandisingProductivityReport,
+            title: 'Мерчандайзинг/Отчет по продуктивности',
+            icon: MerchandisingIcon,
+            icon_mini: MerchandisingIcon,
+            itAntIcon: false,
+        });
+
+        arr.set(Services.merchandisingScheduleReport, {
+            exact: false,
+            path: '/services/merchandising/reports/schedule',
+            component: MerchandisingScheduleReport,
+            title: 'Мерчандайзинг/Отчет график работы мерчандайзеров',
+            icon: MerchandisingIcon,
+            icon_mini: MerchandisingIcon,
+            itAntIcon: false,
+        });
+
+        arr.set(Services.merchandisingDetail, {
+            exact: false,
+            path: '/services/merchandising/:id',
+            component: MerchandisingScheduleDetailPage,
+            title: 'Мерчандайзинг',
+            icon: MerchandisingIcon,
+            icon_mini: MerchandisingIcon,
             itAntIcon: false,
         });
     }
