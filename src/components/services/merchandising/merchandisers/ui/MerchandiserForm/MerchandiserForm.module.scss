@@ -1,0 +1,83 @@
+.MerchandiserForm {
+    :global {
+        .ant-spin-fullscreen {
+            background: transparent;
+        }
+    }
+
+    :global(.ant-form-item .ant-form-item-explain) {
+        font-size: 12px;
+    }
+}
+
+.stickyWrap {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #fff;
+    margin-bottom: 12px;
+    padding: 12px 24px 8px;
+    border-bottom: 1px solid #f0f0f0;
+    box-shadow: 0 6px 6px -6px rgba(0, 0, 0, 0.08);
+}
+
+.totalInfo {
+    margin-left: 183px;
+    margin-bottom: 20px;
+
+    h3 {
+        margin: 0;
+    }
+
+    :global {
+        .ant-upload {
+            overflow: hidden;
+
+            .UploadPhoto__btn {
+                width: 100%;
+                height: 100%;
+                outline: none;
+                border: none;
+                cursor: pointer;
+            }
+
+            &:hover {
+                border-color: var(--COLOR_HOVER_FIRST) !important;
+            }
+        }
+    }
+}
+
+.passport {
+    margin-bottom: 0;
+}
+
+.passportItem {
+    display: inline-block;
+    width: 50%;
+}
+
+.responsibleFullName {
+    :global {
+        label {
+            white-space: normal;
+            line-height: 80%;
+        }
+
+        .ant-row {
+            align-items: center;
+        }
+
+        .ant-col {
+            overflow: initial;
+        }
+    }
+}
+
+.createBtn {
+    flex-shrink: initial;
+}
+
+.stores {
+    max-height: 300px;
+}

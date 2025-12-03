@@ -1,0 +1,17 @@
+.header {
+    padding: 0;
+}
+
+h3 {
+    margin-top: 0;
+}
+
+.MerchandisersPage {
+    height: 100%;
+}
+
+:global {
+    .ant-layout-content:has(.merchandisers-page) {
+        overflow: hidden;
+    }
+}

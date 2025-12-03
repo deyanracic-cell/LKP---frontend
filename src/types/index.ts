@@ -6,6 +6,7 @@ export * from './formSupplier';
 export * from './invoice';
 export * from './layout';
 export * from './main';
+export * from './merchandisingProductivityReport';
 export * from './outsourcing';
 export * from './priceChange';
 export * from './scheduledelivery';

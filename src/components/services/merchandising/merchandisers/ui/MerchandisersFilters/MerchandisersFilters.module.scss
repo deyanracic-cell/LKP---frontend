@@ -1,0 +1,17 @@
+.MerchandisersFilters {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+
+    :global {
+        .ant-form-item {
+            margin-bottom: 0;
+        }
+    }
+}
+
+.stores,
+.formats {
+    width: 320px;
+}

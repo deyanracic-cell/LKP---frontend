@@ -1,0 +1,50 @@
+.MerchandisersTable {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    gap: 20px;
+}
+
+.TableWrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+}
+
+.PaginationDock {
+    margin-top: auto;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.TableWrap .ant-table-container {
+    height: 100%;
+}
+
+.TableWrap .ant-table-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.TableWrap .ant-table-body,
+.TableWrap .ant-table-content {
+    min-height: 0;
+}
+
+.MerchandisersTable :global(.ant-table-header),
+.MerchandisersTable :global(.ant-table-thead),
+.MerchandisersTable :global(.ant-table-cell) {
+    background: #fff !important;
+}
+
+.MerchandisersTable :global(.ant-table-tbody > tr:hover > td) {
+    background: #d1d1d11f !important;
+    transition: background-color 0.3s;
+}
+
+.MerchandisersTable :global(.ant-table-tbody > tr.highlightedRow > .ant-table-cell) {
+    background: var(--COLOR_TABLE_ROW_HOVER) !important;
+}
