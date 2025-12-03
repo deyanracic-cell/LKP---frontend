@@ -50,7 +50,7 @@ const RedirectToOneCModal: FC<IRedirectToOneCModalProps> = ({ isOpen, closeModal
 
     const { data: informationAboutLoggingInTo1c, isFetching } =
         authApi.endpoints.redirection1C.useQuery(
-            { email: login || '', company: currentSupplier.id || '' },
+            { email: login || '', company: currentSupplier?.id || '' },
             { skip: !isOpen },
         );
 
