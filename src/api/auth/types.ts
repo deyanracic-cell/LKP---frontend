@@ -17,10 +17,15 @@ export interface ICheckBitrixPortalResponse extends ICommonResponse {
     data: Record<string, unknown>;
 }
 
+export interface IRedirection1CRequest {
+    email: string;
+    company: string;
+}
+
 export interface IRedirection1CResponse extends ICommonResponse {
     data: {
         login: string;
-        hashedPassword: string;
+        password: string;
         name: string;
     };
 }
