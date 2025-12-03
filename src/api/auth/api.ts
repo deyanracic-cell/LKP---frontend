@@ -2,6 +2,7 @@ import { apiSlice } from 'api/apiSlice';
 
 import {
     ICheckBitrixPortalResponse,
+    IRedirection1CRequest,
     IRedirection1CResponse,
     ISmsResultRequest,
     ISmsResultResponse,
@@ -20,9 +21,9 @@ export const authApi = apiSlice.injectEndpoints({
                     return '/auth/checkPortal';
                 },
             }),
-            redirection1C: builder.query<IRedirection1CResponse, string>({
-                query: (login) => {
-                    return `/auth/redirection1C/${login}`;
+            redirection1C: builder.query<IRedirection1CResponse, IRedirection1CRequest>({
+                query: (params) => {
+                    return `/auth/redirection1C?email=${params.email}&company=${params.company}`;
                 },
             }),
         };
