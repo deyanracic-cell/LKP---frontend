@@ -1,36 +1,35 @@
-/* eslint-disable */
-import React, { lazy } from 'react';
+import { lazy } from 'react';
 
 import { TeamOutlined } from '@ant-design/icons';
 import { ReactComponent as DocumentManagerIcon } from 'icons/document-manager.svg';
 import { ReactComponent as DocumentManagerMiniIcon } from 'icons/document-manager-mini.svg';
+import { ReactComponent as MerchandisingIcon } from 'icons/merchandising.svg';
 import { ReactComponent as OutsorsIcon } from 'icons/outsors.svg';
 import { ReactComponent as RevaluationIcon } from 'icons/revaluation.svg';
 import { ReactComponent as ShortagesIcon } from 'icons/shortages.svg';
 import { ReactComponent as SupplyIcon } from 'icons/supply.svg';
 import { ReactComponent as UndersupplyIcon } from 'icons/undersupply.svg';
-import { ReactComponent as MerchandisingIcon } from 'icons/merchandising.svg';
 import { IRoute } from 'types/route';
 
-const UndersupplyPage = React.lazy(() => import('pages/undersupply'));
-const PenaltyRegistry = React.lazy(() => import('pages/penaltyRegistry'));
-const UndersupplyReport = React.lazy(() => import('pages/undersupplyReport'));
-const ScheduleDelivery = React.lazy(() => import('pages/scheduleDelivery'));
-const Invoice = React.lazy(() => import('pages/invoice'));
-const PriceChange = React.lazy(() => import('pages/priceChange'));
-const PriceChangeApplication = React.lazy(() => import('pages/priceChangeApplication'));
+const UndersupplyPage = lazy(() => import('pages/undersupply'));
+const PenaltyRegistry = lazy(() => import('pages/penaltyRegistry'));
+const UndersupplyReport = lazy(() => import('pages/undersupplyReport'));
+const ScheduleDelivery = lazy(() => import('pages/scheduleDelivery'));
+const Invoice = lazy(() => import('pages/invoice'));
+const PriceChange = lazy(() => import('pages/priceChange'));
+const PriceChangeApplication = lazy(() => import('pages/priceChangeApplication'));
 
-const Outsourcing = React.lazy(() => import('pages/outsourcing'));
-const OutsourcingSheetCompletedReport = React.lazy(
+const Outsourcing = lazy(() => import('pages/outsourcing'));
+const OutsourcingSheetCompletedReport = lazy(
     () => import('containers/services/outsourcing/reports/sheetcompleted'),
 );
-const OutsourcingPlanFactReport = React.lazy(
+const OutsourcingPlanFactReport = lazy(
     () => import('containers/services/outsourcing/reports/planfact'),
 );
-const OutsourcingSheetWorkRaitingReport = React.lazy(
+const OutsourcingSheetWorkRaitingReport = lazy(
     () => import('containers/services/outsourcing/reports/workrating'),
 );
-const OutsourcingApplicationsReport = React.lazy(
+const OutsourcingApplicationsReport = lazy(
     () => import('containers/services/outsourcing/reports/application'),
 );
 
@@ -42,6 +41,7 @@ const MerchandisingProductivityReport = lazy(() => import('pages/MerchandisingPr
 const MerchandisingScheduleReport = lazy(() => import('pages/MerchandisingScheduleReport'));
 const MerchandisersDeactivationReport = lazy(() => import('pages/MerchandisersDeactivationReport'));
 
+// eslint-disable-next-line no-shadow
 export enum Services {
     supplierUndersupply = 'undersupply',
     penaltyregistry = 'penaltyregistry',
@@ -153,7 +153,7 @@ export const authorizedServices = (roles: string[]) => {
             path: '/services/outsourcing/reports/sheetcompleted',
             component: OutsourcingSheetCompletedReport,
             icon: TeamOutlined,
-            title: 'Уровень сервиса',
+            title: 'Лист учета оказанных услуг',
             itAntIcon: false,
         });
         arr.set(Services.outsourcingPlanFactReport, {

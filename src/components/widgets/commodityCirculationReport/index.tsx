@@ -1,19 +1,17 @@
-import React, { memo } from 'react';
+import { FC, memo } from 'react';
 
-import { Select } from 'antd';
 import { Bar, BarChart, Cell, Tooltip, XAxis, YAxis } from 'recharts';
 import { ITurnoverReportComponent } from 'types/widgets';
 
-import { сustomBarShape } from './customBarShape';
-import { CustomTooltip } from './customTooltip';
+import SelectOfYears from '../../ui/SelectOfYears/SelectOfYears';
+import CustomBarShape from './customBarShape';
+import CustomTooltip from './customTooltip';
 // import { ReactComponent as BtnArrowIcon } from "../../../icons/btn-arrow-icon.svg"
 import { formatYAxisTicks } from './helpers';
 
 import './styles.css';
 
-const { Option } = Select;
-
-export const TurnoverReportComponent: React.FC<ITurnoverReportComponent> = memo((props) => {
+const TurnoverReportComponent: FC<ITurnoverReportComponent> = memo((props) => {
     return (
         <div
             className="CommodityCirculationComponent"
@@ -21,19 +19,11 @@ export const TurnoverReportComponent: React.FC<ITurnoverReportComponent> = memo(
         >
             <div className="CommodityCirculationComponent__header">
                 <h3 className="CommodityCirculationComponent__title">Товарооборот</h3>
-                <Select
-                    className="CommodityCirculationComponent__select"
+                <SelectOfYears
+                    currentYear={props.currentYear}
+                    onChangeYear={props.setSelectedYears}
                     mode="multiple"
-                    defaultValue={[String(props.currentYear)]}
-                    onChange={(value) => {
-                        props.setSelectedYears(value as string[]);
-                    }}
-                >
-                    <Option value={String(props.currentYear - 3)}>{props.currentYear - 3}</Option>
-                    <Option value={String(props.currentYear - 2)}>{props.currentYear - 2}</Option>
-                    <Option value={String(props.currentYear - 1)}>{props.currentYear - 1}</Option>
-                    <Option value={String(props.currentYear)}>{props.currentYear}</Option>
-                </Select>
+                />
             </div>
             <div className="CommodityCirculationComponent__main-header">
                 <p className="CommodityCirculationComponent__sum">
@@ -57,7 +47,6 @@ export const TurnoverReportComponent: React.FC<ITurnoverReportComponent> = memo(
                     height={208}
                     data={props.filteredData}
                 >
-                    {/* <CartesianGrid strokeDasharray="3 3" /> */}
                     <XAxis
                         dataKey="month"
                         tickLine={false}
@@ -76,15 +65,15 @@ export const TurnoverReportComponent: React.FC<ITurnoverReportComponent> = memo(
                     />
                     <Tooltip
                         cursor={{ fill: 'transparent' }}
-                        content={<CustomTooltip />}
+                        content={<CustomTooltip valueKey="turnover" suffix="₽" />}
                         viewBox={{ x: 0, y: 0 }}
                     />
                     <Bar
                         className="CommodityCirculationComponent__bar"
                         dataKey="turnover"
                         fill="#C8C8C8"
-                        background={сustomBarShape}
-                        shape={сustomBarShape}
+                        background={CustomBarShape}
+                        shape={CustomBarShape}
                         onClick={props.handleBarClick}
                         isAnimationActive
                         onMouseMove={(e) => {
@@ -117,3 +106,5 @@ export const TurnoverReportComponent: React.FC<ITurnoverReportComponent> = memo(
         </div>
     );
 });
+
+export default TurnoverReportComponent;
