@@ -93,7 +93,6 @@ const MerchandisingSchedulePage = () => {
         },
         {
             skip: !supplierId,
-            refetchOnMountOrArgChange: true,
         },
     );
 

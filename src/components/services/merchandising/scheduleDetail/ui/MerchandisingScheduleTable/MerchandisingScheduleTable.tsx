@@ -41,7 +41,7 @@ export const MerchandisingScheduleTable = memo(
 
         const total = workingHours.length;
         const [page, setPage] = useState(1);
-        const [pageSize, setPageSize] = useState(50);
+        const [pageSize, setPageSize] = useState(25);
 
         const start = (page - 1) * pageSize;
         const end = start + pageSize;
@@ -70,16 +70,34 @@ export const MerchandisingScheduleTable = memo(
 
         const rowSelection = useMemo<TableProps<IWorkingHour>['rowSelection']>(() => {
             if (!multiMode) return undefined;
+
             return {
                 type: 'checkbox',
                 selectedRowKeys: selectedKeys.map((r) => r.guid).filter(Boolean) as Key[],
                 onChange: (_keys, rows) => {
                     setSelectedKeys(rows);
                 },
-                selections: [Table.SELECTION_ALL, Table.SELECTION_NONE],
                 preserveSelectedRowKeys: true,
+
+                selections: [
+                    {
+                        key: 'select-all-data',
+                        text: 'Выбрать все данные',
+                        onSelect: () => {
+                            // выделяем вообще все рабочие часы, а не только текущую страницу
+                            setSelectedKeys(workingHours);
+                        },
+                    },
+                    {
+                        key: 'clear-all-data',
+                        text: 'Очистить все данные',
+                        onSelect: () => {
+                            setSelectedKeys([]);
+                        },
+                    },
+                ],
             };
-        }, [multiMode, selectedKeys, setSelectedKeys]);
+        }, [multiMode, selectedKeys, setSelectedKeys, workingHours]);
 
         const pagedData = useMemo(() => workingHours.slice(start, end), [workingHours, start, end]);
 
