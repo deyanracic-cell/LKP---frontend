@@ -1,11 +1,11 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 
 import { PageHeader } from '@ant-design/pro-layout';
 import { Button, DatePicker, DatePickerProps, Flex, Table } from 'antd';
 import type { ColumnType } from 'antd/es/table';
-import { useGetMerchandiserSchedulesQuery } from 'api/merchandiserScheduleReport/api';
+import { useLazyGetMerchandiserSchedulesQuery } from 'api/merchandiserScheduleReport/api';
 import {
     MerchandisersSelect,
     MerchandisingSwitchTo1CWarning,
@@ -73,6 +73,7 @@ export const MerchandisingScheduleReport = () => {
     const [range, setRange] = useState<[Dayjs | null, Dayjs | null] | null>(null);
     const [merchIds, setMerchIds] = useState<string[]>([]);
     const [storeIds, setStoreIds] = useState<string[]>([]);
+    const [pagination, setPagination] = useState({ current: 1, pageSize: 25 });
 
     const [applied, setApplied] = useState<{
         start: Dayjs;
@@ -83,25 +84,12 @@ export const MerchandisingScheduleReport = () => {
 
     const supplierId = useSelector((state: IRootState) => state.user.currentSupplier.id);
 
-    const queryArgs = useMemo(() => {
-        if (!applied || !supplierId) return null;
-        return {
-            startDate: applied.start.startOf('day').format(DateFormat.toStringYYY),
-            endDate: applied.end.endOf('day').format(DateFormat.toStringYYY),
-            merchandiser: applied.merch.length ? JSON.stringify(applied.merch) : undefined,
-            store: applied.stores.length ? JSON.stringify(applied.stores) : undefined,
-            supplierId,
-        };
-    }, [applied, supplierId]);
-
     const dateColumns = useMemo(() => {
         if (!applied) return [];
         return createDateColumns(applied.start, applied.end);
     }, [applied]);
 
-    const { data, isFetching, isLoading } = useGetMerchandiserSchedulesQuery(queryArgs!, {
-        skip: !queryArgs,
-    });
+    const [loadSchedules, { data, isFetching, isLoading }] = useLazyGetMerchandiserSchedulesQuery();
 
     const columns: CustomColumnsType = useMemo(
         () => [
@@ -111,7 +99,8 @@ export const MerchandisingScheduleReport = () => {
                 dataIndex: 'key',
                 fixed: 'left',
                 width: 40,
-                render: (_value, _record, index) => index + 1,
+                render: (_value, _record, index) =>
+                    (pagination.current - 1) * pagination.pageSize + index + 1,
             },
             {
                 title: 'Мерчандайзер',
@@ -178,7 +167,7 @@ export const MerchandisingScheduleReport = () => {
                 render: (_value) => _value.toFixed(1),
             },
         ],
-        [dateColumns],
+        [dateColumns, pagination],
     );
 
     const dataSource = useMemo(() => {
@@ -187,13 +176,31 @@ export const MerchandisingScheduleReport = () => {
 
     const onApply = useCallback(() => {
         if (!range || !range[0] || !range[1] || !supplierId) return;
-        setApplied({
-            start: range[0],
-            end: range[1],
+
+        const [start, end] = range;
+
+        const nextApplied = {
+            start,
+            end,
             merch: merchIds,
             stores: storeIds,
-        });
-    }, [range, merchIds, storeIds, supplierId]);
+        };
+
+        setApplied(nextApplied);
+
+        setPagination((prev) => ({ ...prev, current: 1 }));
+
+        loadSchedules(
+            {
+                startDate: start.startOf('day').format(DateFormat.toStringYYY),
+                endDate: end.endOf('day').format(DateFormat.toStringYYY),
+                merchandiser: merchIds.length ? JSON.stringify(merchIds) : undefined,
+                store: storeIds.length ? JSON.stringify(storeIds) : undefined,
+                supplierId,
+            },
+            false,
+        );
+    }, [range, merchIds, storeIds, supplierId, loadSchedules]);
 
     const onReset = useCallback(() => {
         setRange(null);
@@ -205,8 +212,8 @@ export const MerchandisingScheduleReport = () => {
     const stores = useSelector(getMerchandisingAvailableStores);
 
     const disabledBtn = useMemo(() => {
-        return !supplierId || !range || !range[0] || !range[1];
-    }, [range, supplierId]);
+        return !supplierId || !range || !range[0] || !range[1] || isFetching || isLoading;
+    }, [range, supplierId, isFetching, isLoading]);
 
     const disabledDates: DatePickerProps['disabledDate'] = (current, { from, type }) => {
         if (!from) return false;
@@ -227,7 +234,7 @@ export const MerchandisingScheduleReport = () => {
         if (!dataSource.length) return;
         exportMerchScheduleToExcel({
             data: dataSource,
-            columns, // заголовки (включая даты) и порядок — из текущей таблицы
+            columns,
         });
     }, [dataSource, columns]);
 
@@ -282,22 +289,29 @@ export const MerchandisingScheduleReport = () => {
                         className="green completingApplication__update"
                         size="middle"
                         htmlType="button"
+                        loading={isFetching || isLoading}
                     >
                         Сформировать
                     </Button>
 
-                    <Button onClick={onReset}>Сбросить</Button>
+                    <Button onClick={onReset} disabled={isFetching || isLoading}>
+                        Сбросить
+                    </Button>
                 </Flex>
 
                 <Table
-                    rowKey={(r) => `${r.merchandiser}|${r.store}`}
+                    rowKey={(r, index) => `${r.merchandiserName}|${r.storeName}|${index}`}
                     loading={isLoading || isFetching}
                     dataSource={dataSource}
                     columns={columns}
                     bordered
                     size="small"
                     scroll={{ x: 1100, y: 600 }}
-                    pagination={false}
+                    pagination={{
+                        ...pagination,
+                        showSizeChanger: false,
+                        onChange: (page, pageSize) => setPagination({ current: page, pageSize }),
+                    }}
                 />
             </Flex>
         </>

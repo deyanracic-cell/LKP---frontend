@@ -4,6 +4,7 @@ import { getMerchandisingScheduleDetail } from 'services/merchandising/getMercha
 import {
     IProductGroup,
     IScheduleDetail,
+    IScheduleDetailApi,
     IWorkingHour,
     IWorkingHourSchedule,
 } from 'types/merchandisingScheduleDetail';
@@ -72,6 +73,53 @@ const ensureScheduleBucketForWh = (state: IMerchandisingScheduleDetailState, whG
     return state.scheduleAdapter[whGuid];
 };
 
+const hydrateScheduleFromApi = (
+    state: IMerchandisingScheduleDetailState,
+    data: IScheduleDetailApi,
+) => {
+    // 1. scheduleDetail
+    state.scheduleDetail = {
+        ...data,
+        period: dayjs(data.period),
+    };
+
+    // 2. рабочие часы
+    workingHoursAdapter.setAll(state.workingHours, data.workingHours);
+
+    // 3. расписание по дням
+    state.scheduleAdapter = {};
+    data.workingHours.forEach((wh) => {
+        ensureScheduleBucketForWh(state, wh.guid);
+        state.scheduleAdapter[wh.guid] = {
+            ids: wh.schedule.map((d) => d.dayNumber),
+            entities: Object.fromEntries(wh.schedule.map((d) => [d.dayNumber, d] as const)),
+        };
+    });
+
+    // 4. группы товаров по мерчам
+    const byWh: Record<string, ProductGroupNoGuidsStrict[]> = {};
+    data.productGroups.forEach((rg) => {
+        const group: ProductGroupNoGuidsStrict = {
+            productGroup: rg.productGroup,
+            name: rg.name,
+        };
+        rg.guids.forEach((whGuid) => {
+            if (!byWh[whGuid]) {
+                byWh[whGuid] = [];
+            }
+            byWh[whGuid].push(group);
+        });
+    });
+
+    state.waresGroupsByWh = {};
+    Object.entries(byWh).forEach(([whGuid, list]) => {
+        state.waresGroupsByWh[whGuid] = {
+            ids: list.map((g) => g.productGroup),
+            entities: Object.fromEntries(list.map((g) => [g.productGroup, g] as const)),
+        };
+    });
+};
+
 const merchandisingScheduleDetailPageSlice = buildSlice({
     name: 'MerchandisingPage',
     initialState,
@@ -86,6 +134,11 @@ const merchandisingScheduleDetailPageSlice = buildSlice({
         setScheduleDetail(state, action: PayloadAction<IScheduleDetail>) {
             state.scheduleDetail = action.payload;
         },
+
+        setScheduleFromApi(state, action: PayloadAction<IScheduleDetailApi>) {
+            hydrateScheduleFromApi(state, action.payload);
+        },
+
         // добавить мерча
         addWorkingHour(state, action: PayloadAction<IWorkingHour[]>) {
             workingHoursAdapter.addMany(state.workingHours, action.payload);
@@ -276,43 +329,7 @@ const merchandisingScheduleDetailPageSlice = buildSlice({
 
                 const { data } = action.payload;
 
-                state.scheduleDetail = {
-                    ...data,
-                    period: dayjs(data.period),
-                };
-
-                workingHoursAdapter.setAll(state.workingHours, data.workingHours);
-
-                data.workingHours.forEach((wh) => {
-                    ensureScheduleBucketForWh(state, wh.guid);
-                    state.scheduleAdapter[wh.guid] = {
-                        ids: wh.schedule.map((d) => d.dayNumber),
-                        entities: Object.fromEntries(
-                            wh.schedule.map((d) => [d.dayNumber, d] as const),
-                        ),
-                    };
-                });
-
-                const byWh: Record<string, ProductGroupNoGuidsStrict[]> = {};
-                data.productGroups.forEach((rg) => {
-                    const group: ProductGroupNoGuidsStrict = {
-                        productGroup: rg.productGroup,
-                        name: rg.name,
-                    };
-                    rg.guids.forEach((whGuid) => {
-                        if (!byWh[whGuid]) {
-                            byWh[whGuid] = [];
-                        }
-                        byWh[whGuid].push(group);
-                    });
-                });
-
-                Object.entries(byWh).forEach(([whGuid, list]) => {
-                    state.waresGroupsByWh[whGuid] = {
-                        ids: list.map((g) => g.productGroup),
-                        entities: Object.fromEntries(list.map((g) => [g.productGroup, g] as const)),
-                    };
-                });
+                hydrateScheduleFromApi(state, data);
             })
             .addCase(getMerchandisingScheduleDetail.rejected, (state) => {
                 state.isLoading = false;

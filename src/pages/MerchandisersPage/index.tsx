@@ -19,6 +19,10 @@ import { useAppDispatch } from 'redux/store';
 import { getMerchandisers } from 'services/merchandising/getMerchandisers';
 
 import { BaseButton } from '../../components/ui/BaseButton/BaseButton';
+import {
+    useMerchandisersActions,
+    useMerchandisersFiltersActions,
+} from '../../redux/slices/merchandising';
 
 import cls from './styles.module.scss';
 
@@ -29,13 +33,16 @@ const MerchandisersPage = () => {
     const dispatch = useAppDispatch();
 
     const supplierId = useSelector((state: IRootState) => state.user.currentSupplier.id);
-
+    const { resetFilters } = useMerchandisersFiltersActions();
+    const { setPage } = useMerchandisersActions();
     useEffect(() => {
         if (!supplierId) {
             return;
         }
+        setPage(0);
+        resetFilters();
         dispatch(getMerchandisers({ supplierId }));
-    }, [dispatch, supplierId]);
+    }, [dispatch, resetFilters, setPage, supplierId]);
 
     const pageClassNames = `merchandisers-page ${cls.MerchandisersPage} `;
 
