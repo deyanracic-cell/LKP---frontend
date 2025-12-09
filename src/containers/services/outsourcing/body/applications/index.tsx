@@ -264,7 +264,7 @@ export const OutsourcingApplicationsContainer = () => {
                 sortParam={sortParam}
                 setSortParam={handleSetSortParam}
                 total={pagesInfo?.total ?? 0}
-                listOfStoresToFilter={currentData?.shop || []}
+                listOfStoresToFilter={currentData?.shop.name || []}
                 listOfDirectionToFilter={currentData?.direction || []}
                 listOfTypeWorkToFilter={currentData?.typeWork || []}
             />

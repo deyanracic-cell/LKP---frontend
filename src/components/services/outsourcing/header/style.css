@@ -58,11 +58,17 @@
     gap: 10px;
 }
 .PageHeaderOutsourcingForm .ant-page-header-heading {
-    align-items: center;
+    align-items: flex-start;
 }
 
 .PageHeaderOutsourcingForm__update:hover {
     border-color: var(--COLOR_GREEN_BUTTON) !important;
     opacity: 0.8;
     margin-left: 3px;
+}
+
+.PageHeaderOutsourcingForm__notify:hover {
+    border-color: #f86868 !important;
+    margin-left: 3px;
+    opacity: 0.8;
 }

@@ -17,7 +17,13 @@ import { OutsourcingEmployeesContainer } from './body/employees';
 import { OutsourcingEmployeeAddContainer } from './body/employees/add';
 import { PageHeaderOutsourcingContainer } from './header';
 
-type PendingActionType = 'navigation' | 'filters' | 'tabChange' | 'logout' | null;
+type PendingActionType =
+    | 'navigation'
+    | 'filters'
+    | 'tabChange'
+    | 'logout'
+    | 'supplierPortalNavigation'
+    | null;
 
 export const OutsourcingContainer = () => {
     const dispatch = useAppDispatch();
@@ -93,11 +99,32 @@ export const OutsourcingContainer = () => {
             return;
         }
 
-        if (appointmentCompletionPendingAction === 'logout') {
+        if (appointmentCompletionPendingAction.type === 'logout') {
             pendingActionRef.current = () => {
                 dispatch(authActions.logout({ navigate }));
             };
             setPendingActionType('logout');
+            setIsAppointmentCompletionModalOpen(true);
+        }
+
+        if (appointmentCompletionPendingAction.type === 'supplierPortalNavigation') {
+            const { link, isNewTab } = appointmentCompletionPendingAction;
+            pendingActionRef.current = () => {
+                if (isNewTab) {
+                    const newWindow = window.open(link, '_blank', 'noopener,noreferrer');
+                    newWindow?.focus();
+                    return;
+                }
+
+                const isExternal = /^https?:\/\//i.test(link);
+                if (isExternal) {
+                    window.location.assign(link);
+                    return;
+                }
+
+                navigate(link);
+            };
+            setPendingActionType('supplierPortalNavigation');
             setIsAppointmentCompletionModalOpen(true);
         }
 
@@ -109,7 +136,8 @@ export const OutsourcingContainer = () => {
             !viewAppointmentCompletion &&
             pendingActionType &&
             pendingActionType !== 'navigation' &&
-            pendingActionType !== 'logout'
+            pendingActionType !== 'logout' &&
+            pendingActionType !== 'supplierPortalNavigation'
         ) {
             clearPendingAction();
         }
@@ -131,10 +159,6 @@ export const OutsourcingContainer = () => {
     }, [clearPendingAction]);
 
     const handleCompletionModalCancel = useCallback(() => {
-        runPendingAction();
-    }, [runPendingAction]);
-
-    const handleCompletionModalSuccess = useCallback(() => {
         runPendingAction();
     }, [runPendingAction]);
 
@@ -189,6 +213,9 @@ export const OutsourcingContainer = () => {
                     activeTab={activeTab}
                     setActiveTab={handleSetActiveTab}
                     onOpenFiltersModal={handleOpenFiltersModal}
+                    onOpenAppointmentCompletionModal={() =>
+                        setIsAppointmentCompletionModalOpen(true)
+                    }
                 />
                 <OutsourcingApplicationsFilterModal
                     isOpen={isFiltersModalOpen}
@@ -205,7 +232,6 @@ export const OutsourcingContainer = () => {
                         <OutsourcingApplicationAppointmentCompletionModal
                             isOpen={isAppointmentCompletionModalOpen}
                             onCancel={handleCompletionModalCancel}
-                            onSuccess={handleCompletionModalSuccess}
                         />
                         <OutsourcingApplicationsContainer />
                     </>

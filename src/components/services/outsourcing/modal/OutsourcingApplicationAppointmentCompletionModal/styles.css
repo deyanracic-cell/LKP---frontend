@@ -4,6 +4,14 @@
     text-align: center;
 }
 
+.CompletingApplicationComponent__subtitle {
+    margin: 0 0 14px;
+}
+
+.CompletingApplicationComponent__subtitle p {
+    margin: 0;
+}
+
 .CompletingApplicationComponent__button_wrapper {
     display: flex;
     gap: 10px;
@@ -12,4 +20,8 @@
 
 .CompletingApplicationComponent__button {
     flex-shrink: unset;
+}
+
+.CompletingApplicationComponent__select .ant-form-item-explain-error {
+    font-size: 12px;
 }
