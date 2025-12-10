@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 
 import { PageHeader } from '@ant-design/pro-layout';
-import { Button, DatePicker, DatePickerProps, Flex, Table } from 'antd';
+import { Button, DatePicker, Flex, Table } from 'antd';
 import type { ColumnType } from 'antd/es/table';
 import { useLazyGetMerchandiserSchedulesQuery } from 'api/merchandiserScheduleReport/api';
 import {
@@ -65,12 +65,11 @@ function createDateColumns(start: Dayjs, end: Dayjs): CustomColumnsType {
     return cols;
 }
 
-const getYearMonth = (date: Dayjs) => date.year() * 12 + date.month();
-
 export const MerchandisingScheduleReport = () => {
     const navigate = useNavigate();
 
     const [range, setRange] = useState<[Dayjs | null, Dayjs | null] | null>(null);
+    const [selectedMonth, setSelectedMonth] = useState<Dayjs | null>(null);
     const [merchIds, setMerchIds] = useState<string[]>([]);
     const [storeIds, setStoreIds] = useState<string[]>([]);
     const [pagination, setPagination] = useState({ current: 1, pageSize: 25 });
@@ -204,9 +203,21 @@ export const MerchandisingScheduleReport = () => {
 
     const onReset = useCallback(() => {
         setRange(null);
+        setSelectedMonth(null);
         setMerchIds([]);
         setStoreIds([]);
         setApplied(null);
+    }, []);
+
+    const handleMonthChange = useCallback((month: Dayjs | null) => {
+        setSelectedMonth(month);
+        if (month) {
+            const startOfMonth = month.startOf('month');
+            const endOfMonth = month.endOf('month');
+            setRange([startOfMonth, endOfMonth]);
+        } else {
+            setRange(null);
+        }
     }, []);
 
     const stores = useSelector(getMerchandisingAvailableStores);
@@ -214,21 +225,6 @@ export const MerchandisingScheduleReport = () => {
     const disabledBtn = useMemo(() => {
         return !supplierId || !range || !range[0] || !range[1] || isFetching || isLoading;
     }, [range, supplierId, isFetching, isLoading]);
-
-    const disabledDates: DatePickerProps['disabledDate'] = (current, { from, type }) => {
-        if (!from) return false;
-
-        switch (type) {
-            case 'year':
-                return current.year() !== from.year();
-
-            case 'month':
-                return getYearMonth(current) !== getYearMonth(from);
-
-            default:
-                return current.year() !== from.year() || current.month() !== from.month();
-        }
-    };
 
     const onExport = useCallback(() => {
         if (!dataSource.length) return;
@@ -261,12 +257,13 @@ export const MerchandisingScheduleReport = () => {
 
             <Flex vertical gap={20} style={{ marginTop: '20px' }}>
                 <Flex wrap gap={12} align="center">
-                    <DatePicker.RangePicker
-                        value={range}
-                        onChange={(v) => setRange(v)}
+                    <DatePicker
+                        picker="month"
+                        value={selectedMonth}
+                        onChange={handleMonthChange}
                         allowClear
-                        format="DD.MM.YYYY"
-                        disabledDate={disabledDates}
+                        format="MM.YYYY"
+                        placeholder="Выберите месяц"
                     />
                     <MerchandisersSelect
                         supplierId={supplierId}
