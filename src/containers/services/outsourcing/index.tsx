@@ -35,9 +35,11 @@ export const OutsourcingContainer = () => {
     const { viewAppointmentCompletion, appointmentCompletionPendingAction } = useSelector(
         (state: IRootState) => state.outsourcing,
     );
+    const { currentSupplier } = useSelector((state: IRootState) => state.user);
     const appointmentBlocker = useBlocker(viewAppointmentCompletion);
     const [pendingActionType, setPendingActionType] = useState<PendingActionType>(null);
     const pendingActionRef = useRef<(() => void) | null>(null);
+    const prevSupplierIdRef = useRef<string | null>(null);
 
     useEffect(() => {
         return () => {
@@ -157,6 +159,21 @@ export const OutsourcingContainer = () => {
 
         clearPendingAction();
     }, [clearPendingAction]);
+
+    useEffect(() => {
+        const supplierId = currentSupplier?.id ?? null;
+
+        if (!supplierId) {
+            prevSupplierIdRef.current = null;
+            return;
+        }
+
+        if (prevSupplierIdRef.current && prevSupplierIdRef.current !== supplierId) {
+            setIsFiltersModalOpen(true);
+        }
+
+        prevSupplierIdRef.current = supplierId;
+    }, [currentSupplier?.id]);
 
     const handleCompletionModalCancel = useCallback(() => {
         runPendingAction();
