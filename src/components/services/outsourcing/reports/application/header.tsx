@@ -30,9 +30,7 @@ export const OutsourcingApplicationReportHeader: FC<IOutsourcingApplicationRepor
     generateReport,
 }) => {
     const navigate = useNavigate();
-    const stateCommon = useSelector((state: IRootState) => {
-        return state.common;
-    });
+    const stateCommon = useSelector((state: IRootState) => state.common);
 
     return (
         <div className="OutsourcingApplicationReportHeader">
@@ -133,7 +131,7 @@ export const OutsourcingApplicationReportHeader: FC<IOutsourcingApplicationRepor
                             >
                                 {workTypes?.map((param) => (
                                     <Option key={param.guid} value={param.guid}>
-                                        {param.guid ? param.name : 'Типы работ отстутствуют'}
+                                        {param.guid ? param.name : 'Типы работ отсутствуют'}
                                     </Option>
                                 ))}
                             </Select>

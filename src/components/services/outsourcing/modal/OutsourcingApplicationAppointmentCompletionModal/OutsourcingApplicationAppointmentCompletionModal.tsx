@@ -1,47 +1,67 @@
-import { FC } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 
-import { Modal } from 'antd';
+import { Form, Modal, Select } from 'antd';
+import { DefaultOptionType } from 'antd/lib/select';
 import { outsourcingApi } from 'api/outsourcing/api';
+import { REQUIRED_FIELD_MESSAGE } from 'const/constants';
 import dayjs from 'dayjs';
+import { inputContainOption } from 'modules/antd/utils';
 import { openNotification } from 'modules/common';
 import { outsourcingActions } from 'redux/actions';
 import { IRootState } from 'redux/reducers/state';
 import { useAppDispatch } from 'redux/store';
+import { IAvailableStores } from 'types';
 
 import { BaseButton } from '../../../../ui/BaseButton/BaseButton';
 import { ButtonDashed } from '../../../../ui/buttonDashed/buttonDashed';
 
 import './styles.css';
 
+const { Option } = Select;
+
 interface IOutsourcingApplicationAppointmentCompletionModalProps {
     isOpen: boolean;
     onCancel?: () => void;
-    onSuccess?: () => void;
 }
 
 const OutsourcingApplicationAppointmentCompletionModal: FC<
     IOutsourcingApplicationAppointmentCompletionModalProps
-> = ({ isOpen, onCancel, onSuccess }) => {
+> = ({ isOpen, onCancel }) => {
     const dispatch = useAppDispatch();
-    const { filtersForApplications } = useSelector((state: IRootState) => state.outsourcing);
+    const [form] = Form.useForm();
+    const { filtersForApplications, applicationsData } = useSelector(
+        (state: IRootState) => state.outsourcing,
+    );
     const user = useSelector((state: IRootState) => state.user);
+    const { filterStores } = useSelector((state: IRootState) => state.common);
+    const [currFilteredStores, setCurrFilteredStores] = useState<IAvailableStores[]>([]);
+    const [filteredStoresIds, setFilteredStoresIds] = useState<string[]>([]);
+    const [stores, setStores] = useState<string[]>([]);
+
+    useEffect(() => {
+        const storesToUse =
+            applicationsData?.shop?.ids && applicationsData.shop.ids.length > 0
+                ? filterStores.filter((store) => applicationsData.shop.ids.includes(store.id))
+                : filterStores;
+
+        const storesIds = storesToUse.map((store) => store.id);
+
+        setCurrFilteredStores(storesToUse);
+        setFilteredStoresIds(storesIds);
+    }, [applicationsData?.shop.ids, filterStores]);
 
     const [sendCompletedWorkFetch] = outsourcingApi.endpoints.sendCompletedWork.useMutation();
 
-    const handleCloseModal = () => {
-        dispatch(outsourcingActions.setViewAppointmentCompletion(false));
-    };
-
     const handleCancelModal = () => {
-        handleCloseModal();
+        dispatch(outsourcingActions.setViewAppointmentCompletion(false));
         onCancel?.();
     };
 
     const handleApplyParameters = async () => {
         const { startDate, endDate } = filtersForApplications.period;
 
-        if (filtersForApplications.stores.length === 0) {
+        if (stores.length === 0) {
             openNotification('error', 'Ошибка', 'Не выбраны магазины!');
             return;
         }
@@ -49,7 +69,7 @@ const OutsourcingApplicationAppointmentCompletionModal: FC<
         const requestData = {
             supplierCode: user.currentSupplier.id,
             email: user.email,
-            stores: filtersForApplications.stores.join(','),
+            stores: stores.join(','),
             dateFrom: dayjs(startDate.split('.').reverse().join('-')).format(),
             dateTo: dayjs(endDate.split('.').reverse().join('-')).format(),
         };
@@ -60,8 +80,7 @@ const OutsourcingApplicationAppointmentCompletionModal: FC<
                 'Готово',
                 `Работа с заявкой за период c ${startDate} по ${endDate} по указанным магазинам завершена`,
             );
-            handleCloseModal();
-            onSuccess?.();
+            handleCancelModal();
         } catch {
             openNotification('error', 'Ошибка', 'Ошибка при отправке заявки!');
         }
@@ -81,9 +100,44 @@ const OutsourcingApplicationAppointmentCompletionModal: FC<
             maskClosable={false}
             centered
         >
-            <p className="CompletingApplicationComponent__subtitle">
-                Хотите завершить назначение по работе с заявками?
-            </p>
+            <div className="CompletingApplicationComponent__subtitle">
+                <p>Хотите завершить назначение по работе с заявками?</p>
+                <p>Необходимо выбрать магазины из списка</p>
+            </div>
+            <Form form={form}>
+                <Form.Item
+                    name="stores"
+                    className="CompletingApplicationComponent__select"
+                    rules={[{ required: true, message: REQUIRED_FIELD_MESSAGE }]}
+                >
+                    <Select
+                        mode="multiple"
+                        maxTagCount="responsive"
+                        placeholder="Укажите магазины"
+                        optionFilterProp="children"
+                        allowClear
+                        filterOption={(input: string, option: DefaultOptionType | undefined) =>
+                            inputContainOption(input, option)
+                        }
+                        onChange={(value: string[]) => {
+                            const isAllSelected = value.includes('all');
+                            const currStores = isAllSelected ? filteredStoresIds : value;
+
+                            setStores(currStores);
+                            form.setFieldsValue({ stores: currStores });
+                        }}
+                    >
+                        <Option key="all" value="all">
+                            Выбрать все
+                        </Option>
+                        {currFilteredStores.map((param) => (
+                            <Option key={param.id} value={param.id}>
+                                {param.value}
+                            </Option>
+                        ))}
+                    </Select>
+                </Form.Item>
+            </Form>
 
             <div className="CompletingApplicationComponent__button_wrapper">
                 <ButtonDashed

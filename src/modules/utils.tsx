@@ -211,6 +211,5 @@ export const checkTimeCrossing = (
     }
 
     // проверка на пересечение
-    const overlap = newStart.isBefore(busyEnd) && busyStart.isBefore(newEnd);
-    return overlap;
+    return newStart.isBefore(busyEnd) && busyStart.isBefore(newEnd);
 };

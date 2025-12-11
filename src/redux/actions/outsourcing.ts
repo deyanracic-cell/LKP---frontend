@@ -6,6 +6,7 @@ import {
     IPaginationForOutsourcingApplications,
 } from 'api/outsourcing/types';
 import {
+    AppointmentCompletionPendingAction,
     IApplicationEmployeeInfo,
     IApplicationEmployeesByDate,
     IFilteredDataForOutsourcingApplications,
@@ -131,7 +132,7 @@ export const outsourcingActions = {
             type: OUTSOURCING_ACTIONS.SET_VIEW_APPOINTMENT_COMPLETION,
             payload,
         }) as const,
-    setAppointmentCompletionPendingAction: (payload: 'logout' | null) =>
+    setAppointmentCompletionPendingAction: (payload: AppointmentCompletionPendingAction | null) =>
         ({
             type: OUTSOURCING_ACTIONS.SET_APPOINTMENT_COMPLETION_PENDING_ACTION,
             payload,
