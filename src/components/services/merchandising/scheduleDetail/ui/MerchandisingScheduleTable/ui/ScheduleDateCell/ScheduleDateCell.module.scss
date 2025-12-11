@@ -9,6 +9,15 @@
     inset: 0;
 }
 
+.time {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: black;
+    font-weight: 500;
+}
+
 .highlightCell {
     background-color: rgb(250 184 198 / 75%);
 }
