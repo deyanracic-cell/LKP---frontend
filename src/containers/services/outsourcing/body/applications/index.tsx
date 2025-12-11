@@ -1,4 +1,4 @@
-import { SetStateAction, useCallback, useEffect, useMemo, useState } from 'react';
+import { SetStateAction, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 
 import { Spin } from 'antd';
@@ -60,8 +60,10 @@ export const OutsourcingApplicationsContainer = () => {
     const pagination = applicationsPagination ?? DEFAULT_PAGINATION;
     const sortParam = applicationsSortParam ?? null;
 
-    const [getOutsourcingApplication, { data: dataApi, isLoading: isLoadingApplications }] =
-        outsourcingApi.endpoints.getOutsourcingApplications.useMutation();
+    const [
+        getOutsourcingApplication,
+        { data: dataApi, isLoading: isLoadingApplications, reset: resetApplicationsResult },
+    ] = outsourcingApi.endpoints.getOutsourcingApplications.useMutation();
     const currentData = dataApi?.data ?? applicationsData ?? null;
     const tableContent = useMemo(
         () => currentData?.tableContent ?? [],
@@ -123,6 +125,26 @@ export const OutsourcingApplicationsContainer = () => {
         startDate,
         transformedFilters,
     ]);
+
+    const prevSupplierIdRef = useRef<string | null>(null);
+
+    useEffect(() => {
+        const supplierId = currentSupplier?.id ?? null;
+
+        if (!supplierId) {
+            prevSupplierIdRef.current = null;
+            resetApplicationsResult();
+            dispatch(outsourcingActions.setApplicationsData(null));
+            return;
+        }
+
+        if (prevSupplierIdRef.current && prevSupplierIdRef.current !== supplierId) {
+            resetApplicationsResult();
+            dispatch(outsourcingActions.setApplicationsData(null));
+        }
+
+        prevSupplierIdRef.current = supplierId;
+    }, [currentSupplier?.id, dispatch, resetApplicationsResult]);
 
     useEffect(() => {
         (async () => {
@@ -264,7 +286,7 @@ export const OutsourcingApplicationsContainer = () => {
                 sortParam={sortParam}
                 setSortParam={handleSetSortParam}
                 total={pagesInfo?.total ?? 0}
-                listOfStoresToFilter={currentData?.shop || []}
+                listOfStoresToFilter={currentData?.shop.name || []}
                 listOfDirectionToFilter={currentData?.direction || []}
                 listOfTypeWorkToFilter={currentData?.typeWork || []}
             />
