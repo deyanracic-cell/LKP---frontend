@@ -18,8 +18,6 @@ export interface IMerchandisersFiltersState {
 
     sort: IMerchandisersSort[];
 
-    isActive: boolean;
-
     isFiltersDetailOpened: boolean;
     statuses: MerchandiserStatusEnum[];
 }
@@ -37,8 +35,6 @@ const initialState: IMerchandisersFiltersState = {
     searchStr: '',
 
     sort: [],
-
-    isActive: true,
 
     isFiltersDetailOpened: false,
     statuses: [],
@@ -82,12 +78,23 @@ const merchandisersFiltersSlice = buildSlice({
         setMerchandisersToolbarFiltersOpened(state, action: PayloadAction<boolean>) {
             state.isFiltersDetailOpened = action.payload;
         },
-        setIsActive(state, action: PayloadAction<boolean>) {
-            state.isActive = action.payload;
-        },
-
         setStatuses(state, action: PayloadAction<MerchandiserStatusEnum[]>) {
             state.statuses = action.payload;
+        },
+        resetFilters(state) {
+            state.checkedStores = initialState.checkedStores;
+            state.checkedStoresCount = initialState.checkedStoresCount;
+
+            state.checkedFormats = initialState.checkedFormats;
+            state.checkedCities = initialState.checkedCities;
+
+            state.searchStr = initialState.searchStr;
+
+            state.sort = initialState.sort;
+
+            state.isFiltersDetailOpened = initialState.isFiltersDetailOpened;
+
+            state.statuses = initialState.statuses;
         },
     },
 });

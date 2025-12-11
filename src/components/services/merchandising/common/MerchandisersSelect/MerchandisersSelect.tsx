@@ -1,6 +1,6 @@
 import React, { ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { LoadingOutlined, SearchOutlined } from '@ant-design/icons';
+import { LoadingOutlined } from '@ant-design/icons';
 import type { SelectProps } from 'antd';
 import { Select, Spin } from 'antd';
 import debounce from 'lodash/debounce';
@@ -144,7 +144,6 @@ export const MerchandisersSelect = ({
             mode="multiple"
             labelInValue={false}
             virtual={false}
-            showSearch
             filterOption={false}
             autoClearSearchValue={false}
             searchValue={searchInput}
@@ -160,11 +159,7 @@ export const MerchandisersSelect = ({
             optionRender={renderMerchOption}
             loading={isFetching}
             suffixIcon={
-                isFetching ? (
-                    <LoadingOutlined style={{ color: '#72a534' }} spin />
-                ) : (
-                    <SearchOutlined style={{ color: '#72a534' }} />
-                )
+                isFetching ? <LoadingOutlined style={{ color: '#72a534' }} spin /> : undefined
             }
             {...rest}
         />

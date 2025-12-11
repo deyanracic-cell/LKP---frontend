@@ -21,3 +21,25 @@
 .stores {
     margin-left: 20px;
 }
+
+.modalSpin {
+    position: relative;
+
+    // делаем фон под текстом спиннера белым «бэйджем»
+    :global(.ant-spin-text) {
+        background: #fff;
+        padding: 8px 16px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        white-space: normal;
+        margin-top: 20px;
+        font-size: 18px;
+        line-height: 140%;
+    }
+
+    // чуть приглушаем задний контент
+    :global(.ant-spin-blur) {
+        opacity: 0.4;
+        filter: blur(1px);
+    }
+}

@@ -29,6 +29,9 @@ interface MerchandisingScheduleActionsProps {
     addAllMerchandisers: () => void;
     canMultiSelect?: boolean;
     period: Dayjs | null | undefined;
+    isAddAllLoading?: boolean;
+    isNewSchedulePage?: boolean;
+    disabled?: boolean;
 }
 
 export const MerchandisingScheduleActions = memo(
@@ -39,6 +42,9 @@ export const MerchandisingScheduleActions = memo(
         addAllMerchandisers,
         canMultiSelect,
         period,
+        isAddAllLoading,
+        isNewSchedulePage,
+        disabled,
     }: MerchandisingScheduleActionsProps) => {
         const supplierId = useSelector((state: IRootState) => {
             return state.user.currentSupplier.id;
@@ -215,7 +221,11 @@ export const MerchandisingScheduleActions = memo(
         return (
             <div className={className}>
                 <Flex gap={20}>
-                    <Button icon={<PlusIcon />} onClick={openMerchandisersModal}>
+                    <Button
+                        icon={<PlusIcon />}
+                        onClick={openMerchandisersModal}
+                        disabled={disabled}
+                    >
                         Добавить сотрудника
                     </Button>
 
@@ -223,17 +233,24 @@ export const MerchandisingScheduleActions = memo(
                         menu={{ items: templateDropdownItems }}
                         trigger={['click']}
                         placement="bottom"
+                        disabled={disabled}
                     >
-                        <Button icon={<PasteIntoFileIcon />}>Шаблоны</Button>
+                        <Button icon={<PasteIntoFileIcon />} disabled={disabled}>
+                            Шаблоны
+                        </Button>
                     </Dropdown>
 
                     <Tooltip title="Для применения шаблона к графику">
-                        <Button onClick={toggleMulti} disabled={!canMultiSelect}>
+                        <Button onClick={toggleMulti} disabled={disabled || !canMultiSelect}>
                             {multiMode ? 'Один выбор' : 'Выбрать несколько'}
                         </Button>
                     </Tooltip>
 
-                    <Button icon={<BasketIcon />} onClick={() => setIsClearModalVisible(true)}>
+                    <Button
+                        icon={<BasketIcon />}
+                        onClick={() => setIsClearModalVisible(true)}
+                        disabled={disabled}
+                    >
                         Очистить график
                     </Button>
                 </Flex>
@@ -260,6 +277,7 @@ export const MerchandisingScheduleActions = memo(
                     okType="danger"
                     onCancel={handleCancelClear}
                     onOk={handleConfirmClear}
+                    centered
                 >
                     Все данные графика будут безвозвратно удалены. Вы уверены, что хотите
                     продолжить?
@@ -280,6 +298,8 @@ export const MerchandisingScheduleActions = memo(
                     visible={isMerchandisersModalOpened}
                     onClose={onMerchandisersModalClose}
                     addAllMerchandisers={addAllMerchandisers}
+                    isAddAllLoading={isAddAllLoading}
+                    isNewSchedulePage={isNewSchedulePage}
                 />
 
                 <MerchandisingApplyTemplateModal
