@@ -19,3 +19,11 @@
     line-height: 100%;
     height: 24px;
 }
+
+.ModalParamsShopsComponent__item .ant-form-item-explain-error {
+    font-size: 12px;
+}
+
+.ModalParamsShopsComponent__footer {
+    display: flex;
+}

@@ -14,13 +14,15 @@ import { fileToBase64 } from 'containers/main/excel';
 interface IPageHeaderOutsourcingContainerProps {
     activeTab: string;
     setActiveTab: (activeTab: string) => void;
-    setParametersVisible: (visible: boolean) => void;
+    onOpenFiltersModal: () => void;
+    onOpenAppointmentCompletionModal: () => void;
 }
 
 export const PageHeaderOutsourcingContainer: FC<IPageHeaderOutsourcingContainerProps> = ({
     activeTab,
     setActiveTab,
-    setParametersVisible,
+    onOpenFiltersModal,
+    onOpenAppointmentCompletionModal,
 }) => {
     const dispatch = useAppDispatch();
     const instruction = useSelector((state: IRootState) => state.common.instruction.outsourcing);
@@ -38,8 +40,12 @@ export const PageHeaderOutsourcingContainer: FC<IPageHeaderOutsourcingContainerP
     const [postFileEmployeesPerformFetch] =
         outsourcingApi.endpoints.postFileEmployees.useMutation();
 
-    const refreshTables = () => {
-        dispatch(outsourcingActions.setReloadAllTables(true));
+    const handleReloadEmployeesTable = () => {
+        dispatch(outsourcingActions.setReloadEmployees(true));
+    };
+
+    const handleReloadApplicationsTable = () => {
+        dispatch(outsourcingActions.setReloadApplications(true));
     };
 
     const uploadFileEmployees = useCallback(
@@ -86,14 +92,16 @@ export const PageHeaderOutsourcingContainer: FC<IPageHeaderOutsourcingContainerP
 
     return (
         <PageHeaderOutsourcingForm
-            setParametersVisible={setParametersVisible}
-            refreshTables={refreshTables}
+            onOpenFiltersModal={onOpenFiltersModal}
             activeTab={activeTab}
             setActiveTab={setActiveTab}
             instruction={instruction}
             handleClickAddEmployee={handleClickAddEmployee}
             uploadFileEmployees={uploadFileEmployees}
             handleClickAddPretension={handleClickAddPretension}
+            onReloadApplicationsTable={handleReloadApplicationsTable}
+            onReloadEmployeesTable={handleReloadEmployeesTable}
+            onOpenAppointmentCompletionModal={onOpenAppointmentCompletionModal}
         />
     );
 };

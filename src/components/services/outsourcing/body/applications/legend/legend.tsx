@@ -4,15 +4,17 @@ import { Flex } from 'antd';
 
 import './styles.css';
 
-interface OutsourcingApplicationLegendComponentProps {
+interface IOutsourcingApplicationLegendProps {
     redText?: string;
     greenText?: string;
     yellowText?: string;
 }
 
-export const OutsourcingApplicationLegendComponent: FC<
-    OutsourcingApplicationLegendComponentProps
-> = ({ redText, greenText, yellowText }) => {
+const OutsourcingApplicationLegend: FC<IOutsourcingApplicationLegendProps> = ({
+    redText,
+    greenText,
+    yellowText,
+}) => {
     return (
         <Flex gap={20} justify="center" align="center" className="legend">
             {redText && (
@@ -36,3 +38,5 @@ export const OutsourcingApplicationLegendComponent: FC<
         </Flex>
     );
 };
+
+export default OutsourcingApplicationLegend;

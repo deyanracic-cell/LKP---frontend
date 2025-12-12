@@ -69,7 +69,7 @@ const changeFormItemRevisionValues = (statusName: string) => {
 };
 
 const changeEditMoreColumns = (statusName: string): boolean => {
-    return statusName === 'VERIFICATION_PASSED' || statusName === 'REVISION';
+    return statusName === 'REVISION';
 };
 
 export const OutsourcingEmployeeEditContainer = () => {
@@ -85,7 +85,7 @@ export const OutsourcingEmployeeEditContainer = () => {
         data: getCurrentEmployee,
         isFetching: loadingEmployees,
         refetch: refreshCurrentEmployee,
-    } = outsourcingApi.endpoints.getOtsourcingEmployees.useQuery({
+    } = outsourcingApi.endpoints.getOutsourcingEmployees.useQuery({
         supplierCode: currentSupplier.id,
         stores:
             stateCommon.checkStores.length !== stateCommon.availableStores.length

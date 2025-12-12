@@ -1,207 +1,195 @@
-/* eslint-disable */
-import { useCallback, useEffect, useState } from 'react';
-import { Spin } from 'antd';
+import { SetStateAction, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
-import dayjs from 'dayjs';
-import { IRootState } from 'redux/reducers/state';
-import { useAppDispatch } from 'redux/store';
+
+import { Spin } from 'antd';
+import { ColumnsType } from 'antd/es/table';
 import { outsourcingApi } from 'api/outsourcing/api';
-import { getWeekDay } from 'modules/weeksday';
 import {
+    IOrderForOutsourcingApplications,
     IOutsourcingAddDayInfo,
     IOutsourcingApplications,
+    IOutsourcingApplicationsRequest,
     IOutsourcingApplicationsTableRow,
+    IPaginationForOutsourcingApplications,
 } from 'api/outsourcing/types';
 import { OutsourcingApplicationsComponent } from 'components/services/outsourcing/body/applications';
-import { outsourcingActions } from 'redux/actions';
-import { DateFormat } from 'types';
-import { OutsourcingApplicationRowAddContainer } from './add/row/row';
-import { OutsourcingApplicationDayAddContainer } from './add/day';
-import { EmployeeEmploymentCell } from './cell/employeeCount';
 import {
     getApplicationEmployees,
     getGroupEmployeesByDateAndTask,
 } from 'components/services/outsourcing/utils';
+import dayjs from 'dayjs';
+import { getWeekDay } from 'modules/weeksday';
+import { outsourcingActions } from 'redux/actions';
+import { IRootState } from 'redux/reducers/state';
+import { useAppDispatch } from 'redux/store';
+import { DateFormat } from 'types';
+
+import { OutsourcingApplicationDayAddContainer } from './add/day';
+import { OutsourcingApplicationRowAddContainer } from './add/row/row';
+import { EmployeeEmploymentCell } from './cell/employeeCount';
+import { transformFilter } from './utils';
+
 import './styles.css';
+
+const resolveState = <T,>(action: SetStateAction<T>, prev: T): T => {
+    return typeof action === 'function' ? (action as (arg: T) => T)(prev) : action;
+};
+
+const DEFAULT_PAGINATION: IPaginationForOutsourcingApplications = {
+    pageNumber: 1,
+    pageSize: 10,
+};
 
 export const OutsourcingApplicationsContainer = () => {
     const dispatch = useAppDispatch();
-    const stateOutsourcing = useSelector((state: IRootState) => state.outsourcing);
-    const stateCommon = useSelector((state: IRootState) => state.common);
-    const currentSupplier = useSelector((state: IRootState) => state.user.currentSupplier);
-    const [columnsAdd, setColumnsAdd] = useState([]);
+    const {
+        applicationEmpoyees,
+        filtersForApplications,
+        reloadApplications,
+        applicationsData,
+        applicationsPagination,
+        applicationsSortParam,
+    } = useSelector((state: IRootState) => state.outsourcing);
+    const { currentSupplier } = useSelector((state: IRootState) => state.user);
     const [addRowRecord, setAddRowRecord] = useState({} as IOutsourcingApplicationsTableRow);
-    const [tableContentFiltered, setTableContentFiltered] = useState<
-        IOutsourcingApplicationsTableRow[]
-    >([]);
     const [visibleAddRow, setVisibleAddRow] = useState(false);
     const [visibleAddDay, setVisibleAddDay] = useState(false);
     const [addDayRecord, setAddDayRecord] = useState<IOutsourcingAddDayInfo>(
         {} as IOutsourcingAddDayInfo,
     );
+    const pagination = applicationsPagination ?? DEFAULT_PAGINATION;
+    const sortParam = applicationsSortParam ?? null;
 
-    const {
-        data: dataApi,
-        isLoading,
-        refetch: refreshTableApplications,
-        isFetching: loadingApplications,
-    } = outsourcingApi.endpoints.getOtsourcingApplications.useQuery({
-        supplierCode: currentSupplier.id,
-        dateFrom: dayjs(stateOutsourcing.period.startDate, DateFormat.toStringDDDot).format(),
-        dateTo: dayjs(stateOutsourcing.period.endDate, DateFormat.toStringDDDot).format(),
-        stores:
-            stateCommon.checkStores.length !== stateCommon.availableStores.length
-                ? stateCommon.checkStores.map((param) => param.id).join(',')
-                : 'None',
-    });
+    const [
+        getOutsourcingApplication,
+        { data: dataApi, isLoading: isLoadingApplications, reset: resetApplicationsResult },
+    ] = outsourcingApi.endpoints.getOutsourcingApplications.useMutation();
+    const currentData = dataApi?.data ?? applicationsData ?? null;
+    const tableContent = useMemo(
+        () => currentData?.tableContent ?? [],
+        [currentData?.tableContent],
+    );
+    const pagesInfo = useMemo(() => currentData?.pagesInfo, [currentData?.pagesInfo]);
+    const applications = useMemo(
+        () => currentData?.applications ?? [],
+        [currentData?.applications],
+    );
 
-    const getTableContentFiltered = (
-        tableContent: IOutsourcingApplicationsTableRow[],
-    ): IOutsourcingApplicationsTableRow[] => {
-        if (stateOutsourcing.checkFilterApplicationEmployees.length === 0) {
-            return tableContent;
-        } else {
-            const filteredApplications: IOutsourcingApplicationsTableRow[] = [];
+    const transformedFilters = useMemo(
+        () => transformFilter(filtersForApplications),
+        [filtersForApplications],
+    );
+    const hasRequestFilters = transformedFilters.length > 0;
+    const { startDate, endDate } = filtersForApplications.period;
 
-            tableContent.forEach((row) => {
-                const tempRow = {
-                    comment: row.comment,
-                    direction: row.direction,
-                    directionId: row.directionId,
-                    gender: row.gender,
-                    guidStringTask: row.guidStringTask,
-                    key: row.key,
-                    outsourcingApplication: [] as IOutsourcingApplications[],
-                    shop: row.shop,
-                    shopId: row.shopId,
-                    typeWork: row.typeWork,
-                    typeWorkId: row.typeWorkId,
-                };
-                row.outsourcingApplication.forEach((application) => {
-                    if (
-                        stateOutsourcing.checkFilterApplicationEmployees.includes(
-                            application.guidEmployee,
-                        )
-                    ) {
-                        tempRow.outsourcingApplication.push(application);
-                    }
-                });
-
-                if (tempRow.outsourcingApplication.length > 0) {
-                    const uniqueApplicationsByDate: Record<string, IOutsourcingApplications> = {};
-
-                    tempRow.outsourcingApplication.forEach((app) => {
-                        if (!uniqueApplicationsByDate[app.date]) {
-                            uniqueApplicationsByDate[app.date] = { ...app };
-                        }
-                    });
-                    filteredApplications.push({
-                        ...tempRow,
-                        ...uniqueApplicationsByDate,
-                    });
-                }
-            });
-            return filteredApplications;
+    const fetchApplications = useCallback(async () => {
+        if (!reloadApplications) {
+            return;
         }
-    };
+
+        if (!hasRequestFilters || !startDate || !endDate || !currentSupplier?.id) {
+            dispatch(outsourcingActions.setReloadApplications(false));
+            return;
+        }
+
+        const payload: IOutsourcingApplicationsRequest = {
+            supplierId: currentSupplier.id,
+            dateFrom: dayjs(startDate, DateFormat.toStringDDDot).format(),
+            dateTo: dayjs(endDate, DateFormat.toStringDDDot).format(),
+            pagination: {
+                pageNumber: pagination.pageNumber,
+                pageSize: pagination.pageSize,
+            },
+            filter: transformedFilters,
+            order: sortParam ? [sortParam] : [],
+        };
+
+        try {
+            const response = await getOutsourcingApplication(payload).unwrap();
+            dispatch(outsourcingActions.setApplicationsData(response.data));
+        } catch (error) {
+            /* empty */
+        } finally {
+            dispatch(outsourcingActions.setReloadApplications(false));
+        }
+    }, [
+        currentSupplier?.id,
+        dispatch,
+        endDate,
+        getOutsourcingApplication,
+        hasRequestFilters,
+        pagination.pageNumber,
+        pagination.pageSize,
+        reloadApplications,
+        sortParam,
+        startDate,
+        transformedFilters,
+    ]);
+
+    const prevSupplierIdRef = useRef<string | null>(null);
 
     useEffect(() => {
-        if (dataApi) {
-            const dataApplicationFiltered = getTableContentFiltered(dataApi.data.tableContent);
-            setTableContentFiltered(dataApplicationFiltered);
+        const supplierId = currentSupplier?.id ?? null;
+
+        if (!supplierId) {
+            prevSupplierIdRef.current = null;
+            resetApplicationsResult();
+            dispatch(outsourcingActions.setApplicationsData(null));
+            return;
+        }
+
+        if (prevSupplierIdRef.current && prevSupplierIdRef.current !== supplierId) {
+            resetApplicationsResult();
+            dispatch(outsourcingActions.setApplicationsData(null));
+        }
+
+        prevSupplierIdRef.current = supplierId;
+    }, [currentSupplier?.id, dispatch, resetApplicationsResult]);
+
+    useEffect(() => {
+        (async () => {
+            await fetchApplications();
+        })();
+    }, [fetchApplications]);
+
+    useEffect(() => {
+        if (applications.length > 0 && tableContent.length > 0) {
             dispatch(
-                outsourcingActions.setApplicationEmployees(
-                    getApplicationEmployees(dataApplicationFiltered),
-                ),
+                outsourcingActions.setApplicationEmployees(getApplicationEmployees(tableContent)),
             );
             dispatch(
                 outsourcingActions.setApplicationEmployeesByDate(
-                    getGroupEmployeesByDateAndTask(dataApplicationFiltered),
+                    getGroupEmployeesByDateAndTask(tableContent),
                 ),
             );
         }
-    }, [dataApi, dispatch, stateOutsourcing.checkFilterApplicationEmployees]);
+    }, [applications.length, dispatch, tableContent]);
 
-    useEffect(() => {
-        getColumnsAdd();
-    }, [stateOutsourcing.applicationEmpoyees, dataApi]);
+    const handleSetPagination = (value: IPaginationForOutsourcingApplications) => {
+        const next = resolveState(value, pagination);
 
-    useEffect(() => {
-        if (stateOutsourcing.reloadApplications) {
-            refreshTableApplications();
-            dispatch(outsourcingActions.setReloadApplications(false));
-            getColumnsAdd();
-        }
-    }, [stateOutsourcing.reloadApplications, dispatch, refreshTableApplications, dataApi]);
+        const changed =
+            pagination.pageNumber !== next.pageNumber || pagination.pageSize !== next.pageSize;
 
-    const getColumnsAdd = () => {
-        const columns: any = [];
-        const dailyTotals: {
-            [key: string]: { countFact: number; countPlan: number };
-        } = {};
-
-        let startDate = dayjs(stateOutsourcing.period.startDate, DateFormat.toStringDDDot).clone();
-        const endDate = dayjs(stateOutsourcing.period.endDate, DateFormat.toStringDDDot).clone();
-
-        stateOutsourcing.applicationEmpoyees.forEach((application) => {
-            if (!dailyTotals[application.date]) {
-                dailyTotals[application.date] = { countFact: 0, countPlan: 0 };
+        if (changed) {
+            dispatch(outsourcingActions.setApplicationsPagination(next));
+            if (hasRequestFilters) {
+                dispatch(outsourcingActions.setReloadApplications(true));
             }
-            if (application.employee.length > 0) {
-                dailyTotals[application.date].countFact++;
-                dailyTotals[application.date].countPlan++;
-            } else {
-                dailyTotals[application.date].countPlan++;
-            }
-        });
-
-        while (startDate <= endDate) {
-            const dateKey = startDate.format('YYYY-MM-DD');
-            const dayTotals = dailyTotals[dateKey] || {
-                countFact: 0,
-                countPlan: 0,
-            };
-
-            columns.push({
-                title: startDate.format('DD.MM'),
-                className: 'head-dt OutsourcingApplicationsContainer__cell',
-                align: 'center',
-                width: 45,
-                children: [
-                    {
-                        title: getWeekDay(startDate.isoWeekday())?.toUpperCase(),
-                        align: 'center',
-                        className: 'outsourcing-datetd OutsourcingApplicationsContainer__cell',
-                        children: [
-                            {
-                                title: `${dayTotals.countPlan}/${dayTotals.countFact}`,
-                                dataIndex: startDate.format('YYYY-MM-DD'),
-                                align: 'center',
-                                className:
-                                    'outsourcing-datetd outsourcing-datetd_top OutsourcingApplicationsContainer__cell',
-                                render: (
-                                    row: IOutsourcingApplications,
-                                    record: IOutsourcingApplicationsTableRow,
-                                ) => {
-                                    if (row) {
-                                        return (
-                                            <EmployeeEmploymentCell
-                                                record={record}
-                                                row={row}
-                                                clickApplicationAddDay={clickApplicationAddDay}
-                                            />
-                                        );
-                                    }
-                                },
-                            },
-                        ],
-                    },
-                ],
-            });
-            startDate = startDate.add(1, 'day');
         }
+    };
 
-        setColumnsAdd(columns);
+    const handleSetSortParam = (value: IOrderForOutsourcingApplications | null) => {
+        const next = resolveState(value, sortParam);
+
+        const changed = sortParam?.id !== next?.id || sortParam?.asc !== next?.asc;
+
+        if (changed) {
+            dispatch(outsourcingActions.setApplicationsSortParam(next));
+            if (hasRequestFilters) {
+                dispatch(outsourcingActions.setReloadApplications(true));
+            }
+        }
     };
 
     const clickApplicationAddRow = (record: IOutsourcingApplicationsTableRow) => {
@@ -214,49 +202,103 @@ export const OutsourcingApplicationsContainer = () => {
         setVisibleAddDay(true);
     };
 
-    // захоркоженный поиск адреса магазина, работает с таким форматом "Самбери 01 (ул.Шкотова, 15А, г. Хабаровск)"
-    const getAddressShop = useCallback(
-        (shop: string) => {
-            let addressName = '';
-            const regex = /\(([^)]+)\)$/; // ищем последнюю группу в круглых скобках
-            stateCommon.availableStores.forEach((store) => {
-                if (store.value.trim().startsWith(shop.trim())) {
-                    const match = store.value.match(regex);
-                    if (match && match[1]) {
-                        addressName = match[1].trim();
-                    }
-                }
+    const columns: ColumnsType<IOutsourcingApplicationsTableRow> = useMemo(() => {
+        const { period } = filtersForApplications;
+        const cols: ColumnsType<IOutsourcingApplicationsTableRow> = [];
+
+        const dailyTotals = applicationEmpoyees.reduce<
+            Record<string, { countFact: number; countPlan: number }>
+        >((acc, a) => {
+            const key = a.date;
+            if (!acc[key]) {
+                acc[key] = { countFact: 0, countPlan: 0 };
+            }
+
+            if (a.employee.length > 0) {
+                acc[key].countFact += 1;
+            }
+
+            acc[key].countPlan += 1;
+            return acc;
+        }, {});
+
+        let d = dayjs(period.startDate, DateFormat.toStringDDDot);
+        const end = dayjs(period.endDate, DateFormat.toStringDDDot);
+
+        while (d.isSame(end) || d.isBefore(end)) {
+            const dateKey = d.format('YYYY-MM-DD');
+            const totals = dailyTotals[dateKey] ?? { countFact: 0, countPlan: 0 };
+
+            cols.push({
+                key: `col-${dateKey}`,
+                title: d.format('DD.MM'),
+                className: 'head-dt OutsourcingApplicationsContainer__cell',
+                align: 'center',
+                width: 45,
+                children: [
+                    {
+                        key: `col-${dateKey}-wd`,
+                        title: getWeekDay(d.isoWeekday())?.toUpperCase(),
+                        align: 'center',
+                        className: 'outsourcing-datetd OutsourcingApplicationsContainer__cell',
+                        children: [
+                            {
+                                key: `col-${dateKey}-cell`,
+                                title: `${totals.countPlan}/${totals.countFact}`,
+                                dataIndex: dateKey,
+                                align: 'center',
+                                className:
+                                    'outsourcing-datetd outsourcing-datetd_top OutsourcingApplicationsContainer__cell',
+                                render: (
+                                    value: IOutsourcingApplications | undefined,
+                                    record: IOutsourcingApplicationsTableRow,
+                                ) => {
+                                    if (!value) return null;
+
+                                    return (
+                                        <EmployeeEmploymentCell
+                                            record={record}
+                                            row={value}
+                                            clickApplicationAddDay={clickApplicationAddDay}
+                                        />
+                                    );
+                                },
+                            },
+                        ],
+                    },
+                ],
             });
-            return addressName;
-        },
-        [dataApi?.data.shop, stateCommon],
-    );
+
+            d = d.add(1, 'day');
+        }
+
+        return cols;
+    }, [applicationEmpoyees, filtersForApplications]);
+
     return (
-        <Spin
-            className="OutsourcingApplicationsContainer"
-            spinning={isLoading || loadingApplications}
-            delay={300}
-        >
+        <Spin spinning={isLoadingApplications} delay={300}>
             <OutsourcingApplicationsComponent
-                tableContent={tableContentFiltered}
-                columnsAdd={columnsAdd}
-                filterListDirection={dataApi ? dataApi.data.direction : []}
-                filterListTypeWork={dataApi ? dataApi.data.typeWork : []}
-                filterListShop={dataApi ? dataApi.data.shop : []}
+                tableContent={tableContent}
+                columnsAdd={columns}
                 clickApplicationAddRow={clickApplicationAddRow}
-                getAddressShop={getAddressShop}
+                pagination={pagination}
+                setPagination={handleSetPagination}
+                sortParam={sortParam}
+                setSortParam={handleSetSortParam}
+                total={pagesInfo?.total ?? 0}
+                listOfStoresToFilter={currentData?.shop.name || []}
+                listOfDirectionToFilter={currentData?.direction || []}
+                listOfTypeWorkToFilter={currentData?.typeWork || []}
             />
             <OutsourcingApplicationRowAddContainer
                 visible={visibleAddRow}
                 setVisible={setVisibleAddRow}
                 addRowRecord={addRowRecord}
-                refreshTableApplications={refreshTableApplications}
             />
             <OutsourcingApplicationDayAddContainer
                 visible={visibleAddDay}
                 setVisible={setVisibleAddDay}
                 addDayRecord={addDayRecord}
-                refreshTableApplications={refreshTableApplications}
             />
         </Spin>
     );

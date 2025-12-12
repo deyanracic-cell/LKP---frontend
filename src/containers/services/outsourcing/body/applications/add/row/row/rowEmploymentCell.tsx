@@ -1,11 +1,11 @@
-/* eslint-disable */
+import { FC, useEffect, useState } from 'react';
 
 import { Popover, Row } from 'antd';
 import {
     IOutsourcingApplications,
     IOutsourcingApplicationsTableAddTableRow,
 } from 'api/outsourcing/types';
-import { useEffect, useState } from 'react';
+
 import './styles.css';
 
 interface OutsourcingApplicationRowEmploymentCellProps {
@@ -15,29 +15,31 @@ interface OutsourcingApplicationRowEmploymentCellProps {
     totalAssignedEmployeesInfo: string[];
 }
 
-export const OutsourcingApplicationRowEmploymentCell: React.FC<
+export const OutsourcingApplicationRowEmploymentCell: FC<
     OutsourcingApplicationRowEmploymentCellProps
 > = ({ record, row: data, onClick, totalAssignedEmployeesInfo }) => {
     const [isAssigned, setIsAssigned] = useState(false);
     const [isLineTotal, setIsLineTotal] = useState(false);
 
     const findAssignedEmployee = (
-        record: IOutsourcingApplicationsTableAddTableRow,
-        data: IOutsourcingApplications,
+        currRecord: IOutsourcingApplicationsTableAddTableRow,
+        currData: IOutsourcingApplications,
     ) => {
-        const isAssigned = record.outsourcingApplication.some(
-            (emp: any) =>
-                (emp.employeeGuid === record.employeeGuid ||
-                    emp.guidEmployee === record.employeeGuid) &&
-                emp.date === data.date,
+        const res = currRecord.outsourcingApplication.some(
+            (emp) =>
+                (emp.employeeGuid === currRecord.employeeGuid ||
+                    emp.guidEmployee === currRecord.employeeGuid) &&
+                emp.date === currData.date,
         );
-        if (record.employee === 'Итого') {
+
+        if (currRecord.employee === 'Итого') {
             setIsLineTotal(true);
         } else {
             setIsLineTotal(false);
         }
-        setIsAssigned(isAssigned);
+        setIsAssigned(res);
     };
+
     useEffect(() => {
         findAssignedEmployee(record, data);
     }, [record, data]);
@@ -50,9 +52,9 @@ export const OutsourcingApplicationRowEmploymentCell: React.FC<
         <Row
             onClick={handleClickCell}
             gutter={[0, 0]}
-            justify={'center'}
-            align={'middle'}
-            className={'outsourcingApplicationRowEmploymentCell__row'}
+            justify="center"
+            align="middle"
+            className="outsourcingApplicationRowEmploymentCell__row"
         >
             <Popover
                 className={`outsourcing-td ${
@@ -65,8 +67,8 @@ export const OutsourcingApplicationRowEmploymentCell: React.FC<
                 content={totalAssignedEmployeesInfo.map((e) => (
                     <div>{e}</div>
                 ))}
-                title={'Назначен сотрудник:'}
-            ></Popover>
+                title="Назначен сотрудник:"
+            />
         </Row>
     );
 };

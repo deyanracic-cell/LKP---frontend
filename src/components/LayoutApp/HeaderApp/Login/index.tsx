@@ -1,4 +1,4 @@
-import { createElement, FC, FunctionComponent, SVGProps } from 'react';
+import { createElement, FC, FunctionComponent, MouseEvent, SVGProps } from 'react';
 import { useSelector } from 'react-redux';
 import { Link, NavLink } from 'react-router-dom';
 
@@ -6,7 +6,7 @@ import { CaretDownOutlined, ExportOutlined, ImportOutlined, UserOutlined } from 
 import { Dropdown, Menu, MenuProps } from 'antd';
 import { ReactComponent as AsideOpenIcon } from 'icons/aside-arrow.svg';
 import { ReactComponent as EditQuestionnary } from 'icons/edit-pencil.svg';
-import { userActions } from 'redux/actions';
+import { outsourcingActions, userActions } from 'redux/actions';
 import { IRootState } from 'redux/reducers/state';
 import { useAppDispatch } from 'redux/store';
 import { selectSupplierWithIdState, supplierPortalMenuItems } from 'selectors';
@@ -33,6 +33,9 @@ export const HeaderLogin: FC<IHeaderLoginProps> = ({
 }) => {
     const dispatch = useAppDispatch();
     const isAvailable1C = useSelector((state: IRootState) => state.user.isAvailable1C);
+    const viewAppointmentCompletion = useSelector(
+        (state: IRootState) => state.outsourcing.viewAppointmentCompletion,
+    );
     const isNotOutsourcing =
         user?.type !== 'outsourcing' && !user?.roles.includes('supplier-outsourcing');
 
@@ -52,6 +55,27 @@ export const HeaderLogin: FC<IHeaderLoginProps> = ({
             key: id,
         };
     });
+
+    const handleSupplierPortalItemClick = (
+        event: MouseEvent<HTMLAnchorElement>,
+        destination: string,
+        isNewTab?: boolean,
+    ) => {
+        if (!viewAppointmentCompletion) {
+            return;
+        }
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        dispatch(
+            outsourcingActions.setAppointmentCompletionPendingAction({
+                type: 'supplierPortalNavigation',
+                link: destination,
+                isNewTab,
+            }),
+        );
+    };
 
     return (
         <div className="HeaderLogin">
@@ -115,7 +139,7 @@ export const HeaderLogin: FC<IHeaderLoginProps> = ({
                             )}
                         </div>
                     </div>
-                    {user?.login && (
+                    {user?.login ? (
                         <>
                             {isNotOutsourcing && (
                                 <Link
@@ -149,6 +173,13 @@ export const HeaderLogin: FC<IHeaderLoginProps> = ({
                                                               }
                                                             : {})}
                                                         className="HeaderLogin__link"
+                                                        onClick={(event) =>
+                                                            handleSupplierPortalItemClick(
+                                                                event,
+                                                                link,
+                                                                isNewTab,
+                                                            )
+                                                        }
                                                     >
                                                         <div className="HeaderLogin__icon_wrapper">
                                                             {createElement(
@@ -183,7 +214,7 @@ export const HeaderLogin: FC<IHeaderLoginProps> = ({
                                 editCollapsed={editCollapsed}
                             />
                         </>
-                    )}
+                    ) : null}
                     <button
                         type="button"
                         className="HeaderLogin__toogle-btn"

@@ -16,7 +16,9 @@ import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
 import { openNotification } from 'modules/common';
 import { checkTimeCrossing } from 'modules/utils';
+import { outsourcingActions } from 'redux/actions';
 import { IRootState } from 'redux/reducers/state';
+import { useAppDispatch } from 'redux/store';
 
 import { getFormattedTime, getHoursFact, getHoursPlan, getNameGender } from '../utils';
 
@@ -28,13 +30,13 @@ interface IOutsourcingApplicationDayAddContainerProps {
     visible: boolean;
     setVisible: Dispatch<SetStateAction<boolean>>;
     addDayRecord: IOutsourcingAddDayInfo;
-    refreshTableApplications: () => void;
 }
 
 export const OutsourcingApplicationDayAddContainer: FC<
     IOutsourcingApplicationDayAddContainerProps
-> = ({ visible, setVisible, addDayRecord, refreshTableApplications }) => {
-    const stateOutsourcing = useSelector((state: IRootState) => state.outsourcing);
+> = ({ visible, setVisible, addDayRecord }) => {
+    const dispatch = useAppDispatch();
+    const { applicationEmployeesByDate } = useSelector((state: IRootState) => state.outsourcing);
     const stateCommon = useSelector((state: IRootState) => state.common);
     const currentSupplierId = useSelector((state: IRootState) => state.user.currentSupplier.id);
     const [form] = Form.useForm();
@@ -50,12 +52,12 @@ export const OutsourcingApplicationDayAddContainer: FC<
         data: outsourcingEmployees,
         refetch: refetchOutsourcingEmployees,
         isFetching: isFetchingOutsourcingEmployees,
-    } = outsourcingApi.endpoints.getOtsourcingEmployees.useQuery(
+    } = outsourcingApi.endpoints.getOutsourcingEmployees.useQuery(
         {
             supplierCode: currentSupplierId,
             stores: addDayRecord?.shopId,
         },
-        { skip: !visible && !addDayRecord },
+        { skip: !visible && !Object.keys(addDayRecord)?.length },
     );
 
     useEffect(() => {
@@ -80,6 +82,9 @@ export const OutsourcingApplicationDayAddContainer: FC<
             timeEnd: getFormattedTime(addDayRecord?.date, addDayRecord?.timeEnd),
             gender: getNameGender(addDayRecord?.gender),
             guidTask: addDayRecord?.guidTask,
+            guidStringTask: Array.isArray(addDayRecord.guidStringTask)
+                ? addDayRecord.guidStringTask.join(',')
+                : addDayRecord.guidStringTask,
         },
         {
             skip: !visible && !addDayRecord?.date,
@@ -102,14 +107,14 @@ export const OutsourcingApplicationDayAddContainer: FC<
                 },
             });
         }
-    }, [visible, addDayRecord]);
+    }, [visible, addDayRecord, form]);
 
     useEffect(() => {
         if (visible) {
             refetchOutsourcingEmployees();
             refetchApplicationDayEmployees();
         }
-    }, [visible]);
+    }, [refetchApplicationDayEmployees, refetchOutsourcingEmployees, visible]);
 
     useEffect(() => {
         if (!isFetchingApplicationDayEmployees && applicationDayEmployees) {
@@ -151,12 +156,21 @@ export const OutsourcingApplicationDayAddContainer: FC<
                         timeEnd: addDayRecord.timeEnd,
                         timeWork: 0,
                         timeBreak: 0,
-                        guidStringTask: addDayRecord.guidStringTask,
+                        guidStringTask: addDayRecord.guidStringTask[0],
                     },
                 ]);
             }
         }
-    }, [isFetchingApplicationDayEmployees, applicationDayEmployees]);
+    }, [
+        isFetchingApplicationDayEmployees,
+        applicationDayEmployees,
+        form,
+        filteredListEmployees,
+        outsourcingEmployees?.data.tableContent,
+        addDayRecord.timeStart,
+        addDayRecord.timeEnd,
+        addDayRecord.guidStringTask,
+    ]);
 
     const close = () => {
         form.resetFields();
@@ -169,40 +183,64 @@ export const OutsourcingApplicationDayAddContainer: FC<
         endTime: string,
         employeeName: string | undefined,
     ) => {
-        const foundEmployees = tableEmployees.filter(
+        if (!employeeGuid) {
+            return true;
+        }
+
+        const guidStringTask = Array.isArray(addDayRecord.guidStringTask)
+            ? addDayRecord.guidStringTask[0]
+            : addDayRecord.guidStringTask;
+        const employeesForCurrentTask = tableEmployees.filter(
             (employee) => employee.employeeGuid === employeeGuid,
         );
+        const employeesByDate = applicationEmployeesByDate[addDayRecord.date] ?? [];
+        const employeesForDay = employeesByDate.filter(
+            (item) => item.guidEmployee === employeeGuid && item.guidStringTask !== guidStringTask,
+        );
 
-        if (foundEmployees.length === 0) {
+        if (employeesForCurrentTask.length === 0 && employeesForDay.length === 0) {
             return true; // сотрудник доступен, если не найден
         }
 
-        let isAvailable = true;
+        const intervalsToCheck = [
+            ...employeesForCurrentTask.map((e) => ({
+                timeStart: e.timeStart,
+                timeEnd: e.timeEnd,
+            })),
+            ...employeesForDay.map((e) => ({
+                timeStart: e.timeStart,
+                timeEnd: e.timeEnd,
+            })),
+        ];
 
-        foundEmployees.forEach((employee) => {
-            const isOverlapping = checkTimeCrossing(
-                employee.timeStart,
-                employee.timeEnd,
-                startTime,
-                endTime,
+        const showOverlapNotification = (timeStart: string, timeEnd: string) => {
+            openNotification(
+                'info',
+                employeeName || '',
+                `Сотрудник уже выбран в форме на время с ${dayjs(timeStart, 'HH:mm:ss').format(
+                    'HH:mm:ss',
+                )} до ${dayjs(timeEnd, 'HH:mm:ss').format('HH:mm:ss')}`,
             );
+        };
 
-            if (isOverlapping) {
-                openNotification(
-                    'info',
-                    employeeName || '',
-                    `Сотрудник уже выбран в форме на время с ${dayjs(
-                        employee.timeStart,
-                        'HH:mm:ss',
-                    ).format(
-                        'HH:mm:ss',
-                    )} до ${dayjs(employee.timeEnd, 'HH:mm:ss').format('HH:mm:ss')}`,
+        const hasOverlap = intervalsToCheck.some(
+            ({ timeStart: existingStart, timeEnd: existingEnd }) => {
+                const isOverlapping = checkTimeCrossing(
+                    existingStart,
+                    existingEnd,
+                    startTime,
+                    endTime,
                 );
-                isAvailable = false;
-            }
-        });
 
-        return isAvailable;
+                if (isOverlapping) {
+                    showOverlapNotification(existingStart, existingEnd);
+                }
+
+                return isOverlapping;
+            },
+        );
+
+        return !hasOverlap;
     };
 
     const changeTableEmployee = useCallback(
@@ -259,6 +297,10 @@ export const OutsourcingApplicationDayAddContainer: FC<
 
     const applyParameters = useCallback(async () => {
         form.validateFields().then(async (formValues) => {
+            const guidStringTask = Array.isArray(addDayRecord.guidStringTask)
+                ? addDayRecord.guidStringTask[0]
+                : addDayRecord.guidStringTask;
+
             const requestData: IOutsourcingApplicationAddDayRequest = {
                 supplierCode: currentSupplierId,
                 dateFrom: dayjs
@@ -278,7 +320,7 @@ export const OutsourcingApplicationDayAddContainer: FC<
                 store: addDayRecord.shopId,
                 direction: addDayRecord.directionId,
                 typeWork: addDayRecord.typeWorkId,
-                guidStringTask: addDayRecord.guidStringTask,
+                guidStringTask,
                 guidTask: addDayRecord.guidTask,
                 date: dayjs
                     .tz(formValues.period.date, 'Etc/GMT-10')
@@ -299,26 +341,26 @@ export const OutsourcingApplicationDayAddContainer: FC<
                 await changeApplicationDay(requestData).unwrap();
                 openNotification('success', 'Готово', 'Успешное изменение смены');
                 close();
-                refreshTableApplications();
+                dispatch(outsourcingActions.setReloadApplications(true));
+                dispatch(outsourcingActions.setViewAppointmentCompletion(true));
             } catch (_error) {
                 /* empty */
             }
         });
     }, [
+        form,
+        currentSupplierId,
+        stateCommon.checkStores,
+        stateCommon.availableStores.length,
+        addDayRecord.shopId,
+        addDayRecord.directionId,
+        addDayRecord.typeWorkId,
+        addDayRecord.guidStringTask,
+        addDayRecord.guidTask,
+        tableEmployees,
         changeApplicationDay,
         close,
-        currentSupplierId,
-        form,
-        addDayRecord?.guidStringTask,
-        addDayRecord?.directionId,
-        addDayRecord?.shopId,
-        addDayRecord?.typeWorkId,
-        addDayRecord?.guidTask,
-        stateCommon.availableStores.length,
-        stateCommon.checkStores,
-        stateOutsourcing.period.endDate,
-        stateOutsourcing.period.startDate,
-        tableEmployees,
+        dispatch,
     ]);
 
     return (

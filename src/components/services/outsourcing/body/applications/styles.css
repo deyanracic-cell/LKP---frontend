@@ -1,25 +1,36 @@
-.OutsourcingApplicationsComponent {
+.OutsourcingTableWrap {
     height: calc(var(--CONTENT_WITHOUT_HEAD_HEIGHT) - 30px - 42px);
-    overflow: scroll;
+    display: flex;
+    flex-direction: column;
 }
+
+.OutsourcingTableWrap__pagination {
+    position: relative;
+    padding: 8px 0;
+    z-index: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
 .OutsourcingApplicationsComponent .ant-table-header .ant-table-thead .ant-table-cell {
     background-color: #fff;
 }
-.outsorsing-table__shop {
+
+.OutsourcingApplicationsComponent__shop {
     width: 110px;
     padding: 8px 5px !important;
 }
-.outsorsing-table__direction {
+.OutsourcingApplicationsComponent__direction {
     width: 130px;
     white-space: unset !important;
     padding: 8px 5px !important;
 }
-.outsorsing-table__typeWork {
+.OutsourcingApplicationsComponent__typeWork {
     width: 120px;
     white-space: unset !important;
     padding: 8px 5px !important;
 }
-.outsorsing-table__gender {
+.OutsourcingApplicationsComponent__gender {
     width: 63px;
     padding: 8px 5px !important;
 }
@@ -50,4 +61,5 @@
     line-height: normal;
     white-space: unset !important;
     text-align: left;
+    height: auto;
 }

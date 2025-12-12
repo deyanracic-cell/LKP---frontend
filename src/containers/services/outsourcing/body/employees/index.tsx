@@ -24,7 +24,7 @@ export const OutsourcingEmployeesContainer = () => {
         data: dataApi,
         refetch: refreshTableEmployees,
         isFetching: loadingEmployees,
-    } = outsourcingApi.endpoints.getOtsourcingEmployees.useQuery({
+    } = outsourcingApi.endpoints.getOutsourcingEmployees.useQuery({
         supplierCode: currentSupplier.id,
         stores:
             stateCommon.checkStores.length !== stateCommon.availableStores.length

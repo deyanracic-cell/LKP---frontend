@@ -233,22 +233,26 @@ function* confirmSmsWorker(action: AuthActionsType) {
 
 function* logoutInWorker(action: AuthActionsType) {
     try {
-        const { resultCode } = yield call(logout);
+        const { resultCode, messages } = yield call(logout);
 
-        if (resultCode === 0) {
-            yield put(
-                authActions.setAuthInfo({
-                    accessToken: null,
-                    refreshToken: null,
-                    expiresIn: 0,
-                    tokenIsRefresh: false,
-                }),
-            );
-
-            action.payload.navigate('/', { replace: true });
+        if (resultCode !== 0 && messages?.[0]) {
+            openNotification('error', 'Ошибка при разлогинивании', messages[0]);
         }
     } catch (error) {
         openNotification('error', 'Ошибка при разлогинивании', '' + error);
+    } finally {
+        yield put(
+            authActions.setAuthInfo({
+                accessToken: null,
+                refreshToken: null,
+                expiresIn: 0,
+                tokenIsRefresh: false,
+            }),
+        );
+
+        if (action.payload?.navigate) {
+            action.payload.navigate('/', { replace: true });
+        }
     }
 }
 

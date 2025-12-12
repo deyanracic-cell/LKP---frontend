@@ -3,7 +3,8 @@ import { shallowEqual, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 
 import { HeaderLogin } from 'components/LayoutApp/HeaderApp/Login';
-import { appActions, authActions, userActions } from 'redux/actions';
+import { appActions, authActions, outsourcingActions, userActions } from 'redux/actions';
+import { IRootState } from 'redux/reducers/state';
 import { useAppDispatch } from 'redux/store';
 import { selectMenuFoldState, selectUserState } from 'selectors/layout';
 import { ISupplier } from 'types';
@@ -15,10 +16,18 @@ const LoginContainer = () => {
     const menuFoldState = useSelector(selectMenuFoldState, shallowEqual);
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
+    const viewAppointmentCompletion = useSelector(
+        (state: IRootState) => state.outsourcing.viewAppointmentCompletion,
+    );
 
     const logoutCallback = useCallback(() => {
+        if (viewAppointmentCompletion) {
+            dispatch(outsourcingActions.setAppointmentCompletionPendingAction({ type: 'logout' }));
+            return;
+        }
+
         dispatch(authActions.logout({ navigate }));
-    }, [dispatch, navigate]);
+    }, [dispatch, navigate, viewAppointmentCompletion]);
 
     const [collapsed, setCollapsed] = useState(false);
     const collapsedCallBack = useCallback(() => {

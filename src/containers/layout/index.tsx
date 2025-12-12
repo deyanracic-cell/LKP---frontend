@@ -1,9 +1,10 @@
-import { ChangeEvent, useCallback, useEffect, useRef, useState } from 'react';
+import { ChangeEvent, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { shallowEqual, useSelector } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { Outlet, useNavigate } from 'react-router-dom';
 
 import { ConfigProvider, Layout } from 'antd';
 import locale from 'antd/locale/ru_RU';
+import Fallback from 'components/common/fallback';
 import FooterApp from 'components/LayoutApp/footer';
 import { HeaderApp } from 'components/LayoutApp/HeaderApp';
 import LogoutModal from 'components/main/logoutModal';
@@ -16,7 +17,6 @@ import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
 import Mark from 'mark.js';
 import { authActions } from 'redux/actions';
 import { useAppDispatch } from 'redux/store';
-import MainRouter from 'routers/main';
 import { selectUserState } from 'selectors/layout';
 
 import { ModalLegitimacy } from 'containers/services/legitimacy';
@@ -149,7 +149,9 @@ const LayoutContainer = () => {
                                     logout={logoutCallback}
                                 />
                             )}
-                            <MainRouter />
+                            <Suspense fallback={<Fallback />}>
+                                <Outlet />
+                            </Suspense>
                         </div>
                     </Content>
                     <FooterApp />

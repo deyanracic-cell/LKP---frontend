@@ -1,31 +1,31 @@
 /* eslint-disable */
-
-import { call, put, select, takeLatest } from 'redux-saga/effects';
-import { commonActions, CommonActionsType, COMMON_ACTIONS } from 'redux/actions';
+import { Services } from 'base/router';
 import api from 'modules/api';
+import { openNotification } from 'modules/common';
 import {
-    COMMON_STORES,
-    COMMON_SEGMENTS,
-    AVAILABLE_STORES,
     AVAILABLE_PRODUCERS,
+    AVAILABLE_STORES,
     AVAILABLE_TEMP_MODES,
     AVAILABLE_WARES_GROUPS,
+    COMMON_SEGMENTS,
+    COMMON_STORES,
     INSTRUCTION,
 } from 'modules/endpoints';
+import { COMMON_ACTIONS, commonActions, CommonActionsType } from 'redux/actions';
+import { IRootState } from 'redux/reducers/state';
+import { call, put, select, takeLatest } from 'redux-saga/effects';
 import {
-    ResponseStoresType,
-    ResponseSegmentsType,
     IAvailableStores,
+    ICommon,
+    IInstruction,
+    IInstructionApi,
+    IOptions,
     ISupplier,
     IValue,
-    IInstructionApi,
-    IInstruction,
-    ICommon,
-    IOptions,
+    ResponseSegmentsType,
+    ResponseStoresType,
 } from 'types';
-import { openNotification } from 'modules/common';
-import { IRootState } from 'redux/reducers/state';
-import { Services } from 'base/router';
+
 const getCommon = (state: IRootState): ICommon => state.common;
 
 const getAvailableStores = (payload: ISupplier) => {
@@ -49,13 +49,13 @@ const getAvailableCitiesContent = (data: IAvailableStores[]) => {
     if (data.length > 0) {
         tableContent = data.reduce(
             (acc, element: IAvailableStores) => {
-                //@ts-ignore
+                // @ts-ignore
                 if (acc.map[element.city.id])
                     // если данный город уже был
                     return acc; // ничего не делаем, возвращаем уже собранное
-                //@ts-ignore
+                // @ts-ignore
                 acc.map[element.city.id] = true; // помечаем город, как обработанный
-                //@ts-ignore
+                // @ts-ignore
                 acc.cities.push(element.city); // добавляем объект в массив городов
                 return acc; // возвращаем собранное
             },
@@ -73,13 +73,13 @@ const getAvailableFormatsContent = (data: IAvailableStores[]) => {
     if (data.length > 0) {
         tableContent = data.reduce(
             (acc, element: IAvailableStores) => {
-                //@ts-ignore
+                // @ts-ignore
                 if (acc.map[element.format.id])
                     // если данный город уже был
                     return acc; // ничего не делаем, возвращаем уже собранное
-                //@ts-ignore
+                // @ts-ignore
                 acc.map[element.format.id] = true; // помечаем город, как обработанный
-                //@ts-ignore
+                // @ts-ignore
                 acc.formats.push(element.format); // добавляем объект в массив городов
                 return acc; // возвращаем собранное
             },
@@ -121,17 +121,15 @@ function* SegmentsWorker(action: CommonActionsType) {
 function* GetFilterStores(action: CommonActionsType) {
     try {
         const store: ICommon = yield select(getCommon);
-        let formats = action.payload.formats;
-        let cities = action.payload.cities;
-        let tableContent: IAvailableStores[] = [];
-        tableContent = store.availableStores.filter(
+        const { cities, formats } = action.payload;
+        const tableContent = store.availableStores.filter(
             (element: IAvailableStores) =>
                 (cities === false || cities?.length === 0 || cities.includes(element.city.id)) &&
                 (formats === false || formats?.length === 0 || formats.includes(element.format.id)),
         );
         yield put(commonActions.loadFilterStores(tableContent));
     } catch (error) {
-        openNotification('error', 'Ошибка при фильтрации списка магазинов', '' + error);
+        openNotification('error', 'Ошибка при фильтрации списка магазинов', `${error}`);
     }
 }
 
