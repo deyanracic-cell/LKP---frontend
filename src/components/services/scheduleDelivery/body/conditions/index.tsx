@@ -1,14 +1,16 @@
-/* eslint-disable */
+import { FC } from 'react';
+
+import { LeftOutlined, RightOutlined } from '@ant-design/icons';
+import { Button, Space, Table } from 'antd';
+import { ColumnFilterItem, ColumnType } from 'antd/es/table/interface';
+import { IScheduleTableConditionsContent } from 'api/scheduleDelivery/types';
+import { filterList, filterSearch } from 'modules/utils';
+import { IScheduleDeliveryDays, ITableScheduleConditionsFormProps, IValue } from 'types';
 
 import '../styles.css';
 import './stylesConditions.css';
-import { Button, Space, Table } from 'antd';
-import { IValue, ITableScheduleConditionsFormProps, IScheduleDeliveryDays } from 'types';
-import { filterList, filterSearch } from 'modules/utils';
-import { RightOutlined, LeftOutlined } from '@ant-design/icons';
-import { IScheduleTableConditionsContent } from 'api/scheduleDelivery/types';
 
-export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps> = (props) => {
+export const TableScheduleConditions: FC<ITableScheduleConditionsFormProps> = (props) => {
     function getColumns() {
         const commonColumns = [];
         if (!props.isPreview) {
@@ -32,10 +34,10 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                     hidden: props.collapsed,
                     align: 'left',
                     fixed: 'left',
-                    render: (arrFormats: string[], record: IScheduleTableConditionsContent) => {
+                    render: (arrFormats: string[]) => {
                         return (
                             <Space direction="vertical" size={1}>
-                                {arrFormats.map((i: string, index: number) => (
+                                {arrFormats.map((i: string) => (
                                     <p className="scheduleDelivery__cellText">{i}</p>
                                 ))}
                             </Space>
@@ -45,9 +47,8 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                         props.tableConditionsFiltersValue &&
                         props.tableConditionsFiltersValue.format,
                     filters: filterList(props.tableConditionsFilters.format, props.loading),
-                    filterSearch: (input: any, record: any) => filterSearch(input, record),
-                    // onFilter: (value: string, record: IScheduleTableConditionsContent) =>
-                    //   record.arrFormats.indexOf(value) !== -1,
+                    filterSearch: (input: string, record: ColumnFilterItem) =>
+                        filterSearch(input, record),
                 },
                 {
                     title: <p className="scheduleDelivery__headerTitle">Регион</p>,
@@ -56,7 +57,6 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                     hidden: props.collapsed,
                     align: 'left',
                     fixed: 'left',
-                    // width: 100,
                     render: (arrRegions: string[]) => {
                         return (
                             <Space direction="vertical" size={1}>
@@ -70,9 +70,8 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                         props.tableConditionsFiltersValue &&
                         props.tableConditionsFiltersValue.region,
                     filters: filterList(props.tableConditionsFilters.region, props.loading),
-                    filterSearch: (input: any, record: any) => filterSearch(input, record),
-                    // onFilter: (value: string, record: IScheduleTableConditionsContent) =>
-                    //   record.arrRegions.indexOf(value) !== -1,
+                    filterSearch: (input: string, record: ColumnFilterItem) =>
+                        filterSearch(input, record),
                 },
                 {
                     title: <p className="scheduleDelivery__headerTitle">Город</p>,
@@ -81,7 +80,6 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                     align: 'left',
                     hidden: props.collapsed,
                     fixed: 'left',
-                    // width: 100,
                     render: (arrCities: string[]) => {
                         return (
                             <Space direction="vertical" size={1}>
@@ -94,9 +92,8 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                     filters: filterList(props.tableConditionsFilters.city, props.loading),
                     filteredValue:
                         props.tableConditionsFiltersValue && props.tableConditionsFiltersValue.city,
-                    filterSearch: (input: any, record: any) => filterSearch(input, record),
-                    // onFilter: (value: string, record: IScheduleTableConditionsContent) =>
-                    //   record.arrCities.indexOf(value) !== -1,
+                    filterSearch: (input: string, record: ColumnFilterItem) =>
+                        filterSearch(input, record),
                 },
                 {
                     title: (
@@ -119,7 +116,6 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                     dataIndex: 'arrStores',
                     className: 'min-width',
                     align: 'left',
-                    // hidden: props.collapsed,
                     fixed: 'left',
                     width: 125,
                     render: (arrStores: string[]) => {
@@ -135,7 +131,8 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                     filteredValue:
                         props.tableConditionsFiltersValue &&
                         props.tableConditionsFiltersValue.store,
-                    filterSearch: (input: any, record: any) => filterSearch(input, record),
+                    filterSearch: (input: string, record: ColumnFilterItem) =>
+                        filterSearch(input, record),
                     onFilter: (value: string, record: IScheduleTableConditionsContent) =>
                         record.arrStores.indexOf(value) !== -1,
                 },
@@ -163,7 +160,8 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                 filteredValue:
                     props.tableConditionsFiltersValue &&
                     props.tableConditionsFiltersValue.waresGroup,
-                filterSearch: (input: any, record: any) => filterSearch(input, record),
+                filterSearch: (input: string, record: ColumnFilterItem) =>
+                    filterSearch(input, record),
                 onFilter: (value: string, record: IScheduleTableConditionsContent) =>
                     record.valueWaresGroups.indexOf(value) !== -1,
             },
@@ -205,7 +203,8 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                 filters: filterList(props.tableConditionsFilters.producer, props.loading),
                 filteredValue:
                     props.tableConditionsFiltersValue && props.tableConditionsFiltersValue.producer,
-                filterSearch: (input: any, record: any) => filterSearch(input, record),
+                filterSearch: (input: string, record: ColumnFilterItem) =>
+                    filterSearch(input, record),
                 onFilter: (value: string, record: IScheduleTableConditionsContent) =>
                     record.valueProducers.indexOf(value) !== -1,
             },
@@ -220,7 +219,8 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                 filters: filterList(props.tableConditionsFilters.sending, props.loading),
                 filteredValue:
                     props.tableConditionsFiltersValue && props.tableConditionsFiltersValue.sending,
-                filterSearch: (input: any, record: any) => filterSearch(input, record),
+                filterSearch: (input: string, record: ColumnFilterItem) =>
+                    filterSearch(input, record),
                 onFilter: (value: string, record: IScheduleTableConditionsContent) =>
                     record.sendingValue === value,
                 render: (sendingValue: string) => (
@@ -311,7 +311,7 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
             id={props.id}
             loading={props.loading}
             // @ts-ignore
-            columns={columns.filter((i: any) => !i.hidden)}
+            columns={columns.filter((i: ColumnType) => !i.hidden)}
             dataSource={props.tableContent}
             size="small"
             pagination={{

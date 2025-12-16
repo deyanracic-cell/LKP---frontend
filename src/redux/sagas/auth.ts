@@ -28,6 +28,7 @@ import { authMe } from 'modules/auth';
 import { openNotification } from 'modules/common';
 import { IRootState } from 'redux/reducers/state';
 import { selectUserState } from 'selectors';
+import { MANUAL_LOGOUT_STORAGE_KEY } from 'const/constants';
 
 const authInfo = ['accessToken', 'refreshToken', 'expiresIn'];
 const sendSmsUser = ['login', 'phone'];
@@ -232,6 +233,16 @@ function* confirmSmsWorker(action: AuthActionsType) {
 }
 
 function* logoutInWorker(action: AuthActionsType) {
+    const storage = typeof window !== 'undefined' ? window.localStorage : null;
+
+    if (storage) {
+        if (action.payload?.reason === 'manual') {
+            storage.setItem(MANUAL_LOGOUT_STORAGE_KEY, 'true');
+        } else {
+            storage.removeItem(MANUAL_LOGOUT_STORAGE_KEY);
+        }
+    }
+
     try {
         const { resultCode, messages } = yield call(logout);
 

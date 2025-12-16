@@ -680,6 +680,7 @@ export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo((prop
                         disabledInfoAboutSupplier={props.disabledInfoAboutSupplier}
                     />
                     <FormSupplierStepTwo
+                        formMapRef={props.formMapRef}
                         disabledForm={props.disabledForm}
                         blockingFiled={blockingFiled}
                         submitStepRegistration={props.submitStepRegistration}

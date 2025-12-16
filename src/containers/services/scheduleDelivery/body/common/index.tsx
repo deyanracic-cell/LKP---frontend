@@ -1,19 +1,21 @@
 /* eslint-disable */
 import { Fragment, useEffect, useState } from 'react';
-import { Col, Popover, Radio, Row } from 'antd';
-import { TableScheduleForm } from 'components/services/scheduleDelivery/body/common';
-import { DateFormat, IValue, mapPeriodsSchedule, PeriodsSchedule } from 'types';
-import dayjs from 'dayjs';
 import { useSelector } from 'react-redux';
-import { scheduleDeliveryActions } from 'redux/actions';
-import { getWeekDay } from 'modules/weeksday';
-import { IRootState } from 'redux/reducers/state';
+
+import { Col, Popover, Radio, Row } from 'antd';
 import { scheduleDeliveryApi } from 'api/scheduleDelivery/api';
 import { IScheduleDeliveryComm, IScheduleDeliveryPropsData } from 'api/scheduleDelivery/types';
+import { TableScheduleForm } from 'components/services/scheduleDelivery/body/common';
+import dayjs from 'dayjs';
+import { getWeekDay } from 'modules/weeksday';
+import { scheduleDeliveryActions } from 'redux/actions';
+import { IRootState } from 'redux/reducers/state';
 import { useAppDispatch } from 'redux/store';
+import { DateFormat, IValue, mapPeriodsSchedule, PeriodsSchedule } from 'types';
+
 import './styles.css';
 
-export const TableScheduleFormContainer: React.FC = () => {
+export const TableScheduleFormContainer = () => {
     const dispatch = useAppDispatch();
     const [selectedTags, setSelectedTags] = useState(PeriodsSchedule.week);
     const [columnsAdd, setColumnsAdd] = useState([]);
@@ -49,7 +51,7 @@ export const TableScheduleFormContainer: React.FC = () => {
     }, [stateSchedule.reloadCommon]);
 
     const handleChangeTagsPeriod = (e: any) => {
-        //@ts-ignore
+        // @ts-ignore
         setSelectedTags(e.target.value);
         dispatch(scheduleDeliveryActions.setPeriod(mapPeriodsSchedule().get(e.target.value)));
     };
@@ -64,7 +66,7 @@ export const TableScheduleFormContainer: React.FC = () => {
                             : '';
                     const time =
                         el.timeOrder === '' ? (
-                            <span></span>
+                            <span />
                         ) : (
                             <span>до {dayjs(el.timeOrder, 'HH:mm:ss').format('HH:mm')}</span>
                         );
@@ -138,7 +140,7 @@ export const TableScheduleFormContainer: React.FC = () => {
     const getColumnsAdd = () => {
         const columns: any = [];
         let day1 = dayjs(stateSchedule.period.startDate, DateFormat.toStringDD).clone();
-        let day2 = dayjs(stateSchedule.period.endDate, DateFormat.toStringDD).clone();
+        const day2 = dayjs(stateSchedule.period.endDate, DateFormat.toStringDD).clone();
 
         const options: any = [];
         mapPeriodsSchedule().forEach((value, key) => {
@@ -158,7 +160,10 @@ export const TableScheduleFormContainer: React.FC = () => {
                         width: 60,
                         render: (row: IScheduleDeliveryComm) => {
                             if (row) {
-                                if (row.scheduleData.length && row.temporaryScheduleData.length) {
+                                if (
+                                    row.scheduleData?.length > 0 &&
+                                    row.temporaryScheduleData?.length > 0
+                                ) {
                                     return (
                                         <Row
                                             className="TableScheduleFormContainer__row"
@@ -175,7 +180,7 @@ export const TableScheduleFormContainer: React.FC = () => {
                                                     </p>
                                                 }
                                             >
-                                                <Col span={12} className="half-td regular"></Col>
+                                                <Col span={12} className="half-td regular" />
                                             </Popover>
                                             <Popover
                                                 className="TableScheduleFormContainer__popover"
@@ -186,11 +191,11 @@ export const TableScheduleFormContainer: React.FC = () => {
                                                     </p>
                                                 }
                                             >
-                                                <Col span={12} className="half-td temporary"></Col>
+                                                <Col span={12} className="half-td temporary" />
                                             </Popover>
                                         </Row>
                                     );
-                                } else if (row.scheduleData.length) {
+                                } else if (row.scheduleData?.length > 0) {
                                     return (
                                         <Popover
                                             className="TableScheduleFormContainer__popover"
@@ -204,18 +209,18 @@ export const TableScheduleFormContainer: React.FC = () => {
                                             <div className="TableScheduleFormContainer__regular" />
                                         </Popover>
                                     );
-                                } else if (row.temporaryScheduleData.length) {
+                                } else if (row.temporaryScheduleData?.length > 0) {
                                     return (
                                         <Popover
                                             className="TableScheduleFormContainer__popover"
                                             content={getPopover(row.temporaryScheduleData)}
                                             title={
                                                 <p className="TableScheduleFormContainer__popoverTitle">
-                                                    Условия поставки (временные)"
+                                                    Условия поставки (временные)
                                                 </p>
                                             }
                                         >
-                                            <div className="schedule-td temporary"></div>
+                                            <div className="schedule-td temporary" />
                                         </Popover>
                                     );
                                 }
@@ -243,7 +248,7 @@ export const TableScheduleFormContainer: React.FC = () => {
                 children: columns,
             },
         ];
-        //@ts-ignore
+        // @ts-ignore
         setColumnsAdd(header);
     };
 

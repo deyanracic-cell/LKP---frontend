@@ -1,26 +1,26 @@
-/* eslint-disable */
-
-import './styles.css';
-import React, { useCallback, useEffect, useState } from 'react';
-import { IValue, ITableScheduleCondContainerProps } from 'types';
-import { TableScheduleConditions } from 'components/services/scheduleDelivery/body/conditions';
-import { getScrollPaginationTable } from 'modules/utils';
-import { IRootState } from 'redux/reducers/state';
+import { FC, useCallback, useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { scheduleDeliveryActions } from 'redux/actions';
+
 import { TablePaginationConfig } from 'antd';
-import { ReactComponent as CancelIcon } from 'icons/cancel.svg';
-import { ReactComponent as EditIcon } from 'icons/edit.svg';
+import { FilterValue, SorterResult, TableCurrentDataSource } from 'antd/lib/table/interface';
 import { scheduleDeliveryApi } from 'api/scheduleDelivery/api';
 import {
     IScheduleTableConditionsContent,
     ITableScheduleConditionsFilters,
 } from 'api/scheduleDelivery/types';
-import { useAppDispatch } from 'redux/store';
-import { FilterValue, SorterResult, TableCurrentDataSource } from 'antd/lib/table/interface';
+import { TableScheduleConditions } from 'components/services/scheduleDelivery/body/conditions';
 import { ButtonActionIcon } from 'components/ui/buttonActionIcon/buttonActionIcon';
+import { ReactComponent as CancelIcon } from 'icons/cancel.svg';
+import { ReactComponent as EditIcon } from 'icons/edit.svg';
+import { getScrollPaginationTable } from 'modules/utils';
+import { scheduleDeliveryActions } from 'redux/actions';
+import { IRootState } from 'redux/reducers/state';
+import { useAppDispatch } from 'redux/store';
+import { ITableScheduleCondContainerProps, IValue } from 'types';
 
-export const TableScheduleConditionsContainer: React.FC<ITableScheduleCondContainerProps> = ({
+import './styles.css';
+
+export const TableScheduleConditionsContainer: FC<ITableScheduleCondContainerProps> = ({
     editScheduleDelivery,
     cancelScheduleDelivery,
 }) => {
@@ -53,9 +53,9 @@ export const TableScheduleConditionsContainer: React.FC<ITableScheduleCondContai
             align: 'center',
             fixed: 'right',
             width: 55,
-            render: (text: string, record: IScheduleTableConditionsContent) => (
+            render: (_: string, record: IScheduleTableConditionsContent) => (
                 <div className="TableScheduleConditionsContainer__actions">
-                    {!record.isTemporarySchedule ? (
+                    {!record.isTemporarySchedule && (
                         <ButtonActionIcon
                             title="Редактировать условия поставки"
                             key="edit"
@@ -63,8 +63,6 @@ export const TableScheduleConditionsContainer: React.FC<ITableScheduleCondContai
                             icon={<EditIcon />}
                             onClick={() => editScheduleDelivery(record)}
                         />
-                    ) : (
-                        ''
                     )}
                     <ButtonActionIcon
                         title="Отключить график поставки"
@@ -116,14 +114,6 @@ export const TableScheduleConditionsContainer: React.FC<ITableScheduleCondContai
         filters: string[] | null | undefined,
         row: IScheduleTableConditionsContent,
     ) => filters?.some((f) => row[key].includes(f)) ?? false;
-    // let filter = false
-    // filters?.some((f) => {
-    //     if (row[key].includes(f)) {
-    //         filter = true
-    //         return filter
-    //     }
-    // })
-    // return filter
 
     useEffect(() => {
         // при фильтрации скрываемых столбцов, нужно фильтровать вручную, чтобы при сворачивании фильтры работали
