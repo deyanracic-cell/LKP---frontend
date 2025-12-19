@@ -7,8 +7,9 @@ import './styles.css';
 
 const { Footer } = Layout;
 
-const FooterApp: React.FC = () => {
+const FooterApp = () => {
     const currentYear = dayjs().year();
+
     return (
         <Footer className="FooterApp">
             <div className="FooterApp__container">
@@ -17,7 +18,7 @@ const FooterApp: React.FC = () => {
                     <ul className="FooterApp__list">
                         <li className="FooterApp__item">
                             <NavLink className="FooterApp__link" to="/confidentiality">
-                                Соглашение о конфиденциальности
+                                Соглашение о персональных данных
                             </NavLink>
                         </li>
                         <li className="FooterApp__item">

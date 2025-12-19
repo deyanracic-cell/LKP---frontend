@@ -1,10 +1,12 @@
-/* eslint-disable */
-
 import { apiSlice } from 'api/apiSlice';
 import { IValueResponse } from 'api/types';
+
 import {
     IBannerResponse,
     IDocumentResponse,
+    IPolitics,
+    IPoliticsResponse,
+    ITutorials,
     ITutorialsResponse,
     IWaresGroupsComm,
     IWaresGroupsCommResponse,
@@ -28,8 +30,17 @@ export const commonApi = apiSlice.injectEndpoints({
                 return getWaresGroupData(response.data);
             },
         }),
-        getTutorials: builder.query<ITutorialsResponse, void>({
+        getTutorials: builder.query<ITutorials[], void>({
             query: () => `/tutorials`,
+            transformResponse: (response: ITutorialsResponse) => {
+                return response.data || [];
+            },
+        }),
+        getPolitics: builder.query<IPolitics[], void>({
+            query: () => `/politics`,
+            transformResponse: (response: IPoliticsResponse) => {
+                return response.data || [];
+            },
         }),
     }),
 });

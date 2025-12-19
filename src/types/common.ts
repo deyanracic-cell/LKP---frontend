@@ -27,6 +27,7 @@ export interface ICommon {
     availableWaresGroups: IOptions[];
     availableTempModes: IOptions[];
     instruction: IInstruction;
+    instructionList: IInstructionApi[];
     loadingAvailableStores: boolean;
 }
 

@@ -251,12 +251,14 @@ const findPath = (listInstruction: IInstructionApi[], router: string) => {
 
 function* GetInstructions(action: CommonActionsType) {
     const { resultCode, messages, data } = yield call(getInstructions as any);
+
     if (resultCode === 1) {
         openNotification('error', 'Ошибка при получении инструкций ', messages[0]);
         return;
     }
+
     const listInstruction = data as IInstructionApi[];
-    const obginstructionStore = {
+    const obgInstructionStore = {
         undersupply: findPath(listInstruction, Services.supplierUndersupply),
         scheduleDelivery: findPath(listInstruction, Services.scheduleDelivery),
         invoice: findPath(listInstruction, Services.invoice),
@@ -265,9 +267,11 @@ function* GetInstructions(action: CommonActionsType) {
         priceChange: findPath(listInstruction, Services.priceChange),
         outsourcing: findPath(listInstruction, Services.outsourcing),
         priceList: findPath(listInstruction, 'priceList'), // получаем ссылку на прайс лист и далее запишем в state
-        merchandising: findPath(listInstruction, 'merchandising'), // получаем ссылку на прайс лист и далее запишем в state
+        merchandising: findPath(listInstruction, Services.merchandising),
     };
-    yield put(commonActions.loadInstructions(obginstructionStore as IInstruction));
+
+    yield put(commonActions.loadInstructions(obgInstructionStore as IInstruction));
+    yield put(commonActions.loadInstructionsList(listInstruction));
 }
 
 export default function* watchCommon() {
