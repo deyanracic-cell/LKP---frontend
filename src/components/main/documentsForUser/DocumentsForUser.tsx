@@ -4,7 +4,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { DownOutlined } from '@ant-design/icons';
 import { Spin } from 'antd';
 import { commonApi } from 'api/common/api';
-import { IPolitics } from 'api/common/types';
 import clsx from 'clsx';
 import { commonActions } from 'redux/actions';
 import { IRootState } from 'redux/reducers/state';
@@ -30,10 +29,10 @@ const DocumentsForUser = () => {
     const { instructionList } = useSelector((state: IRootState) => state.common);
     const [openPolitics, setOpenPolitics] = useState(true);
     const [openInstructions, setOpenInstructions] = useState(true);
-    // const { data: politicsList, isLoading: isLoadingPolitics } = commonApi.endpoints.getPolitics.useQuery();
+    const { data: politicsList, isLoading: isLoadingPolitics } =
+        commonApi.endpoints.getPolitics.useQuery();
     const { data: tutorialsList = [], isLoading: isLoadingTutorials } =
         commonApi.endpoints.getTutorials.useQuery();
-    const politicsList: IPolitics[] = [];
 
     useEffect(() => {
         if (instructionList.length === 0) {
@@ -43,7 +42,7 @@ const DocumentsForUser = () => {
 
     return (
         <div className={styles.container}>
-            <Spin spinning={isLoadingTutorials}>
+            <Spin spinning={isLoadingTutorials || isLoadingPolitics}>
                 <TitlePage title="Документы для контрагента" />
                 <ol className={styles.rootOl}>
                     {politicsList && politicsList?.length > 0 && (
@@ -66,18 +65,27 @@ const DocumentsForUser = () => {
                                 </button>
                                 <div className={styles.panel} hidden={!openPolitics}>
                                     <ol className={styles.list}>
-                                        {politicsList.map(({ router, path }) => (
-                                            <li key={router} className={styles.item}>
-                                                <span className={styles.name}>{router}</span>
-                                                <a
-                                                    href={path}
-                                                    download
-                                                    target="_blank"
-                                                    rel="noreferrer"
-                                                    className={styles.link}
-                                                >
-                                                    {path.split('docs/')[1]}
-                                                </a>
+                                        {politicsList.map(({ title, attachments }) => (
+                                            <li key={title} className={styles.item}>
+                                                <span className={styles.name}>{title}</span>
+                                                <ul className={styles.attachments}>
+                                                    {attachments.map((attachment) => (
+                                                        <li
+                                                            key={`${attachment.file_name}-${attachment.uploaded_at}`}
+                                                            className={styles.attachmentItem}
+                                                        >
+                                                            <a
+                                                                href={attachment.file_url}
+                                                                download
+                                                                target="_blank"
+                                                                rel="noreferrer"
+                                                                className={styles.link}
+                                                            >
+                                                                {attachment.file_name}
+                                                            </a>
+                                                        </li>
+                                                    ))}
+                                                </ul>
                                             </li>
                                         ))}
                                     </ol>
@@ -85,7 +93,7 @@ const DocumentsForUser = () => {
                             </div>
                         </li>
                     )}
-                    {instructionList.length > 0 && (
+                    {instructionList && instructionList?.length > 0 && (
                         <li className={styles.section}>
                             <div className={styles.block}>
                                 <button
@@ -129,33 +137,36 @@ const DocumentsForUser = () => {
                                                     </a>
                                                     {isOutsourcing && tutorialsList.length > 0 && (
                                                         <ol className={styles.tutorialsList}>
-                                                            {tutorialsList.map(
-                                                                ({ id, title, url }, idx) => (
-                                                                    <li
-                                                                        key={id}
-                                                                        className={
-                                                                            styles.tutorialsItem
-                                                                        }
-                                                                    >
-                                                                        <span />
-                                                                        <span
-                                                                            className={styles.name}
-                                                                        >
-                                                                            {idx === 0
-                                                                                ? 'Обучающий материал для сотрудников аутсорса'
-                                                                                : ''}
-                                                                        </span>
-                                                                        <a
-                                                                            href={url}
-                                                                            target="_blank"
-                                                                            rel="noreferrer"
-                                                                            className={styles.link}
-                                                                        >
-                                                                            {title}
-                                                                        </a>
-                                                                    </li>
-                                                                ),
-                                                            )}
+                                                            <li className={styles.tutorialsItem}>
+                                                                <span />
+                                                                <span className={styles.name}>
+                                                                    Обучающий материал для
+                                                                    сотрудников аутсорса
+                                                                </span>
+                                                                <ul className={styles.attachments}>
+                                                                    {tutorialsList.map(
+                                                                        ({ id, title, url }) => (
+                                                                            <li
+                                                                                key={id}
+                                                                                className={
+                                                                                    styles.attachmentItem
+                                                                                }
+                                                                            >
+                                                                                <a
+                                                                                    href={url}
+                                                                                    target="_blank"
+                                                                                    rel="noreferrer"
+                                                                                    className={
+                                                                                        styles.link
+                                                                                    }
+                                                                                >
+                                                                                    {title}
+                                                                                </a>
+                                                                            </li>
+                                                                        ),
+                                                                    )}
+                                                                </ul>
+                                                            </li>
                                                         </ol>
                                                     )}
                                                 </li>

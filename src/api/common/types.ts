@@ -55,9 +55,18 @@ export interface ILegitimacy {
     priority: number;
 }
 
+interface IPoliticsAttachment {
+    file_url: string;
+    file_name: string;
+    uploaded_at: string;
+    file_size: number;
+    content_type: string;
+}
+
 export interface IPolitics {
-    router: string;
-    path: string;
+    title: string;
+    innerHTML: string;
+    attachments: IPoliticsAttachment[];
 }
 
 export interface IPoliticsResponse extends ICommonResponse {

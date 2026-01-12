@@ -1,6 +1,12 @@
 .container {
     width: 100%;
     height: 100%;
+
+    :global(.ant-spin-nested-loading),
+    :global(.ant-spin-spinning) {
+        height: 100%;
+        max-height: 100% !important;
+    }
 }
 
 .rootOl {
@@ -12,12 +18,6 @@
 
 .section {
     counter-increment: section;
-}
-
-.sectionNum::before {
-    content: counter(section) '.';
-    margin-right: 8px;
-    white-space: nowrap;
 }
 
 .block {
@@ -43,6 +43,12 @@
     font-weight: 600;
     color: var(--COLOR_TEXT_FIRST);
     margin: 0 16px 0 0;
+}
+
+.sectionNum::before {
+    content: counter(section) '.';
+    margin-right: 8px;
+    white-space: nowrap;
 }
 
 .arrow {
@@ -87,14 +93,32 @@
     border-bottom: none;
 }
 
-.pb0 {
-    padding: 12px 0 0;
-}
-
 .name {
     font-family: var(--BASE_FONT_SECOND);
     font-size: 14px;
     color: var(--COLOR_TEXT_FIRST);
+}
+
+.attachments {
+    list-style: none;
+    padding: 0;
+}
+
+.attachmentItem .link {
+    display: block;
+}
+
+.attachmentItem:not(:last-child) .link {
+    border-bottom: 1px solid #f0f0f0;
+    padding: 12px 0;
+}
+
+.attachmentItem:first-child .link {
+    padding: 0 0 12px;
+}
+
+.attachmentItem:last-child .link {
+    padding: 12px 0 0;
 }
 
 .link {
@@ -108,35 +132,19 @@
     color: var(--COLOR_ACTION_BTN_FIRST);
 }
 
+.pb0 {
+    padding: 12px 0 0;
+}
+
 .tutorialsList {
-    list-style: none;
     padding-left: 0;
     margin: 12px 0 0;
-    counter-reset: tutorial;
     grid-column: 1 / 4;
 }
 
 .tutorialsItem {
     display: grid;
     grid-template-columns: 50px 0.6fr 1.3fr;
-    align-items: center;
-    padding: 8px 0 0;
-}
-
-.tutorialsItem:first-child {
+    padding: 12px 0;
     border-top: 1px solid #f0f0f0;
-}
-
-.tutorialsItem .link {
-    display: block;
-    border-bottom: 1px solid #f0f0f0;
-    padding: 8px 0 16px;
-}
-
-.tutorialsItem:last-child .link {
-    border-bottom: unset;
-}
-
-.tutorialsItem:last-child {
-    border-bottom: none;
 }
