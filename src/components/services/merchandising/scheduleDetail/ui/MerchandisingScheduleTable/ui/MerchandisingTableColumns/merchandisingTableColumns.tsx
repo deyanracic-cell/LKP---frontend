@@ -42,6 +42,7 @@ interface IMerchandisingTableProps {
     period?: IScheduleDetail['period'];
     offset: number;
     sortOrder?: SortOrder;
+    onResetSort?: () => void;
 }
 
 const RenderStoreFilterDropdown = ({ confirm, clearFilters }: FilterDropdownProps) => {
@@ -73,7 +74,7 @@ function createDateColumns(period?: Dayjs | null): CustomColumnsType {
 }
 
 export const useMerchandisingTableColumns = (props: IMerchandisingTableProps) => {
-    const { storesWithScheduleDelivery, period, offset, sortOrder } = props;
+    const { storesWithScheduleDelivery, period, offset, sortOrder, onResetSort } = props;
     const { checkedStores, merchStr } = useSelector(getMerchandisingScheduleDetailSelectors);
 
     const renderDateThead = (column: CustomColumnType) => {
@@ -126,6 +127,7 @@ export const useMerchandisingTableColumns = (props: IMerchandisingTableProps) =>
                                 onChange={(e) => setDraft(e.target.value)}
                                 onPressEnter={() => {
                                     setMerchStr(draft);
+                                    onResetSort?.();
                                     confirm();
                                 }}
                             />
@@ -141,6 +143,7 @@ export const useMerchandisingTableColumns = (props: IMerchandisingTableProps) =>
                                     size="small"
                                     onClick={() => {
                                         setMerchStr(draft);
+                                        onResetSort?.();
                                         confirm();
                                     }}
                                 >
@@ -164,6 +167,7 @@ export const useMerchandisingTableColumns = (props: IMerchandisingTableProps) =>
                 filterIcon: (filtered) => (
                     <SearchOutlined style={{ color: filtered ? '#1677ff' : undefined }} />
                 ),
+                filteredValue: merchStr ? [merchStr] : null,
             },
 
             {
@@ -250,7 +254,9 @@ export const useMerchandisingTableColumns = (props: IMerchandisingTableProps) =>
             checkedStores,
             dateColumns,
             draft,
+            merchStr,
             offset,
+            onResetSort,
             setMerchStr,
             sortOrder,
             storesWithScheduleDelivery,

@@ -62,11 +62,17 @@ export const MerchandisingScheduleTable = memo(
         const end = start + pageSize;
         const offset = (page - 1) * pageSize;
 
+        const handleResetSort = useCallback(() => {
+            setSortOrder(null);
+            setPage(1);
+        }, []);
+
         const { merchandisingTableColumns } = useMerchandisingTableColumns({
             storesWithScheduleDelivery,
             period,
             offset,
             sortOrder,
+            onResetSort: handleResetSort,
         });
 
         const tblRef: Parameters<typeof Table>[0]['ref'] = React.useRef(null);
