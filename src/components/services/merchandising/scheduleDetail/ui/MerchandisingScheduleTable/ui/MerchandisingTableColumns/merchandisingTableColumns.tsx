@@ -107,6 +107,8 @@ export const useMerchandisingTableColumns = (props: IMerchandisingTableProps) =>
                 fixed: 'left',
                 width: 80,
                 className: cls.merchCellTd,
+                sorter: (a, b) =>
+                    (a.merchandiserName ?? '').localeCompare(b.merchandiserName ?? '', 'ru'),
                 render: (_value, _record) => {
                     return <ScheduleMerchandiserCell workingHour={_record} />;
                 },
