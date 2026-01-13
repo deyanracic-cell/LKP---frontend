@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { DownOutlined } from '@ant-design/icons';
@@ -7,22 +7,11 @@ import { commonApi } from 'api/common/api';
 import clsx from 'clsx';
 import { commonActions } from 'redux/actions';
 import { IRootState } from 'redux/reducers/state';
+import { sortByAlphabet } from 'utils/sortByAlphabet';
 
 import { TitlePage } from '../../ui/titlePage/titlePage';
 
 import styles from './DocumentsForUser.module.scss';
-
-const INSTRUCTION_TITLES: Record<string, string> = {
-    undersupply: 'Недопоставки',
-    penaltyregistry: 'Реестр штрафов',
-    undersupplyReport: 'Уровень сервиса',
-    scheduleDelivery: 'График поставки',
-    invoice: 'Диспетчер документов',
-    priceChange: 'Переоценка',
-    outsourcing: 'Аутсорс',
-    priceList: 'Прайс-лист',
-    merchandising: 'Мерчандайзинг',
-};
 
 const DocumentsForUser = () => {
     const dispatch = useDispatch();
@@ -34,8 +23,18 @@ const DocumentsForUser = () => {
     const { data: tutorialsList = [], isLoading: isLoadingTutorials } =
         commonApi.endpoints.getTutorials.useQuery();
 
+    const sortedInstructionList = useMemo(() => {
+        return instructionList ? sortByAlphabet(instructionList, 'title') : [];
+    }, [instructionList]);
+    const sortedPoliticsList = useMemo(() => {
+        return politicsList ? sortByAlphabet(politicsList, 'title') : [];
+    }, [politicsList]);
+    const tutorials = useMemo(() => {
+        return Array.isArray(tutorialsList) ? tutorialsList : [];
+    }, [tutorialsList]);
+
     useEffect(() => {
-        if (instructionList.length === 0) {
+        if (!instructionList?.length) {
             dispatch(commonActions.getInstructions());
         }
     }, [dispatch, instructionList]);
@@ -45,7 +44,7 @@ const DocumentsForUser = () => {
             <Spin spinning={isLoadingTutorials || isLoadingPolitics}>
                 <TitlePage title="Документы для контрагента" />
                 <ol className={styles.rootOl}>
-                    {politicsList && politicsList?.length > 0 && (
+                    {sortedPoliticsList && sortedPoliticsList?.length > 0 && (
                         <li className={styles.section}>
                             <div className={styles.block}>
                                 <button
@@ -65,11 +64,12 @@ const DocumentsForUser = () => {
                                 </button>
                                 <div className={styles.panel} hidden={!openPolitics}>
                                     <ol className={styles.list}>
-                                        {politicsList.map(({ title, attachments }) => (
-                                            <li key={title} className={styles.item}>
+                                        {sortedPoliticsList.map(({ title, attachments }, index) => (
+                                            // eslint-disable-next-line react/no-array-index-key
+                                            <li key={`${title}-${index}`} className={styles.item}>
                                                 <span className={styles.name}>{title}</span>
                                                 <ul className={styles.attachments}>
-                                                    {attachments.map((attachment) => (
+                                                    {(attachments ?? []).map((attachment) => (
                                                         <li
                                                             key={`${attachment.file_name}-${attachment.uploaded_at}`}
                                                             className={styles.attachmentItem}
@@ -93,7 +93,7 @@ const DocumentsForUser = () => {
                             </div>
                         </li>
                     )}
-                    {instructionList && instructionList?.length > 0 && (
+                    {sortedInstructionList && sortedInstructionList?.length > 0 && (
                         <li className={styles.section}>
                             <div className={styles.block}>
                                 <button
@@ -113,29 +113,31 @@ const DocumentsForUser = () => {
                                 </button>
                                 <div className={styles.panel} hidden={!openInstructions}>
                                     <ol className={styles.list}>
-                                        {instructionList.map(({ router, path }) => {
+                                        {sortedInstructionList.map(({ router, path, title }) => {
                                             const isOutsourcing = router === 'outsourcing';
+                                            const safePath = path ?? '';
+                                            const fileName = safePath.includes('docs/')
+                                                ? safePath.split('docs/')[1]
+                                                : safePath;
 
                                             return (
                                                 <li
-                                                    key={router}
+                                                    key={`${router}-${safePath}`}
                                                     className={clsx(styles.item, {
                                                         [styles.pb0]: isOutsourcing,
                                                     })}
                                                 >
-                                                    <span className={styles.name}>
-                                                        {INSTRUCTION_TITLES[router]}
-                                                    </span>
+                                                    <span className={styles.name}>{title}</span>
                                                     <a
-                                                        href={path}
+                                                        href={safePath}
                                                         download
                                                         target="_blank"
                                                         rel="noreferrer"
                                                         className={styles.link}
                                                     >
-                                                        {path.split('docs/')[1]}
+                                                        {fileName}
                                                     </a>
-                                                    {isOutsourcing && tutorialsList.length > 0 && (
+                                                    {isOutsourcing && tutorials.length > 0 && (
                                                         <ol className={styles.tutorialsList}>
                                                             <li className={styles.tutorialsItem}>
                                                                 <span />
@@ -144,8 +146,12 @@ const DocumentsForUser = () => {
                                                                     сотрудников аутсорса
                                                                 </span>
                                                                 <ul className={styles.attachments}>
-                                                                    {tutorialsList.map(
-                                                                        ({ id, title, url }) => (
+                                                                    {tutorials.map(
+                                                                        ({
+                                                                            id,
+                                                                            title: linkName,
+                                                                            url,
+                                                                        }) => (
                                                                             <li
                                                                                 key={id}
                                                                                 className={
@@ -160,7 +166,7 @@ const DocumentsForUser = () => {
                                                                                         styles.link
                                                                                     }
                                                                                 >
-                                                                                    {title}
+                                                                                    {linkName}
                                                                                 </a>
                                                                             </li>
                                                                         ),

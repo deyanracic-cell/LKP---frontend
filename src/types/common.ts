@@ -77,6 +77,7 @@ export interface IPeriodString {
 export interface IInstructionApi {
     router: string;
     path: string;
+    title?: string;
 }
 
 export interface IInstruction {

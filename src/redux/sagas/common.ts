@@ -25,6 +25,7 @@ import {
     ResponseSegmentsType,
     ResponseStoresType,
 } from 'types';
+import { INSTRUCTION_TITLES } from 'const/constants';
 
 const getCommon = (state: IRootState): ICommon => state.common;
 
@@ -258,6 +259,10 @@ function* GetInstructions(action: CommonActionsType) {
     }
 
     const listInstruction = data as IInstructionApi[];
+    const listInstructionWithTitle: IInstructionApi[] = listInstruction.map((instruction) => ({
+        ...instruction,
+        title: instruction.title ?? INSTRUCTION_TITLES[instruction.router ?? ''] ?? '',
+    }));
     const obgInstructionStore = {
         undersupply: findPath(listInstruction, Services.supplierUndersupply),
         scheduleDelivery: findPath(listInstruction, Services.scheduleDelivery),
@@ -271,7 +276,7 @@ function* GetInstructions(action: CommonActionsType) {
     };
 
     yield put(commonActions.loadInstructions(obgInstructionStore as IInstruction));
-    yield put(commonActions.loadInstructionsList(listInstruction));
+    yield put(commonActions.loadInstructionsList(listInstructionWithTitle));
 }
 
 export default function* watchCommon() {
