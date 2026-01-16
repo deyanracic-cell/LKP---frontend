@@ -8,16 +8,18 @@ const { Option } = Select;
 
 interface ISelectOfYearsProps {
     currentYear: number;
-    onChangeYear: (year: string[]) => void;
-    mode?: 'multiple' | 'tags';
+    onChangeYear: (year: string[] | string) => void;
+    mode?: 'multiple';
 }
 
 const SelectOfYears: FC<ISelectOfYearsProps> = ({ currentYear, onChangeYear, mode }) => {
+    const defaultValue = mode ? [String(currentYear)] : String(currentYear);
+
     return (
         <Select
             className="SelectOfYears"
             mode={mode}
-            defaultValue={[String(currentYear)]}
+            defaultValue={defaultValue}
             onChange={onChangeYear}
         >
             <Option value={String(currentYear - 3)}>{currentYear - 3}</Option>

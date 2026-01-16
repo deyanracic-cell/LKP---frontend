@@ -19,8 +19,7 @@ import './styles.css';
 
 const { Option } = Select;
 
-const getMonthPeriod = (monthIndex: number, yearString: string) => {
-    const year = Number(yearString);
+const getMonthPeriod = (monthIndex: number, year: number) => {
     const startDate: Dayjs = dayjs().year(year).month(monthIndex).startOf('month');
     const endDate: Dayjs = startDate.endOf('month');
 
@@ -34,27 +33,25 @@ export const ReportsListForm = () => {
     const currentMonth = dayjs().month();
     const currentYear = dayjs().year();
 
-    const currentSupplier = useSelector((state: IRootState) => state.user.currentSupplier);
+    const currentSupplierId = useSelector((state: IRootState) => state.user.currentSupplier.id);
     const { filterStores } = useSelector((state: IRootState) => state.common);
 
     const [selectedMonth, setSelectedMonth] = useState(currentMonth);
-    const [selectedYears, setSelectedYears] = useState([String(currentYear)]);
+    const [selectedYear, setSelectedYear] = useState(currentYear);
     const [hoveredBarId, setHoveredBarId] = useState<string | null>(null);
 
     const [fetchUndersupplyReport, { data: undersupplyInfo, isFetching }] =
         undersupplyApi.endpoints.getUndersupplyReport.useLazyQuery();
 
-    const selectedYear = selectedYears[0] ?? String(currentYear);
-
     const fetchData = useCallback(async () => {
-        if (!currentSupplier?.id || !filterStores.length) return;
+        if (!currentSupplierId || !filterStores.length) return;
 
         const stores = filterStores.map((store) => store.id);
         const { dateFrom, dateTo } = getMonthPeriod(selectedMonth, selectedYear);
 
         try {
             await fetchUndersupplyReport({
-                supplierCode: currentSupplier.id,
+                supplierCode: currentSupplierId,
                 dateFrom,
                 dateTo,
                 stores: stores.join(','),
@@ -64,10 +61,12 @@ export const ReportsListForm = () => {
         } catch {
             /* empty */
         }
-    }, [currentSupplier?.id, filterStores, selectedMonth, selectedYear, fetchUndersupplyReport]);
+    }, [currentSupplierId, filterStores, selectedMonth, selectedYear, fetchUndersupplyReport]);
 
     useEffect(() => {
-        fetchData();
+        (async () => {
+            await fetchData();
+        })();
     }, [fetchData]);
 
     const totals = useMemo(
@@ -105,6 +104,8 @@ export const ReportsListForm = () => {
         [totals],
     );
 
+    const hasData = useMemo(() => chartData.some((item) => item.value > 0), [chartData]);
+
     return (
         <section className="ReportsListForm">
             <Spin spinning={isFetching}>
@@ -124,7 +125,13 @@ export const ReportsListForm = () => {
                             ))}
                         </Select>
 
-                        <SelectOfYears currentYear={currentYear} onChangeYear={setSelectedYears} />
+                        <SelectOfYears
+                            currentYear={currentYear}
+                            onChangeYear={(value) => {
+                                const currValue = Array.isArray(value) ? value[0] : value;
+                                return setSelectedYear(Number(currValue));
+                            }}
+                        />
                     </div>
                 </div>
                 <div className="ReportsListForm__barChart-container">
@@ -141,6 +148,8 @@ export const ReportsListForm = () => {
                                 tickCount={3}
                                 tickFormatter={formatYAxisTicks}
                                 tickLine={false}
+                                ticks={hasData ? undefined : [0, 5000, 10000]}
+                                domain={hasData ? ['auto', 'auto'] : [0, 10000]}
                                 className="ReportsListForm__YAxis"
                                 minTickGap={1}
                             />

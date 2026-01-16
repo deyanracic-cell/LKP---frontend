@@ -21,7 +21,10 @@ const TurnoverReportComponent: FC<ITurnoverReportComponent> = memo((props) => {
                 <h3 className="CommodityCirculationComponent__title">Товарооборот</h3>
                 <SelectOfYears
                     currentYear={props.currentYear}
-                    onChangeYear={props.setSelectedYears}
+                    onChangeYear={(value) => {
+                        const currValue = Array.isArray(value) ? value : [value];
+                        props.setSelectedYears(currValue);
+                    }}
                     mode="multiple"
                 />
             </div>
