@@ -1,4 +1,4 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 
 import { DatePicker, Form, Modal, Select } from 'antd';
@@ -40,6 +40,14 @@ interface IOutsourcingApplicationsFilterModalContainerProps {
     onCloseFiltersModal: () => void;
 }
 
+const INITIAL_FILTERED_DATA = {
+    period: { startDate: '', endDate: '' },
+    stores: [],
+    direction: [],
+    typeWork: [],
+    employeeGuid: [],
+};
+
 const OutsourcingApplicationsFilterModal: FC<IOutsourcingApplicationsFilterModalContainerProps> = ({
     isOpen,
     onCloseFiltersModal,
@@ -59,13 +67,9 @@ const OutsourcingApplicationsFilterModal: FC<IOutsourcingApplicationsFilterModal
         });
     const [currFilteredStores, setCurrFilteredStores] = useState<IAvailableStores[]>([]);
     const [filteredStoresIds, setFilteredStoresIds] = useState<string[]>([]);
-    const [filteredData, setFilteredData] = useState<IFilteredDataForOutsourcingApplications>({
-        period: { startDate: '', endDate: '' },
-        stores: [],
-        direction: [],
-        typeWork: [],
-        employeeGuid: [],
-    });
+    const [filteredData, setFilteredData] =
+        useState<IFilteredDataForOutsourcingApplications>(INITIAL_FILTERED_DATA);
+    const prevSupplierIdRef = useRef<string | null>(null);
 
     const { data: listOfTypesWork, isLoading: isLoadingTypesWork } =
         outsourcingApi.endpoints.getWorkTypes.useQuery(undefined, {
@@ -83,10 +87,50 @@ const OutsourcingApplicationsFilterModal: FC<IOutsourcingApplicationsFilterModal
         [availableFormats, availableCities],
     );
 
+    const resetFiltersState = useCallback(() => {
+        const nextPeriod = {
+            startDate: periods.startDate,
+            endDate: periods.endDate,
+        };
+
+        setFilteredData({
+            ...INITIAL_FILTERED_DATA,
+            period: nextPeriod,
+        });
+        setValuesForFilteringStores({ formats: [], cities: [] });
+        setCurrFilteredStores([]);
+        setFilteredStoresIds([]);
+        form.resetFields();
+
+        if (nextPeriod.startDate && nextPeriod.endDate) {
+            form.setFieldsValue({
+                period: [
+                    dayjs(nextPeriod.startDate, DateFormat.toStringDD),
+                    dayjs(nextPeriod.endDate, DateFormat.toStringDD),
+                ],
+            });
+        }
+    }, [form, periods.endDate, periods.startDate]);
+
     useEffect(() => {
         form.setFieldsValue(formValues);
         setValuesForFilteringStores({ formats: formatsIds, cities: citiesIds });
     }, [citiesIds, form, formValues, formatsIds]);
+
+    useEffect(() => {
+        const supplierId = currentSupplier?.id ?? null;
+
+        if (!supplierId) {
+            prevSupplierIdRef.current = null;
+            return;
+        }
+
+        if (prevSupplierIdRef.current && prevSupplierIdRef.current !== supplierId) {
+            resetFiltersState();
+        }
+
+        prevSupplierIdRef.current = supplierId;
+    }, [currentSupplier?.id, resetFiltersState]);
 
     useEffect(() => {
         dispatch(

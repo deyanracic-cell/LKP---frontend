@@ -6,6 +6,14 @@ import { Image, message, Upload } from 'antd';
 
 type FileType = Parameters<GetProp<UploadProps, 'beforeUpload'>>[0];
 
+interface IMerchandiserPhotoFieldProps {
+    disabled?: boolean;
+    /** уже сохранённое фото (base64) — чтобы показать при редактировании */
+    value?: string | null;
+    /** отдаём родителю { base64, fileName } или { null, null } при удалении */
+    onChange?: (base64: string | null, fileName: string | null) => void;
+}
+
 const getBase64 = (file: FileType): Promise<string> =>
     new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -15,14 +23,7 @@ const getBase64 = (file: FileType): Promise<string> =>
         reader.onerror = reject;
     });
 
-/* ——— пропы (старые остаются, добавили value + onChange) ——— */
-interface IMerchandiserPhotoFieldProps {
-    disabled?: boolean;
-    /** уже сохранённое фото (base64) — чтобы показать при редактировании */
-    value?: string | null;
-    /** отдаём родителю { base64, fileName } или { null, null } при удалении */
-    onChange?: (base64: string | null, fileName: string | null) => void;
-}
+const MAX_FILE_SIZE_MB = 1;
 
 export const MerchandiserPhotoField = ({
     disabled,
@@ -62,6 +63,24 @@ export const MerchandiserPhotoField = ({
 
     /* ——— читаем файл, отдаём base64, но НЕ грузим в сеть ——— */
     const beforeUpload: UploadProps['beforeUpload'] = async (file) => {
+        const isAllowedType =
+            file.type === 'image/png' ||
+            file.type === 'image/jpeg' ||
+            /\.(png|jpg|jpeg)$/i.test(file.name);
+
+        if (!isAllowedType) {
+            message.error('Можно загружать только файлы PNG или JPG');
+            return Upload.LIST_IGNORE;
+        }
+
+        // --- размер: не больше 10 МБ ---
+        const isSizeOk = file.size <= MAX_FILE_SIZE_MB * 1024 * 1024;
+
+        if (!isSizeOk) {
+            message.error(`Размер файла не должен превышать ${MAX_FILE_SIZE_MB} МБ`);
+            return Upload.LIST_IGNORE;
+        }
+
         try {
             const b64 = await getBase64(file);
             const dataUrl = `data:${file.type || 'image/jpeg'};base64,${b64}`;
@@ -116,7 +135,7 @@ export const MerchandiserPhotoField = ({
                 onRemove={onRemove}
                 maxCount={1}
                 multiple={false}
-                accept=".jpg,.jpeg"
+                accept=".png,.jpg,.jpeg,image/png,image/jpeg"
                 disabled={disabled}
             >
                 {fileList.length ? null : uploadButton}

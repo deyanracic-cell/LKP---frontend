@@ -22,7 +22,7 @@ const LoginContainer = () => {
 
     const logoutCallback = useCallback(() => {
         if (viewAppointmentCompletion) {
-            dispatch(outsourcingActions.setAppointmentCompletionPendingAction('logout'));
+            dispatch(outsourcingActions.setAppointmentCompletionPendingAction({ type: 'logout' }));
             return;
         }
 

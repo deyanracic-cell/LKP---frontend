@@ -15,12 +15,14 @@ interface IPageHeaderOutsourcingContainerProps {
     activeTab: string;
     setActiveTab: (activeTab: string) => void;
     onOpenFiltersModal: () => void;
+    onOpenAppointmentCompletionModal: () => void;
 }
 
 export const PageHeaderOutsourcingContainer: FC<IPageHeaderOutsourcingContainerProps> = ({
     activeTab,
     setActiveTab,
     onOpenFiltersModal,
+    onOpenAppointmentCompletionModal,
 }) => {
     const dispatch = useAppDispatch();
     const instruction = useSelector((state: IRootState) => state.common.instruction.outsourcing);
@@ -99,6 +101,7 @@ export const PageHeaderOutsourcingContainer: FC<IPageHeaderOutsourcingContainerP
             handleClickAddPretension={handleClickAddPretension}
             onReloadApplicationsTable={handleReloadApplicationsTable}
             onReloadEmployeesTable={handleReloadEmployeesTable}
+            onOpenAppointmentCompletionModal={onOpenAppointmentCompletionModal}
         />
     );
 };

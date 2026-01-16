@@ -38,6 +38,10 @@ export interface IFilteredDataForOutsourcingApplications {
     employeeGuid: string[];
 }
 
+export type AppointmentCompletionPendingAction =
+    | { type: 'logout' }
+    | { type: 'supplierPortalNavigation'; link: string; isNewTab?: boolean };
+
 export interface IOutsourcingState {
     period: IPeriodString;
     loading: boolean;
@@ -57,7 +61,7 @@ export interface IOutsourcingState {
     applicationsSortParam: IOrderForOutsourcingApplications | null;
     filtersForApplications: IFilteredDataForOutsourcingApplications;
     viewAppointmentCompletion: boolean;
-    appointmentCompletionPendingAction: 'logout' | null;
+    appointmentCompletionPendingAction: AppointmentCompletionPendingAction | null;
 }
 
 export interface IFormItemRevision {

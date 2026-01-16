@@ -91,7 +91,7 @@ export const convertResponseToTableApplicationsContent = (
     const result: IOutsourcingApplicationsTableRow[] = [];
     const direction: string[] = [];
     const typeWork: string[] = [];
-    const shop: string[] = [];
+    const shop: { ids: string[]; name: string[] } = { ids: [], name: [] };
 
     response?.data?.applications.forEach((application) => {
         if (!direction.includes(application.direction.value)) {
@@ -100,8 +100,9 @@ export const convertResponseToTableApplicationsContent = (
         if (!typeWork.includes(application.typeWork.value)) {
             typeWork.push(application.typeWork.value);
         }
-        if (!shop.includes(application.shop.value)) {
-            shop.push(application.shop.value);
+        if (!shop.name.includes(application.shop.value)) {
+            shop.ids.push(application.shop.id);
+            shop.name.push(application.shop.value);
         }
         const currApplications = application.outsourcingApplication.map((item) => ({
             ...item,

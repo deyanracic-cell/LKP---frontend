@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 import { matchPath, useLocation, useNavigate } from 'react-router-dom';
 
 import { PageHeader } from '@ant-design/pro-layout';
-import { Button, DatePicker, Flex, message, notification } from 'antd';
+import { Button, DatePicker, Flex, message, notification, Spin, Switch } from 'antd';
 import locale from 'antd/es/date-picker/locale/ru_RU';
 import {
     MerchandisingScheduleActions,
@@ -45,6 +45,7 @@ import cls from './styles.module.scss';
 
 dayjs.locale('ru');
 
+// todo требуется рефаткор и вынос логики в отедельные части
 const MerchandisingScheduleDetailPage = () => {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
@@ -59,11 +60,15 @@ const MerchandisingScheduleDetailPage = () => {
 
     const id = merchMatch?.params?.id as string | undefined;
 
-    const initialSupplierIdRef = useRef<string | null>(null);
-
     const supplierId = useSelector((state: IRootState) => {
         return state.user.currentSupplier.id;
     });
+
+    const [isAddAllLoading, setIsAddAllLoading] = useState(false);
+    const [isUpdatingSchedule, setIsUpdatingSchedule] = useState(false);
+
+    const skipInitialFetchRef = useRef(false);
+    const initialSupplierIdRef = useRef<string | null>(null);
 
     const {
         scheduleDetail,
@@ -77,6 +82,7 @@ const MerchandisingScheduleDetailPage = () => {
     const workingHours = useSelector(workingHoursSelector);
 
     const [multiMode, setMultiMode] = useState(false);
+    const [isDeliveryHighlightEnabled, setIsDeliveryHighlightEnabled] = useState(false);
 
     const [createSchedule, { isLoading: isCreating }] = useCreateMutation();
     const [registerSchedule, { isLoading: isRegistrLoading }] = useRegisterMutation();
@@ -85,7 +91,31 @@ const MerchandisingScheduleDetailPage = () => {
         return id === 'new';
     }, [id]);
 
-    const { setScheduleDetailPeriod, resetDetail, setSelectedWorkingHours } =
+    const isSavingOrRegistering = isCreating || isUpdatingSchedule || isRegistrLoading;
+
+    const spinTip = useMemo(() => {
+        if (isCreating || isUpdatingSchedule) {
+            return (
+                <div className={cls.spinTip}>
+                    Процесс сохранения графика может занимать некоторое время.
+                    <br />
+                    Пожалуйста, подождите...
+                </div>
+            );
+        }
+        if (isRegistrLoading) {
+            return (
+                <div className={cls.spinTip}>
+                    Процесс проведения графика может занимать некоторое время.
+                    <br />
+                    Пожалуйста, подождите...
+                </div>
+            );
+        }
+        return null;
+    }, [isCreating, isUpdatingSchedule, isRegistrLoading]);
+
+    const { setScheduleDetailPeriod, resetDetail, setSelectedWorkingHours, setScheduleFromApi } =
         useMerchandisingScheduleDetailPageActions();
 
     const canMultiSelect = workingHours.length > 1;
@@ -104,26 +134,38 @@ const MerchandisingScheduleDetailPage = () => {
         return date;
     }, [periodState]);
 
-    const { data: scheduleDelivery, isLoading: isScheduleDeliveryLoading } =
-        scheduleDeliveryApi.endpoints.getScheduleCommonRaw.useQuery(
-            {
+    const [loadScheduleDelivery, { data: scheduleDelivery, isLoading: isScheduleDeliveryLoading }] =
+        scheduleDeliveryApi.endpoints.getScheduleCommonRaw.useLazyQuery();
+
+    const handleHighlightDeliveryChange = (checked: boolean) => {
+        setIsDeliveryHighlightEnabled(checked);
+
+        if (checked) {
+            if (!supplierId || !formattedDate.dateFrom || !formattedDate.dateTo) return;
+
+            loadScheduleDelivery({
                 supplierCode: supplierId,
-                dateFrom: formattedDate?.dateFrom,
-                dateTo: formattedDate?.dateTo,
+                dateFrom: formattedDate.dateFrom,
+                dateTo: formattedDate.dateTo,
                 stores: 'None',
-            },
-            {
-                skip: !supplierId,
-                refetchOnMountOrArgChange: true,
-            },
-        );
+            });
+        }
+    };
 
     const groupedStoresWithScheduleDelivery = useMemo(
-        () => groupStoresWithScheduleDeliveryByDate(scheduleDelivery?.data || []),
-        [scheduleDelivery],
+        () =>
+            isDeliveryHighlightEnabled
+                ? groupStoresWithScheduleDeliveryByDate(scheduleDelivery?.data || [])
+                : {},
+        [scheduleDelivery, isDeliveryHighlightEnabled],
     );
 
     const getSchedule = useCallback(() => {
+        if (skipInitialFetchRef.current) {
+            skipInitialFetchRef.current = false;
+            return;
+        }
+
         // грузим деталку ТОЛЬКО если supplier не менялся со времени захода
         if (
             id &&
@@ -151,6 +193,7 @@ const MerchandisingScheduleDetailPage = () => {
             const invalid = workingHours.filter(
                 (wh) => !wh.store || String(wh.store).trim() === '',
             );
+
             if (invalid.length) {
                 const names = invalid
                     .map((wh) => wh.merchandiserName || wh.merchandiser)
@@ -188,11 +231,14 @@ const MerchandisingScheduleDetailPage = () => {
 
                 try {
                     const res = await createSchedule(body).unwrap();
-                    const guid = res?.data?.guid;
+                    const apiData = res?.data;
+                    const guid = apiData?.guid;
                     if (!guid) {
                         message.error('Сервер не вернул GUID созданного графика');
                         return false;
                     }
+
+                    setScheduleFromApi(apiData);
 
                     notification.open({
                         type: 'success',
@@ -201,6 +247,7 @@ const MerchandisingScheduleDetailPage = () => {
                     });
 
                     if (navigateOnCreate) {
+                        skipInitialFetchRef.current = true;
                         navigate(`/services/merchandising/${guid}`);
                     }
 
@@ -209,20 +256,27 @@ const MerchandisingScheduleDetailPage = () => {
                     return false;
                 }
             } else {
-                return dispatch(updateMerchandisingScheduleDetail()).unwrap();
+                try {
+                    setIsUpdatingSchedule(true);
+                    const ok = await dispatch(updateMerchandisingScheduleDetail()).unwrap();
+                    return ok;
+                } finally {
+                    setIsUpdatingSchedule(false);
+                }
             }
         },
         [
-            createSchedule,
-            supplierId,
-            dispatch,
+            workingHours,
             isNewSchedulePage,
-            navigate,
-            scheduleAdapter,
+            supplierId,
             scheduleDetail?.comment,
             scheduleDetail?.period,
             waresGroupsByWh,
-            workingHours,
+            scheduleAdapter,
+            createSchedule,
+            setScheduleFromApi,
+            navigate,
+            dispatch,
         ],
     );
 
@@ -249,6 +303,41 @@ const MerchandisingScheduleDetailPage = () => {
     }, []);
 
     const addAllMerchandisers = useCallback(async () => {
+        setIsAddAllLoading(true);
+        if (!isNewSchedulePage && id) {
+            try {
+                const updated = await dispatch(
+                    updateMerchandisingScheduleDetailMutation({
+                        guid: id,
+                        body: {
+                            fillWithAllMerchandisers: true,
+                            supplierId,
+                        },
+                    }),
+                ).unwrap();
+
+                // @ts-ignore
+                if (updated?.data) {
+                    // @ts-ignore
+                    setScheduleFromApi(updated.data);
+                }
+
+                notification.open({
+                    type: 'success',
+                    message: '',
+                    description: 'Все мерчандайзеры добавлены в график',
+                });
+
+                return true;
+            } catch (e) {
+                console.log(e);
+                message.error('Не удалось добавить всех мерчандайзеров');
+                return false;
+            } finally {
+                setIsAddAllLoading(false);
+            }
+        }
+
         const body = {
             supplierId,
             period: dayjs(scheduleDetail?.period).startOf('month').format('YYYY-MM-DD'),
@@ -262,7 +351,13 @@ const MerchandisingScheduleDetailPage = () => {
                 return false;
             }
 
-            await dispatch(
+            notification.open({
+                type: 'success',
+                message: '',
+                description: 'График создан',
+            });
+
+            const updatedRes = await dispatch(
                 updateMerchandisingScheduleDetailMutation({
                     guid,
                     body: {
@@ -270,27 +365,37 @@ const MerchandisingScheduleDetailPage = () => {
                         supplierId,
                     },
                 }),
-            );
+            ).unwrap();
+            // @ts-ignore
+            if (updatedRes?.data) {
+                // @ts-ignore
+                setScheduleFromApi(updatedRes.data);
+            }
 
             notification.open({
                 type: 'success',
                 message: '',
-                description: 'График создан',
+                description: 'Все мерчандайзеры добавлены в график',
             });
-
+            skipInitialFetchRef.current = true;
             navigate(`/services/merchandising/${guid}`);
 
             return true;
         } catch (e) {
             return false;
+        } finally {
+            setIsAddAllLoading(false);
         }
     }, [
-        createSchedule,
+        isNewSchedulePage,
+        id,
         supplierId,
-        dispatch,
-        navigate,
-        scheduleDetail?.comment,
         scheduleDetail?.period,
+        scheduleDetail?.comment,
+        dispatch,
+        createSchedule,
+        navigate,
+        setScheduleFromApi,
     ]);
 
     const pageTitle = useMemo(() => {
@@ -378,100 +483,126 @@ const MerchandisingScheduleDetailPage = () => {
     const goToSchedulePage = () => navigate('/services/merchandising');
 
     return (
-        <Flex
-            vertical
-            className={classNames(cls.MerchandisingSchedulePage, {}, [
-                'merchandising-schedule-detail',
-            ])}
-        >
-            <PageHeader
-                className={cls.header}
-                backIcon={false}
-                title={
-                    <Flex gap={16} vertical>
-                        <MerchandisingSwitchTo1CWarning />
-                        <Flex gap={16} align="center">
-                            <TitlePage title={pageTitle} />
-                            <MerchandisingViewSwitcher
-                                confirmOnNavigate={confirmOnNavigate}
-                                onConfirm={onConfirm}
+        <>
+            {isSavingOrRegistering && <Spin spinning tip={spinTip} fullscreen />}
+            <Flex
+                vertical
+                className={classNames(cls.MerchandisingSchedulePage, {}, [
+                    'merchandising-schedule-detail',
+                ])}
+            >
+                <PageHeader
+                    className={cls.header}
+                    backIcon={false}
+                    title={
+                        <Flex gap={16} vertical>
+                            <MerchandisingSwitchTo1CWarning />
+                            <Flex gap={16} align="center">
+                                <TitlePage title={pageTitle} />
+                                <MerchandisingViewSwitcher
+                                    confirmOnNavigate={confirmOnNavigate}
+                                    onConfirm={onConfirm}
+                                />
+                            </Flex>
+                        </Flex>
+                    }
+                    extra={[
+                        <BaseButton
+                            type="button"
+                            text="Назад"
+                            key="linkReport"
+                            onClick={goToSchedulePage}
+                        />,
+                        <ScheduleToolbar getSchedule={getSchedule} />,
+                    ]}
+                />
+
+                <Flex vertical gap={20} justify="start" style={{ marginBottom: 40 }}>
+                    {scheduleDetail?.comment && <div>{scheduleDetail?.comment}</div>}
+
+                    <Flex gap={20} align="end">
+                        <Flex vertical gap={8}>
+                            <span>Период: </span>
+                            <DatePicker
+                                allowClear={false}
+                                format="MM.YYYY"
+                                locale={locale}
+                                picker="month"
+                                value={scheduleDetail.period}
+                                onChange={onPeriodChange}
+                                disabled={!isNewSchedulePage}
+                                disabledDate={disabledMonth}
                             />
                         </Flex>
-                    </Flex>
-                }
-                extra={[
-                    <BaseButton
-                        type="button"
-                        text="Назад"
-                        key="linkReport"
-                        onClick={goToSchedulePage}
-                    />,
-                    <ScheduleToolbar getSchedule={getSchedule} />,
-                ]}
-            />
 
-            <Flex vertical gap={20} justify="start" style={{ marginBottom: 40 }}>
-                {scheduleDetail?.comment && <div>{scheduleDetail?.comment}</div>}
-
-                <Flex gap={20} align="end">
-                    <Flex vertical gap={8}>
-                        <span>Период: </span>
-                        <DatePicker
-                            allowClear={false}
-                            format="MM.YYYY"
-                            locale={locale}
-                            picker="month"
-                            value={scheduleDetail.period}
-                            onChange={onPeriodChange}
-                            disabled={!isNewSchedulePage}
-                            disabledDate={disabledMonth}
-                        />
-                    </Flex>
-
-                    <Button
-                        onClick={updateMerchSchedule}
-                        disabled={isCreating || isPeriodInPast}
-                        className={classNames('green completingApplication__update', actionBtnMods)}
-                    >
-                        Сохранить
-                    </Button>
-
-                    {!isNewSchedulePage && (
                         <Button
-                            onClick={registerMerchSchedule}
-                            disabled={isRegistrLoading || isPeriodInPast}
+                            onClick={updateMerchSchedule}
+                            disabled={
+                                isCreating || isUpdatingSchedule || isLoading || isPeriodInPast
+                            }
+                            loading={isCreating || isUpdatingSchedule}
                             className={classNames(
                                 'green completingApplication__update',
                                 actionBtnMods,
                             )}
                         >
-                            Провести
+                            Сохранить
                         </Button>
-                    )}
-                </Flex>
 
-                <MerchandisingScheduleActions
+                        {!isNewSchedulePage && (
+                            <Button
+                                onClick={registerMerchSchedule}
+                                loading={isRegistrLoading}
+                                disabled={
+                                    isRegistrLoading ||
+                                    isUpdatingSchedule ||
+                                    isLoading ||
+                                    isPeriodInPast
+                                }
+                                className={classNames(
+                                    'green completingApplication__update',
+                                    actionBtnMods,
+                                )}
+                            >
+                                Провести
+                            </Button>
+                        )}
+                    </Flex>
+
+                    <MerchandisingScheduleActions
+                        multiMode={multiMode}
+                        toggleMulti={toggleMulti}
+                        addAllMerchandisers={addAllMerchandisers}
+                        canMultiSelect={canMultiSelect}
+                        period={scheduleDetail.period}
+                        isAddAllLoading={isAddAllLoading}
+                        isNewSchedulePage={isNewSchedulePage}
+                        disabled={isLoading}
+                    />
+                </Flex>
+                <Flex justify="space-between" align="center">
+                    <MerchandisingScheduleLegend />
+                    <Flex align="center" gap={8}>
+                        <span>Подсветить ячейки с поставкой</span>
+                        <Switch
+                            checked={isDeliveryHighlightEnabled}
+                            onChange={handleHighlightDeliveryChange}
+                            loading={isScheduleDeliveryLoading}
+                            disabled={isScheduleDeliveryLoading || isLoading}
+                        />
+                    </Flex>
+                </Flex>
+                <MerchandisingScheduleTable
+                    className={cls.table}
+                    loading={isLoading || isAddAllLoading}
+                    storesWithScheduleDelivery={groupedStoresWithScheduleDelivery}
+                    period={scheduleDetail?.period}
                     multiMode={multiMode}
-                    toggleMulti={toggleMulti}
-                    addAllMerchandisers={addAllMerchandisers}
-                    canMultiSelect={canMultiSelect}
-                    period={scheduleDetail.period}
+                    selectedKeys={selectedWorkingHours}
+                    setSelectedKeys={setSelectedWorkingHours}
                 />
             </Flex>
-
-            <MerchandisingScheduleLegend />
-
-            {isScheduleDeliveryLoading}
-            <MerchandisingScheduleTable
-                className={cls.table}
-                loading={isLoading}
-                storesWithScheduleDelivery={groupedStoresWithScheduleDelivery}
-                period={scheduleDetail?.period}
-                multiMode={multiMode}
-                selectedKeys={selectedWorkingHours}
-                setSelectedKeys={setSelectedWorkingHours}
-            />
-        </Flex>
+        </>
     );
 };
 
