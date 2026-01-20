@@ -157,3 +157,36 @@ export const getCommercialTermsFieldProps = (
         }),
     };
 };
+
+export const COMPANY_DATA_MISMATCH_FIELD_ERROR =
+    'Данные должны соответствовать информации при регистрации';
+export const SUPPLIER_IDENTITY_FIELDS = ['inn', 'fullName'];
+export type SupplierIdentityField = (typeof SUPPLIER_IDENTITY_FIELDS)[number];
+
+export const buildIdentityValues = (
+    source: Partial<Record<SupplierIdentityField, unknown>>,
+): Record<SupplierIdentityField, string> => {
+    return SUPPLIER_IDENTITY_FIELDS.reduce(
+        (acc, field) => {
+            const rawValue = source[field];
+            if (rawValue === undefined || rawValue === null) {
+                acc[field] = '';
+                return acc;
+            }
+            const normalized = String(rawValue).trim();
+            if (!normalized) {
+                acc[field] = '';
+                return acc;
+            }
+
+            if (field === 'inn') {
+                acc[field] = normalized.replace(/\s+/g, '');
+                return acc;
+            }
+
+            acc[field] = normalized.toUpperCase();
+            return acc;
+        },
+        {} as Record<SupplierIdentityField, string>,
+    );
+};
