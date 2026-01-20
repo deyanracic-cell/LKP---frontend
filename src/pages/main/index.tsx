@@ -25,6 +25,7 @@ import './styles.css';
 const MainPage = () => {
     const [isManualLogout, setIsManualLogout] = useState(false);
     const { roles, currentSupplier } = useSelector((state: IRootState) => state.user);
+    const accessToken = useSelector((state: IRootState) => state.auth.accessToken);
     const userCurrentSupplier = currentSupplier?.value || '';
     const location = useLocation();
     const navigate = useNavigate();
@@ -51,7 +52,7 @@ const MainPage = () => {
             setIsManualLogout(true);
             storage?.removeItem(MANUAL_LOGOUT_STORAGE_KEY);
         }
-    }, [isManualLogout, userCurrentSupplier]);
+    }, [accessToken, isManualLogout, userCurrentSupplier]);
 
     return (
         <main className={`MainPage ${userCurrentSupplier ? '' : 'MainPage_vh'}`}>
