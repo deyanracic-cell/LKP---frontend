@@ -38,7 +38,7 @@ export interface IWaresGroupsCommResponse {
     // group: IValueLabel[]
 }
 
-interface ITutorials {
+export interface ITutorials {
     id: string;
     title: string;
     url: string;
@@ -53,4 +53,22 @@ export interface ILegitimacy {
     name: string;
     html: string;
     priority: number;
+}
+
+interface IPoliticsAttachment {
+    file_url: string;
+    file_name: string;
+    uploaded_at: string;
+    file_size: number;
+    content_type: string;
+}
+
+export interface IPolitics {
+    title: string;
+    innerHTML: string;
+    attachments: IPoliticsAttachment[];
+}
+
+export interface IPoliticsResponse extends ICommonResponse {
+    data: IPolitics[];
 }
