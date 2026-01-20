@@ -15,6 +15,7 @@ const initialState: ICommon = {
     availableWaresGroups: [] as IOptions[],
     availableTempModes: [] as IOptions[],
     instruction: {} as IInstruction,
+    instructionList: [],
     loadingAvailableStores: false,
 };
 
@@ -84,6 +85,11 @@ export const commonReducer = (
             return {
                 ...state,
                 instruction: action.payload,
+            };
+        case COMMON_ACTIONS.LOAD_INSTRUCTIONS_LIST:
+            return {
+                ...state,
+                instructionList: action.payload,
             };
         default:
             return state;

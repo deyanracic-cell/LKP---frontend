@@ -56,7 +56,7 @@ const ServicesMenu: FC<IMenu> = ({ menuItems, menuFold }) => {
 
                                                 return (
                                                     <div
-                                                        key={`services-menu-item-${key}`}
+                                                        key={`services-menu-item-${key}-${el}`}
                                                         className="Services-menu__multiple_element"
                                                     >
                                                         {IconComp && (

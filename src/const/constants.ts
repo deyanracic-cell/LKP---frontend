@@ -142,3 +142,15 @@ export const LINK_TO_1C_PROD = 'https://lkp.samberi.com/lkp/ru_RU/';
 export const LINK_TO_1C_DEV = 'https://or-server.samberi.com/test_LKP_zavarin/ru_RU/';
 
 export const MANUAL_LOGOUT_STORAGE_KEY = 'rk_manual_logout_flag';
+
+export const INSTRUCTION_TITLES: Record<string, string> = {
+    undersupply: 'Недопоставки',
+    penaltyregistry: 'Реестр штрафов',
+    undersupplyReport: 'Уровень сервиса',
+    scheduleDelivery: 'График поставки',
+    invoice: 'Диспетчер документов',
+    priceChange: 'Переоценка',
+    outsourcing: 'Аутсорс',
+    priceList: 'Прайс-лист',
+    merchandising: 'Мерчандайзинг',
+};
