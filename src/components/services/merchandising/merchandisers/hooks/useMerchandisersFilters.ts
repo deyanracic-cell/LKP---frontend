@@ -42,7 +42,6 @@ export const useMerchandisersFilters = (form: FormInstance) => {
         setStoresOptions,
         setCheckedStoresCount,
         setCheckedCities,
-        setIsActive,
     } = useMerchandisersFiltersActions();
 
     // ---- Состояние фильтров/выбора из Redux ----
@@ -53,7 +52,6 @@ export const useMerchandisersFilters = (form: FormInstance) => {
         storesOptions,
         checkedStoresCount,
         checkedCities,
-        isActive,
     } = useSelector(getMerchandisersFiltersSelectors);
 
     /** Сообщение о достижении лимита выбора магазинов. */
@@ -200,8 +198,5 @@ export const useMerchandisersFilters = (form: FormInstance) => {
 
         /** Проброшенная форма AntD, синхронизируем поля `cities`, `formats`, `stores`. */
         form,
-
-        isActive,
-        setIsActive,
     };
 };

@@ -1,17 +1,15 @@
-/* eslint-disable */
-
 import { FC } from 'react';
-import dayjs from 'dayjs';
+
 import {
+    DatePicker,
+    Form,
+    FormInstance,
+    Input,
     Modal,
     Select,
-    Form,
-    DatePicker,
     Space,
-    Input,
-    TimePicker,
     Table,
-    FormInstance,
+    TimePicker,
 } from 'antd';
 import { Tooltip } from 'antd/lib';
 import {
@@ -19,10 +17,12 @@ import {
     IOutsourcingAddDayInfo,
     IOutsourcingEmployeesTableRow,
 } from 'api/outsourcing/types';
-import { TitleModal } from 'components/ui/titleModal/titleModal';
-import { ReactComponent as ModalCloseIcon } from 'icons/cancel.svg';
-import { ButtonDashed } from 'components/ui/buttonDashed/buttonDashed';
 import { BaseButton } from 'components/ui/BaseButton/BaseButton';
+import { ButtonDashed } from 'components/ui/buttonDashed/buttonDashed';
+import { TitleModal } from 'components/ui/titleModal/titleModal';
+import dayjs from 'dayjs';
+import { ReactComponent as ModalCloseIcon } from 'icons/cancel.svg';
+
 import './styles.css';
 
 interface IOutsourcingApplicationDayAddComponentProps {
@@ -74,7 +74,7 @@ export const OutsourcingApplicationDayAddComponent: FC<
                             className="OutsourcingApplicationDayAddComponent__period"
                             style={{ width: 140 }}
                             disabled
-                            onChange={(values: any, formatString: [string, string]) =>
+                            onChange={(_, formatString: [string, string]) =>
                                 props.changeTableEmployee(
                                     index,
                                     record.employeeGuid,
@@ -87,25 +87,26 @@ export const OutsourcingApplicationDayAddComponent: FC<
                             format="HH:mm"
                             allowClear={false}
                             minuteStep={15}
-                            disabledTime={(_, type?: 'start' | 'end') => {
-                                const hStart = dayjs(
-                                    props.addDayRecord.timeStart,
-                                    'HH:mm:ss',
-                                ).hour();
-                                const hEnd = dayjs(props.addDayRecord.timeEnd, 'HH:mm:ss').hour();
-                                // if (type === "start") {
-                                //   return { disabledHours: () => [...Array(hStart).keys()] };
-                                // } else {
+                            disabledTime={() => {
+                                const { timeStart, timeEnd } = props.addDayRecord;
+
+                                if (!timeStart || !timeEnd) {
+                                    return {
+                                        disabledHours: () => [],
+                                    };
+                                }
+
+                                const hStart = dayjs(timeStart, 'HH:mm:ss').hour();
+                                const hEnd = dayjs(timeEnd, 'HH:mm:ss').hour();
                                 return {
                                     disabledHours: () => [
                                         ...Array(hStart).keys(),
                                         ...Array.from(
                                             { length: 24 - hEnd + 1 },
-                                            (n, i) => i + hEnd,
+                                            (_, i) => i + hEnd,
                                         ),
                                     ],
                                 };
-                                // }
                             }}
                             value={[
                                 dayjs(record.timeStart, 'HH:mm'),
@@ -122,7 +123,7 @@ export const OutsourcingApplicationDayAddComponent: FC<
                 dataIndex: 'gender',
                 align: 'center',
                 width: 45,
-                render: (index: number) => {
+                render: () => {
                     return (
                         <p className="OutsourcingApplicationDayAddComponent__tableValue">
                             {props.addDayRecord.gender}
@@ -139,7 +140,7 @@ export const OutsourcingApplicationDayAddComponent: FC<
                 dataIndex: 'comment',
                 align: 'left',
                 width: 200,
-                render: (text: string, record: any) => {
+                render: (_: string, record: IOutsourcingAddDayEmployeeTableRow) => {
                     return <Tooltip title={record.comment}>{record.comment}</Tooltip>;
                 },
             },
@@ -152,11 +153,7 @@ export const OutsourcingApplicationDayAddComponent: FC<
                 dataIndex: 'employeeGuid',
                 align: 'left',
                 width: 140,
-                render: (
-                    employeeGuid: string,
-                    record: IOutsourcingAddDayEmployeeTableRow,
-                    index: number,
-                ) => {
+                render: (_: string, record: IOutsourcingAddDayEmployeeTableRow, index: number) => {
                     return (
                         <Form.Item noStyle name={['employee', record.key]}>
                             <Select
@@ -166,9 +163,9 @@ export const OutsourcingApplicationDayAddComponent: FC<
                                 allowClear
                                 onChange={(employeeGuid: string) => {
                                     const employee = props.listEmployees.find(
-                                        (employee) => employee.employeeGuid === employeeGuid,
+                                        (item) => item.employeeGuid === employeeGuid,
                                     );
-                                    const emp = employeeGuid ? employeeGuid : undefined;
+                                    const emp = employeeGuid || undefined;
                                     props.changeTableEmployee(
                                         index,
                                         emp,

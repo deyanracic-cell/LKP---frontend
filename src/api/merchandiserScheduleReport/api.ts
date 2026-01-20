@@ -15,4 +15,4 @@ export const merchandiserScheduleReportApi = apiSlice.injectEndpoints({
     }),
 });
 
-export const { useGetMerchandiserSchedulesQuery } = merchandiserScheduleReportApi;
+export const { useLazyGetMerchandiserSchedulesQuery } = merchandiserScheduleReportApi;

@@ -3,7 +3,7 @@ import { NavLink } from 'react-router-dom';
 
 import { DownloadOutlined, SnippetsOutlined, UploadOutlined } from '@ant-design/icons';
 import { PageHeader } from '@ant-design/pro-layout';
-import { Button, Dropdown, MenuProps, Tooltip, Upload } from 'antd';
+import { Button, Dropdown, MenuProps, Space, Tooltip, Upload } from 'antd';
 import { BaseButton } from 'components/ui/BaseButton/BaseButton';
 import { ButtonDashed } from 'components/ui/buttonDashed/buttonDashed';
 import { ButtonIcon } from 'components/ui/buttonIcon/buttonIcon';
@@ -12,6 +12,7 @@ import { TAB_KEYS_OUTSORSING } from 'const/constants';
 import { ReactComponent as ExcelIcon } from 'icons/btn-excel.svg';
 import { ReactComponent as FilterIcon } from 'icons/btn-filter.svg';
 import { ReactComponent as ManualIcon } from 'icons/btn-instruction.svg';
+import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button-ok-white.svg';
 import { ReactComponent as PlusIcon } from 'icons/plus.svg';
 import { SERVER } from 'modules/api';
 import type { UploadRequestOption } from 'rc-upload/lib/interface';
@@ -30,6 +31,7 @@ interface IPageHeaderOutsourcingComponentProps {
     handleClickAddEmployee: () => void;
     uploadFileEmployees: (options: UploadRequestOption<object>) => void;
     handleClickAddPretension: () => void;
+    onOpenAppointmentCompletionModal: () => void;
 }
 
 export const PageHeaderOutsourcingForm: FC<IPageHeaderOutsourcingComponentProps> = ({
@@ -42,6 +44,7 @@ export const PageHeaderOutsourcingForm: FC<IPageHeaderOutsourcingComponentProps>
     instruction,
     onReloadApplicationsTable,
     onReloadEmployeesTable,
+    onOpenAppointmentCompletionModal,
 }) => {
     const excelMenuItems: MenuProps['items'] = [
         {
@@ -232,14 +235,27 @@ export const PageHeaderOutsourcingForm: FC<IPageHeaderOutsourcingComponentProps>
                         </div>
                     </div>
                     {activeTab === TAB_KEYS_OUTSORSING.APPLICATIONS && (
-                        <Button
-                            className="green PageHeaderOutsourcingForm__update"
-                            size="middle"
-                            htmlType="button"
-                            onClick={onReloadApplicationsTable}
-                        >
-                            Обновить заявки
-                        </Button>
+                        <>
+                            <Button
+                                className="green PageHeaderOutsourcingForm__update"
+                                size="middle"
+                                htmlType="button"
+                                onClick={onReloadApplicationsTable}
+                            >
+                                Обновить заявки
+                            </Button>
+                            <Button
+                                className="red PageHeaderOutsourcingForm__notify"
+                                size="middle"
+                                htmlType="button"
+                                onClick={onOpenAppointmentCompletionModal}
+                            >
+                                <Space>
+                                    <ButtonOkWhiteIcon />
+                                    Оповестить о завершении назначения
+                                </Space>
+                            </Button>
+                        </>
                     )}
                     {activeTab === TAB_KEYS_OUTSORSING.EMPLOYEES && (
                         <Button

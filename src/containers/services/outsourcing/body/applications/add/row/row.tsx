@@ -191,15 +191,14 @@ export const OutsourcingApplicationRowAddContainer: FC<
         form.validateFields().then(async () => {
             const requestData: IOutsourcingApplicationAddRowRequest = {
                 supplierCode: currentSupplier.id,
-                // харкожим - без таких преобразований в 1с не умеют работать с датой
-                dateFrom: dayjs
-                    .tz(period.startDate, 'Etc/GMT-10') // устанавливаем часово пояс
-                    .startOf('day') // сбрасываем время на 00:00:00
-                    .format(), // преобразуем в строку
-                dateTo: dayjs(period.endDate, 'DD.MM.YYYY') // Парсим дату
-                    .tz('Etc/GMT-10') // Применяем временную зону (UTC+10)
-                    .startOf('day') // Устанавливаем время на 00:00:00
-                    .format(), // Форматируем в строку ISO 8601
+                dateFrom: dayjs(period.startDate, 'DD.MM.YYYY')
+                    .tz('Etc/GMT-10')
+                    .startOf('day')
+                    .format(),
+                dateTo: dayjs(period.endDate, 'DD.MM.YYYY')
+                    .tz('Etc/GMT-10')
+                    .startOf('day')
+                    .format(),
                 stores:
                     stateCommon.checkStores.length !== stateCommon.availableStores.length
                         ? stateCommon.checkStores.map((param) => param.id).join(',')

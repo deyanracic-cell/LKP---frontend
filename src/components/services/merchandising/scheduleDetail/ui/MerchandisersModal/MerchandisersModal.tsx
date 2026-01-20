@@ -23,6 +23,8 @@ interface MerchandisersModalProps {
     visible?: boolean;
     onClose: () => void;
     addAllMerchandisers: () => void;
+    isAddAllLoading?: boolean;
+    isNewSchedulePage?: boolean;
 }
 
 const PAGE_SIZE = 30;
@@ -32,6 +34,8 @@ const MerchandisersModal = ({
     visible,
     onClose,
     addAllMerchandisers,
+    isAddAllLoading,
+    isNewSchedulePage,
 }: MerchandisersModalProps) => {
     const dispatch = useAppDispatch();
     const { addWorkingHour } = useMerchandisingScheduleDetailPageActions();
@@ -53,6 +57,9 @@ const MerchandisersModal = ({
     const [selectedStoresByMerch, setSelectedStoresByMerch] = useState<Record<string, string[]>>(
         {},
     );
+
+    // состояние модального окна подтверждения добавления всех
+    const [isConfirmAddAllVisible, setIsConfirmAddAllVisible] = useState(false);
 
     const storesList = useSelector(getMerchandisingAvailableStores);
     const workingHours = useSelector(workingHoursSelector);
@@ -80,7 +87,7 @@ const MerchandisersModal = ({
             sort: JSON.stringify([{ id: 'fio', asc: 'true' }]),
             supplierId,
         },
-        { refetchOnMountOrArgChange: true, skip: !supplierId || !visible },
+        { skip: !supplierId || !visible },
     );
 
     useEffect(() => {
@@ -284,6 +291,37 @@ const MerchandisersModal = ({
         [data?.data, selectedGuids, loadMerchDetail],
     );
 
+    const isLoading = useMemo(() => {
+        return isFetching || isAddAllLoading;
+    }, [isAddAllLoading, isFetching]);
+
+    const tipText = isAddAllLoading ? (
+        <>
+            Процесс добавления всех мерчандайзеров в график может занимать некоторое время.
+            <br />
+            Пожалуйста, подождите...
+        </>
+    ) : (
+        <>Загрузка списка мерчандайзеров…</>
+    );
+
+    const handleAddAllClick = useCallback(() => {
+        if (isNewSchedulePage) {
+            setIsConfirmAddAllVisible(true);
+        } else {
+            addAllMerchandisers();
+        }
+    }, [isNewSchedulePage, addAllMerchandisers]);
+
+    const handleCancelConfirmAddAll = useCallback(() => {
+        setIsConfirmAddAllVisible(false);
+    }, []);
+
+    const handleConfirmAddAll = useCallback(() => {
+        setIsConfirmAddAllVisible(false);
+        addAllMerchandisers();
+    }, [addAllMerchandisers]);
+
     return (
         <Modal
             title="Добавить мерчандайзера"
@@ -293,162 +331,204 @@ const MerchandisersModal = ({
             maskClosable={false}
             closeIcon={<ModalCloseIcon />}
             destroyOnHidden
+            closable={!isAddAllLoading}
         >
-            <Flex vertical gap={20} className={classNames(cls.MerchandisersModal, {}, [className])}>
-                <Input
-                    className={cls.search}
-                    placeholder="Введите фио"
-                    onChange={(e) => debouncedSetSearch(e.target.value)}
-                    allowClear
-                />
-
-                <Checkbox.Group
-                    value={selectedGuids}
-                    onChange={handleGroupChange}
-                    className={cls.merchandisersList}
-                    disabled={isFetching}
+            <Spin
+                spinning={isFetching || isAddAllLoading}
+                tip={tipText}
+                wrapperClassName={cls.modalSpin}
+            >
+                <Flex
+                    vertical
+                    gap={20}
+                    className={classNames(cls.MerchandisersModal, {}, [className])}
                 >
-                    {(data?.data ?? []).map((item) => {
-                        const { guid } = item;
-                        const isSelected = selectedGuids.includes(guid);
-                        const loading = !!loadingByGuid[guid];
-                        const detail = merchDetailsMap[guid];
+                    <Input
+                        className={cls.search}
+                        placeholder="Введите фио"
+                        onChange={(e) => debouncedSetSearch(e.target.value)}
+                        allowClear
+                    />
 
-                        // доступные магазины и уже выбранные по этому мерчу
-                        const { filtered, enabledOnlyIds } = getEnabledStoreIdsForMerch(guid);
-                        const selectedForMerch = selectedStoresByMerch[guid] ?? [];
+                    <Checkbox.Group
+                        value={selectedGuids}
+                        onChange={handleGroupChange}
+                        className={cls.merchandisersList}
+                        disabled={isFetching}
+                    >
+                        {(data?.data ?? []).map((item) => {
+                            const { guid } = item;
+                            const isSelected = selectedGuids.includes(guid);
+                            const loading = !!loadingByGuid[guid];
+                            const detail = merchDetailsMap[guid];
 
-                        const merchAllSelected =
-                            enabledOnlyIds.length > 0 &&
-                            enabledOnlyIds.every((id) => selectedForMerch.includes(id));
+                            // доступные магазины и уже выбранные по этому мерчу
+                            const { filtered, enabledOnlyIds } = getEnabledStoreIdsForMerch(guid);
+                            const selectedForMerch = selectedStoresByMerch[guid] ?? [];
 
-                        const disabledSet = occupiedStoresByMerch.get(guid) ?? new Set<string>();
-                        const hasStores = detail ? filtered.length > 0 : true; // пока деталь не загружена — не знаем
+                            const merchAllSelected =
+                                enabledOnlyIds.length > 0 &&
+                                enabledOnlyIds.every((id) => selectedForMerch.includes(id));
 
-                        return (
-                            <div key={guid} className={cls.merchRow}>
-                                <Checkbox value={guid} className={cls.checkbox}>
-                                    <strong>{item.fio}</strong>
-                                </Checkbox>
+                            const disabledSet =
+                                occupiedStoresByMerch.get(guid) ?? new Set<string>();
+                            const hasStores = detail ? filtered.length > 0 : true; // пока деталь не загружена — не знаем
 
-                                {/* блок магазинов — показываем только если мерч выбран */}
-                                {isSelected && (
-                                    <div className={cls.merchStoresBlock}>
-                                        {loading && (
-                                            <Flex align="center" gap={8}>
-                                                <Spin size="small" />
-                                                <Typography.Text type="secondary">
-                                                    Загрузка магазинов…
-                                                </Typography.Text>
-                                            </Flex>
-                                        )}
+                            return (
+                                <div key={guid} className={cls.merchRow}>
+                                    <Checkbox value={guid} className={cls.checkbox}>
+                                        <strong>{item.fio}</strong>
+                                    </Checkbox>
 
-                                        {!loading && detail && !hasStores && (
-                                            <Typography.Text type="secondary">
-                                                У сотрудника нет магазинов — он не будет добавлен в
-                                                график.
-                                            </Typography.Text>
-                                        )}
-
-                                        {!loading && detail && hasStores && (
-                                            <div className={cls.stores}>
-                                                <Flex justify="space-between" align="center">
-                                                    <Button
-                                                        size="small"
-                                                        type="link"
-                                                        onClick={() =>
-                                                            toggleAllStoresForMerch(guid)
-                                                        }
-                                                    >
-                                                        {merchAllSelected
-                                                            ? 'Снять все'
-                                                            : 'Выбрать все'}
-                                                    </Button>
+                                    {/* блок магазинов — показываем только если мерч выбран */}
+                                    {isSelected && (
+                                        <div className={cls.merchStoresBlock}>
+                                            {loading && (
+                                                <Flex align="center" gap={8}>
+                                                    <Spin size="small" />
+                                                    <Typography.Text type="secondary">
+                                                        Загрузка магазинов…
+                                                    </Typography.Text>
                                                 </Flex>
+                                            )}
 
-                                                <Checkbox.Group
-                                                    value={selectedForMerch}
-                                                    onChange={(vals) => {
-                                                        const next = (
-                                                            vals as Array<string | number>
-                                                        ).map(String);
-                                                        setSelectedStoresByMerch((prev) => ({
-                                                            ...prev,
-                                                            [guid]: next,
-                                                        }));
-                                                    }}
-                                                    className={cls.storesGroup}
-                                                >
-                                                    {filtered.map((s) => {
-                                                        const id = String(s.id);
-                                                        const isDisabled = disabledSet.has(id);
-                                                        return (
-                                                            <Checkbox
-                                                                key={id}
-                                                                value={id}
-                                                                disabled={isDisabled}
-                                                                onChange={(e) =>
-                                                                    toggleStoreForMerch(
-                                                                        guid,
-                                                                        id,
-                                                                        e.target.checked,
-                                                                    )
-                                                                }
-                                                                className={cls.storeCheckbox}
-                                                            >
-                                                                {s.value}
-                                                                {isDisabled && (
-                                                                    <Typography.Text type="secondary">
-                                                                        {' '}
-                                                                        (уже в графике)
-                                                                    </Typography.Text>
-                                                                )}
-                                                            </Checkbox>
-                                                        );
-                                                    })}
-                                                </Checkbox.Group>
-                                            </div>
-                                        )}
-                                    </div>
-                                )}
-                            </div>
-                        );
-                    })}
-                </Checkbox.Group>
+                                            {!loading && detail && !hasStores && (
+                                                <Typography.Text type="secondary">
+                                                    У сотрудника нет магазинов — он не будет
+                                                    добавлен в график.
+                                                </Typography.Text>
+                                            )}
 
-                {/* Глобальная кнопка выбрать/снять все магазины у всех выбранных мерчей */}
-                {selectedGuids.length > 0 && (
-                    <Flex>
-                        <Button onClick={toggleAllStoresForAll}>
-                            {isAllSelectedForAll
-                                ? 'Снять все'
-                                : 'Выбрать все магазины выбранных сотрудников'}
+                                            {!loading && detail && hasStores && (
+                                                <div className={cls.stores}>
+                                                    <Flex justify="space-between" align="center">
+                                                        <Button
+                                                            size="small"
+                                                            type="link"
+                                                            onClick={() =>
+                                                                toggleAllStoresForMerch(guid)
+                                                            }
+                                                        >
+                                                            {merchAllSelected
+                                                                ? 'Снять все'
+                                                                : 'Выбрать все'}
+                                                        </Button>
+                                                    </Flex>
+
+                                                    <Checkbox.Group
+                                                        value={selectedForMerch}
+                                                        onChange={(vals) => {
+                                                            const next = (
+                                                                vals as Array<string | number>
+                                                            ).map(String);
+                                                            setSelectedStoresByMerch((prev) => ({
+                                                                ...prev,
+                                                                [guid]: next,
+                                                            }));
+                                                        }}
+                                                        className={cls.storesGroup}
+                                                    >
+                                                        {filtered.map((s) => {
+                                                            const id = String(s.id);
+                                                            const isDisabled = disabledSet.has(id);
+                                                            return (
+                                                                <Checkbox
+                                                                    key={id}
+                                                                    value={id}
+                                                                    disabled={isDisabled}
+                                                                    onChange={(e) =>
+                                                                        toggleStoreForMerch(
+                                                                            guid,
+                                                                            id,
+                                                                            e.target.checked,
+                                                                        )
+                                                                    }
+                                                                    className={cls.storeCheckbox}
+                                                                >
+                                                                    {s.value}
+                                                                    {isDisabled && (
+                                                                        <Typography.Text type="secondary">
+                                                                            {' '}
+                                                                            (уже в графике)
+                                                                        </Typography.Text>
+                                                                    )}
+                                                                </Checkbox>
+                                                            );
+                                                        })}
+                                                    </Checkbox.Group>
+                                                </div>
+                                            )}
+                                        </div>
+                                    )}
+                                </div>
+                            );
+                        })}
+                    </Checkbox.Group>
+
+                    {/* Глобальная кнопка выбрать/снять все магазины у всех выбранных мерчей */}
+                    {selectedGuids.length > 0 && (
+                        <Flex>
+                            <Button onClick={toggleAllStoresForAll}>
+                                {isAllSelectedForAll
+                                    ? 'Снять все'
+                                    : 'Выбрать все магазины выбранных сотрудников'}
+                            </Button>
+                        </Flex>
+                    )}
+
+                    <Pagination
+                        current={currentPage}
+                        pageSize={PAGE_SIZE}
+                        total={total}
+                        onChange={setCurrentPage}
+                        showSizeChanger={false}
+                        style={{ marginLeft: 'auto' }}
+                    />
+
+                    <Flex gap={8} justify="flex-end" style={{ marginTop: 'auto' }}>
+                        <Button onClick={handleAddAllClick} disabled={isLoading}>
+                            Добавить всех ({total})
+                        </Button>
+                        <Button
+                            type="primary"
+                            onClick={addSelectedStoresToSchedule}
+                            disabled={isLoading || selectedGuids.length === 0}
+                            loading={isLoading}
+                        >
+                            Добавить выбранных ({selectedGuids.length})
                         </Button>
                     </Flex>
-                )}
 
-                <Pagination
-                    current={currentPage}
-                    pageSize={PAGE_SIZE}
-                    total={total}
-                    onChange={setCurrentPage}
-                    showSizeChanger={false}
-                    style={{ marginLeft: 'auto' }}
-                />
-
-                <Flex gap={8} justify="flex-end" style={{ marginTop: 'auto' }}>
-                    <Button onClick={addAllMerchandisers} disabled={isFetching}>
-                        Добавить всех ({total})
-                    </Button>
-                    <Button
-                        type="primary"
-                        onClick={addSelectedStoresToSchedule}
-                        disabled={isFetching || selectedGuids.length === 0}
+                    <Modal
+                        open={isConfirmAddAllVisible}
+                        title='Автоматически будет создан документ графика в статусе "Создание". Продолжить?'
+                        okText="Да, продолжить"
+                        cancelText="Отмена"
+                        onCancel={handleCancelConfirmAddAll}
+                        onOk={handleConfirmAddAll}
+                        confirmLoading={isAddAllLoading}
+                        centered
+                        okButtonProps={{ className: 'green completingApplication__update' }}
                     >
-                        Добавить выбранных ({selectedGuids.length})
-                    </Button>
+                        {isAddAllLoading ? (
+                            <Flex align="center" justify="center" style={{ padding: '20px 0' }}>
+                                <Spin
+                                    tip={
+                                        <>
+                                            Процесс добавления всех мерчандайзеров в график может
+                                            занимать некоторое время.
+                                            <br />
+                                            Пожалуйста, подождите...
+                                        </>
+                                    }
+                                >
+                                    <div style={{ padding: '50px' }} />
+                                </Spin>
+                            </Flex>
+                        ) : null}
+                    </Modal>
                 </Flex>
-            </Flex>
+            </Spin>
         </Modal>
     );
 };

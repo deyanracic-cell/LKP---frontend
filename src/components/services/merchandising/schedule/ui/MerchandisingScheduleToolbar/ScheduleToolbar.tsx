@@ -17,12 +17,30 @@ import cls from './ScheduleToolbar.module.scss';
 interface MerchandisingScheduleToolbarProps {
     className?: string;
     onRefresh?: () => void;
+    disabled?: boolean;
 }
 
-export const ScheduleToolbar = ({ className, onRefresh }: MerchandisingScheduleToolbarProps) => {
+export const ScheduleToolbar = ({
+    className,
+    onRefresh,
+    disabled,
+}: MerchandisingScheduleToolbarProps) => {
     const navigate = useNavigate();
 
     const instruction = useSelector(merchandisingInstruction);
+
+    const downloadInstruction = useCallback(() => {
+        if (!instruction) return;
+
+        const link = document.createElement('a');
+        link.href = encodeURI(instruction); // пробелы в имени файла лучше закодировать
+        link.setAttribute('download', '');
+        link.setAttribute('target', '_blank');
+        link.setAttribute('rel', 'noreferrer');
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+    }, [instruction]);
 
     const create = () => {
         navigate('/services/merchandising/new');
@@ -59,6 +77,7 @@ export const ScheduleToolbar = ({ className, onRefresh }: MerchandisingScheduleT
                 title="Создать график"
                 icon={<PlusIcon />}
                 onClick={create}
+                disabled={disabled}
             />
 
             <ButtonIcon
@@ -67,12 +86,14 @@ export const ScheduleToolbar = ({ className, onRefresh }: MerchandisingScheduleT
                 className="button-refresh"
                 icon={<RefreshIcon />}
                 onClick={refresh}
+                disabled={disabled}
             />
 
-            <Dropdown menu={{ items: reportMenuItems }} trigger={['click']}>
+            <Dropdown menu={{ items: reportMenuItems }} trigger={['click']} disabled={disabled}>
                 <ButtonIcon
                     key="reports"
                     title="Отчеты"
+                    disabled={disabled}
                     icon={
                         <SnippetsOutlined
                             style={{
@@ -84,11 +105,14 @@ export const ScheduleToolbar = ({ className, onRefresh }: MerchandisingScheduleT
                 />
             </Dropdown>
 
-            {/* eslint-disable-next-line */}
             {instruction ? (
-                <a key="instruction" download target="_blank" rel="noreferrer" href={instruction}>
-                    <ButtonIcon key="manual" title="Инструкция" icon={<ManualIcon />} />
-                </a>
+                <ButtonIcon
+                    key="instruction"
+                    title="Инструкция"
+                    icon={<ManualIcon />}
+                    onClick={downloadInstruction}
+                    disabled={disabled}
+                />
             ) : null}
         </Flex>
     );
