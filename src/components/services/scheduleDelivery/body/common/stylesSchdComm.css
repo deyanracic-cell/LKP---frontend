@@ -2,32 +2,14 @@
     height: 100%;
     width: 100%;
 }
-/* .triangle-td-temporary{
-    position: absolute;
-    top: 0;
-    left: 0;
-border-style: solid;
-border-width: 0 80px 24px 0;
-border-color: transparent #bbda87 transparent transparent;
-}
-.triangle-td{
-    position: absolute;
-    top: 0;
-    left: 0;
-border-style: solid;
-border-width: 24px 0 0 80px;
-border-color: transparent transparent transparent #98bd59 ;
-}
-.triangle-td:hover .test{
-    display: block;
-} */
 
-/* .regular {
+.regular {
     background-color: #75914b;
 }
+
 .temporary {
     background-color: #9ab968bf;
-} */
+}
 
 /* .schedule-table tbody .schedule-datetd {
     padding: 0 !important;
@@ -49,7 +31,7 @@ border-color: transparent transparent transparent #98bd59 ;
 } */
 
 .TableScheduleForm .ant-table {
-    box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 0 30px 0 rgba(0, 0, 0, 0.04);
 }
 .TableScheduleForm .ant-table-cell {
     border-bottom: 1px solid var(--COLOR_TABLE_BORDER) !important;
@@ -64,14 +46,8 @@ border-color: transparent transparent transparent #98bd59 ;
     font-style: normal;
     font-weight: 700;
     line-height: normal;
-    /* padding: 8px 8px 0 8px !important; */
 }
-/* .TableScheduleForm
-    .ant-table-header
-    .ant-table-thead
-    .TableScheduleFormContainer__schedule-datetd {
-    padding: 0 8px 8px 8px !important;
-} */
+
 .TableScheduleForm tr .ant-table-cell.schedule-datetd {
     color: #acacac;
     text-align: center;

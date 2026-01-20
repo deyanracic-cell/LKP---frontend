@@ -19,9 +19,14 @@
     color: #1890ff;
 } */
 
-/* #application-table .temporarySchedule > td {
+#application-table .temporarySchedule > td {
     background-color: rgba(124, 205, 216, 0.25) !important;
-} */
+    transition: background-color 0.25s ease-in-out;
+}
+
+#application-table .temporarySchedule:hover > td {
+    background-color: rgba(124, 205, 216, 0.7) !important;
+}
 
 #application-table .range-picker {
     width: 171px;

@@ -503,7 +503,9 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo((props) =
                     <ProFormCheckbox
                         disabled={props.blockingFiled}
                         label={
-                            <p className="FormSupplierComponent__subtitle">Наличие номера и даты</p>
+                            <p className="FormSupplierComponent__subtitle">
+                                Указать номер и дату документа-основания (при их наличии)
+                            </p>
                         }
                         name="documentManagerNoNumber"
                         colProps={{ flex: '0 0 auto' }}
@@ -727,7 +729,9 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo((props) =
                     <ProFormCheckbox
                         disabled={props.blockingFiled}
                         label={
-                            <p className="FormSupplierComponent__subtitle">Наличие номера и даты</p>
+                            <p className="FormSupplierComponent__subtitle">
+                                Указать номер и дату документа-основания (при их наличии)
+                            </p>
                         }
                         name="documentViceManagerNoNumber"
                         colProps={{ flex: '0 0 auto' }}
