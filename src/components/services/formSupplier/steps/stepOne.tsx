@@ -64,6 +64,9 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo((props) =
                 if (props.blockingFiled) {
                     return true;
                 }
+                if (!props.checkSupplierIdentityValuesMatch()) {
+                    return false;
+                }
                 if (
                     !props.formMapRef?.current?.[0]?.current?.getFieldValue(
                         'documentViceManager',

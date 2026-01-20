@@ -11,12 +11,12 @@ import React, {
     useState,
 } from 'react';
 import { useSelector } from 'react-redux';
-import { Modal, Spin } from 'antd';
+
 import { PageHeader, ProFormInstance, StepsForm } from '@ant-design/pro-components';
-import { formSupplierApi } from 'api/formSupplier/api';
+import { Modal, Spin } from 'antd';
 import { Button, UploadFile } from 'antd/lib';
 import { ValidateStatus } from 'antd/lib/form/FormItem';
-import { debounce } from 'lodash';
+import { formSupplierApi } from 'api/formSupplier/api';
 import {
     CustomValidateErrorEntity,
     IDiadocCounteragents,
@@ -24,26 +24,36 @@ import {
     ISecondStepFormData,
     IValueLabelTypical,
 } from 'api/formSupplier/types';
-import { ISupplierWaresGroup } from 'types';
+import { TitlePage } from 'components/ui/titlePage/titlePage';
+import { NO_NUMBER } from 'const/constants';
+import useFilteredLegitimacy from 'hooks/useFilteredLegitimacy';
+import { debounce } from 'lodash';
+import { openNotification } from 'modules/common';
 import type { UploadRequestOption } from 'rc-upload/lib/interface';
 import { IRootState } from 'redux/reducers/state';
-import { openNotification } from 'modules/common';
-import { TitlePage } from 'components/ui/titlePage/titlePage';
+import { ISupplierDataByName, ISupplierWaresGroup } from 'types';
 import { renameButton } from 'utils/renameButtom';
 import { validationRules, validationStepMessage } from 'utils/validationRules';
-import { NO_NUMBER } from 'const/constants';
-import { filterRequiredFiles, getInfoPriorityGroup } from './helpers';
-import { FormSupplierStepOne } from './steps/stepOne';
-import { FormSupplierStepTwo } from './steps/stepTwo';
-import { FormSupplierStepThree } from './steps/stepThree';
-import FormSupplierStepFour from './steps/stepFour';
+
+import {
+    buildIdentityValues,
+    COMPANY_DATA_MISMATCH_FIELD_ERROR,
+    filterRequiredFiles,
+    getInfoPriorityGroup,
+    SUPPLIER_IDENTITY_FIELDS,
+    SupplierIdentityField,
+} from './helpers';
 import { FormSupplierStepFive } from './steps/stepFive';
-import { useFormSupplierData } from './useFormSupplierData';
+import FormSupplierStepFour from './steps/stepFour';
+import { FormSupplierStepOne } from './steps/stepOne';
+import { FormSupplierStepThree } from './steps/stepThree';
+import { FormSupplierStepTwo } from './steps/stepTwo';
 import { useAlcoholLicenseLogic } from './useAlcoholLicenseLogic';
-import { useBankData } from './useBankData';
 import { useBankAdditionalDetailsData } from './useBankAdditionalDetailsData';
+import { useBankData } from './useBankData';
+import { useFormSupplierData } from './useFormSupplierData';
+
 import './styles.css';
-import useFilteredLegitimacy from 'hooks/useFilteredLegitimacy';
 
 export interface IFormSupplierComponentProps {
     submitStepRegistration: (steps: number, needSuccessMess: boolean) => Promise<boolean>;
@@ -73,6 +83,7 @@ export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo((prop
     const [modal, contextHolder] = Modal.useModal();
     const userState = useSelector((state: IRootState) => state.user);
     const [hasINN, setHasINN] = useState(false);
+    const [infoAboutSupplier, setInfoAboutSupplier] = useState<ISupplierDataByName | null>(null);
 
     const [infoByNamePerformFetch, { data: infoByName, isFetching: loadingInfoByName }] =
         formSupplierApi.endpoints.getSupplierInfoByName.useLazyQuery();
@@ -170,6 +181,7 @@ export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo((prop
             if (data?.inn) {
                 props.diadocCounteragentsFetch(data?.inn);
             }
+            setInfoAboutSupplier(data);
             setHasINN(false);
         }
     }, [hasINN, infoByName]);
@@ -203,10 +215,9 @@ export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo((prop
     const isTypicalConditions = (value: any, options: any) => {
         if (value === undefined) {
             return false;
-        } else {
-            const method = options?.find((m: any) => m.value === value);
-            return method?.typicalCondition;
         }
+        const method = options?.find((m: any) => m.value === value);
+        return method?.typicalCondition;
     };
 
     const returnPropsTypicalConditions = (isTypical: boolean | undefined, value: any) => {
@@ -519,6 +530,113 @@ export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo((prop
         [],
     );
 
+    const checkSupplierIdentityValuesMatch = useCallback(() => {
+        const firstStepForm = props.formMapRef.current?.[0]?.current;
+        if (!firstStepForm) {
+            return true;
+        }
+
+        const formValues = firstStepForm.getFieldsValue(SUPPLIER_IDENTITY_FIELDS);
+        const formIdentityValues = buildIdentityValues(formValues || {});
+
+        const infoByNameData = (() => {
+            if (!infoByName?.result?.length) {
+                return undefined;
+            }
+            const normalizedFormInn = formIdentityValues.inn;
+            if (normalizedFormInn) {
+                const matched = infoByName.result.find((item) => {
+                    return buildIdentityValues({ inn: item?.data?.inn }).inn === normalizedFormInn;
+                });
+                if (matched?.data) {
+                    return matched.data;
+                }
+            }
+            return infoByName.result[0]?.data;
+        })();
+
+        const infoIdentityValues = buildIdentityValues({
+            inn: infoByNameData?.inn,
+            fullName: infoByNameData?.name?.full_with_opf,
+        });
+        const userIdentityValues = buildIdentityValues({
+            inn: userState?.inn,
+            fullName: infoAboutSupplier?.name?.full_with_opf,
+        });
+
+        const mismatchedFields: SupplierIdentityField[] = SUPPLIER_IDENTITY_FIELDS.filter(
+            (field) => {
+                const formValue = formIdentityValues[field];
+                if (!formValue) {
+                    return false;
+                }
+
+                if (userIdentityValues[field] && userIdentityValues[field] !== formValue) {
+                    return true;
+                }
+
+                if (infoIdentityValues[field] && infoIdentityValues[field] !== formValue) {
+                    return true;
+                }
+
+                return false;
+            },
+        );
+
+        if (mismatchedFields.length) {
+            firstStepForm.setFields(
+                mismatchedFields.map((field) => ({
+                    name: field,
+                    errors: [COMPANY_DATA_MISMATCH_FIELD_ERROR],
+                })),
+            );
+            firstStepForm.scrollToField?.(mismatchedFields[0], {
+                block: 'center',
+                behavior: 'smooth',
+            });
+            openNotification(
+                'error',
+                'Ошибка',
+                'Внесенные данные в полях по Наименованию и ИНН компании в общих сведениях анкеты поставщика не соответствует данным при регистрации учетной записи',
+            );
+            return false;
+        }
+
+        const fieldsWithMismatchError =
+            firstStepForm
+                .getFieldsError?.(SUPPLIER_IDENTITY_FIELDS)
+                ?.filter((fieldError) =>
+                    fieldError.errors?.includes(COMPANY_DATA_MISMATCH_FIELD_ERROR),
+                ) || [];
+
+        if (fieldsWithMismatchError.length) {
+            firstStepForm.setFields(
+                fieldsWithMismatchError.map((fieldError) => ({
+                    name: fieldError.name,
+                    errors: [],
+                })),
+            );
+        }
+
+        return true;
+    }, [
+        infoByName,
+        props.formMapRef,
+        userState?.currentSupplier?.value,
+        userState?.inn,
+        userState?.name,
+    ]);
+
+    const handleSaveClick = useCallback(
+        (currentStep: number) => {
+            if (currentStep === 0 && !checkSupplierIdentityValuesMatch()) {
+                return;
+            }
+            props.validateAndsubmitFirstStepRegistration(currentStep);
+        },
+        [checkSupplierIdentityValuesMatch, props.validateAndsubmitFirstStepRegistration],
+    );
+
     return (
         <div className="form-supplier-content FormSupplierComponent">
             <PageHeader
@@ -594,7 +712,7 @@ export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo((prop
                                     className="FormSupplierComponent__btn BaseButton"
                                     disabled={props.disabledForm || blockingFiled}
                                     onClick={() => {
-                                        props.validateAndsubmitFirstStepRegistration(_.step);
+                                        handleSaveClick(_.step);
                                     }}
                                 >
                                     Сохранить
@@ -617,6 +735,12 @@ export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo((prop
                                                         await props.formMapRef.current[
                                                             _.step
                                                         ].current?.validateFields();
+                                                        if (
+                                                            _.step === 0 &&
+                                                            !checkSupplierIdentityValuesMatch()
+                                                        ) {
+                                                            return;
+                                                        }
                                                         child.props.onClick?.(); // переход к следующему шагу
                                                     } catch (errorInfo) {
                                                         validationStepMessage(
@@ -678,6 +802,7 @@ export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo((prop
                         loadingAdditionalInfoBankData={loadingAdditionalInfoBankData}
                         setCompanyType={props.setCompanyType}
                         disabledInfoAboutSupplier={props.disabledInfoAboutSupplier}
+                        checkSupplierIdentityValuesMatch={checkSupplierIdentityValuesMatch}
                     />
                     <FormSupplierStepTwo
                         formMapRef={props.formMapRef}
