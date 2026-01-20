@@ -28,6 +28,7 @@
         "antd": "^5.11.0",
         "antd-mask-input": "^2.0.7",
         "async-mutex": "^0.4.0",
+        "clsx": "^2.1.1",
         "connected-react-router": "^6.9.3",
         "crypto-js": "^4.2.0",
         "dayjs": "^1.11.8",

@@ -1,0 +1,150 @@
+.container {
+    width: 100%;
+    height: 100%;
+
+    :global(.ant-spin-nested-loading),
+    :global(.ant-spin-spinning) {
+        height: 100%;
+        max-height: 100% !important;
+    }
+}
+
+.rootOl {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+    counter-reset: section;
+}
+
+.section {
+    counter-increment: section;
+}
+
+.block {
+    margin-top: 32px;
+    padding: 24px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.08);
+}
+
+.button {
+    outline: none;
+    border: none;
+    display: flex;
+    align-items: center;
+    background: none;
+    cursor: pointer;
+}
+
+.title {
+    font-family: var(--BASE_FONT);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--COLOR_TEXT_FIRST);
+    margin: 0 16px 0 0;
+}
+
+.sectionNum::before {
+    content: counter(section) '.';
+    margin-right: 8px;
+    white-space: nowrap;
+}
+
+.arrow {
+    transition: transform 200ms ease;
+    transform: rotate(0deg);
+
+    svg {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+.arrowOpen {
+    transform: rotate(180deg);
+}
+
+.panel {
+    margin-top: 12px;
+}
+
+.list {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+    counter-reset: item;
+}
+
+.item {
+    counter-increment: item;
+    display: grid;
+    grid-template-columns: 50px 0.6fr 1.3fr;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.item::before {
+    content: counter(section) '.' counter(item);
+    white-space: nowrap;
+}
+
+.item:last-child {
+    border-bottom: none;
+}
+
+.name {
+    font-family: var(--BASE_FONT_SECOND);
+    font-size: 14px;
+    color: var(--COLOR_TEXT_FIRST);
+}
+
+.attachments {
+    list-style: none;
+    padding: 0;
+}
+
+.attachmentItem .link {
+    display: block;
+}
+
+.attachmentItem:not(:last-child) .link {
+    border-bottom: 1px solid #f0f0f0;
+    padding: 12px 0;
+}
+
+.attachmentItem:first-child .link {
+    padding: 0 0 12px;
+}
+
+.attachmentItem:last-child .link {
+    padding: 12px 0 0;
+}
+
+.link {
+    font-family: var(--BASE_FONT_SECOND);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--COLOR_PRIMARY_BUTTON);
+}
+
+.link:hover {
+    color: var(--COLOR_ACTION_BTN_FIRST);
+}
+
+.pb0 {
+    padding: 12px 0 0;
+}
+
+.tutorialsList {
+    padding-left: 0;
+    margin: 12px 0 0;
+    grid-column: 1 / 4;
+}
+
+.tutorialsItem {
+    display: grid;
+    grid-template-columns: 50px 0.6fr 1.3fr;
+    padding: 12px 0;
+    border-top: 1px solid #f0f0f0;
+}
