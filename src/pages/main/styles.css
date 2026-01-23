@@ -47,7 +47,7 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 30px;
+    gap: 25px;
 }
 
 .MainPage__logo-wrapper {
@@ -55,12 +55,12 @@
 }
 
 .MainPage__logo {
-    background-image: url('assets/images/sambery_logo.png');
+    background-image: url('assets/images/sambery_logo_without_subtitle.png');
     background-repeat: no-repeat;
     background-position: center;
     background-size: contain;
     width: 100%;
-    aspect-ratio: 250 / 270;
+    aspect-ratio: 250 / 225;
 }
 
 .MainPage__manualLogout-content {
