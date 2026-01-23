@@ -4,7 +4,6 @@
     border-radius: 10px;
     background: #fff;
     box-shadow: 0 0 30px 0 rgba(0, 0, 0, 0.04);
-    height: 320px;
     padding: 15px;
     box-sizing: border-box;
     background-image: url('icons/reports-background.svg');
@@ -98,4 +97,21 @@
 
 .ReportsListForm__bar g g {
     cursor: pointer;
+}
+
+.ReportsListForm__link-wrapper {
+    margin-top: 8px;
+    margin-left: 10px;
+}
+
+.ReportsListForm__link {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 14px;
+    text-decoration: underline;
+}
+
+.ReportsListForm__link:hover {
+    color: var(--COLOR_HOVER_FIRST);
+    text-decoration: underline;
 }

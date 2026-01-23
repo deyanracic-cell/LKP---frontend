@@ -76,6 +76,22 @@ export const MONTH = [
     'ноябрь',
     'декабрь',
 ];
+
+export const RU_SHORT_MONTHS = [
+    'янв.',
+    'февр.',
+    'март',
+    'апр.',
+    'май',
+    'июн.',
+    'июл.',
+    'авг.',
+    'сент.',
+    'окт.',
+    'нояб.',
+    'дек.',
+];
+
 export const CONTRACT_VALUES = [
     {
         value: 0,

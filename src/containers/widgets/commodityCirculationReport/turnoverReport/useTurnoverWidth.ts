@@ -9,13 +9,13 @@ export const useTurnoverWidth = (
 ) => {
     const turnoverContainerWidth = useMemo(() => {
         // 1380 точка когда перестраивается на главной макет
-        if (currentWidth <= 1380 && !menuFold) {
+        if (currentWidth <= 1500 && !menuFold) {
             // 285 ширина бокового меню, когда открыт
             // 40, это сумма паддингов слева 20 и справа 20
             return currentWidth - 285 - 40;
         }
         // 1199 точка когда перестраивается на главной макет
-        else if (currentWidth <= 1199 && menuFold) {
+        else if (currentWidth <= 1300 && menuFold) {
             // 90 ширина бокового меню, когда закрыт
             return currentWidth - 90 - 40;
         }

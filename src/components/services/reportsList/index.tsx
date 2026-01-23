@@ -1,42 +1,25 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
+import { Link } from 'react-router-dom';
 
 import { Spin } from 'antd';
-import { Select } from 'antd/lib';
 import { undersupplyApi } from 'api/undersupply/api';
-import { MONTH } from 'const/constants';
-import dayjs, { Dayjs } from 'dayjs';
+import { RU_SHORT_MONTHS } from 'const/constants';
+import dayjs from 'dayjs';
 import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { IRootState } from 'redux/reducers/state';
-import { DateFormat } from 'types';
 
 import SelectOfYears from '../../ui/SelectOfYears/SelectOfYears';
 import CustomBarShape from '../../widgets/commodityCirculationReport/customBarShape';
 import CustomTooltip from '../../widgets/commodityCirculationReport/customTooltip';
-import { formatYAxisTicks } from '../../widgets/commodityCirculationReport/helpers';
 
 import './styles.css';
 
-const { Option } = Select;
-
-const getMonthPeriod = (monthIndex: number, year: number) => {
-    const startDate: Dayjs = dayjs().year(year).month(monthIndex).startOf('month');
-    const endDate: Dayjs = startDate.endOf('month');
-
-    return {
-        dateFrom: startDate.format(DateFormat.toStringDDDot),
-        dateTo: endDate.format(DateFormat.toStringDDDot),
-    };
-};
-
 export const ReportsListForm = () => {
-    const currentMonth = dayjs().month();
     const currentYear = dayjs().year();
 
     const currentSupplierId = useSelector((state: IRootState) => state.user.currentSupplier.id);
     const { filterStores } = useSelector((state: IRootState) => state.common);
-
-    const [selectedMonth, setSelectedMonth] = useState(currentMonth);
     const [selectedYear, setSelectedYear] = useState(currentYear);
     const [hoveredBarId, setHoveredBarId] = useState<string | null>(null);
 
@@ -47,13 +30,12 @@ export const ReportsListForm = () => {
         if (!currentSupplierId || !filterStores.length) return;
 
         const stores = filterStores.map((store) => store.id);
-        const { dateFrom, dateTo } = getMonthPeriod(selectedMonth, selectedYear);
 
         try {
             await fetchUndersupplyReport({
                 supplierCode: currentSupplierId,
-                dateFrom,
-                dateTo,
+                dateFrom: `01.01.${selectedYear}`,
+                dateTo: `31.12.${selectedYear}`,
                 stores: stores.join(','),
                 producers: '',
                 segments: '',
@@ -61,7 +43,7 @@ export const ReportsListForm = () => {
         } catch {
             /* empty */
         }
-    }, [currentSupplierId, filterStores, selectedMonth, selectedYear, fetchUndersupplyReport]);
+    }, [currentSupplierId, filterStores, selectedYear, fetchUndersupplyReport]);
 
     useEffect(() => {
         (async () => {
@@ -69,62 +51,46 @@ export const ReportsListForm = () => {
         })();
     }, [fetchData]);
 
-    const totals = useMemo(
-        () =>
-            undersupplyInfo?.reduce(
-                (acc, item) => {
-                    acc.sumOrdered += item.sumOrdered || 0;
-                    acc.sumBrought += item.sumBrought || 0;
-                    acc.sumUnderdelivery += item.sumUnderdelivery || 0;
-                    return acc;
-                },
-                { sumOrdered: 0, sumBrought: 0, sumUnderdelivery: 0 },
-            ) ?? { sumOrdered: 0, sumBrought: 0, sumUnderdelivery: 0 },
-        [undersupplyInfo],
-    );
+    const chartData = useMemo(() => {
+        const sums = (undersupplyInfo ?? []).reduce(
+            (acc, item) => {
+                if (!item.orderDate) return acc;
 
-    const chartData = useMemo(
-        () => [
-            {
-                key: 'ordered',
-                name: 'Заказано, руб',
-                value: totals.sumOrdered,
-            },
-            {
-                key: 'brought',
-                name: 'Приход, руб',
-                value: totals.sumBrought,
-            },
-            {
-                key: 'underdelivery',
-                name: 'Недопоставка, руб',
-                value: totals.sumUnderdelivery,
-            },
-        ],
-        [totals],
-    );
+                const date = dayjs(item.orderDate, 'DD.MM.YYYY', true);
+                if (!date.isValid()) return acc;
+                if (date.year() !== selectedYear) return acc;
 
-    const hasData = useMemo(() => chartData.some((item) => item.value > 0), [chartData]);
+                const monthIndex = date.month(); // 0..11
+
+                acc[monthIndex].sumOrdered += item.sumOrdered ?? 0;
+                acc[monthIndex].sumBrought += item.sumBrought ?? 0;
+
+                return acc;
+            },
+            Array.from({ length: 12 }, () => ({
+                sumOrdered: 0,
+                sumBrought: 0,
+            })),
+        );
+
+        return RU_SHORT_MONTHS.map((month, i) => {
+            const { sumOrdered, sumBrought } = sums[i];
+
+            return {
+                id: `${selectedYear}-${String(i + 1).padStart(2, '0')}`,
+                month,
+                value: sumOrdered > 0 ? Number(((sumBrought / sumOrdered) * 100).toFixed(2)) : 0,
+                year: selectedYear,
+            };
+        });
+    }, [selectedYear, undersupplyInfo]);
 
     return (
         <section className="ReportsListForm">
             <Spin spinning={isFetching}>
                 <div className="ReportsListForm__header">
                     <h3 className="ReportsListForm__title">Уровень сервиса</h3>
-
                     <div className="ReportsListForm__select-container">
-                        <Select
-                            className="ReportsListForm__select"
-                            defaultValue={currentMonth}
-                            onChange={(value) => setSelectedMonth(value)}
-                        >
-                            {MONTH.map((month, index) => (
-                                <Option key={month} value={index}>
-                                    {month}
-                                </Option>
-                            ))}
-                        </Select>
-
                         <SelectOfYears
                             currentYear={currentYear}
                             onChangeYear={(value) => {
@@ -135,27 +101,26 @@ export const ReportsListForm = () => {
                     </div>
                 </div>
                 <div className="ReportsListForm__barChart-container">
-                    <ResponsiveContainer width="95%" height={208}>
+                    <ResponsiveContainer width="100%" height={208}>
                         <BarChart className="ReportsListForm__barChart" data={chartData}>
                             <XAxis
-                                dataKey="name"
+                                dataKey="month"
                                 tickLine={false}
                                 padding={{ left: 15, right: 15 }}
                                 tickMargin={7}
                                 interval={0}
                             />
                             <YAxis
-                                tickCount={3}
-                                tickFormatter={formatYAxisTicks}
                                 tickLine={false}
-                                ticks={hasData ? undefined : [0, 5000, 10000]}
-                                domain={hasData ? ['auto', 'auto'] : [0, 10000]}
+                                domain={[0, 100]}
+                                ticks={[0, 50, 100]}
+                                tickFormatter={(v) => `${v}%`}
                                 className="ReportsListForm__YAxis"
                                 minTickGap={1}
                             />
                             <Tooltip
                                 cursor={{ fill: 'transparent' }}
-                                content={<CustomTooltip valueKey="value" suffix="₽" />}
+                                content={<CustomTooltip valueKey="value" suffix="%" />}
                                 labelFormatter={(label) => label as string}
                             />
                             <Bar
@@ -167,20 +132,29 @@ export const ReportsListForm = () => {
                                 shape={CustomBarShape}
                                 onMouseMove={(e) => {
                                     if (e && e.payload) {
-                                        setHoveredBarId(e.payload.key);
+                                        setHoveredBarId(e.payload.id);
                                     }
                                 }}
                                 onMouseLeave={() => setHoveredBarId(null)}
                             >
                                 {chartData.map((entry) => (
                                     <Cell
-                                        key={entry.key}
-                                        fill={hoveredBarId === entry.key ? '#72A534' : '#C8C8C8'}
+                                        key={entry.id}
+                                        fill={hoveredBarId === entry.id ? '#72A534' : '#C8C8C8'}
                                     />
                                 ))}
                             </Bar>
                         </BarChart>
                     </ResponsiveContainer>
+                </div>
+                <div className="ReportsListForm__link-wrapper">
+                    <Link
+                        to="/services/undersupplyReport"
+                        title="Детализация"
+                        className="ReportsListForm__link"
+                    >
+                        Детализация
+                    </Link>
                 </div>
             </Spin>
         </section>

@@ -1,7 +1,6 @@
 @import 'const/styles.css';
 
 .ServicesList {
-    height: 375px;
     overflow-y: auto;
 }
 .ServicesList__container {
@@ -59,11 +58,7 @@
         height: 185px;
     }
 }
-@media (max-width: 1380px) {
-    .ServicesList.ServicesList_menuFold {
-        height: 375px;
-    }
-}
+
 @media (max-width: 1199px) {
     .ServicesList.ServicesList_menuFold {
         height: 185px;
