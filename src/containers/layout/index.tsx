@@ -65,7 +65,7 @@ const LayoutContainer = () => {
     }, []);
 
     const logoutCallback = useCallback(() => {
-        dispatch(authActions.logout({ navigate }));
+        dispatch(authActions.logout({ navigate, reason: 'manual' }));
         setIsActiveModalUserNoUuid(false);
         setShowNotApprovedUserModal(false);
     }, [dispatch, navigate]);

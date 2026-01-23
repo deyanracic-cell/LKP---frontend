@@ -7,6 +7,7 @@
     max-width: var(--MAIN_CONTENT_MAX_WIDTH);
     width: 100%;
     margin: 0 auto;
+    height: 100%;
 }
 .MainPage__grid {
     display: grid;
@@ -34,6 +35,50 @@
     text-align: center;
     padding: 5px;
 }
+
+.MainPage__manualLogout-wrapper {
+    display: flex;
+    justify-content: center;
+    height: 100%;
+}
+
+.MainPage__manualLogout {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+
+.MainPage__logo-wrapper {
+    width: 250px;
+}
+
+.MainPage__logo {
+    background-image: url('assets/images/sambery_logo.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    width: 100%;
+    aspect-ratio: 250 / 270;
+}
+
+.MainPage__manualLogout-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.MainPage__manualLogout-title {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT_SECOND);
+    font-size: 26px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin: 0;
+}
+
 @media (max-width: 1500px) {
     .MainPage__grid {
         grid-template-columns: 1fr;

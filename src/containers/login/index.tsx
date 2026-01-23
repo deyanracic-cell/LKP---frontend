@@ -26,7 +26,7 @@ const LoginContainer = () => {
             return;
         }
 
-        dispatch(authActions.logout({ navigate }));
+        dispatch(authActions.logout({ navigate, reason: 'manual' }));
     }, [dispatch, navigate, viewAppointmentCompletion]);
 
     const [collapsed, setCollapsed] = useState(false);

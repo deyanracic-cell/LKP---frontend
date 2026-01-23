@@ -37,3 +37,12 @@
     line-height: normal;
     margin: 0;
 }
+
+#schedule-conditions-table .temporarySchedule > td {
+    background-color: rgba(124, 205, 216, 0.25) !important;
+    transition: background-color 0.25s ease-in-out;
+}
+
+#schedule-conditions-table .temporarySchedule:hover > td {
+    background-color: rgba(124, 205, 216, 0.7) !important;
+}

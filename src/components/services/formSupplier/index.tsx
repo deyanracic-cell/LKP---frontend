@@ -805,6 +805,7 @@ export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo((prop
                         checkSupplierIdentityValuesMatch={checkSupplierIdentityValuesMatch}
                     />
                     <FormSupplierStepTwo
+                        formMapRef={props.formMapRef}
                         disabledForm={props.disabledForm}
                         blockingFiled={blockingFiled}
                         submitStepRegistration={props.submitStepRegistration}

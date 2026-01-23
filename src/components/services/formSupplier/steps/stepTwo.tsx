@@ -1,7 +1,8 @@
 /* eslint-disable */
-import { FC, memo, useState } from 'react';
+import { FC, memo, useMemo, useRef, useState } from 'react';
 
 import {
+    FormListActionType,
     ProCard,
     ProForm,
     ProFormCheckbox,
@@ -30,6 +31,15 @@ import '../styles.css';
 
 export const FormSupplierStepTwo: FC<IFormSupplierStepTwoProps> = memo((props) => {
     const [haveReadAgreement, setHaveReadAgreement] = useState<boolean>(false);
+    const listActionRef = useRef<FormListActionType>();
+    const transportRcList = useMemo(() => {
+        if (!props.citiesTransportSchemeResponse?.data) {
+            return [];
+        }
+        return props.citiesTransportSchemeResponse?.data
+            .filter((transport) => transport.isRc)
+            .map((item) => `"${item.value}"`);
+    }, [props.citiesTransportSchemeResponse?.data]);
 
     return (
         <StepsForm.StepForm
@@ -144,7 +154,8 @@ export const FormSupplierStepTwo: FC<IFormSupplierStepTwoProps> = memo((props) =
             >
                 <ProFormList
                     name="schemeTable"
-                    min={1}
+                    min={0}
+                    actionRef={listActionRef}
                     creatorButtonProps={
                         props.blockingFiled
                             ? false
@@ -166,9 +177,8 @@ export const FormSupplierStepTwo: FC<IFormSupplierStepTwoProps> = memo((props) =
                                   tooltipText: 'Копировать строку',
                               }
                     }
-                    // copyIconProps={false}
                 >
-                    {(f, index) => {
+                    {(_, index) => {
                         return (
                             <ProFormGroup size="small">
                                 <ProFormSelect
@@ -195,6 +205,23 @@ export const FormSupplierStepTwo: FC<IFormSupplierStepTwoProps> = memo((props) =
                                             ? 'обязательно для заполнения'
                                             : 'не обязательно для заполнения'
                                     }`}
+                                    fieldProps={{
+                                        onChange: (value) => {
+                                            const selected =
+                                                props.citiesTransportSchemeResponse?.data?.find(
+                                                    (x) => x.id === value,
+                                                );
+
+                                            if (!selected?.isRc) return;
+
+                                            listActionRef.current?.add?.({});
+                                            openNotification(
+                                                'info',
+                                                'Внимание',
+                                                `Заполните вторую схему поставки (как минимум одна строка не должна содержать ${transportRcList?.join(', ')})`,
+                                            );
+                                        },
+                                    }}
                                 />
 
                                 <ProForm.Item

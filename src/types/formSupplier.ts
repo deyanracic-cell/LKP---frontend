@@ -70,6 +70,7 @@ export interface IFormSupplierStepOneProps {
     checkSupplierIdentityValuesMatch: () => boolean;
 }
 export interface IFormSupplierStepTwoProps {
+    formMapRef: MutableRefObject<MutableRefObject<any>[]>;
     disabledForm: boolean;
     blockingFiled: boolean | undefined;
     submitStepRegistration(steps: number, needSuccessMess: boolean): Promise<boolean | void>;
