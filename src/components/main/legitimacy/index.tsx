@@ -1,15 +1,15 @@
-/* eslint-disable */
+import { FC } from 'react';
+import { NavLink } from 'react-router-dom';
 
 import { Card } from 'antd';
-import { NavLink } from 'react-router-dom';
+
 import './styles.css';
 
-interface LegatimacyProps {
-    setVisibleModal(e: boolean): any;
+interface IBannerLegitimacyProps {
+    onOpenModalLegitimacy: (e: boolean) => void;
 }
 
-export const BannerLegitimacy: React.FC<LegatimacyProps> = (props) => {
-    const space = <span>&nbsp;</span>;
+const BannerLegitimacy: FC<IBannerLegitimacyProps> = ({ onOpenModalLegitimacy }) => {
     return (
         <Card size="small" type="inner" className="legitimacy">
             <div className="report-heading-name">
@@ -19,13 +19,11 @@ export const BannerLegitimacy: React.FC<LegatimacyProps> = (props) => {
                 <thead>
                     <tr>
                         <td>
-                            Для доступа во все сервисы необходимо указать соответствующие {space}
+                            Для доступа во все сервисы необходимо указать соответствующие &nbsp;
                             <NavLink
                                 className="link"
                                 to="#"
-                                onClick={() => {
-                                    return props.setVisibleModal(true);
-                                }}
+                                onClick={() => onOpenModalLegitimacy(true)}
                             >
                                 разрешения
                             </NavLink>
@@ -36,3 +34,5 @@ export const BannerLegitimacy: React.FC<LegatimacyProps> = (props) => {
         </Card>
     );
 };
+
+export default BannerLegitimacy;

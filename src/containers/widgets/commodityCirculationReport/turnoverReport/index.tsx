@@ -15,6 +15,8 @@ import { useTurnoverWidth } from 'containers/widgets/commodityCirculationReport/
 
 import { useTurnoverData } from './useTurnoverData';
 
+import './styles.css';
+
 export const TurnoverReportContainer = () => {
     const location = useLocation();
     const currentYear = dayjs().year();
@@ -82,7 +84,7 @@ export const TurnoverReportContainer = () => {
         [selectedBars, setSelectedBars],
     );
     return (
-        <Spin spinning={isLoading || isFetching}>
+        <Spin spinning={isLoading || isFetching} wrapperClassName="fullHeightSpin">
             <TurnoverReportComponent
                 turnoverContainerWidth={turnoverContainerWidth}
                 currentYear={currentYear}

@@ -2,22 +2,8 @@ import { useMemo } from 'react';
 
 import { ITurnoverReportData } from 'api/widgets/types';
 import { calculateYAxisTicks } from 'components/widgets/commodityCirculationReport/helpers';
+import { RU_SHORT_MONTHS } from 'const/constants';
 import dayjs from 'dayjs';
-
-const RU_SHORT_MONTHS = [
-    'янв.',
-    'февр.',
-    'март',
-    'апр.',
-    'май',
-    'июн.',
-    'июл.',
-    'авг.',
-    'сент.',
-    'окт.',
-    'нояб.',
-    'дек.',
-];
 
 export const useTurnoverData = (
     turnoverReportData: ITurnoverReportData[],
