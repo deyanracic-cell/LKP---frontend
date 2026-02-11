@@ -4,10 +4,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { PageHeader } from '@ant-design/pro-layout';
 import { Flex } from 'antd';
-import {
-    MerchandisingSwitchTo1CWarning,
-    MerchandisingViewSwitcher,
-} from 'components/services/merchandising/common';
+import { MerchandisingViewSwitcher } from 'components/services/merchandising/common';
 import {
     MerchandisersContent,
     MerchandisersToolbar,
@@ -53,7 +50,6 @@ const MerchandisersPage = () => {
                 backIcon={false}
                 title={
                     <Flex gap={16} vertical>
-                        <MerchandisingSwitchTo1CWarning />
                         <Flex gap={16}>
                             <TitlePage title="Мерчандайзинг" />
                             <MerchandisingViewSwitcher />

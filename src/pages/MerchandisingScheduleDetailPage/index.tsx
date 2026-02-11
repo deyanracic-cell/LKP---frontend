@@ -34,10 +34,7 @@ import {
     useRegisterMutation,
 } from '../../api/merchandisingSchedule/api';
 import { scheduleDeliveryApi } from '../../api/scheduleDelivery/api';
-import {
-    MerchandisingSwitchTo1CWarning,
-    MerchandisingViewSwitcher,
-} from '../../components/services/merchandising/common';
+import { MerchandisingViewSwitcher } from '../../components/services/merchandising/common';
 import { BaseButton } from '../../components/ui/BaseButton/BaseButton';
 import { classNames } from '../../utils/classNames/classNames';
 
@@ -496,7 +493,6 @@ const MerchandisingScheduleDetailPage = () => {
                     backIcon={false}
                     title={
                         <Flex gap={16} vertical>
-                            <MerchandisingSwitchTo1CWarning />
                             <Flex gap={16} align="center">
                                 <TitlePage title={pageTitle} />
                                 <MerchandisingViewSwitcher

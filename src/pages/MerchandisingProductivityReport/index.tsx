@@ -7,10 +7,7 @@ import { PageHeader } from '@ant-design/pro-layout';
 import { Button, DatePicker, Flex, Form, Table, TableProps } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import type { IProductivityReportApi } from 'api/merchandisingProductivityReport/types';
-import {
-    MerchandisersSelect,
-    MerchandisingSwitchTo1CWarning,
-} from 'components/services/merchandising/common';
+import { MerchandisersSelect } from 'components/services/merchandising/common';
 import {
     GrandSummary,
     ProductivityTableTitle,
@@ -234,7 +231,6 @@ const MerchandisingProductivityReport = () => {
                     backIcon={false}
                     title={
                         <Flex gap={16} vertical>
-                            <MerchandisingSwitchTo1CWarning />
                             <TitlePage title="Отчет по продуктивности" />
                         </Flex>
                     }

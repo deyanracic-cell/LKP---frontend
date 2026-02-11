@@ -6,11 +6,7 @@ import { PageHeader } from '@ant-design/pro-layout';
 import { Button, DatePicker, Flex, Table } from 'antd';
 import type { ColumnType } from 'antd/es/table';
 import { useLazyGetMerchandiserSchedulesQuery } from 'api/merchandiserScheduleReport/api';
-import {
-    MerchandisersSelect,
-    MerchandisingSwitchTo1CWarning,
-    ScheduleDateThead,
-} from 'components/services/merchandising/common';
+import { MerchandisersSelect, ScheduleDateThead } from 'components/services/merchandising/common';
 import { StoreSelect } from 'components/StoreSelect';
 import { TitlePage } from 'components/ui/titlePage/titlePage';
 import dayjs, { Dayjs } from 'dayjs';
@@ -240,7 +236,6 @@ export const MerchandisingScheduleReport = () => {
                 backIcon={false}
                 title={
                     <Flex gap={16} vertical>
-                        <MerchandisingSwitchTo1CWarning />
                         <TitlePage title="Отчет график работы мерчандайзеров" />
                     </Flex>
                 }
