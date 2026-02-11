@@ -3,7 +3,10 @@ import { useSelector } from 'react-redux';
 
 import { Form } from 'antd';
 import { outsourcingApi } from 'api/outsourcing/api';
-import { IOutsourcingEmployeeUpdateRequest } from 'api/outsourcing/types';
+import {
+    IOutsourcingEmployeesTableRow,
+    IOutsourcingEmployeeUpdateRequest,
+} from 'api/outsourcing/types';
 import { OutsourcingEmployeeAddComponent } from 'components/services/outsourcing/body/employees/add';
 import dayjs from 'dayjs';
 import { openNotification } from 'modules/common';
@@ -68,8 +71,52 @@ const changeFormItemRevisionValues = (statusName: string) => {
     return formItemRevisionInitValue;
 };
 
-const changeEditMoreColumns = (statusName: string): boolean => {
-    return statusName === 'REVISION';
+/** Поля, при изменении которых запускается проверка СБ */
+const SB_CHECK_FIELDS: ReadonlyArray<keyof IOutsourcingEmployeesTableRow> = [
+    'surname',
+    'firstname',
+    'patronymic',
+    'birthdate',
+    'passportSeries',
+    'passportNumber',
+    'passportIssueDate',
+];
+
+/** Проверяет, изменилось ли хотя бы одно из полей, запускающих проверку СБ */
+const hasFieldsChanged = (
+    original: IOutsourcingEmployeesTableRow | undefined,
+    formValues: Record<string, unknown>,
+): boolean => {
+    if (!original) return false;
+    return SB_CHECK_FIELDS.some((field) => {
+        const originalVal = original[field];
+        const currentVal = formValues[field];
+        if (field === 'birthdate') {
+            const origStr = originalVal
+                ? dayjs(originalVal, 'DD.MM.YYYY').format('YYYY-MM-DD')
+                : '';
+            const currStr = currentVal ? dayjs(currentVal as dayjs.Dayjs).format('YYYY-MM-DD') : '';
+            return origStr !== currStr;
+        }
+        if (field === 'passportIssueDate') {
+            const origStr = originalVal
+                ? dayjs(originalVal, 'YYYY.MM.DD').format('YYYY-MM-DD')
+                : '';
+            const currStr = currentVal ? dayjs(currentVal as dayjs.Dayjs).format('YYYY-MM-DD') : '';
+            return origStr !== currStr;
+        }
+        return String(originalVal ?? '').trim() !== String(currentVal ?? '').trim();
+    });
+};
+
+/** Определяет, нужно ли запускать проверку СБ: статус должен быть REVISION или VERIFICATION_PASSED и хотя бы одно триггерное поле изменено */
+const getEditMoreColumns = (
+    statusName: string,
+    original: IOutsourcingEmployeesTableRow | undefined,
+    formValues: Record<string, unknown>,
+): boolean => {
+    if (statusName !== 'REVISION' && statusName !== 'VERIFICATION_PASSED') return false;
+    return hasFieldsChanged(original, formValues);
 };
 
 export const OutsourcingEmployeeEditContainer = () => {
@@ -212,7 +259,11 @@ export const OutsourcingEmployeeEditContainer = () => {
             oldSurname: formValues.oldSurname,
             passportIssueDate: formValues.passportIssueDate,
             checkID: employeeData?.checkID || '',
-            editMoreColumns: changeEditMoreColumns(employeeData?.statusName || ''),
+            editMoreColumns: getEditMoreColumns(
+                employeeData?.statusName || '',
+                employeeData,
+                formValues,
+            ),
             documentType: formValues.documentType,
         };
         try {
