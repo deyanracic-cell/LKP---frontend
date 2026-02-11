@@ -7,10 +7,7 @@ import { Button, DatePicker, Flex, Table } from 'antd';
 import { ColumnsType } from 'antd/es/table';
 import { useGetDeactivationReportQuery } from 'api/merchandisersDeactivationReport/api';
 import { DeactivationReportParams } from 'api/merchandisersDeactivationReport/types';
-import {
-    DeactivationReasonSelect,
-    MerchandisingSwitchTo1CWarning,
-} from 'components/services/merchandising/common';
+import { DeactivationReasonSelect } from 'components/services/merchandising/common';
 import { TitlePage } from 'components/ui/titlePage/titlePage';
 import dayjs, { Dayjs } from 'dayjs';
 import { IRootState } from 'redux/reducers/state';
@@ -128,7 +125,6 @@ const MerchandisersDeactivationReport = () => {
                 backIcon={false}
                 title={
                     <Flex gap={16} vertical>
-                        <MerchandisingSwitchTo1CWarning />
                         <TitlePage title="Отчет деактивации мерчандайзеров" />
                     </Flex>
                 }
