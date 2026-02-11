@@ -729,6 +729,7 @@ export const OutsourcingApplicationRowAdd: FC<IOutsourcingApplicationRowAddProps
             datePickerOnChangeHandler={datePickerOnChangeHandler}
             columns={columns}
             resetTableData={resetTableData}
+            endDate={endDate}
         />
     );
 };

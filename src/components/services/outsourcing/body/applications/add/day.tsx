@@ -21,9 +21,12 @@ import { BaseButton } from 'components/ui/BaseButton/BaseButton';
 import { ButtonDashed } from 'components/ui/buttonDashed/buttonDashed';
 import { TitleModal } from 'components/ui/titleModal/titleModal';
 import dayjs from 'dayjs';
+import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
 import { ReactComponent as ModalCloseIcon } from 'icons/cancel.svg';
 
 import './styles.css';
+
+dayjs.extend(isSameOrAfter);
 
 interface IOutsourcingApplicationDayAddComponentProps {
     visible: boolean;
@@ -44,10 +47,18 @@ interface IOutsourcingApplicationDayAddComponentProps {
     ) => void;
 }
 
-const formEditingAvailable = (addDayRecord: IOutsourcingAddDayInfo) => {
-    if (!addDayRecord) return true;
+/**
+ * Проверяет, можно ли редактировать смену (назначать сотрудника).
+ * Разрешено: текущий день и будущие даты (по местному времени пользователя).
+ * Запрещено: прошедшие дни.
+ */
+const formEditingAvailable = (addDayRecord: IOutsourcingAddDayInfo): boolean => {
+    if (!addDayRecord?.date) return true;
 
-    return new Date(addDayRecord.date) > new Date(Date.now() - 86400000);
+    const todayLocal = dayjs().startOf('day');
+    const recordDate = dayjs(addDayRecord.date).startOf('day');
+
+    return recordDate.isSameOrAfter(todayLocal);
 };
 
 export const OutsourcingApplicationDayAddComponent: FC<
@@ -347,7 +358,13 @@ export const OutsourcingApplicationDayAddComponent: FC<
                         disabled={props.loading}
                         onClick={props.close}
                     />
-                    <BaseButton width={200} text="Сохранить" key="save" type="submit" />
+                    <BaseButton
+                        width={200}
+                        text="Сохранить"
+                        key="save"
+                        type="submit"
+                        disabled={props.loading || !formEditingAvailable(props.addDayRecord)}
+                    />
                 </div>
             </Form>
         </Modal>
