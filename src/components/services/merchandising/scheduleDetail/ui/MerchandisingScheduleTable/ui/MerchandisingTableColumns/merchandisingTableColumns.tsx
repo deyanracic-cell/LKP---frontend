@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux';
 import { SearchOutlined } from '@ant-design/icons';
 import { Button, Flex, Input, Space, Tooltip } from 'antd';
 import { ColumnType } from 'antd/es/table';
-import { FilterDropdownProps } from 'antd/es/table/interface';
+import { FilterDropdownProps, SortOrder } from 'antd/es/table/interface';
 import dayjs, { Dayjs } from 'dayjs';
 import dayOfYear from 'dayjs/plugin/dayOfYear';
 import { useMerchandisingScheduleDetailPageActions } from 'redux/slices/merchandising';
@@ -41,6 +41,8 @@ interface IMerchandisingTableProps {
     storesWithScheduleDelivery: GroupedStoresWithScheduleDeliveryByDate;
     period?: IScheduleDetail['period'];
     offset: number;
+    sortOrder?: SortOrder;
+    onResetSort?: () => void;
 }
 
 const RenderStoreFilterDropdown = ({ confirm, clearFilters }: FilterDropdownProps) => {
@@ -72,7 +74,7 @@ function createDateColumns(period?: Dayjs | null): CustomColumnsType {
 }
 
 export const useMerchandisingTableColumns = (props: IMerchandisingTableProps) => {
-    const { storesWithScheduleDelivery, period, offset } = props;
+    const { storesWithScheduleDelivery, period, offset, sortOrder, onResetSort } = props;
     const { checkedStores, merchStr } = useSelector(getMerchandisingScheduleDetailSelectors);
 
     const renderDateThead = (column: CustomColumnType) => {
@@ -107,6 +109,8 @@ export const useMerchandisingTableColumns = (props: IMerchandisingTableProps) =>
                 fixed: 'left',
                 width: 80,
                 className: cls.merchCellTd,
+                sorter: true, // Включаем UI сортировки
+                sortOrder, // Контролируемое состояние сортировки
                 render: (_value, _record) => {
                     return <ScheduleMerchandiserCell workingHour={_record} />;
                 },
@@ -123,6 +127,7 @@ export const useMerchandisingTableColumns = (props: IMerchandisingTableProps) =>
                                 onChange={(e) => setDraft(e.target.value)}
                                 onPressEnter={() => {
                                     setMerchStr(draft);
+                                    onResetSort?.();
                                     confirm();
                                 }}
                             />
@@ -138,6 +143,7 @@ export const useMerchandisingTableColumns = (props: IMerchandisingTableProps) =>
                                     size="small"
                                     onClick={() => {
                                         setMerchStr(draft);
+                                        onResetSort?.();
                                         confirm();
                                     }}
                                 >
@@ -161,6 +167,7 @@ export const useMerchandisingTableColumns = (props: IMerchandisingTableProps) =>
                 filterIcon: (filtered) => (
                     <SearchOutlined style={{ color: filtered ? '#1677ff' : undefined }} />
                 ),
+                filteredValue: merchStr ? [merchStr] : null,
             },
 
             {
@@ -243,7 +250,17 @@ export const useMerchandisingTableColumns = (props: IMerchandisingTableProps) =>
                 };
             }),
         ],
-        [checkedStores, dateColumns, draft, offset, setMerchStr, storesWithScheduleDelivery],
+        [
+            checkedStores,
+            dateColumns,
+            draft,
+            merchStr,
+            offset,
+            onResetSort,
+            setMerchStr,
+            sortOrder,
+            storesWithScheduleDelivery,
+        ],
     );
 
     return {

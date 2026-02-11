@@ -2,6 +2,7 @@ import React, { Key, memo, useCallback, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 
 import { Pagination, Table, TableProps } from 'antd';
+import { SortOrder } from 'antd/es/table/interface';
 import { useMerchandisingScheduleDetailPageActions } from 'redux/slices/merchandising';
 import {
     filteredWorkingHoursSelector,
@@ -39,18 +40,39 @@ export const MerchandisingScheduleTable = memo(
 
         const { selectedWorkingHours } = useSelector(getMerchandisingScheduleDetailSelectors);
 
-        const total = workingHours.length;
         const [page, setPage] = useState(1);
         const [pageSize, setPageSize] = useState(25);
+        const [sortOrder, setSortOrder] = useState<SortOrder>(null);
 
+        // Сортируем весь массив перед пагинацией
+        const sortedWorkingHours = useMemo(() => {
+            if (!sortOrder) return workingHours;
+
+            return [...workingHours].sort((a, b) => {
+                const comparison = (a.merchandiserName ?? '').localeCompare(
+                    b.merchandiserName ?? '',
+                    'ru',
+                );
+                return sortOrder === 'ascend' ? comparison : -comparison;
+            });
+        }, [workingHours, sortOrder]);
+
+        const total = sortedWorkingHours.length;
         const start = (page - 1) * pageSize;
         const end = start + pageSize;
         const offset = (page - 1) * pageSize;
+
+        const handleResetSort = useCallback(() => {
+            setSortOrder(null);
+            setPage(1);
+        }, []);
 
         const { merchandisingTableColumns } = useMerchandisingTableColumns({
             storesWithScheduleDelivery,
             period,
             offset,
+            sortOrder,
+            onResetSort: handleResetSort,
         });
 
         const tblRef: Parameters<typeof Table>[0]['ref'] = React.useRef(null);
@@ -85,7 +107,7 @@ export const MerchandisingScheduleTable = memo(
                         text: 'Выбрать все данные',
                         onSelect: () => {
                             // выделяем вообще все рабочие часы, а не только текущую страницу
-                            setSelectedKeys(workingHours);
+                            setSelectedKeys(sortedWorkingHours);
                         },
                     },
                     {
@@ -97,9 +119,20 @@ export const MerchandisingScheduleTable = memo(
                     },
                 ],
             };
-        }, [multiMode, selectedKeys, setSelectedKeys, workingHours]);
+        }, [multiMode, selectedKeys, setSelectedKeys, sortedWorkingHours]);
 
-        const pagedData = useMemo(() => workingHours.slice(start, end), [workingHours, start, end]);
+        const pagedData = useMemo(
+            () => sortedWorkingHours.slice(start, end),
+            [sortedWorkingHours, start, end],
+        );
+
+        const handleTableChange = useCallback<NonNullable<TableProps<IWorkingHour>['onChange']>>(
+            (_pagination, _filters, sorter) => {
+                const newSortOrder = Array.isArray(sorter) ? sorter[0]?.order : sorter.order;
+                setSortOrder(newSortOrder ?? null);
+            },
+            [],
+        );
 
         return (
             <div className={classNames(cls.MerchandisingScheduleTable, {}, [className])}>
@@ -114,6 +147,7 @@ export const MerchandisingScheduleTable = memo(
                         loading={loading}
                         rowHoverable={false}
                         onRow={onRow}
+                        onChange={handleTableChange}
                         rowClassName={(record) => {
                             return selectedWorkingHours.some((el) => el.guid === record.guid)
                                 ? 'highlightedRow-light'
