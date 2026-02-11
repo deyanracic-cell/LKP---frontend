@@ -10,6 +10,8 @@ import {
 import { BaseButton } from 'components/ui/BaseButton/BaseButton';
 import { ButtonDashed } from 'components/ui/buttonDashed/buttonDashed';
 import { TitleModal } from 'components/ui/titleModal/titleModal';
+import dayjs from 'dayjs';
+import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
 import { ReactComponent as ModalCloseIcon } from 'icons/cancel.svg';
 import type { TableProps as RcTableProps } from 'rc-table/lib/Table';
 import { DatePickerOnChangeHandlerType } from 'types';
@@ -19,6 +21,8 @@ import { OutsourcingApplicationRowAddFormComponent } from './rowForm';
 import { OutsourcingApplicationRowAddTableComponent } from './rowTable';
 
 import './styles.css';
+
+dayjs.extend(isSameOrAfter);
 
 interface IOutsourcingApplicationRowAddComponentProps {
     form: FormInstance;
@@ -34,7 +38,21 @@ interface IOutsourcingApplicationRowAddComponentProps {
     applyParameters: () => void;
     isDisabledBtnSendEmployees: boolean;
     resetTableData: () => void;
+    endDate: string;
 }
+
+/**
+ * Проверяет, можно ли редактировать смены в периоде.
+ * Разрешено: если конечная дата периода >= сегодня (по местному времени пользователя).
+ */
+const isPeriodEditable = (endDate: string): boolean => {
+    if (!endDate) return true;
+
+    const todayLocal = dayjs().startOf('day');
+    const periodEndDate = dayjs(endDate, 'DD.MM.YYYY').startOf('day');
+
+    return periodEndDate.isSameOrAfter(todayLocal);
+};
 
 export const OutsourcingApplicationRowAddComponent: FC<
     IOutsourcingApplicationRowAddComponentProps
@@ -52,6 +70,7 @@ export const OutsourcingApplicationRowAddComponent: FC<
     applyParameters,
     isDisabledBtnSendEmployees,
     resetTableData,
+    endDate,
 }) => {
     const closeRowAddModal = () => {
         resetTableData();
@@ -85,7 +104,9 @@ export const OutsourcingApplicationRowAddComponent: FC<
                     <BaseButton
                         width={200}
                         type="button"
-                        disabled={isLoading || isDisabledBtnSendEmployees}
+                        disabled={
+                            isLoading || isDisabledBtnSendEmployees || !isPeriodEditable(endDate)
+                        }
                         key="save"
                         onClick={() => {
                             applyParameters();
