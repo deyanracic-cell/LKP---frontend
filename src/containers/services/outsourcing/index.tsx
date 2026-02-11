@@ -103,7 +103,7 @@ export const OutsourcingContainer = () => {
 
         if (appointmentCompletionPendingAction.type === 'logout') {
             pendingActionRef.current = () => {
-                dispatch(authActions.logout({ navigate }));
+                dispatch(authActions.logout({ navigate, reason: 'manual' }));
             };
             setPendingActionType('logout');
             setIsAppointmentCompletionModalOpen(true);

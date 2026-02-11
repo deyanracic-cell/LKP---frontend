@@ -5,19 +5,19 @@ import { useLocation } from 'react-router-dom';
 import { Spin } from 'antd/lib';
 import { widgetsApi } from 'api/widgets/api';
 import { ITurnoverReportData } from 'api/widgets/types';
-import { TurnoverReportComponent } from 'components/widgets/commodityCirculationReport';
+import TurnoverReportComponent from 'components/widgets/commodityCirculationReport';
 import dayjs from 'dayjs';
 import { useResize } from 'hooks/useResize';
 import { IRootState } from 'redux/reducers/state';
 import { menuSelector } from 'selectors';
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-// import { mockTurnoverReportDate } from "containers/widgets/commodityCirculationReport/turnoverReport/const" // моковые данные
 import { useTurnoverWidth } from 'containers/widgets/commodityCirculationReport/turnoverReport/useTurnoverWidth';
 
 import { useTurnoverData } from './useTurnoverData';
 
-export const TurnoverReportContainer: React.FC = () => {
+import './styles.css';
+
+export const TurnoverReportContainer = () => {
     const location = useLocation();
     const currentYear = dayjs().year();
     const menuState = useSelector(menuSelector(location.pathname), shallowEqual);
@@ -84,7 +84,7 @@ export const TurnoverReportContainer: React.FC = () => {
         [selectedBars, setSelectedBars],
     );
     return (
-        <Spin spinning={isLoading || isFetching}>
+        <Spin spinning={isLoading || isFetching} wrapperClassName="fullHeightSpin">
             <TurnoverReportComponent
                 turnoverContainerWidth={turnoverContainerWidth}
                 currentYear={currentYear}

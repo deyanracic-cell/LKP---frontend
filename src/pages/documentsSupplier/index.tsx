@@ -1,11 +1,11 @@
-import { DocumentContainer } from 'containers/main/document';
+import DocumentsForUser from 'components/main/documentsForUser/DocumentsForUser';
 
 import './styles.css';
 
 const DocumentsSupplierPage = () => {
     return (
         <div className="DocumentsSupplierPage">
-            <DocumentContainer code="documentsSupplier" />
+            <DocumentsForUser />
         </div>
     );
 };

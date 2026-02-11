@@ -1,34 +1,16 @@
-/* eslint-disable */
-
-import React, { useState } from 'react';
 import { useSelector } from 'react-redux';
-import { IRootState } from 'redux/reducers/state';
+
+import { authorizedServices, Services } from 'base/router';
 import { ReportsListForm } from 'components/services/reportsList';
-import dayjs from 'dayjs';
-import { MONTH } from 'const/constants';
+import { IRootState } from 'redux/reducers/state';
 
-export const ReportsListContainer: React.FC = () => {
+export const ReportsListContainer = () => {
     const user = useSelector((state: IRootState) => state.user);
-    const currentMonth = dayjs().month();
-    const [selectedMonth, setSelectiedMonth] = useState(MONTH[currentMonth]);
+    const authServices = authorizedServices(user?.roles || []);
 
-    // return (
-    //     <>
-    //         {user.currentSupplier?.value && (
-    //             <ReportsListForm
-    //                 user={user}
-    //                 currentMonth={currentMonth}
-    //                 setSelectiedMonth={setSelectiedMonth}
-    //             />
-    //         )}
-    //     </>
-    // )
+    if (!user.currentSupplier?.value || !authServices.has(Services.undersupplyReport)) {
+        return null;
+    }
 
-    return (
-        <ReportsListForm
-            user={user}
-            currentMonth={currentMonth}
-            setSelectiedMonth={setSelectiedMonth}
-        />
-    );
+    return <ReportsListForm />;
 };

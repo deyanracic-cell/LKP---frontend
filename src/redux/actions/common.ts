@@ -1,7 +1,14 @@
 /* eslint-disable */
 
 import { InferActionsTypes } from 'redux/store';
-import { IAvailableStores, IInstruction, IOptions, ISupplier, IValue } from 'types';
+import {
+    IAvailableStores,
+    IInstruction,
+    IInstructionApi,
+    IOptions,
+    ISupplier,
+    IValue,
+} from 'types';
 
 export enum COMMON_ACTIONS {
     GET_STORES = 'LKP/COMMON/GET_STORES',
@@ -26,6 +33,7 @@ export enum COMMON_ACTIONS {
 
     GET_INSTRUCTIONS = 'LKP/COMMON/GET_INSTRUCTIONS',
     LOAD_INSTRUCTIONS = 'LKP/COMMON/LOAD_INSTRUCTIONS',
+    LOAD_INSTRUCTIONS_LIST = 'LKP/COMMON/LOAD_INSTRUCTIONS_LIST',
     LOADING_AVAILABLE_STORES = 'LKP/COMMON/LOADING_AVAILABLE_STORES',
 }
 
@@ -131,6 +139,11 @@ export const commonActions = {
     loadInstructions: (payload: IInstruction) =>
         ({
             type: COMMON_ACTIONS.LOAD_INSTRUCTIONS,
+            payload,
+        }) as const,
+    loadInstructionsList: (payload: IInstructionApi[]) =>
+        ({
+            type: COMMON_ACTIONS.LOAD_INSTRUCTIONS_LIST,
             payload,
         }) as const,
 };

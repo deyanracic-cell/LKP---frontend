@@ -1,0 +1,7 @@
+.fullHeightSpin {
+    height: 100%;
+}
+
+.fullHeightSpin .ant-spin-container {
+    height: 100%;
+}

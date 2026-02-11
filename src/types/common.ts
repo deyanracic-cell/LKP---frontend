@@ -27,6 +27,7 @@ export interface ICommon {
     availableWaresGroups: IOptions[];
     availableTempModes: IOptions[];
     instruction: IInstruction;
+    instructionList: IInstructionApi[];
     loadingAvailableStores: boolean;
 }
 
@@ -76,6 +77,7 @@ export interface IPeriodString {
 export interface IInstructionApi {
     router: string;
     path: string;
+    title?: string;
 }
 
 export interface IInstruction {
